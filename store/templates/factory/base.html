@@ -1,0 +1,62 @@
+{% extends "store/base.html" %}
+{% load i18n l10n static %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'store/factory.css' %}">
+<link rel="stylesheet" href="{% static 'store/incoming-reminders.css' %}">
+<link rel="stylesheet" href="{% static 'store/factory-navigation.css' %}">
+<script defer data-factory-workspace src="{% static 'store/factory-workspace.js' %}"></script>
+<script defer data-performance-endpoint="{% url 'factory:performance' %}" src="{% static 'store/factory-performance.js' %}"></script>
+<script defer src="{% static 'store/incoming-reminders.js' %}"></script>
+<script defer src="{% static 'store/settlements.js' %}"></script>
+<script defer src="{% static 'store/factory-order-live.js' %}"></script>
+<script defer src="{% static 'store/factory-navigation.js' %}"></script>
+{% endblock %}
+{% block header_status %}
+<a class="text-button factory-alert-link incoming-reminder-indicator" href="{% url 'factory:incoming_list' %}?status=due" data-incoming-reminder-indicator hidden>
+    {% translate "到仓提醒" %}<span class="factory-alert-badge" data-incoming-reminder-count></span>
+</a>
+<a class="text-button" href="{% url 'factory:orders' %}?status=pending" hidden
+   data-new-orders data-endpoint="{% url 'factory:order_notifications' %}"
+   data-viewer="{{ request.user.pk|unlocalize }}" data-since="{% now 'U.u' %}"
+   data-announcement="{% translate '收到 {count} 笔新订单。' %}">
+    {% translate "新订单" %}<span class="support-badge" data-new-order-count></span>
+</a>
+{% translate "工厂订单暂时无法自动更新，系统会自动重试。" as factory_order_update_problem %}
+<details class="factory-order-update-issue" data-factory-order-issue data-problem="{{ factory_order_update_problem }}" hidden>
+    <summary title="{% translate '订单状态更新异常' %}">
+        <span class="factory-order-update-dot" aria-hidden="true"></span>
+        <span class="language-sr-only">{% translate "订单状态更新异常" %}</span>
+    </summary>
+    <p class="factory-order-update-message">{{ factory_order_update_problem }}</p>
+</details>
+<span class="language-sr-only" role="status" data-factory-order-announcement></span>
+{% endblock %}
+{% block navigation %}
+<div data-incoming-reminders
+     data-endpoint="{% url 'factory:incoming_reminders' %}"
+     data-viewer="{{ request.user.pk|unlocalize }}"
+     data-remaining="{% translate '距预计到仓' %}"
+     data-due-text="{% translate '已到预计时间，待确认入库' %}"
+     data-received-text="{% translate '已确认入库' %}"
+     data-notice-message="{% translate '有 {count} 批货已到预计时间，待确认入库。' %}">
+{% include "factory/incoming_reminder_notice.html" %}
+<div class="shell settlement-notice" data-settlement-notice
+     data-endpoint="{% url 'factory:order_settlement_reminders' %}"
+     data-viewer="{{ request.user.pk|unlocalize }}" hidden>
+    <div class="factory-notice settlement-notice-card">
+        <p role="status">{% translate "待结单收款" %} <strong data-settlement-count></strong></p>
+        <div class="action-row">
+            <a class="button button-secondary" href="{% url 'factory:order_settlements' %}?due=1">{% translate "查看到期订单" %}</a>
+            <button class="text-button settlement-dismiss" type="button" data-settlement-dismiss>{% translate "收起提醒" %}</button>
+        </div>
+    </div>
+</div>
+</div>
+{% endblock %}
+{% block workspace_layout %}
+<div class="shell factory-layout" data-factory-viewer="{{ request.user.pk|unlocalize }}-{{ factory_admin|yesno:'admin,staff' }}" data-screen="{{ request.resolver_match.url_name }}">
+  {% if request.user.is_authenticated %}{% include "factory/navigation.html" %}{% endif %}
+  {{ block.super }}
+</div>
+{% endblock %}

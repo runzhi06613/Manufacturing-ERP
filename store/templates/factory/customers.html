@@ -1,0 +1,43 @@
+{% extends "factory/base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "客户账号" %}{% endblock %}
+{% block content %}
+<header class="page-head factory-page-head">
+    <h1>{% translate "客户账号" %}</h1>
+    <div class="action-row">
+        <a class="button button-secondary" href="{% url 'factory:customer_carts' %}">{% translate "客户购物车" %}</a>
+        <a class="button button-secondary" href="{% url 'factory:customer_statements' %}">{% translate "发送客户账单" %}</a>
+        <a class="button button-secondary" href="{% url 'factory:customer_finance_accounts' %}">{% translate "财务账号" %}</a>
+        <a class="button button-primary" href="{% url 'factory:customer_new' %}">{% translate "开通客户账号" %}</a>
+    </div>
+</header>
+<form class="panel factory-filters" method="get">
+    <div class="field"><label for="customer-search">{% translate "搜索登录账号或客户名称" %}</label><input id="customer-search" name="q" type="search" value="{{ q }}" maxlength="150"></div>
+    <button class="button button-secondary" type="submit">{% translate "搜索" %}</button>
+</form>
+<section class="panel factory-table-panel">
+    <div class="table-wrap">
+        <table class="factory-table customer-list" role="table">
+            <thead><tr><th scope="col">{% translate "登录账号" %} / {% translate "客户名称" %}</th><th scope="col">{% translate "状态" %}</th><th scope="col">{% translate "开通时间" %}</th><th scope="col">{% translate "操作" %}</th></tr></thead>
+            <tbody>
+                {% for customer in page %}
+                <tr>
+                    <th scope="row"><a href="{% url 'factory:customer_detail' customer.pk %}"><span class="account-label"><strong>{% translate "登录账号" %} <bdi>{{ customer.username }}</bdi></strong><small class="muted">{% translate "客户名称" %} <bdi>{{ customer.first_name|default:_("未填写") }}</bdi></small></span></a>
+                      {% if customer.email %}<small class="muted" style="display:block;overflow-wrap:anywhere"><bdi>{{ customer.email }}</bdi></small>{% endif %}
+                      {% if customer.customerordering.billing_group %}<small class="badge">{{ customer.customerordering.billing_group }}</small>{% endif %}</th>
+                    <td>{% if customer.is_active %}<span class="badge factory-status-closed">{% translate "已启用" %}</span>{% else %}<span class="badge">{% translate "已停用" %}</span>{% endif %}</td>
+                    <td class="nowrap" data-label="{% translate '开通时间' %}">{{ customer.date_joined|date:"Y-m-d H:i" }}</td>
+                    <td><span class="action-row"><a href="{% url 'factory:customer_detail' customer.pk %}">{% translate "管理" %}</a>
+                        <a href="{% url 'factory:customer_detail' customer.pk %}#account-ordering">{% translate "下单时段与账单邮箱" %}</a>
+                        <a href="{% url 'factory:customer_terms' customer.pk %}">{% translate "商品折扣与可见范围" %}</a></span></td>
+                </tr>
+                {% empty %}
+                <tr><td class="factory-table-empty" colspan="4">{% translate "暂无客户账号" %}</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% include "factory/pagination.html" %}
+</section>
+{% endblock %}

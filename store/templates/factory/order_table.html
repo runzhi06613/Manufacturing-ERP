@@ -1,0 +1,28 @@
+{% load i18n l10n tz money %}
+<div class="table-wrap">
+    <table class="factory-table">
+        <thead><tr>{% if selectable %}<th scope="col">{% translate '选择' %}</th>{% endif %}<th scope="col">{% translate "订单号" %}</th><th scope="col">{% translate "客户" %}</th><th scope="col">{% if show_cancellation_time %}{% translate "取消时间" %}{% elif show_completion_time %}{% translate "完成时间" %}{% else %}{% translate "下单时间" %}{% endif %}</th><th class="numeric" scope="col">{% translate "数量" %}</th><th class="numeric" scope="col">{% translate "货值" %}</th><th scope="col">{% translate "状态" %}</th></tr></thead>
+        <tbody>
+            {% for order in entries %}
+            <tr>
+                {% if selectable %}<td>{% if order.status != 'cancelled' %}<input form="pick-orders" name="selected" value="{{ order.pk|unlocalize }}" type="checkbox"
+                    data-order-number="{{ order.number }}" data-order-version="{{ order.status }}-{{ order.warehouse_revision|unlocalize }}"
+                    aria-label="{% translate '选择订单' %} {{ order.number }}">{% endif %}</td>{% endif %}
+                <th scope="row"><a href="{% url 'factory:order_detail' order.pk %}">{{ order.number }}</a></th>
+                <td>{% translate "客户账号" %} {{ order.customer.username }}{% if order.customer.first_name %}<br>{% translate "客户名称" %} {{ order.customer.first_name }}{% endif %}</td>
+                <td class="nowrap">{% if show_cancellation_time %}{{ order.cancelled_at|timezone:"Asia/Shanghai"|date:"Y-m-d H:i"|default:"—" }}{% elif show_completion_time %}{{ order.closed_at|timezone:"Asia/Shanghai"|date:"Y-m-d H:i" }}{% else %}{{ order.created_at|timezone:"Asia/Shanghai"|date:"Y-m-d H:i" }}{% endif %}</td>
+                {% if order.delivery_outcome == "cancelled" %}
+                <td class="numeric">0</td>
+                <td class="numeric">{{ 0|money:order.currency }}</td>
+                {% else %}
+                <td class="numeric">{% if order.ordered_cases %}{{ order.ordered_cases }} {% translate "箱" %}{% if order.ordered_units %} · {% endif %}{% endif %}{% if order.ordered_units or not order.ordered_cases %}{{ order.ordered_units }} {% translate "件" %}{% endif %}</td>
+                <td class="numeric">{{ order.total|money:order.currency }}{% if order.proposed_rate != None %}<br><span class="muted small">{{ order.proposed_rate|stringformat:"g" }}{% translate "折" %} · {% translate "预估实收" %} {{ order.settlement_paid|money:order.currency }}</span>{% endif %}</td>
+                {% endif %}
+                <td>{% include "factory/order_badge.html" %}</td>
+            </tr>
+            {% empty %}
+            <tr><td class="factory-table-empty" colspan="{% if selectable %}7{% else %}6{% endif %}">{% translate "暂无订单" %}</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>

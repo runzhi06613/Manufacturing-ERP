@@ -1,0 +1,78 @@
+{% extends "factory/base.html" %}
+{% load i18n l10n money static workspace %}
+
+{% block title %}{{ product.name }}{% endblock %}
+{% block extra_head %}
+    {{ block.super }}
+    {% if factory_admin %}<script defer src="{% static 'store/catalog-discount.js' %}"></script>{% endif %}
+    {% if price_preview %}<link rel="stylesheet" href="{% static 'store/customer-price-review.css' %}">{% endif %}
+{% endblock %}
+{% block content %}
+<a class="factory-back" href="{% url 'factory:products' %}{% if product.group.deleted_at %}?listing=deleted{% endif %}">{% translate "返回商品与库存" %}</a>
+<header class="page-head factory-page-head">
+    <div><h1>{{ product.name }}</h1>{% if product.variant_label %}<p class="muted">{{ product.variant_label }}</p>{% endif %}<p class="muted">SKU {{ product.sku }}{% if product.group.asin %} · ASIN {{ product.group.asin }}{% else %} · {% translate "待补商品 ASIN" %}{% endif %}</p></div>
+    <div class="action-row">
+        <a class="button button-secondary" href="{% url 'factory:product_group_sales' product.group_id %}?variant={{ product.pk|unlocalize }}">{% translate "销售曲线" %}</a>
+        {% if not product.group.deleted_at %}
+        <a class="button button-secondary" href="{% url 'factory:product_group_edit' product.group_id %}">{% translate "管理变体" %}</a>
+        <a class="button button-secondary" href="{% url 'factory:product_edit' product.pk %}">{% translate "编辑变体" %}</a>
+        {% if price_preview %}<a class="button button-secondary" href="#customer-price-preview">{% translate "各客户价格与折扣" %}</a>{% endif %}
+        <a class="button button-secondary" href="{% url 'factory:shared_stock' product.pk %}">{% translate "共享库存" %}</a>
+        {% if product.stock_source_id %}<a href="{% url 'factory:product_detail' product.stock_source_id %}">{% translate "来源" %} {{ product.stock_source.sku }}</a>{% else %}<a class="button button-primary" href="{% url 'factory:product_stock' product.pk %}">{% translate "登记库存" %}</a>{% endif %}
+        {% endif %}
+    </div>
+</header>
+<div class="factory-product-summary">
+    {% if product.image %}<div class="panel factory-photo"><img src="{% portal_url 'product_image' product.pk prefix="factory" %}" width="160" height="160" alt="{{ product.name }}"></div>{% elif product.group.image %}<div class="panel factory-photo"><img src="{% portal_url 'product_group_image' product.group_id prefix="factory" %}" width="160" height="160" alt="{{ product.name }}"></div>{% endif %}
+    <section class="panel factory-detail-panel">
+        <dl class="factory-detail-grid">
+            <div><dt>{% translate "库存分类" %}</dt><dd>{% if product.group.category %}{{ product.group.category.name }}{% if not product.group.category.is_active %} · {% translate "已停用" %}{% endif %}{% else %}{% translate "未分类" %}{% endif %}</dd></div>
+            <div><dt>{% translate "统一售价" %}</dt><dd>{{ product.price|money:product.currency }}{% if product.price_per_pound %} / {% translate "磅" %}{% endif %}</dd></div>
+            <div><dt>{% translate "上架状态" %}</dt><dd>{% if product.group.deleted_at %}{% translate "已删除" %}{% elif product.is_listed %}{% translate "已上架" %}{% else %}{% translate "未上架" %}{% endif %}</dd></div>
+            {% if product.weight_lb %}<div><dt>{% translate "标称重量（磅）" %}</dt><dd>{{ product.weight_lb }}</dd></div>{% endif %}
+            <div><dt>{% translate "实物库存" %}</dt><dd>{{ product.stock_owner.stock }}{% if product.sold_by_case %} {% translate "箱" %}{% endif %}</dd></div>
+            <div><dt>{% translate "已占用" %}</dt><dd>{{ product.stock_owner.reserved }}{% if product.sold_by_case %} {% translate "箱" %}{% endif %}</dd></div>
+            <div><dt>{% translate "可下单" %}</dt><dd>{% if product.group.deleted_at %}0{% else %}{{ product.available_stock }}{% endif %}{% if product.sold_by_case %} {% translate "箱" %}{% endif %}</dd></div>
+            <div>
+                <dt>{% translate "每单限购数量" %}</dt>
+                <dd>
+                    {% if product.max_order_quantity %}{{ product.max_order_quantity }} {% if product.sold_by_case %}{% translate "箱" %}{% else %}{% translate "件" %}{% endif %}{% else %}{% translate "不限购" %}{% endif %}
+                    {% if not product.group.deleted_at %}<a class="factory-limit-edit" href="{% url 'factory:product_edit' product.pk %}#id_max_order_quantity">{% translate "设置限购" %}</a>{% endif %}
+                </dd>
+            </div>
+        </dl>
+        {% if not product.group.deleted_at and not product.stock_source_id %}
+        <div class="factory-stock-alert-setting">
+            <strong>{% translate "缺货标记" %}</strong>
+            {% include "factory/stock_alert_form.html" with product=product %}
+        </div>
+        {% endif %}
+    </section>
+</div>
+{% if factory_admin and not product.group.deleted_at %}
+<section class="panel panel-pad stack" id="product-discount">
+    <h2>{% translate "单品折扣" %}</h2>
+    <p><strong>{{ product.discounted_price|money:product.currency }}</strong>{% if product.price_per_pound %} / {% translate "磅" %}{% endif %}
+        {% if product.discount_kind %} · <del>{{ product.price|money:product.currency }}</del>{% endif %}
+        · SKU {{ product.sku }}</p>
+    {% if product.discount_kind == "amount" %}
+        <p role="status">{% translate "已保留历史固定减免，填写折数并保存后才会替换。" %}</p>
+    {% endif %}
+    <form method="post" class="action-row" data-preview-cents="{{ discount_base_cents|unlocalize }}" action="{% url 'factory:product_discount' product.pk %}">
+        {% csrf_token %}<input type="hidden" name="ticket" value="{{ discount_ticket }}">
+        <label class="field">{% translate "单品折数" %}
+            <input name="rate" type="number" step="0.001" min="0" max="10" inputmode="decimal" value="{{ discount_rate }}" required>
+        </label>
+        <output aria-live="polite">{% translate "折后单价" %} {{ product.currency|currency_symbol }}<strong data-rate-output>—</strong>{% if product.price_per_pound %} / {% translate "磅" %}{% endif %}</output>
+        <button type="submit" class="button button-primary">{% translate "保存单品折扣" %}</button>
+    </form>
+    <p class="muted">{% translate "8.5 折按原价的 85% 收费，10 折取消此优惠，0 折免费。专属价优先，其次为客户默认折扣，再次为单品折扣，优惠不叠加。" %}</p>
+</section>
+{% endif %}
+{% if price_preview %}{% include "factory/customer_price_preview.html" %}{% endif %}
+<section class="panel factory-table-panel">
+    <div class="factory-panel-head"><h2>{% translate "库存流水" %}</h2></div>
+    {% include "factory/movement_table.html" with entries=page %}
+    {% include "factory/pagination.html" %}
+</section>
+{% endblock %}

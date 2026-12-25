@@ -1,0 +1,75 @@
+{% extends 'shop/base.html' %}
+{% load i18n l10n static money %}
+{% block title %}{% translate '购物车' %}{% endblock %}
+{% block content %}
+{% load ordering %}{% order_hours as order_hours_notice %}
+{% if order_hours_notice %}<p class="shop-direct-notice" role="status">{{ order_hours_notice }}</p>{% endif %}
+<div id="cart-fallback" data-revision="{{ cart_revision }}"{% if review_return %} data-review-return{% endif %}><header class="page-head shop-page-head"><h1>{% translate '购物车' %}</h1></header>
+{% if rows %}
+  <div class="shop-cart-layout">
+    <div class="shop-cart-rows">
+      {% for row in rows %}
+        {% if not row.product %}
+        <article class="panel panel-pad stack">
+          <p>{{ row.reason }}</p>
+          <form method="post" action="{% url 'shop:cart_remove' row.item.product_id %}">
+            {% csrf_token %}
+            <button class="button button-secondary" type="submit">{% translate '移除' %}</button>
+          </form>
+        </article>
+        {% else %}
+        <article class="panel shop-cart-row{% if row.reason %} shop-cart-row-unavailable{% endif %}" aria-label="{{ row.product.name }}">
+          <div class="shop-cart-select">
+            <input type="checkbox" form="shop-checkout" name="selected" value="{{ row.product.pk|unlocalize }}" data-subtotal="{{ row.cents|unlocalize }}" data-currency="{{ row.product.currency }}" data-symbol="{{ row.product.currency|currency_symbol }}" aria-label="{% blocktranslate with name=row.product.name %}选择 {{ name }}{% endblocktranslate %}" {% if row.checked %}checked{% endif %} {% if row.reason %}disabled aria-describedby="cart-reason-{{ row.product.pk }}"{% endif %}>
+          </div>
+          <div class="shop-cart-thumbnail">
+            {% if row.image_url %}<img src="{{ row.image_url }}" alt="" loading="lazy">
+            {% else %}<span class="shop-placeholder" aria-hidden="true"></span>{% endif %}
+          </div>
+          <div class="shop-cart-product">
+            <h2>{{ row.product.name }}</h2>
+            {% if row.variant_label %}<p class="shop-variant-line">{{ row.variant_label }}</p>{% endif %}
+            <p class="shop-cart-unit-price">{% include "shop/discount_unit_price.html" with product=row.product show_unit_name=True only %}</p>
+            {% if row.reason %}<p class="shop-cart-reason" id="cart-reason-{{ row.product.pk }}">{{ row.reason }}</p>{% endif %}
+            {% if row.product.price_per_pound %}<p class="muted">{% translate "数量按箱，金额为估算，拣货称重后结算。" %}</p>{% elif row.product.sold_by_case %}<p class="muted">{% translate "按箱下单" %}</p>{% endif %}
+          </div>
+          <div class="shop-cart-actions">
+            {% if row.can_update %}
+              <form method="post" class="shop-quantity-edit" action="{% url 'shop:cart_update' row.product.pk %}">
+                {% csrf_token %}
+                <label class="shop-sr-only" for="cart-qty-{{ row.product.pk }}">{% blocktranslate with name=row.product.name %}{{ name }} 的数量{% endblocktranslate %}</label>
+                <input id="cart-qty-{{ row.product.pk }}" type="number" name="quantity" min="1"{% if row.product.max_order_quantity %} max="{{ row.product.max_order_quantity|unlocalize }}"{% endif %} step="1" inputmode="numeric" value="{{ row.item.quantity|unlocalize }}" required>
+                <button class="button button-secondary" type="submit">{% translate '更新数量' %}</button>
+              </form>
+            {% endif %}
+            {% if row.reason %}<p class="shop-cart-quantity muted">{% blocktranslate with quantity=row.item.quantity %}购物车内 {{ quantity }} 件{% endblocktranslate %}</p>
+            {% else %}<p class="shop-cart-subtotal">{{ row.subtotal|money:row.product.currency }}</p>{% endif %}
+            <form method="post" action="{% url 'shop:cart_remove' row.product.pk %}">
+              {% csrf_token %}
+              <button class="shop-remove" type="submit" aria-label="{% blocktranslate with name=row.product.name %}移除 {{ name }}{% endblocktranslate %}">{% translate '移除' %}</button>
+            </form>
+          </div>
+        </article>
+        {% endif %}
+      {% endfor %}
+    </div>
+    <aside class="panel shop-cart-summary">
+      <h2>{% translate '结算' %}</h2>
+      <div class="shop-summary-amount"><span>{% translate '所选商品金额' %}</span><output form="shop-checkout" aria-live="polite" data-checkout-amount>{{ checked_total|money:checked_currency }}</output></div>
+      <p class="form-error" role="status" data-checkout-currency-error hidden>{% translate '币种已更新，请刷新页面后重试。' %}</p>
+      <p class="form-error" role="status" data-checkout-unsaved hidden>{% translate '请先点「更新数量」，再核对订单。' %}</p>
+      <p class="muted">{% translate '货款线下结算。' %}</p>
+      <form id="shop-checkout" method="post" action="{% url 'shop:checkout' %}">
+        {% csrf_token %}
+        <input type="hidden" name="cart_revision" value="{{ cart_revision }}">
+        <div class="muted small" data-cart-clock data-deadline="{{ cart_deadline|date:'c' }}">{% translate "下单截止" %} · {{ cart_deadline|date:'Y-m-d H:i T' }}</div>
+        <button type="submit" class="button button-primary shop-checkout-button" {% if not has_checked %}disabled{% endif %}>{% translate '核对订单' %}</button>
+      </form>
+    </aside>
+  </div>
+{% else %}
+  <div class="panel empty-state shop-empty"><p>{% translate '购物车是空的。' %}</p><a class="button button-primary" href="{% url 'shop:catalog' %}">{% translate '查看商品' %}</a></div>
+{% endif %}
+</div><div id="cart-inline"></div>
+{% endblock %}
+{% block scripts %}<script src="{% static 'store/shop.js' %}" defer></script>{% endblock %}

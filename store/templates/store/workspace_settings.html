@@ -1,0 +1,42 @@
+{% extends settings_base %}
+{% load i18n workspace %}
+
+{% block title %}{% if show_features %}{% translate "功能介绍" %}{% else %}{% translate "设置" %}{% endif %}{% endblock %}
+{% block content %}
+{% if show_features %}
+  <a class="back-link" href="{% url workspace_settings_route %}">{% translate "返回设置" %}</a>
+  <header class="page-head"><h1>{% translate "功能介绍" %}</h1></header>
+  <div class="grid settings-grid">
+    {% for title, route, description in feature_cards %}
+    <section class="panel panel-pad settings-card">
+      <h2><a href="{% url route %}">{{ title }}</a></h2>
+      <p class="muted">{{ description }}</p>
+    </section>
+    {% endfor %}
+  </div>
+{% else %}
+  <header class="page-head"><h1>{% translate "设置" %}</h1></header>
+  <div class="grid settings-grid">
+    <section class="panel panel-pad settings-card">
+      <h2><a href="{% url features_route %}">{% translate "功能介绍" %}</a></h2>
+      <p class="muted">{% translate "查看各项功能的用途、操作提示和入口。" %}</p>
+    </section>
+    {% if workspace_kind == "factory" %}
+    <section class="panel panel-pad settings-card">
+      <h2><a href="{% url 'factory:sales_tax_settings' %}">{% translate "销售税设置" %}</a></h2>
+      <p class="muted">{% translate "按商品规格查看及调整应税标记。" %}</p>
+    </section>
+    {% if factory_admin %}
+    <section class="panel panel-pad settings-card">
+      <h2><a href="{% url 'factory:performance_report' %}">{% translate "工厂端性能" %}</a></h2>
+      <p class="muted">{% translate "按板块、设备和网络查看加载、切换及保存等操作的耗时。" %}</p>
+    </section>
+    {% endif %}
+    {% endif %}
+    <section class="panel panel-pad settings-card">
+      <h2><a href="{% portal_url 'change_password' %}">{% translate "修改密码" %}</a></h2>
+      <p class="muted">{% translate "更新当前账号的登录密码。" %}</p>
+    </section>
+  </div>
+{% endif %}
+{% endblock %}

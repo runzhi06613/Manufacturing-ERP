@@ -1,0 +1,238 @@
+.customer-terms-filters {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr)) auto auto;
+}
+.customer-terms-bulk {
+    margin: 0 0 .85rem;
+    padding: 1rem;
+}
+.customer-terms-bulk h2, .customer-terms-bulk h3 {
+    margin: 0;
+    font-size: 1rem;
+}
+.customer-terms-bulk h2 {
+    margin-bottom: .75rem;
+    font-size: 1.15rem;
+}
+.customer-terms-bulk-note {
+    margin: 0 0 .75rem;
+}
+.customer-terms-hidden-categories {
+    display: grid;
+    gap: .55rem;
+    margin: 0 0 .9rem;
+    padding: 0;
+    list-style: none;
+}
+.customer-terms-hidden-category {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: .6rem 1rem;
+    padding: .7rem .8rem;
+    border: 1px solid var(--line);
+    border-radius: .6rem;
+}
+.customer-terms-hidden-category h3 {
+    overflow-wrap: anywhere;
+}
+.customer-terms-category-status {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .25rem .6rem;
+    margin-top: .3rem;
+    font-size: .88rem;
+}
+.customer-terms-category-actions {
+    justify-content: flex-end;
+}
+.customer-terms-category-actions form {
+    margin: 0;
+}
+.customer-terms-category-actions, .customer-terms-category-actions form {
+    min-width: 0;
+}
+.customer-terms-bulk .button {
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
+}
+.customer-terms-category-status .badge {
+    white-space: normal;
+}
+.customer-terms-bulk-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .75rem;
+}
+.customer-terms-bulk-options form {
+    display: flex;
+    min-width: 0;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: .55rem;
+    padding: .75rem;
+    border: 1px solid var(--line);
+    border-radius: .6rem;
+}
+.customer-terms-bulk-options .field {
+    width: 100%;
+    min-width: 0;
+}
+.customer-terms-bulk-options p {
+    margin: 0;
+    font-size: .88rem;
+}
+.customer-terms-bulk-options form > button:last-child,
+.customer-terms-product-actions {
+    margin-top: auto;
+}
+.customer-terms-card-controls, .customer-terms-selection-controls {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .35rem .65rem;
+}
+.customer-terms-check {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2rem;
+    gap: .35rem;
+    cursor: pointer;
+}
+.customer-terms-check input {
+    margin: 0;
+}
+.customer-terms-selection-controls + p {
+    margin: .25rem 0 0;
+}
+
+.customer-terms-list {
+    display: grid;
+    gap: .85rem;
+}
+#terms-category-visibility, #terms-product-list {
+    scroll-margin-top: 1rem;
+}
+.customer-terms-card {
+    min-width: 0;
+    padding: 1rem;
+    scroll-margin-top: 1rem;
+}
+.customer-terms-card:target {
+    outline: 2px solid var(--accent, #1463d9);
+    outline-offset: 2px;
+}
+.customer-terms-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: .5rem 1rem;
+}
+.customer-terms-product {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.customer-terms-heading h2 {
+    margin: 0;
+    font-size: 1.12rem;
+}
+.customer-terms-heading p, .customer-terms-baseline {
+    margin: .3rem 0 0;
+    font-size: .88rem;
+}
+.customer-terms-codes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .3rem .9rem;
+}
+.customer-terms-amounts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .45rem 1rem;
+    margin: .9rem 0;
+    padding: .7rem .85rem;
+    border-radius: .6rem;
+    background: var(--surface-subtle, #f5f7fb);
+}
+.customer-terms-amounts dt {
+    color: var(--muted);
+    font-size: .85rem;
+}
+.customer-terms-amounts dd {
+    margin: .25rem 0 0;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+.customer-terms-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: .6rem .85rem;
+}
+.customer-terms-formula, .customer-terms-preview, .customer-terms-form > .errorlist, .customer-terms-warning, .customer-terms-actions {
+    grid-column: 1 / -1;
+    margin: 0;
+}
+.customer-terms-formula, .customer-terms-preview {
+    display: grid;
+    gap: .65rem .85rem;
+}
+.customer-terms-formula {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.customer-terms-reference {
+    grid-column: 1 / -1;
+}
+.customer-terms-reference p {
+    margin: .1rem 0 .35rem;
+}
+.customer-terms-reference label {
+    display: inline-flex;
+    gap: .45rem;
+    align-items: center;
+}
+.customer-terms-preview {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: .7rem .85rem;
+    border-radius: .6rem;
+    border: 1px solid var(--line);
+}
+.customer-terms-preview dt {
+    color: var(--muted);
+    font-size: .85rem;
+}
+.customer-terms-preview dd {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    margin: .25rem 0 0;
+    overflow-wrap: anywhere;
+}
+@media (max-width: 850px) {
+    .customer-terms-filters {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+@media (max-width: 660px) {
+    .customer-terms-filters, .customer-terms-form, .customer-terms-formula, .customer-terms-bulk-options {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .customer-terms-category-actions {
+        justify-content: flex-start;
+    }
+}
+
+.category-unlock {border:1px solid #dce6f2; border-radius:12px; padding:14px; margin:16px 0}
+.category-unlock summary {font-weight:650; color:#1255bb; cursor:pointer}
+.category-picker {min-width:0; margin:12px 0}
+.category-picker .action-row {gap:12px; margin:10px 0; justify-content:space-between; font-size:.88rem}
+.category-picker label {display:flex; align-items:center; gap:8px; cursor:pointer; overflow-wrap:anywhere}
+.category-picker input[type=checkbox] {flex:none; width:18px; height:18px; accent-color:#105cd8; margin:0}
+.category-choices {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,10.5rem),1fr)); gap:6px; max-height:16rem; overflow:auto; overscroll-behavior:contain}
+.category-choices label {min-height:44px; padding:6px 10px; border:1px solid #dce6f2; border-radius:8px}
+.category-choices label:has(:checked) {color:#0b53b7; background:#ecf4ff; border-color:#82afff}
+.category-picker [hidden] {display:none}

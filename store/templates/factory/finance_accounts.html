@@ -1,0 +1,44 @@
+{% extends "factory/base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "财务账号" %}{% endblock %}
+{% block content %}
+<a class="factory-back" href="{% url 'factory:customers' %}">{% translate "返回客户账号" %}</a>
+<header class="page-head factory-page-head">
+    <div>
+        <h1>{% translate "财务账号" %}</h1>
+        <p class="muted">{% translate "财务人员使用独立账号登录财务端，只读查看订单流水和收款截止时间。" %}</p>
+    </div>
+    <a class="button button-primary" href="{% url 'factory:customer_finance_new' %}">{% translate "开通财务账号" %}</a>
+</header>
+<section class="panel factory-table-panel">
+    <div class="table-wrap">
+        <table class="factory-table">
+            <thead><tr><th scope="col">{% translate "账号" %}</th><th scope="col">{% translate "状态" %}</th><th scope="col">{% translate "开通时间" %}</th><th scope="col">{% translate "操作" %}</th></tr></thead>
+            <tbody>
+                {% for account in page %}
+                <tr>
+                    <th scope="row">{{ account.username }}</th>
+                    <td>{% if account.is_active %}<span class="badge good">{% translate "已启用" %}</span>{% else %}<span class="badge muted">{% translate "已停用" %}</span>{% endif %}</td>
+                    <td class="nowrap">{{ account.date_joined|date:"Y-m-d H:i" }}</td>
+                    <td>
+                        <div class="action-row">
+                            <a href="{% url 'factory:customer_finance_password' account.pk %}">{% translate "重设密码" %}</a>
+                            <form method="post" class="inline-form" action="{% url 'factory:customer_finance_status' account.pk %}">
+                                {% csrf_token %}
+                                {% if account.is_active %}
+                                <button name="active" value="0" type="submit" class="text-button">{% translate "停用" %}</button>
+                                {% else %}
+                                <button name="active" value="1" type="submit" class="text-button">{% translate "启用" %}</button>
+                                {% endif %}
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                {% empty %}<tr><td class="factory-table-empty" colspan="4">{% translate "暂无财务账号" %}</td></tr>{% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% include "factory/pagination.html" %}
+</section>
+{% endblock %}

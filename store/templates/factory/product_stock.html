@@ -1,0 +1,36 @@
+{% extends "factory/base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "登记库存" %}{% endblock %}
+{% block content %}
+<a class="factory-back" href="{{ back_url }}">
+    {% if from_inventory %}{% translate "返回商品与库存" %}{% elif from_shortages %}{% translate "返回缺货与临近缺货" %}{% else %}{% translate "返回商品详情" %}{% endif %}
+</a>
+<header class="page-head factory-page-head">
+    <div><h1>{% translate "登记库存" %}</h1><p class="muted">{{ product.name }}{% if product.variant_label %} · {{ product.variant_label }}{% endif %} · {{ product.sku }}</p></div>
+</header>
+<p class="factory-form-message" hidden role="status" data-count-changed>{% translate "库存已变化。盘点前请重新核对，已填内容保留。" %} <a href="{{ request.get_full_path }}">{% translate "重新核对库存" %}</a></p>
+<p class="muted" data-stock-balance="{{ last_stock_change|default:0 }}">{% translate "实物库存" %} {{ product.stock }} · {% translate "已占用" %} {{ product.reserved }} · {% translate "可下单" %} {{ product.available_stock }}</p>
+<form class="panel factory-edit-form factory-narrow-form" method="post" data-guarded-edit{% if form.is_bound %} data-edit-pending{% endif %}>
+    {% csrf_token %}
+    <input type="hidden" name="return_to" value="">
+    <p class="factory-form-message">
+        {% if product.sold_by_case %}
+            {% translate "入库和出库填写本次箱数。盘点填写现场实际箱数。" %}
+        {% else %}
+            {% translate "入库和出库填写本次数量。盘点填写现场实数。" %}
+        {% endif %}
+    </p>
+    {{ form.token.errors }}
+    {{ form.count_version.errors }}
+    {% if form.non_field_errors or form.token.errors or form.count_version.errors %}
+        <a href="{{ request.get_full_path }}">{% translate "登记库存" %}</a>
+    {% endif %}
+    {% include "factory/form_fields.html" %}
+    <div class="action-row factory-form-actions">
+        <button class="button button-primary" type="submit">{% translate "保存编辑" %}</button>
+        <a class="button button-secondary" href="{{ back_url }}">{% translate "取消" %}</a>
+    </div>
+</form>
+{% endblock %}
+{% block scripts %}{% include "factory/edit_leave_dialog.html" %}{% endblock %}

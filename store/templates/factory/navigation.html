@@ -1,0 +1,77 @@
+{% load i18n static %}
+{% with current=request.resolver_match.url_name %}
+<aside class="factory-sidebar">
+  <button type="button" data-sidebar-toggle hidden aria-controls="factory-navigation" aria-expanded="false"
+          title="{% translate '业务导航' %}" aria-label="{% translate '业务导航' %}">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+      <rect x="2.5" y="3.5" width="19" height="17" rx="3.5"/><path d="M9 4v16"/>
+    </svg>
+    <span class="factory-nav-attention"><span class="language-sr-only">{% translate "有待处理提醒" %}</span></span>
+  </button>
+  <dialog class="factory-nav-drawer" aria-labelledby="factory-drawer-title">
+    <div class="factory-drawer-head">
+      <strong id="factory-drawer-title">{% translate "业务导航" %}</strong>
+      <button type="button" data-sidebar-close aria-label="{% translate '关闭' %}" autofocus>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18"/>
+        </svg>
+      </button>
+    </div>
+  </dialog>
+  <details id="factory-navigation" class="factory-nav-disclosure" data-factory-navigation>
+    <summary>{% translate "业务导航" %}</summary>
+    <nav class="factory-nav-links" aria-label="{% translate '工厂端导航' %}">
+      <section aria-labelledby="factory-nav-overview">
+        <h2 id="factory-nav-overview">{% translate "运营概览" %}</h2>
+        <a href="{% url 'factory:dashboard' %}"{% if current == 'dashboard' %} aria-current="page"{% endif %}>{% translate "工作台" %}</a>
+        <a href="{% url 'factory:assistant' %}"{% if current == 'assistant' %} aria-current="page"{% endif %}>{% translate "AI 助手" %}</a>
+      </section>
+      <section aria-labelledby="factory-nav-inventory">
+        <h2 id="factory-nav-inventory">{% translate "库存管理" %}</h2>
+        <a href="{% url 'factory:warehouse_workbench' %}"{% if current == 'warehouse_workbench' %} aria-current="page"{% endif %}>{% translate "仓储工作台" %}</a>
+        <a href="{% url 'factory:products' %}" data-warm-assets="{% static 'store/product-batch.js' %}"{% if 'product' in current and current != 'product_group_sales' and current != 'product_offers' or current == 'group_stock_adjustment' %} aria-current="page"{% endif %}>{% translate "商品与库存" %}</a>
+        <a href="{% url 'factory:incoming_list' %}"{% if 'incoming' in current %} aria-current="page"{% endif %}>{% translate "入库在途" %}</a>
+        <a href="{% url 'factory:receipt_drafts' %}"{% if 'receipt_draft' in current %} aria-current="page"{% endif %}>
+          {% translate "入库草稿" %}
+          {% if pending_receipt_link_count %}<span class="support-badge" data-receipt-pending-count><span class="language-sr-only">{% translate "待关联明细" %} </span>{{ pending_receipt_link_count }}</span>{% endif %}
+        </a>
+        <a href="{% url 'factory:warehouse_stocktake' %}"{% if 'warehouse_stocktake' in current %} aria-current="page"{% endif %}>{% translate "批量盘点" %}</a>
+        <a href="{% url 'factory:inventory_shortages' %}"{% if current == 'inventory_shortages' %} aria-current="page"{% endif %}>{% translate "缺货与临近缺货" %}</a>
+      </section>
+      <section aria-labelledby="factory-nav-orders">
+        <h2 id="factory-nav-orders">{% translate "订单作业" %}</h2>
+        <a href="{% url 'factory:orders' %}" data-warm-assets="{% static 'store/order-filters.css' %} {% static 'store/order-log.css' %} {% static 'store/order-export.css' %} {% static 'store/dashboard-help.css' %} {% static 'store/scanner/dialog.css' %} {% static 'store/dashboard-help.js' %}" data-settlement-nav{% if 'order' in current and 'order_stock' not in current and current != 'order_settlements' or current == 'picking' %} aria-current="page"{% endif %}>
+          {% translate "订单与日志" %}{% include "factory/settlement_badge.html" %}
+        </a>
+        <a href="{% url 'factory:order_settlements' %}"{% if current == 'order_settlements' %} aria-current="page"{% endif %}>{% translate "结单收款" %}</a>
+      </section>
+      <section aria-labelledby="factory-nav-reports">
+        <h2 id="factory-nav-reports">{% translate "业务报表" %}</h2>
+        <a href="{% url 'factory:sales' %}"{% if 'sales' in current and 'sales_tax' not in current %} aria-current="page"{% endif %}>{% translate "销量统计" %}</a>
+        <a href="{% url 'factory:inventory_report' %}"{% if current != 'inventory_shortages' and 'inventory' in current %} aria-current="page"{% endif %}>{% translate "库存分布" %}</a>
+        <a href="{% url 'factory:order_stock_report' %}"{% if 'order_stock' in current %} aria-current="page"{% endif %}>{% translate "出入库统计" %}</a>
+      </section>
+      {% if factory_admin %}
+      <section aria-labelledby="factory-nav-customers">
+        <h2 id="factory-nav-customers">{% translate "客户与服务" %}</h2>
+        <a href="{% url 'factory:customers' %}"{% if 'customer' in current and 'customer_finance' not in current and current != 'customer_price_review' %} aria-current="page"{% endif %}>{% translate "客户账号" %}</a>
+        <a href="{% url 'factory:customer_price_review' %}"{% if current == 'customer_price_review' or current == 'product_offers' %} aria-current="page"{% endif %}>{% translate "客户价格核查" %}</a>
+        <a href="{% url 'factory:restock_board' %}"{% if current == 'restock_board' or current == 'restock_detail' %} aria-current="page"{% endif %}>
+          {% translate "客服处" %}{% include "store/support_badge.html" with channel="factory_restock" count=support_counts.factory_restock only %}
+        </a>
+        <a href="{% url 'factory:customer_finance_accounts' %}"{% if 'customer_finance' in current %} aria-current="page"{% endif %}>{% translate "财务账号" %}</a>
+      </section>
+      {% endif %}
+      <section aria-labelledby="factory-nav-system">
+        <h2 id="factory-nav-system">{% translate "系统管理" %}</h2>
+        <a href="{% url 'factory:sales_tax_settings' %}"{% if 'sales_tax' in current %} aria-current="page"{% endif %}>{% translate "销售税设置" %}</a>
+        {% if factory_admin %}
+        <a href="{% url 'factory:order_window' %}"{% if current == 'order_window' %} aria-current="page"{% endif %}>{% translate "下单时段" %}</a>
+        <a href="{% url 'factory:category_settings' %}"{% if 'category' in current %} aria-current="page"{% endif %}>{% translate "商品分类" %}</a>
+        <a href="{% url 'factory:audit_log' %}"{% if current == 'audit_log' %} aria-current="page"{% endif %}>{% translate "操作日志" %}</a>
+        {% endif %}
+      </section>
+    </nav>
+  </details>
+</aside>
+{% endwith %}

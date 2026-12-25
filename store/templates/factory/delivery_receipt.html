@@ -1,0 +1,97 @@
+{% extends "factory/base.html" %}
+{% load i18n money tz %}
+
+{% block title %}{% if cancel_only %}{% translate "取消已发货订单" %}{% else %}{% translate "收货核对" %}{% endif %} · {{ order.number }}{% endblock %}
+{% block content %}
+<a class="factory-back" href="{% url 'factory:order_detail' order.pk %}">{% translate "返回订单" %} · {{ order.number }}</a>
+<header class="page-head factory-page-head">
+    <div><h1>{% if cancel_only %}{% translate "取消已发货订单" %}{% else %}{% translate "收货核对" %}{% endif %} · {{ order.number }}</h1>
+        <p class="muted">{{ order.customer.first_name|default:order.customer.username }} ·
+            {% translate "原订单货值" %} {{ order.total|money:order.currency }}</p>
+        {% timezone "America/Los_Angeles" %}
+        <p class="muted">{% translate "实际发货时间" %} <time datetime="{{ shipment.created_at|date:'c' }}">{{ shipment.created_at|date:"Y-m-d H:i T" }}</time> · {% translate "美国太平洋时间" %}</p>
+        {% endtimezone %}
+    </div>
+</header>
+
+<form method="post" class="panel panel-pad stack">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    {% for hidden in form.hidden_fields %}{{ hidden }}{{ hidden.errors }}{% endfor %}
+
+    {% if cancel_only %}
+    <div class="factory-notice" role="note">
+        <strong>{% translate "确认后整单取消，应收归零，保留原订单和流水。" %}</strong>
+        <p>{% translate "只有实际退仓的数量才加回库存。仍在途中、丢失或破损的部分请勿计入退仓。" %}</p>
+        <a href="{% url 'factory:order_delivery_receipt' order.pk %}">{% translate "客户已签收部分商品？改用收货核对" %}</a>
+    </div>
+    {% else %}
+    <fieldset class="stack">
+        <legend>{{ form.outcome.label }}</legend>
+        {{ form.outcome }}
+        {{ form.outcome.errors }}
+        <p class="muted">{% translate "选择整单取消时，所有商品实收记为 0。只有实际退回仓库的商品才会加回库存，撒漏、破损或尚未退回的商品留作差异记录。" %}</p>
+    </fieldset>
+    {% endif %}
+
+    <div class="stack">
+        {% for row in form.rows %}
+            <fieldset class="panel panel-pad stack">
+                <legend>{{ row.line.name }} · {{ row.line.sku }}</legend>
+                <div>
+                    {% if row.line.variant_label %}<p class="muted">{{ row.line.variant_label }}</p>{% endif %}
+                    <p>{% translate "已发货数量" %} <strong>{{ row.line.quantity }} {% if row.line.sold_by_case %}{% translate "箱" %}{% else %}{% translate "件" %}{% endif %}</strong>
+                        · {{ row.line.unit_price|money:order.currency }}{% if row.line.price_per_pound %} / {% translate "磅" %}{% endif %}</p>
+                </div>
+                {% if not cancel_only %}
+                {% if row.line.price_per_pound and not row.case_numbers %}
+                  <fieldset class="field">
+                      <legend>{{ row.received.label }}</legend>
+                      {{ row.received }}
+                      {{ row.received.errors }}
+                  </fieldset>
+                {% else %}
+                  <div class="field">
+                      {{ row.received.label_tag }}
+                      {{ row.received }}
+                      {% if row.received.help_text %}<span class="muted factory-help" id="{{ row.received.auto_id }}_helptext">{{ row.received.help_text }}</span>{% endif %}
+                      {{ row.received.errors }}
+                  </div>
+                  {% if row.case_numbers %}
+                    <details>
+                        <summary>{% translate "查看已发货箱号及重量" %}</summary>
+                        <ol>{% for weight in row.line.case_weights %}<li>{{ weight }} {% translate "磅" %}</li>{% endfor %}</ol>
+                    </details>
+                  {% endif %}
+                {% endif %}
+                {% endif %}
+                <div class="field">
+                    {{ row.returned.label_tag }}
+                    {{ row.returned }}
+                    {% if row.returned.help_text %}<span class="muted factory-help" id="{{ row.returned.auto_id }}_helptext">{{ row.returned.help_text }}</span>{% endif %}
+                    {{ row.returned.errors }}
+                </div>
+            </fieldset>
+        {% endfor %}
+    </div>
+
+    <div class="field">
+        {{ form.note.label_tag }}
+        {{ form.note }}
+        {{ form.note.errors }}
+    </div>
+    <div class="field factory-check">
+        {{ form.acknowledged }}
+        {{ form.acknowledged.label_tag }}
+        {{ form.acknowledged.errors }}
+    </div>
+    <div class="action-row">
+        {% if cancel_only %}
+        <button type="submit" class="button button-danger">{% translate "确认取消整单" %}</button>
+        <a href="{% url 'factory:order_detail' order.pk %}" class="button button-secondary">{% translate "返回订单" %}</a>
+        {% else %}
+        <button type="submit" class="button button-primary">{% translate "确认并保存收货结果" %}</button>
+        {% endif %}
+    </div>
+</form>
+{% endblock %}

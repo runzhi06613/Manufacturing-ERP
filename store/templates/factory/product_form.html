@@ -1,0 +1,27 @@
+{% extends "factory/base.html" %}
+{% load i18n l10n workspace %}
+
+{% block title %}{{ page_title }}{% endblock %}
+{% block content %}
+<a class="factory-back" href="{% if product %}{% url 'factory:product_detail' product.pk %}{% else %}{% url 'factory:products' %}{% endif %}">{% translate "返回" %}</a>
+<header class="page-head factory-page-head"><div><h1>{{ page_title }}</h1>{% if product.variant_label %}<p class="muted">{{ product.variant_label }}</p>{% endif %}</div></header>
+<form class="panel factory-edit-form" method="post" enctype="multipart/form-data" data-guarded-edit{% if form.is_bound %} data-edit-pending{% endif %}>
+    {% csrf_token %}
+    <input type="hidden" name="return_to" value="">
+    <input type="hidden" name="ordering_preferences" value="1">
+    <p class="muted">{% translate "商品 ASIN" %} {{ product.group.asin|default:"—" }} · <a href="{% url 'factory:product_group_edit' product.group_id %}">{% translate "管理变体" %}</a> · <a href="{% url 'factory:sales_tax_settings' %}?group={{ product.group_id|unlocalize }}">{% translate "销售税设置" %}</a></p>
+    {% if is_meat_category or product.price_per_pound %}
+    <div class="action-row">
+        <a class="button button-secondary" href="#{{ form.weight_lb.id_for_label }}">{% translate "填写磅数" %}</a>
+        <span class="muted factory-help">{% translate "下单时按标称重量估算，拣货时逐箱称重后结算，库存按箱增减。" %}</span>
+    </div>
+    {% endif %}
+    {% if product.image %}<img class="factory-current-image" src="{% portal_url 'product_image' product.pk prefix="factory" %}" width="132" height="132" alt="{{ product.name }}">{% endif %}
+    <div class="factory-form-grid">{% include "factory/form_fields.html" %}</div>
+    <div class="action-row factory-form-actions">
+        <button class="button button-primary" type="submit">{% translate "保存编辑" %}</button>
+        <a class="button button-secondary" href="{% if product %}{% url 'factory:product_detail' product.pk %}{% else %}{% url 'factory:products' %}{% endif %}">{% translate "取消" %}</a>
+    </div>
+</form>
+{% endblock %}
+{% block scripts %}{% include "factory/edit_leave_dialog.html" %}{% endblock %}

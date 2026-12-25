@@ -1,0 +1,142 @@
+.stock-report-date-filter {
+    flex: 1 0 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: .7rem;
+}
+
+.stock-daily-board {
+    margin-bottom: 1rem;
+    scroll-margin-block-start: .8rem;
+}
+
+.stock-daily-head {
+    flex-wrap: wrap;
+    gap: .45rem 1rem;
+}
+
+.stock-daily-export {
+    display: grid;
+    justify-items: end;
+    gap: .4rem;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.stock-daily-export .button {
+    min-height: 44px;
+    white-space: normal;
+    text-align: center;
+}
+
+.stock-daily-period,
+.stock-daily-columns,
+.stock-daily-row > summary,
+.stock-day-table {
+    font-variant-numeric: tabular-nums;
+}
+
+.stock-daily-columns,
+.stock-daily-row > summary {
+    display: grid;
+    grid-template-columns: minmax(7rem, 1.35fr) repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: .4rem .65rem;
+    padding: .65rem 1rem;
+}
+
+.stock-daily-columns {
+    border-block-start: 1px solid var(--line);
+    background: var(--blue-surface);
+    color: var(--muted);
+    font-size: .85rem;
+    font-weight: 650;
+}
+
+.stock-daily-columns span:not(:first-child),
+.stock-daily-row > summary > span { text-align: end; }
+
+.stock-daily-row {
+    border-block-start: 1px solid var(--line);
+    overflow-wrap: anywhere;
+}
+
+.stock-daily-row > summary,
+.stock-daily-more > summary {
+    min-height: 44px;
+    cursor: pointer;
+    list-style: none;
+}
+
+.stock-daily-row > summary::-webkit-details-marker,
+.stock-daily-more > summary::-webkit-details-marker { display: none; }
+
+.stock-daily-row > summary:focus-visible,
+.stock-daily-more > summary:focus-visible { outline-offset: -3px; }
+
+.stock-daily-row > summary:hover,
+.stock-daily-row[open] > summary,
+.stock-daily-more > summary:hover,
+.stock-daily-more[open] > summary { background: var(--blue-surface); }
+
+.stock-daily-row > summary > time,
+.stock-daily-more > summary {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    color: var(--brand);
+    font-weight: 650;
+}
+
+.stock-daily-row > summary > time { white-space: nowrap; }
+
+.stock-daily-row > summary > time::before,
+.stock-daily-more > summary::before {
+    content: "";
+    flex: 0 0 auto;
+    width: .4em;
+    height: .4em;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transform: rotate(-45deg);
+}
+
+.stock-daily-row[open] > summary > time::before,
+.stock-daily-more[open] > summary::before {
+    transform: rotate(45deg);
+}
+
+.stock-daily-more { border-block-start: 1px solid var(--line); }
+.stock-daily-more > summary { display: flex; padding: .7rem 1rem; }
+.stock-daily-more:not([open]) .stock-daily-more-label-open,
+.stock-daily-more[open] .stock-daily-more-label-closed { display: none; }
+
+.stock-daily-detail,
+.stock-daily-standalone {
+    padding: clamp(.75rem, 2vw, 1rem);
+}
+
+.stock-daily-detail > :is(p, a, button):not(:empty) { margin-block-end: .35rem; }
+.stock-daily-standalone { margin-block-end: 1rem; }
+.stock-day-detail-title { margin-block-end: .6rem; }
+.stock-day-detail-title time { white-space: nowrap; }
+.stock-day-table { min-inline-size: 33rem; }
+.stock-day-table th[scope="row"] { min-inline-size: 9rem; }
+.stock-day-table th[scope="col"] { white-space: nowrap; }
+.stock-day-table td.numeric { text-align: end; }
+.stock-daily-pagination { justify-content: flex-start; }
+.stock-daily-fallback { display: inline-block; padding: .3rem 0; }
+
+@media (max-width: 560px) {
+    .stock-daily-export {
+        justify-items: start;
+    }
+
+    .stock-daily-columns,
+    .stock-daily-row > summary {
+        grid-template-columns: minmax(6.7rem, 1.35fr) repeat(2, minmax(0, 1fr));
+        padding-inline: .65rem;
+        column-gap: .5rem;
+    }
+}

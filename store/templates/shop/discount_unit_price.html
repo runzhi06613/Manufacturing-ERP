@@ -1,0 +1,6 @@
+{% load i18n money %}
+<span class="shop-current-unit-price">{{ product.customer_price|money:product.currency }}{% if product.price_per_pound %} / {% translate "磅" %}{% elif show_unit_name %} <span class="muted">{% translate "单价" %}</span>{% endif %}</span>
+{% if product.customer_price < product.price %}
+  <del class="shop-discount-original"><span class="shop-sr-only">{% translate "原价" %} </span>{{ product.price|money:product.currency }}{% if product.price_per_pound %} / {% translate "磅" %}{% endif %}</del>
+  <span class="shop-discount-label">{{ product.discount_label }}</span>
+{% endif %}

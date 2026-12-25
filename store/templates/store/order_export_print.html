@@ -1,0 +1,31 @@
+{% extends factory|yesno:"factory/base.html,store/order_print_base.html" %}
+{% load i18n static money %}
+{% block title %}{{ title }}{% endblock %}
+{% block extra_head %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static 'store/order-export.css' %}">
+<script defer src="{% static 'store/order-export-print.js' %}"></script>
+{% endblock %}
+{% block content %}
+<section class="order-export-sheet">
+        <header class="order-export-print-header">
+            <h1>{{ title }}</h1>
+            <div class="action-row order-export-print-actions">
+                <a class="button button-secondary{% if factory %} factory-back{% endif %}" href="{{ request.path }}{% if factory %}{% querystring export=None detail=None %}{% else %}{% querystring export=None detail=None sku=None %}{% endif %}">{% translate "返回订单" %}</a>
+                <button class="button button-primary" type="button" data-print-orders>{% translate "打印或另存为 PDF" %}</button>
+            </div>
+        </header>
+        <div class="table-wrap">
+            <table class="order-export-print-grid">
+                <thead><tr>{% for header in headers %}<th scope="col">{{ header }}</th>{% endfor %}</tr></thead>
+                <tbody>
+                    {% for row in rows %}
+                    <tr>{% for cell in row %}<td>{% if forloop.revcounter == 2 or detail and forloop.revcounter == 3 %}{{ cell|money:"USD" }}{% else %}{{ cell }}{% endif %}</td>{% endfor %}</tr>
+                    {% empty %}
+                    <tr><td colspan="{{ headers|length }}">{% translate "暂无订单" %}</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+</section>
+{% endblock %}

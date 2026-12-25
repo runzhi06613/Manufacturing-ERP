@@ -1,0 +1,100 @@
+{% extends 'shop/base.html' %}
+{% load i18n l10n %}
+{% block title %}{% if source == 'assistant' %}{% translate '批量加减购物车' %}{% else %}{% translate 'AI 批量添加商品' %}{% endif %}{% endblock %}
+{% block content %}
+<header class="page-head shop-page-head">
+  <h1>{% if source == 'assistant' %}{% translate '批量加减购物车' %}{% else %}{% translate 'AI 批量添加商品' %}{% endif %}</h1>
+  <a class="button button-secondary" href="{% if source == 'assistant' %}{% url 'shop:assistant' %}{% else %}{% url 'shop:catalog' %}{% endif %}">
+    {% if source == 'assistant' %}{% translate '返回 AI 助手' %}{% else %}{% translate '返回商品' %}{% endif %}
+  </a>
+</header>
+<div class="stack shop-batch-layout">
+  {% if original %}
+    <div class="panel panel-pad stack">
+      <p role="status">{% translate 'AI 已整理清单。请对照原文核对编码、件数和加减方向。' %}</p>
+      <details><summary>{% translate '查看原文' %}</summary><pre class="shop-batch-original">{{ original }}</pre></details>
+    </div>
+  {% endif %}
+  {% if errors %}
+    <section class="panel panel-pad stack shop-batch-errors" aria-labelledby="batch-errors-heading">
+      <h2 id="batch-errors-heading">{% translate '请核对以下内容后重试' %}</h2>
+      <ul class="stack">
+      {% for line, notice, choice in errors %}
+        <li>{% if line %}<strong>{{ line }}</strong><br>{% endif %}{{ notice }}
+          {% if choice %}
+            <select form="batch-editor" name="{{ choice.field }}" aria-label="{{ line }}" class="shop-batch-variants">
+              <option value="">{% translate '选择规格' %}</option>
+            {% for variant in choice.variants %}
+              <option value="{{ variant.pk|unlocalize }}">{{ variant.name }}{% if variant.variant_label %} · {{ variant.variant_label }}{% endif %}</option>
+            {% endfor %}
+            </select>
+          {% endif %}
+        </li>
+      {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+  {% if not draft %}
+  <section class="panel panel-pad shop-batch-editor">
+    <form id="batch-editor" class="stack" method="post" action="{% url 'shop:cart_batch' %}">
+      {% csrf_token %}
+      {% for field, value in resolved.items %}<input type="hidden" name="{{ field }}" value="{{ value }}">{% endfor %}
+      <input name="source" type="hidden" value="{{ source }}">
+      <div class="field">
+        <label for="batch-text">{% translate '商品清单' %}</label>
+        <textarea id="batch-text" name="batch_text" rows="6" maxlength="{{ input_limit|unlocalize }}" spellcheck="false" required aria-describedby="batch-text-help"
+          placeholder="{% if source == 'assistant' %}{% translate '牛奶 +2' %}&#10;{% translate '牛肉酱 -1' %}{% else %}SKU ABC-01 2&#10;ASIN B012345678 3{% endif %}">{{ batch_text }}</textarea>
+        <p class="field-help" id="batch-text-help">
+          {% if source == 'assistant' %}
+            {% translate '每行单独写明加减方向。商品全名可以含空格，例如「A01 青瓷浅碗 +2」「牛奶 -1」或「移除 牛奶」。同名规格请从候选中选择。' %}
+          {% else %}
+            {% translate '每行填写一个 SKU 或 ASIN 和件数，可直接粘贴表格。未写件数时按 1 件处理。' %}
+            {% translate '可保留表格首行的「SKU / 数量」或「ASIN / Qty」表头。' %}
+            {% translate '如果一个 ASIN 对应多个规格，请填写具体 SKU。' %}
+          {% endif %}
+        </p>
+      </div>
+      <div class="action-row shop-review-actions">
+        <button class="button button-primary" type="submit">{% translate '核对购物车变更' %}</button>
+        {% if ai_enabled and not original %}
+          <button class="button button-secondary" type="submit" name="recognizer" value="ai" aria-describedby="cart-ai-help">{% translate '用 AI 整理文本' %}</button>
+        {% endif %}
+      </div>
+      {% if ai_enabled and not original %}<p class="field-help" id="cart-ai-help">{% translate '选择 AI 整理时，本次输入会发送给 DeepSeek。' %}</p>{% endif %}
+    </form>
+  </section>
+  {% endif %}
+  {% if rows %}
+    <section class="stack" aria-labelledby="batch-review-heading">
+      <h2 id="batch-review-heading">{% translate '购物车变更清单' %}</h2>
+      <ul class="shop-review-list">
+        {% for row in rows %}
+        <li class="panel shop-review-item">
+          <div>
+            <h3>{{ row.product.name }}</h3>
+            {% if row.product.variant_label %}<p class="shop-variant-line">{{ row.product.variant_label }}</p>{% endif %}
+          </div>
+          <dl class="shop-review-metrics">
+            {% if row.product.sold_by_case %}{% translate '箱' as unit %}{% else %}{% translate '件' as unit %}{% endif %}
+            <div><dt>{% translate '变更前' %}</dt><dd>{{ row.before }} {{ unit }}</dd></div>
+            <div><dt>{% translate '变更后' %}</dt><dd>{{ row.after }} {{ unit }}{% if not row.after %} · {% translate '移除' %}{% endif %}</dd></div>
+            <div><dt>{% translate '单价' %}</dt><dd>{% include "shop/discount_unit_price.html" with product=row.product only %}</dd></div>
+          </dl>
+        </li>
+        {% endfor %}
+      </ul>
+      {% if draft %}
+      <form class="action-row shop-review-actions" method="post" action="{% url 'shop:cart_batch_confirm' %}">
+        {% csrf_token %}
+        <input name="source" type="hidden" value="{{ source }}">
+        <input name="draft" type="hidden" value="{{ draft.pk }}">
+        <input name="batch_text" type="hidden" value="{{ batch_text }}">
+        <a class="button button-secondary" href="{% if source == 'assistant' %}{% url 'shop:assistant' %}{% else %}{% url 'shop:catalog' %}{% endif %}">{% translate '取消' %}</a>
+        <button class="button button-secondary" type="submit" name="edit" value="1" formaction="{% url 'shop:cart_batch' %}">{% translate '修改输入清单' %}</button>
+        <button class="button button-primary" type="submit">{% translate '确认更新购物车' %}</button>
+      </form>
+      {% endif %}
+    </section>
+  {% endif %}
+</div>
+{% endblock %}

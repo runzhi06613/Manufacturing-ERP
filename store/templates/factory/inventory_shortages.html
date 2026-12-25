@@ -1,0 +1,71 @@
+{% extends "factory/base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "缺货与临近缺货" %}{% endblock %}
+{% block content %}
+<a class="factory-back" href="{% url 'factory:products' %}">{% translate "返回商品与库存" %}</a>
+<header class="page-head factory-page-head">
+    <div>
+        <h1>{% translate "缺货与临近缺货" %}</h1>
+        <p class="muted">{% blocktranslate with limit=low_stock_limit %}可下单库存为 0 时归为缺货，1 至 {{ limit }} 件时自动标记为临近缺货。{% endblocktranslate %}</p>
+    </div>
+</header>
+<nav class="action-row factory-shortage-tabs" aria-label="{% translate '缺货与临近缺货' %}">
+    {% for key, label, count in tabs %}
+    <a class="button {% if key == tab %}button-primary{% else %}button-secondary{% endif %}"
+       href="{% querystring status=key page=None %}"{% if key == tab %} aria-current="page"{% endif %}>{{ label }} <span>{{ count }}</span></a>
+    {% endfor %}
+</nav>
+<form class="panel factory-filters" method="get">
+    <input type="hidden" name="status" value="{{ tab }}">
+    <div class="field"><label for="shortage-q">{% translate "搜索商品" %}</label><input id="shortage-q" name="q" type="search" value="{{ q }}" placeholder="{% translate '名称、SKU 或 ASIN' %}" maxlength="160"></div>
+    <div class="field">
+        <label for="shortage-category">{% translate "库存分类" %}</label>
+        <select id="shortage-category" name="category">
+            <option value="">{% translate "全部分类" %}</option>
+            <option value="uncategorized"{% if category_filter == "uncategorized" %} selected{% endif %}>{% translate "未分类" %}</option>
+            {% for category in categories %}
+            <option value="{{ category.pk }}"{% if category_filter == category.pk|stringformat:"s" %} selected{% endif %}>{{ category.name }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <button class="button button-secondary" type="submit">{% translate "筛选" %}</button>
+</form>
+<section class="panel factory-table-panel">
+    {% if page.object_list %}
+    <div class="table-wrap">
+        <table class="factory-table factory-variant-table" role="table">
+            <thead role="rowgroup"><tr role="row">
+                <th scope="col">{% translate "商品" %}</th>
+                <th scope="col">SKU / ASIN</th>
+                <th scope="col" class="numeric">{% translate "实物库存" %}</th>
+                <th scope="col" class="numeric">{% translate "已占用" %}</th>
+                <th scope="col" class="numeric">{% translate "可下单" %}</th>
+                <th scope="col">{% translate "缺货标记" %}</th>
+                <th scope="col">{% translate "操作" %}</th>
+            </tr></thead>
+            <tbody role="rowgroup">
+            {% for product in page %}
+                <tr role="row">
+                    <th scope="row" role="rowheader">
+                        <a href="{% url 'factory:product_detail' product.pk %}">{{ product.group.name }}</a>
+                        {% if product.variant_label %}<p class="muted small">{{ product.variant_label }}</p>{% endif %}
+                        {% if product.group.category %}<p class="muted small">{{ product.group.category.name }}</p>{% endif %}
+                    </th>
+                    <td role="cell" data-label="SKU / ASIN"><span class="factory-code">{{ product.sku }}</span>{% if product.asin %}<span class="muted small">{{ product.asin }}</span>{% endif %}</td>
+                    <td role="cell" class="numeric" data-label="{% translate '实物库存' %}">{{ product.stock }}</td>
+                    <td role="cell" class="numeric" data-label="{% translate '已占用' %}">{{ product.reserved }}</td>
+                    <td role="cell" class="numeric" data-label="{% translate '可下单' %}"><strong>{{ product.available_stock }}</strong></td>
+                    <td role="cell" class="factory-variant-stock-action" data-label="{% translate '缺货标记' %}">{% include "factory/stock_alert_form.html" %}</td>
+                    <td role="cell" class="factory-variant-stock-action"><a class="button button-secondary" href="{% url 'factory:product_stock' product.pk %}?return_to={{ request.get_full_path|urlencode:'' }}">{% translate "记库存" %}</a></td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% include "factory/pagination.html" %}
+    {% else %}
+    <p class="panel-pad muted">{% translate "没有符合条件的 SKU。" %}</p>
+    {% endif %}
+</section>
+{% endblock %}

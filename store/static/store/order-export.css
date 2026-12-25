@@ -1,0 +1,83 @@
+.order-export { margin-bottom: 1rem; }
+.order-export > summary {
+    padding: .85rem 1rem;
+    color: var(--brand);
+    cursor: pointer;
+    font-weight: 650;
+}
+.order-export-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: .75rem;
+    padding: 0 1rem .9rem;
+}
+.order-export-form .field { flex: 0 1 14rem; }
+.order-export-note { flex: 1 0 100%; font-size: .88rem; }
+.order-export-form select { min-width: 0; width: 100%; }
+.order-export-filters {
+    flex: 1 0 100%;
+    min-width: 0;
+    margin: 0;
+    padding: .65rem .75rem .75rem;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+}
+.order-export-filters legend { padding-inline: .25rem; color: var(--muted); font-size: .88rem; }
+.order-export-fields { display: flex; flex-wrap: wrap; gap: .55rem .75rem; }
+.order-export-fields .field { flex: 1 1 10rem; min-width: 0; max-width: 18rem; }
+.order-export-fields :is(input, select) { min-width: 0; min-height: 44px; width: 100%; }
+.order-export-filters > p { margin: .5rem 0 0; }
+
+.order-export-print { background: #fff; }
+.order-export-sheet { width: min(calc(100% - 2rem), 82rem); margin: 2rem auto; }
+.order-export-print-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+.order-export-print-grid { width: 100%; min-width: 40rem; border-collapse: collapse; font-size: .875rem; }
+.order-export-print-grid th, .order-export-print-grid td {
+    padding: .5rem;
+    border: 1px solid var(--line);
+    text-align: start;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+}
+.order-export-print-grid th { background: var(--blue-surface); }
+@media (max-width: 600px) {
+    .order-export-form .field { flex: 1 1 12rem; }
+    .order-export-form > button { flex: 1 1 100%; }
+}
+@page { size: A4 landscape; margin: 12mm; }
+@media print {
+    .order-export-sheet { width: 100%; margin: 0; }
+    .order-export-sheet h1 { font-size: 18pt; }
+    .order-export-print-actions { display: none; }
+    .order-export-sheet .table-wrap { overflow: visible; }
+    .order-export-print-grid { min-width: 0; table-layout: fixed; font-size: 8pt; }
+    .order-export-print-grid th, .order-export-print-grid td { padding: .2rem; border-color: #858585; }
+    .order-export-print-grid thead { display: table-header-group; }
+    .order-export-print-grid tr { break-inside: avoid; }
+}
+
+@media screen {
+    .factory-layout .order-export-sheet {
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 1rem;
+        padding: clamp(.85rem, 2vw, 1.5rem);
+        width: 100%;
+        margin: 0;
+        overflow-wrap: anywhere;
+    }
+    .order-export-sheet > section + section { margin-top: 1.5rem; }
+    .order-export-sheet h3 { margin-block: .9rem .45rem; }
+    .order-export-print-actions .factory-back { margin: 0; }
+}
+@media print {
+    body:has(.order-export-sheet) { background: white; }
+    body:has(.order-export-sheet) > :not(.factory-layout,main),
+    .factory-layout:has(.order-export-sheet) > :not(main),
+    .factory-layout main:has(.order-export-sheet) > :not(.order-export-sheet) { display: none !important; }
+    .factory-layout:has(.order-export-sheet), .factory-layout main:has(.order-export-sheet) {
+        display: block; width: 100%; max-width: none; padding: 0; margin: 0;
+    }
+    .order-export-sheet :is(h2,h3) { break-after: avoid; }
+}

@@ -1,0 +1,35 @@
+{% extends "factory/base.html" %}
+{% load i18n l10n money static %}
+{% block title %}{% translate "客户可见范围和专属价格" %}{% endblock %}
+{% block content %}
+<script defer src="{% static 'store/customer-partials.js' %}"></script>
+<div hidden data-customer-edit="sku-{{ product.pk|unlocalize }}"></div>
+<a href="{% url 'factory:product_detail' product.pk %}">‹ {{ product }}</a>
+<header class="page-head"><h1>{% translate "客户可见范围和专属价格" %}</h1></header>
+<section class="panel panel-pad stack">
+  <p>{% if product.customers_only %}{% translate "默认仅指定客户可见。" %}{% else %}{% translate "默认对所有客户可见。" %}{% endif %}
+    <a href="{% url 'factory:product_edit' product.pk %}">{% translate "更改可见范围" %}</a>
+  </p>
+  <p class="muted">{{ product.get_currency_display }} · {% translate "统一售价" %} {{ product.price|money:product.currency }}</p>
+  <form method="post" class="stack offer-editor">
+    {% csrf_token %}
+    {% include "factory/form_fields.html" %}
+    <output class="offer-selected" for="id_customer" aria-live="polite" hidden></output>
+    <div><button class="button button-primary" type="submit">{% translate "保存客户和价格" %}</button></div>
+  </form>
+  {% if offers %}
+  <ul class="stack">
+    {% for offer in offers %}
+    <li>
+      <span class="account-label"><strong>{% translate "登录账号" %} <bdi>{{ offer.customer.username }}</bdi></strong><small class="muted">{% translate "客户名称" %} <bdi>{{ offer.customer.first_name|default:_("未填写") }}</bdi></small></span> ·
+      {{ offer.get_visibility_display }} · {% if offer.price == None %}{% translate "默认价" %} {% endif %}{{ offer.effective_price|money:product.currency }}
+      <form method="post" class="inline-form">
+        {% csrf_token %}<input type="hidden" name="customer" value="{{ offer.customer_id|unlocalize }}">
+        <button class="button button-secondary" type="submit" name="action" value="remove">{% translate "移除" %}</button>
+      </form>
+    </li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+</section>
+{% endblock %}

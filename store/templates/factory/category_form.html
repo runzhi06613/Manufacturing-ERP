@@ -1,0 +1,31 @@
+{% extends "factory/base.html" %}
+{% load i18n %}
+
+{% block title %}{{ page_title }}{% endblock %}
+{% block content %}
+<a class="factory-back" href="{% url 'factory:category_settings' %}">{% translate "返回分类设置" %}</a>
+<header class="page-head factory-page-head">
+    <h1>{{ page_title }}</h1>
+</header>
+<form class="panel factory-edit-form factory-narrow-form" method="post">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    <div class="field">
+        {{ form.name.label_tag }} {{ form.name }} {{ form.name.errors }}
+    </div>
+    <div class="field">{{ form.english_name.label_tag }} {{ form.english_name }} {{ form.english_name.errors }}</div>
+    <div class="field factory-check">
+        <input type="hidden" name="internal_before" value="{{ form.initial.is_internal|yesno:'1,0,0' }}">
+        {{ form.is_internal }} {{ form.is_internal.label_tag }} {{ form.is_internal.errors }}
+        <span class="muted factory-help">{% translate "勾选后，所有关联商品在客户端隐藏，包括同时属于其他分类的商品。取消后恢复原权限。" %}</span>
+    </div>
+    <div class="field factory-check">
+        {{ form.is_meat }} {{ form.is_meat.label_tag }} {{ form.is_meat.errors }}
+        <span class="muted factory-help" id="{{ form.is_meat.auto_id }}_helptext">{{ form.is_meat.help_text }}</span>
+    </div>
+    <div class="action-row factory-form-actions">
+        <button class="button button-primary" type="submit">{% translate "保存分类" %}</button>
+        <a class="button button-secondary" href="{% url 'factory:category_settings' %}">{% translate "取消" %}</a>
+    </div>
+</form>
+{% endblock %}

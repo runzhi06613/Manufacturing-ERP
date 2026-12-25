@@ -1,0 +1,36 @@
+{% extends "store/feedback_base.html" %}
+{% load i18n %}
+{% block title %}{{ thread.subject }} · {{ feedback_title }}{% endblock %}
+{% block content %}
+<a class="back-link" href="{% url feedback_list_route %}">‹ {{ feedback_back_label }}</a>
+<header class="page-head feedback-detail-head"><h1>{{ thread.subject }}</h1></header>
+<section class="panel panel-pad feedback-conversation" aria-label="{% translate '留言内容' %}">
+  <article class="feedback-message">
+    <p class="feedback-message-meta small">
+      <strong>{% if can_manage_feedback %}{{ thread.author.username }} · {{ thread.get_origin_display }}{% else %}{% translate "你" %}{% endif %}</strong>
+      <time class="muted" datetime="{{ thread.created_at|date:'c' }}">{{ thread.created_at|date:"Y-m-d H:i" }}</time>
+    </p>
+    {% if thread.body %}<p class="feedback-message-body">{{ thread.body }}</p>{% endif %}
+    {% include "store/feedback_images.html" with images=thread.images.all %}
+  </article>
+  {% for reply in replies %}
+  <article class="feedback-message">
+    <p class="feedback-message-meta small">
+      <strong>
+        {% if can_manage_feedback %}{{ reply.author.username }}
+        {% elif reply.author_id == request.user.pk %}{% translate "你" %}
+        {% else %}{% translate "工厂客服" %}{% endif %}
+      </strong>
+      <time class="muted" datetime="{{ reply.created_at|date:'c' }}">{{ reply.created_at|date:"Y-m-d H:i" }}</time>
+    </p>
+    {% if reply.body %}<p class="feedback-message-body">{{ reply.body }}</p>{% endif %}
+    {% include "store/feedback_images.html" with images=reply.images.all %}
+  </article>
+  {% endfor %}
+</section>
+<form class="panel panel-pad feedback-form stack" method="post" enctype="multipart/form-data">
+  {% csrf_token %}
+  {% include "factory/form_fields.html" %}
+  <div class="action-row"><button class="button button-primary" type="submit">{% translate "发送回复" %}</button></div>
+</form>
+{% endblock %}

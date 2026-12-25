@@ -1,0 +1,12 @@
+{% load i18n tz %}
+{% if item.received_at %}
+    {% with actual=item.received_at|timezone:'Asia/Shanghai' %}
+    <span class="incoming-eta">
+        <span class="incoming-eta-primary">
+            <span class="incoming-timezone-label">{% translate "北京时间" %}</span>
+            <time datetime="{{ actual|date:'c' }}">{{ actual|date:"Y-m-d H:i" }}</time>
+        </span>
+        {% include "factory/incoming_us_times.html" with value=actual only %}
+    </span>
+    {% endwith %}
+{% else %}—{% endif %}

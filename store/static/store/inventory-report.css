@@ -1,0 +1,33 @@
+.inventory-report-scope { margin-top: .35rem; overflow-wrap: anywhere; }
+.inventory-controls { margin-bottom: 1rem; }
+.inventory-controls .inventory-filters { margin-bottom: 0; padding-bottom: .7rem; }
+.inventory-toolbar { padding: 0 1rem .85rem; }
+.inventory-toolbar form { margin: 0; }
+.inventory-more { position: relative; }
+.inventory-more summary { cursor: pointer; list-style: none; }
+.inventory-more summary::-webkit-details-marker { display: none; }
+.inventory-more-links { position: absolute; z-index: 1; inset: auto 0 auto auto; min-width: max-content; margin-top: .35rem; padding: .35rem; }
+.inventory-more-links a { display: block; padding: .48rem .65rem; border-radius: 7px; text-decoration: none; }
+.inventory-more-links a:hover { background: var(--blue-surface); }
+.inventory-report-table { min-width: 740px; }
+.inventory-export-table { min-width: 570px; }
+.inventory-report-table .inventory-code-cell { min-width: 5.2rem; }
+.inventory-report-table th[scope="row"], .inventory-report-table td,
+.inventory-export-table td { overflow-wrap: anywhere; }
+
+@media (max-width: 500px) {
+    .inventory-more-links { position: static; }
+}
+
+@media print {
+    .site-header, .skip-link, .site-main > .messages, .inventory-no-print { display: none !important; }
+    body { background: white; }
+    .site-main { width: 100%; max-width: none; padding: 0; }
+    .inventory-report-panel { border: 0; box-shadow: none; }
+    .inventory-report-panel .table-wrap { overflow: visible; }
+    .inventory-report-table { min-width: 0; font-size: 9pt; }
+    .inventory-report-table thead { display: table-header-group; }
+    .inventory-report-table thead th { white-space: normal; }
+    .inventory-report-table th, .inventory-report-table td { padding: .3em .4em; }
+    .inventory-report-table tr { break-inside: avoid; }
+}

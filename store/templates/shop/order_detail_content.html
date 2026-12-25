@@ -1,0 +1,80 @@
+{% load i18n money tz %}
+<div class="stack shop-order-live-detail" data-order-content tabindex="-1">
+<header class="page-head shop-page-head shop-order-head">
+  <div><h1>{{ order.number }}</h1><p class="muted">{% blocktranslate with created=order.created_at|date:'Y-m-d H:i' %}下单时间 {{ created }}{% endblocktranslate %}</p></div>
+  <div class="action-row">
+    <span class="shop-order-status shop-order-status-{{ order.status }}">{{ order.status_label }}</span>
+    {% if can_invoice %}<a class="button button-secondary" href="{% url 'shop:invoice' order.pk %}">{% translate "Invoice 单张账单" %}</a>{% endif %}
+    {% if can_cancel %}
+      <a class="button button-danger" href="{% url 'shop:order_cancel' order.pk %}">{% translate '取消订单' %}</a>
+    {% endif %}
+  </div>
+</header>
+{% if delivery_receipt %}
+  {% include "store/delivery_receipt_summary.html" with receipt=delivery_receipt order=order only %}
+{% endif %}
+{% if order.fulfillment_closed_at and order.status == "transit" %}
+  <p class="panel panel-pad">{% translate "出货满 48 小时已自动关单。" %} · {{ order.fulfillment_closed_at|timezone:"America/Los_Angeles"|date:"Y-m-d H:i T" }}</p>
+{% endif %}
+{% if order.awaiting_reshipment %}
+  <p class="shop-shipment-reversal shop-shipment-reversal-detail" data-shipment-reversal-alert>
+    <span class="shop-shipment-dot" aria-hidden="true"></span>
+    <span>{% translate "本次发货已撤回，订单仍保留，等待工厂重新发货。" %}</span>
+  </p>
+{% endif %}
+{% if order.cancellation_requires_phone %}
+  <p class="muted">{% translate "如需取消，请电话联系工厂客服。" %}{% if cancellation_phone %} <a href="tel:{{ cancellation_phone }}">{{ cancellation_phone }}</a>{% endif %}</p>
+{% endif %}
+{% if split_source or shipment_splits %}
+<section class="panel panel-pad stack">
+  <h2>{% translate "分批发货记录" %}</h2>
+  {% if split_source %}<p>{% translate "原订单" %} <a href="{% url 'shop:order_detail' split_source.source_id %}">{{ split_source.source.number }}</a></p>{% endif %}
+  {% for split in shipment_splits %}
+  <p><a href="{% url 'shop:order_detail' split.shipped_order_id %}">{{ split.shipped_order.number }}</a> · {{ split.shipped_order.status_label }} · {% include "store/delivery_order_total.html" with order=split.shipped_order only %}</p>
+  {% endfor %}
+</section>
+{% endif %}
+<div class="shop-order-layout">
+  <section class="panel shop-order-panel" aria-labelledby="shop-order-lines">
+    <h2 id="shop-order-lines">{% if delivery_receipt.outcome == "cancelled" %}{% translate "取消前商品明细" %}{% elif delivery_receipt %}{% translate "实收商品明细" %}{% else %}{% translate '商品明细' %}{% endif %}</h2>
+    {% if order.delivery_note %}<p><strong>{% translate "收货备注" %}</strong> · {{ order.delivery_note|linebreaksbr }}</p>{% endif %}
+    <div class="shop-order-lines">
+      {% for line in order.lines.all %}
+        <article class="shop-order-line">
+          <div>
+            <h3>{{ line.name }}</h3>
+            {% if line.variant_label %}<p class="shop-variant-line">{{ line.variant_label }}</p>{% endif %}
+            <p class="muted">{{ line.unit_price|money:order.currency }}{% if line.price_per_pound %} / {% translate "磅" %}{% endif %} × {{ line.quantity }}{% if line.sold_by_case %} {% translate "箱" %}{% endif %}</p>
+            {% if line.price_per_pound %}<p class="muted">{% if line.case_weights %}{{ line.case_weights|join:", " }} {% translate "磅" %}{% else %}{% translate "金额为估算，拣货称重后结算。" %}{% endif %}</p>{% endif %}
+          </div>
+          <strong>{{ line.subtotal|money:order.currency }}</strong>
+        </article>
+      {% endfor %}
+    </div>
+    {% if delivery_receipt.outcome == "cancelled" %}
+      <div class="shop-summary-amount"><span>{% translate "取消前货值" %}</span><strong>{{ order.total|money:order.currency }}</strong></div>
+    {% elif order.status == "closed" and order.settlement_paid != None %}
+      <div class="shop-summary-amount"><span>{% translate "应付款" %}</span><strong>{{ order.settlement_payable|money:order.currency }}</strong></div>
+      <div class="shop-summary-amount"><span>{% translate "结算折扣" %}</span><strong>{{ order.settlement_rate|stringformat:"g" }}{% translate "折" %}</strong></div>
+      {% if order.tax_amount %}<div class="shop-summary-amount"><span>{% translate "折后商品金额（不含税）" %}</span><strong>{{ order.net_merchandise_total|money:order.currency }}</strong></div>{% endif %}
+      {% if order.tax_amount %}<div class="shop-summary-amount"><span>{% translate "折后销售税" %}</span><strong>{{ order.tax_amount|money:order.currency }}</strong></div>{% endif %}
+      <div class="shop-summary-amount shop-order-total"><span>{% translate "实收金额" %}</span><strong>{{ order.total|money:order.currency }}</strong></div>
+    {% else %}
+    {% if order.discount_amount %}<div class="shop-summary-amount"><span>{% translate "订单折扣金额" %}</span><strong>−{{ order.discount_amount|money:order.currency }}</strong></div>{% endif %}
+    {% if order.tax_amount %}<div class="shop-summary-amount"><span>{% translate "销售税" %}</span><strong>{{ order.tax_amount|money:order.currency }}</strong></div>{% endif %}
+    <div class="shop-summary-amount shop-order-total"><span>{% if delivery_receipt %}{% translate "实收商品货值" %}{% else %}{% translate '订单货值' %}{% endif %}</span><strong>{{ order.total|money:order.currency }}</strong></div>
+    {% endif %}
+    {% if order.proposed_rate != None %}
+      <div class="shop-summary-amount shop-order-total"><span>{{ order.proposed_rate|stringformat:"g" }}{% translate "折" %} · {% translate "预计折后应付" %}</span><strong>{{ order.settlement_paid|money:order.currency }}</strong></div>
+    {% endif %}
+  </section>
+  <section class="panel shop-order-panel" aria-labelledby="shop-order-progress">
+    <h2 id="shop-order-progress">{% translate '订单进度' %}</h2>
+    <ol class="shop-timeline">
+      {% for event in order.events.all %}
+        <li><strong>{{ event.get_kind_display }}</strong>{% if event.kind == "delivery" or event.kind == "cancelled" and delivery_receipt %}<time datetime="{{ event.created_at|date:'c' }}">{{ event.created_at|timezone:"America/Los_Angeles"|date:"Y-m-d H:i T" }}</time>{% else %}<time datetime="{{ event.created_at|date:'c' }}">{{ event.created_at|date:'Y-m-d H:i' }}</time>{% endif %}{% if event.kind == "cancelled" and event.note and not delivery_receipt %}<p>{{ event.note|linebreaksbr }}</p>{% endif %}</li>
+      {% endfor %}
+    </ol>
+  </section>
+</div>
+</div>

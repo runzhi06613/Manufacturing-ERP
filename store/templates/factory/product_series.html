@@ -1,0 +1,85 @@
+{% extends 'factory/base.html' %}
+{% load i18n l10n static workspace %}
+{% block title %}{% if form %}{% translate "合并同款" %}{% else %}{% translate "拆开同款" %}{% endif %}{% endblock %}
+{% block extra_head %}
+  {{ block.super }}
+  <link rel="stylesheet" href="{% static 'store/product-series.css' %}">
+  {% if form %}<script defer src="{% static 'store/product-series.js' %}"></script>{% endif %}
+{% endblock %}
+{% block content %}
+<div class="series-page">
+  <a href="{{ cancel_url }}">‹ {% translate "返回商品与库存" %}</a>
+  <header class="page-head">
+    <div>
+      <h1>{% if form %}{% translate "合并同款" %}{% else %}{% translate "拆开同款" %}{% endif %}</h1>
+      {% if form %}
+        <p>{% translate "把勾选的商品放在同一张商品卡里，客户可选择规格。原有 SKU、库存和订单保持不变。" %}</p>
+      {% else %}
+        <p>{% translate "确认后，以下商品将单独展示，不再自动合并。原有 SKU、库存和订单保持不变。" %}</p>
+      {% endif %}
+    </div>
+  </header>
+  <form method="post" action="{% url 'factory:product_series' %}" class="panel panel-pad series-form">
+    {% csrf_token %}
+    <input type="hidden" name="confirmation" value="{{ confirmation }}">
+    <input type="hidden" name="return_to" value="{{ cancel_url }}">
+    {% if partial %}
+      <p class="series-info">{% translate "本次仅调整下方商品。原组剩余两款及以上时，仍合并展示。" %}</p>
+    {% endif %}
+    {% if form %}
+      {{ form.non_field_errors }}
+      <div class="series-config">
+        <div class="field">{{ form.title.label_tag }}{{ form.title }}{{ form.title.errors }}</div>
+        <fieldset><legend>{{ form.axis.label }}</legend><div class="series-switch">
+          {% for option in form.axis %}<label>{{ option.tag }}<span>{{ option.choice_label }}</span></label>{% endfor %}
+        </div>{{ form.axis.errors }}</fieldset>
+      </div>
+    {% endif %}
+    <div class="series-list">
+      <div class="series-row series-heading">
+        <h2>{% blocktranslate with count=groups|length %}已选 {{ count }} 款商品{% endblocktranslate %}</h2>
+        {% if form %}<strong data-series-axis>{% translate "规格值" %}</strong>{% else %}<strong>{% translate "当前同款" %}</strong>{% endif %}
+      </div>
+      {% for g in groups %}
+      <div class="series-row">
+        <div class="series-source">
+          {% with first=g.variants.all.0 %}
+          {% if g.image %}<img src="{% portal_url 'product_group_image' g.pk prefix='factory' %}" alt="" loading="lazy">
+          {% elif first.image %}<img src="{% portal_url 'product_image' first.pk prefix='factory' %}" alt="" loading="lazy">
+          {% else %}<span class="series-num">{{ forloop.counter }}</span>{% endif %}
+          <div>
+            <strong>{{ g.name }}</strong>
+            <div class="series-codes">{% if g.asin %}<span>ASIN {{ g.asin }}</span>{% endif %}
+              {% if first %}<span>SKU {{ first.sku }}{% if g.variants.all|length > 1 %} · {% blocktranslate with count=g.variants.all|length %}共 {{ count }} 个 SKU{% endblocktranslate %}{% endif %}</span>{% endif %}
+            </div>
+            {% if form and g.family_ids %}<small class="muted">{{ g.family_title }} · {{ g.family_axis }} {{ g.family_value }}</small>{% endif %}
+          </div>
+          {% endwith %}
+        </div>
+        {% if form %}
+          <div class="field" data-series-value>
+            <label class="language-sr-only" for="{{ g.value_field.id_for_label }}">{{ g.name }} · {% translate "规格值" %}</label>
+            {{ g.value_field }}{{ g.value_field.errors }}
+          </div>
+        {% elif g.family_ids %}
+          <div>{{ g.family_title }}<br><small class="muted">{{ g.family_axis }} · {{ g.family_value }}</small></div>
+        {% else %}
+          <span class="muted">{% translate "已单独展示，将跳过" %}</span>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+    {% if form %}
+    <div class="series-preview" hidden data-series-preview data-size="{% translate '例如：20 cm' %}" data-model="{% translate '例如：A-200' %}">
+      <small>{% translate "客户端预览" %}</small>
+      <strong data-preview-title></strong>
+      <div><span data-series-axis></span><div data-preview-values></div></div>
+    </div>
+    {% endif %}
+    <footer class="action-row">
+      <a class="button button-secondary" href="{{ cancel_url }}">{% translate "取消" %}</a>
+      <button type="submit" name="confirm" value="yes" class="button button-primary">{% if form %}{% translate "确认合并" %}{% else %}{% translate "确认拆开" %}{% endif %}</button>
+    </footer>
+  </form>
+</div>
+{% endblock %}

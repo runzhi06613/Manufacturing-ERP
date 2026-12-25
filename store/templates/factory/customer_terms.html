@@ -1,0 +1,138 @@
+{% extends "factory/base.html" %}
+{% load i18n l10n money static %}
+
+{% block title %}{% translate "商品折扣与可见范围" %} · {{ customer.username }}{% endblock %}
+{% block extra_head %}
+    {{ block.super }}
+    <link rel="stylesheet" href="{% static 'store/customer-terms.css' %}">
+    <script defer src="{% static 'store/customer-terms.js' %}"></script>
+    <script defer src="{% static 'store/customer-terms-visibility.js' %}"></script>
+{% endblock %}
+{% load static %}
+{% block content %}
+<script defer src="{% static 'store/customer-partials.js' %}"></script>
+<div data-customer-edit="{{ customer.pk|unlocalize }}" hidden></div>
+<a class="factory-back" href="{% url 'factory:customer_detail' customer.pk %}">{% translate "返回客户账号资料" %}</a>
+<header class="page-head factory-page-head">
+    <div>
+        <h1>{% translate "商品折扣与可见范围" %}</h1>
+        <span class="account-label"><strong>{% translate "登录账号" %} <bdi>{{ customer.username }}</bdi></strong><small class="muted">{% translate "客户名称" %} <bdi>{{ customer.first_name|default:_("未填写") }}</bdi></small></span>
+    </div>
+    {% if not customer.is_active %}<span class="badge">{% translate "已停用" %}</span>{% endif %}
+</header>
+
+<p class="muted">{% translate "按规格设置客户价与可见范围。先加减价，再按折数计算。每行单独保存。" %}</p>
+<form class="panel factory-filters customer-terms-filters" method="get">
+    <div class="field">
+        <label for="terms-search">{% translate "搜索商品" %}</label>
+        <input id="terms-search" name="q" type="search" value="{{ q }}" maxlength="120" placeholder="{% translate '商品名称、SKU 或 ASIN' %}">
+    </div>
+    <div class="field">
+        <label for="terms-category">{% translate "库存分类" %}</label>
+        <select id="terms-category" name="category">
+            {% translate "全部分类" as all_categories %}
+            {% include "factory/customer_terms_category_options.html" with empty_label=all_categories %}
+        </select>
+    </div>
+    <div class="field">
+        <label for="terms-scope">{% translate "筛选范围" %}</label>
+        <select id="terms-scope" name="scope">
+            {% for value, label in scope_choices %}<option value="{{ value }}"{% if scope == value %} selected{% endif %}>{{ label }}</option>{% endfor %}
+        </select>
+    </div>
+    <button class="button button-secondary" type="submit">{% translate "筛选" %}</button>
+    {% if q or scope or category %}<a href="{% url 'factory:customer_terms' customer.pk %}">{% translate "清除筛选" %}</a>{% endif %}
+</form>
+
+{% include "factory/customer_terms_bulk_visibility.html" %}
+
+{% if save_failed %}<p class="factory-notice form-error" role="alert">{% translate "商品设置未保存，请检查该行输入后重试。" %}</p>{% endif %}
+{% if rows %}
+<div class="customer-terms-list" id="terms-product-list">
+{% for row in rows %}
+    {% with product=row.product form=row.form %}
+    <article class="panel customer-terms-card" id="terms-{{ product.pk|unlocalize }}" aria-labelledby="terms-title-{{ product.pk|unlocalize }}">
+        <header class="customer-terms-heading">
+            <div class="customer-terms-product">
+                <h2 id="terms-title-{{ product.pk|unlocalize }}">{{ product.name }}</h2>
+                <p class="muted customer-terms-codes">
+                    {% if product.variant_label %}<span>{{ product.variant_label }}</span>{% endif %}
+                    <span class="factory-code">SKU {{ product.sku }}</span>
+                    {% if product.asin %}<span class="factory-code">ASIN {{ product.asin }}</span>{% endif %}
+                </p>
+            </div>
+            <div class="customer-terms-card-controls">
+                {% if not product.is_listed %}
+                    <span class="badge factory-status-cancelled">{% translate "已下架" %}</span>
+                {% elif product.account_can_see %}
+                    <span class="badge factory-status-closed">{% translate "当前客户可见" %}</span>
+                {% else %}
+                    <span class="badge">{% translate "当前客户不可见" %}</span>
+                {% endif %}
+                {% if row.category_locked %}<span class="badge warning">{% translate "分类已锁定" %}</span>{% endif %}
+                {% if product.account_visibility == "hidden" %}<span class="badge neutral">{% translate "单独隐藏" %}</span>{% endif %}
+                {% if row.group_selectable %}
+                <label class="customer-terms-check">
+                    <input type="checkbox" name="groups" value="{{ product.group_id|unlocalize }}" form="customer-terms-hide-products" data-terms-group>
+                    <span>{% translate "勾选商品" %}<span class="language-sr-only"> · {{ product.group.name }}</span></span>
+                </label>
+                {% endif %}
+            </div>
+        </header>
+        <p class="muted customer-terms-baseline">
+            {{ product.get_currency_display }}
+            · {% if product.group.category %}{{ product.group.category.name }}{% else %}{% translate "未分类" %}{% endif %}
+            · {% if product.price_per_pound %}{% translate "每磅" %}{% elif product.sold_by_case %}{% translate "每箱" %}{% else %}{% translate "每件" %}{% endif %}
+            · {% if product.customers_only %}{% translate "默认仅指定客户可见" %}{% else %}{% translate "默认所有客户可见" %}{% endif %}
+        </p>
+        <dl class="customer-terms-amounts">
+            <div><dt>{% translate "统一售价" %}</dt><dd>{{ product.price|money:product.currency }}</dd></div>
+            <div><dt>{% translate "成本价" %}</dt><dd>{% if product.cost_price is not None %}{{ product.cost_price|money:product.currency }}{% else %}—{% endif %}</dd></div>
+            <div><dt>{% translate "当前客户价" %}</dt><dd>{{ row.current_price|money:product.currency }}</dd></div>
+        </dl>
+        <form method="post" action="{% querystring visibility_done=None %}#terms-{{ product.pk|unlocalize }}" class="customer-terms-form"
+              data-terms-form data-terms-default="{{ product.discounted_price|unlocalize }}" data-terms-base="{{ product.price|unlocalize }}" data-terms-symbol="{{ product.currency|currency_symbol }}"
+              {% if product.cost_price is not None %}data-terms-cost="{{ product.cost_price|unlocalize }}"{% endif %}>
+            {% csrf_token %}
+            {{ form.product }}{{ form.expected_currency }}{{ form.expected_base_price }}
+            {{ form.product.errors }}{{ form.expected_currency.errors }}{{ form.expected_base_price.errors }}{{ form.non_field_errors }}
+            <div class="field">
+                {{ form.visibility.label_tag }}{{ form.visibility }}{{ form.visibility.errors }}
+                {% if row.category_locked %}<small class="muted">{% translate "此设置会保留，分类解锁后生效。" %}</small>{% endif %}
+            </div>
+            <div class="field">{{ form.pricing_mode.label_tag }}{{ form.pricing_mode }}{{ form.pricing_mode.errors }}</div>
+            <div class="customer-terms-formula" data-terms-formula>
+                <div class="field">
+                    {{ form.adjustment.label_tag }}{{ form.adjustment }}{{ form.adjustment.errors }}
+                    <small id="{{ form.adjustment.auto_id }}_helptext" class="muted">{{ form.adjustment.help_text }}</small>
+                </div>
+                <div class="field">
+                    {{ form.rate.label_tag }}{{ form.rate }}{{ form.rate.errors }}
+                    <small id="{{ form.rate.auto_id }}_helptext" class="muted">{{ form.rate.help_text }}</small>
+                </div>
+                <p class="muted">{% translate "折数和加减价随当前统一售价自动重算，固定专属价保持不变。" %}</p>
+            </div>
+            <div class="field customer-terms-fixed" data-terms-fixed>
+                {% if row.legacy_amount %}<small class="muted">{% translate "已显示历史折后价。仅修改可见范围时，原定价保留。" %}</small>{% endif %}
+                {{ form.price.label_tag }}{{ form.price }}{{ form.price.errors }}
+                <small id="{{ form.price.auto_id }}_helptext" class="muted">{{ form.price.help_text }}</small>
+            </div>
+            <dl class="customer-terms-preview" aria-live="polite">
+                <div><dt>{% translate "待保存的客户价" %}</dt><dd data-terms-result>{% if row.preview_price is not None %}{{ row.preview_price|money:product.currency }}{% else %}—{% endif %}</dd></div>
+                <div><dt>{% translate "与成本差额" %}</dt><dd data-terms-margin>{% if row.margin is not None %}{{ row.margin|money:product.currency }}{% else %}—{% endif %}</dd></div>
+            </dl>
+            <p class="form-error customer-terms-warning" role="status" data-terms-warning{% if not row.below_cost %} hidden{% endif %}>{% translate "低于已填成本。请调整价格或折扣后保存。" %}</p>
+            {% if product.cost_price is None %}
+                <p class="muted customer-terms-warning" data-terms-missing-cost>{% translate "尚未填写成本，无法核对是否亏本。" %}</p>
+            {% endif %}
+            <div class="customer-terms-actions"><button class="button button-primary" type="submit">{% translate "保存此商品设置" %}</button></div>
+        </form>
+    </article>
+    {% endwith %}
+{% endfor %}
+</div>
+{% include "factory/pagination.html" %}
+{% else %}
+<p class="panel panel-pad muted" id="terms-product-list">{% translate "没有匹配的商品。" %}</p>
+{% endif %}
+{% endblock %}

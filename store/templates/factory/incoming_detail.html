@@ -1,0 +1,46 @@
+{% extends "factory/base.html" %}
+{% load i18n workspace %}
+
+{% block title %}{% translate "入库记录" %}{% endblock %}
+{% block content %}
+<a class="factory-back" href="{% url 'factory:incoming_list' %}">{% translate "返回入库在途" %}</a>
+<header class="page-head factory-page-head">
+    <div>
+        <h1>{{ item.display_name }}</h1>
+        {% if item.product.variant_label %}<p class="muted">{{ item.product.variant_label }}</p>{% endif %}
+    </div>
+    <span class="badge {% if item.received_at %}factory-status-closed{% else %}factory-status-transit{% endif %}">{{ item.status_label }}</span>
+</header>
+<div class="factory-product-summary">
+    {% if item.image or item.product.image or item.product.group.image %}
+    <div class="panel factory-photo">
+        <img src="{% if item.image %}{% url 'factory:incoming_image' item.pk %}{% elif item.product.image %}{% portal_url 'product_image' item.product_id prefix="factory" %}{% else %}{% portal_url 'product_group_image' item.product.group_id prefix="factory" %}{% endif %}" width="160" height="160" alt="{{ item.display_name }}">
+    </div>
+    {% endif %}
+    <section class="panel factory-detail-panel" aria-labelledby="incoming-details">
+        <div class="factory-panel-head">
+            <h2 id="incoming-details">{% translate "入库记录" %}</h2>
+        </div>
+        {% if not item.display_sku %}<p class="muted">{% translate "待填写 ASIN / SKU" %}</p>{% endif %}
+        <dl class="factory-detail-grid">
+            {% if item.display_sku %}
+            <div><dt>ASIN</dt><dd>{{ item.display_asin }}</dd></div>
+            <div><dt>SKU</dt><dd>{{ item.display_sku }}</dd></div>
+            {% endif %}
+            <div><dt>{% translate "数量" %}</dt><dd>{{ item.quantity }}</dd></div>
+            <div><dt>{% translate "预计到仓时间" %}</dt><dd>{% include "factory/incoming_eta.html" %}</dd></div>
+            <div><dt>{% translate "实际到仓时间" %}</dt><dd>{% include "factory/incoming_actual.html" %}</dd></div>
+        </dl>
+        {% if item.note %}<p class="muted">{{ item.note }}</p>{% endif %}
+        {% if not item.received_at or item.product_id %}
+        <div class="action-row factory-form-actions">
+            {% if not item.received_at %}
+            <a class="button button-primary" href="{% url 'factory:incoming_receive' item.pk %}">{% translate "确认入库" %}</a>
+            <a class="button button-secondary" href="{% url 'factory:incoming_edit' item.pk %}">{% translate "修改预计到仓时间" %}</a>
+            {% endif %}
+            {% if item.product_id %}<a class="button button-secondary" href="{% url 'factory:product_detail' item.product_id %}">{% translate "查看库存流水" %}</a>{% endif %}
+        </div>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}

@@ -1,0 +1,61 @@
+{% extends "factory/base.html" %}
+{% load i18n static %}
+
+{% block title %}{{ page_title }}{% endblock %}
+{% block extra_head %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static 'store/order-filters.css' %}">
+<link rel="stylesheet" href="{% static 'store/order-log.css' %}">
+<link rel="stylesheet" href="{% static 'store/order-export.css' %}">
+<link rel="stylesheet" href="{% static 'store/dashboard-help.css' %}">
+{% include 'store/scanner/assets.html' only %}
+{% endblock %}
+{% block content %}
+{% if archived %}
+    {% translate "这里可以查找和导出超过一年的已完成或已取消订单，用于核对历史记录。" as orders_help %}
+{% else %}
+    {% translate "日常列表显示未结订单和最近一年的已完成、已取消订单。可筛选、查看明细或导出。" as orders_help %}
+{% endif %}
+<header class="page-head factory-page-head">
+    <div class="dashboard-panel-title"><h1>{{ page_title }}</h1>
+        {% include "store/dashboard_help.html" with title=page_title description=orders_help only %}
+    </div>
+    <a class="button button-secondary" href="{% url 'factory:customer_carts' %}">{% translate "客户购物车" %}</a>
+</header>
+{% include "factory/order_log_nav.html" with current=order_section %}
+<form class="panel factory-filters" method="get">
+    {% if customer_filter %}<input type="hidden" name="customer" value="{{ customer_filter }}">{% endif %}
+    {% if archived %}<input type="hidden" name="archive" value="1">{% endif %}
+    <div class="field">
+        <label for="order-search">{% translate "搜索订单" %}</label>
+        <input id="order-search" name="q" type="search" value="{{ q }}" placeholder="{% translate '订单号、账号、商品、SKU 或 ASIN' %}" title="{% translate '商品和规格可用空格组合，SKU、ASIN 请填完整编码。' %}" maxlength="160">
+        {% include 'store/scanner/dialog.html' with target_id='order-search' scanner_id='outbound-search' scan_type='order' only %}
+    </div>
+    <div class="field">
+        <label for="order-status">{% translate "订单状态" %}</label>
+        <select id="order-status" name="status">
+            <option value="">{% translate "全部状态" %}</option>
+            {% for value, label in statuses %}<option value="{{ value }}"{% if status == value %} selected{% endif %}>{{ label }}</option>{% endfor %}
+        </select>
+    </div>
+    <div class="order-date-presets">
+        <p class="muted">{% if show_cancellation_time %}{% translate "按取消时间筛选（北京时间）" %}{% elif show_completion_time %}{% translate "按完成时间筛选（北京时间）" %}{% else %}{% translate "按下单时间筛选（北京时间）" %}{% endif %}</p>
+        {% if not archived %}
+        <div class="action-row" role="group" aria-label="{% translate '时间范围' %}">
+            {% for value, label in periods %}
+            <a class="button {% if period == value and not order_is_custom %}button-primary{% else %}button-secondary{% endif %}" href="{% querystring period=value start_date=None end_date=None page=None %}"{% if period == value and not order_is_custom %} aria-current="true"{% endif %}>{% if value == 'all' %}{% translate "全部可见" %}{% else %}{{ label }}{% endif %}</a>
+            {% endfor %}
+        </div>
+        {% endif %}
+        {% include "factory/report_date_fields.html" with date_form=order_date_form only %}
+    </div>
+    <button class="button button-secondary" type="submit" name="period" value="{{ period }}">{% translate "筛选" %}</button>
+</form>
+{% include "store/order_export_controls.html" with factory_export=True %}
+{% include "factory/order_results.html" %}
+{% endblock %}
+
+{% block scripts %}
+    {{ block.super }}
+    <script defer src="{% static 'store/dashboard-help.js' %}"></script>
+{% endblock %}

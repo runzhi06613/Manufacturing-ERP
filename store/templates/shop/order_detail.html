@@ -1,0 +1,9 @@
+{% extends 'shop/order_live_base.html' %}
+{% load i18n %}
+{% block title %}{{ order.number }}{% endblock %}
+{% block content %}
+<a class="shop-back" href="{% url 'shop:orders' %}">‹ {% translate '返回历史订单' %}</a>
+<div data-order-update-url="{% url 'shop:order_detail_updates' order.pk %}">
+  {% include "shop/order_detail_content.html" %}
+</div>
+{% endblock %}

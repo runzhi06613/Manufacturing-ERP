@@ -1,0 +1,11 @@
+{% load i18n %}
+<form class="factory-stock-alert-form" method="post" action="{% url 'factory:product_stock_alert' product.pk %}">
+    {% csrf_token %}
+    <input type="hidden" name="return_to" value="{{ request.get_full_path }}">
+    <select name="mode" aria-label="{% translate '缺货标记' %} · {{ product.sku }}">
+        {% for value, label in stock_alert_modes %}
+        <option value="{{ value }}"{% if product.stock_alert_mode == value %} selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+    </select>
+    <button class="button button-secondary" type="submit">{% translate "保存" %}</button>
+</form>

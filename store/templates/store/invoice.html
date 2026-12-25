@@ -1,0 +1,86 @@
+{% load i18n money static tz %}
+<!doctype html>
+<html lang="{{ LANGUAGE_CODE|default:'zh-hans' }}">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Invoice · {{ order.number }}</title>
+  <link rel="stylesheet" href="{% static 'store/base.css' %}">
+  <link rel="stylesheet" href="{% static 'store/account-statement.css' %}">
+  <script defer src="{% static 'store/order-export-print.js' %}"></script>
+</head>
+<body>
+<main class="shell site-main">
+  <nav class="action-row account-statement-filters" aria-label="{% translate '账单操作' %}">
+    <a class="button button-secondary" href="{% url back_route order.pk %}">{% translate "返回订单" %}</a>
+    <button class="button button-primary" type="button" data-print-orders>{% translate "打印或另存 PDF" %}</button>
+  </nav>
+  {% timezone "America/Los_Angeles" %}
+  <article class="panel panel-pad stack account-statement">
+    <header class="page-head invoice-title"><div><h1>Sales Invoice</h1><p><span class="invoice-screen-ref">{% translate "订单号" %} {{ order.number }} · </span>{{ order.currency }} · {% translate "美国太平洋时间" %}</p></div></header>
+    {% if remit_to %}<section class="account-statement-address"><h2>Remit To · {% translate "收款方" %}</h2><p>{{ remit_to|linebreaksbr }}</p></section>{% endif %}
+    <div class="account-statement-columns">
+      <section class="account-statement-address"><h3>Bill To · {% translate "账单客户" %}</h3>
+        <p>{{ order.customer.first_name|default:order.customer.username }} · {{ order.customer.username }}</p>
+        {% if billing.address %}<p>{{ billing.address|linebreaksbr }}</p>{% endif %}
+      </section>
+      <section class="account-statement-address"><h3>Ship To · {% translate "送货地址" %}</h3>
+        <p>{{ order.delivery_contact }} {{ order.delivery_phone }}</p>
+        <p>{{ order.delivery_address|linebreaksbr|default:"—" }}</p>
+      </section>
+    </div>
+    <dl class="account-statement-columns">
+      <div><dt>{% translate "实际发货日期" %}</dt><dd>{{ order.shipped_at|date:"Y-m-d" }}</dd></div>
+      <div><dt>{% translate "付款到期日" %}</dt><dd>{{ due|date:"Y-m-d" }}</dd></div>
+      <div><dt>{% translate "付款状态" %}</dt><dd>{% if order.closed_at %}{% translate "已确认收款" %}{% else %}{% translate "待收款" %}{% endif %}</dd></div>
+      {% if delivery_receipt %}<div><dt>{% translate "收货确认时间（美国太平洋时间）" %}</dt><dd><time datetime="{{ delivery_receipt.created_at|date:'c' }}">{{ delivery_receipt.created_at|timezone:"America/Los_Angeles"|date:"Y-m-d H:i T" }}</time></dd></div>{% endif %}
+    </dl>
+    {% if not delivery_receipt and order.status == "transit" %}<p>{% translate "确认实收前，账单暂按出货数量列示。" %}</p>{% endif %}
+    <div class="table-wrap">
+      <table class="account-statement-ledger invoice-ledger">
+        <thead>
+          <tr class="invoice-print-ref"><th colspan="{{ amount_heading_columns|add:'1' }}">{% translate "订单号" %} {{ order.number }}</th></tr>
+          <tr>{% if show_product_codes %}<th scope="col">SKU</th>{% endif %}<th scope="col">{% translate "商品与规格" %}<small>Description</small></th>
+          <th scope="col">{% if delivery_receipt %}{% translate "实收数量" %}<small>Received</small>{% else %}{% translate "出货数量" %}<small>Shipped</small>{% endif %}</th>
+          <th scope="col">{% translate "实际磅数" %}<small>Weight (lb)</small></th>
+          <th scope="col">{% translate "下单单价" %}<small>Unit Price</small></th>
+          <th scope="col">{% translate "小计" %}<small>Amount</small></th></tr></thead>
+        <tbody>{% for row in lines %}{% with item=row.line %}
+          <tr>{% if show_product_codes %}<td>{{ item.sku }}</td>{% endif %}<th scope="row">{{ item.name }}{% if item.variant_label %}<small>{{ item.variant_label }}</small>{% endif %}{% if item.tax_rate != None %}<small>{% translate "销售税" %} {{ item.tax_rate|floatformat:"-3" }}% · {{ item.tax_amount|money:order.currency }}</small>{% endif %}</th>
+          <td>{{ item.quantity }} {% if item.sold_by_case %}{% translate "箱" %}{% else %}{% translate "件" %}{% endif %}</td>
+          <td>{% if row.total_weight != None %}{{ row.total_weight }}{% else %}—{% endif %}</td>
+          <td>{{ item.unit_price|money:order.currency }}{% if item.price_per_pound %} / {% translate "磅" %}{% endif %}</td>
+          <td>{{ item.subtotal|money:order.currency }}</td></tr>
+        {% endwith %}{% endfor %}</tbody>
+        <tfoot>
+          <tr><th scope="row" colspan="{{ amount_heading_columns }}">{% translate "商品小计" %}</th><td>{{ order.merchandise_total|money:order.currency }}</td></tr>
+          {% if order.status == 'closed' and order.settlement_paid != None %}
+            <tr><th scope="row" colspan="{{ amount_heading_columns }}">{% translate "应付金额" %}</th><td>{{ order.settlement_payable|money:order.currency }}</td></tr>
+            {% if order.settlement_rate != None %}
+              <tr><th scope="row" colspan="{{ amount_heading_columns }}">{% translate "结算折扣" %}</th><td>{{ order.settlement_rate|stringformat:"g" }}{% translate "折" %}</td></tr>
+            {% elif order.settlement_discount %}
+              <tr><th scope="row" colspan="{{ amount_heading_columns }}">{% translate "结算折扣" %}</th><td>−{{ order.settlement_discount|money:order.currency }}</td></tr>
+            {% endif %}
+            {% if order.tax_amount %}
+            <tr><th scope="row" colspan="{{ amount_heading_columns }}">{% translate "折后商品金额（不含税）" %}</th><td>{{ order.net_merchandise_total|money:order.currency }}</td></tr>
+            {% endif %}
+            <tr><th scope="row" colspan="{{ amount_heading_columns }}">{% translate "折后销售税" %}</th><td>{{ order.tax_amount|money:order.currency }}</td></tr>
+            <tr><th scope="row" colspan="{{ amount_heading_columns }}">{% translate "实收金额" %}</th><td><strong>{{ order.settlement_paid|money:order.currency }}</strong></td></tr>
+          {% else %}
+            {% if order.discount_amount %}<tr><th scope="row" colspan="{{ amount_heading_columns }}">{% translate "订单折扣金额" %}</th><td>−{{ order.discount_amount|money:order.currency }}</td></tr>{% endif %}
+            <tr><th scope="row" colspan="{{ amount_heading_columns }}">{% translate "销售税" %}</th><td>{{ order.tax_amount|money:order.currency }}</td></tr>
+            <tr><th scope="row" colspan="{{ amount_heading_columns }}">{% translate "账单金额" %}</th><td><strong>{{ order.total|money:order.currency }}</strong></td></tr>
+          {% endif %}
+          {% if order.proposed_rate != None %}
+            <tr><th scope="row" colspan="{{ amount_heading_columns }}">{{ order.proposed_rate|stringformat:"g" }}{% translate "折" %} · {% translate "预计折后应付" %}</th><td><strong>{{ order.settlement_paid|money:order.currency }}</strong></td></tr>
+          {% endif %}
+          <tr class="invoice-summary"><td colspan="{{ amount_heading_columns|add:'1' }}">
+            <p class="muted">{% translate "整箱数量" %} {{ cases }} · {% translate "未折算件数" %} {{ loose }} ·
+              {% translate "实际称重合计" %} {{ weighed_lbs }} {% translate "磅" %}</p>
+            {% if order.delivery_note %}<p>{% translate "收货备注" %} · {{ order.delivery_note|linebreaksbr }}</p>{% endif %}
+          </td></tr>
+        </tfoot>
+      </table>
+    </div>
+  </article>
+  {% endtimezone %}
+</main>
+</body></html>

@@ -1,0 +1,31 @@
+.customer-price-review { min-width: 0; }
+.customer-price-review .factory-panel-head { flex-wrap: wrap; gap: .75rem; }
+.customer-price-review .factory-panel-head .action-row { min-width: 0; flex-wrap: wrap; }
+.customer-price-review .table-wrap { overflow-x: auto; }
+.customer-price-table th, .customer-price-table td { vertical-align: top; }
+.customer-price-table td > span.muted, .customer-price-table th > span.muted { display: block; margin-top: .2rem; }
+.customer-price-table .badge { margin-top: .3rem; white-space: normal; }
+.customer-price-empty { margin: 0; padding: 1em; }
+.customer-price-filters { align-items: end; }
+.customer-price-filters .field { min-width: 9rem; }
+.customer-price-filters .action-row { align-self: end; }
+
+@media (max-width: 640px) {
+    .customer-price-review .customer-price-table { display: block; min-width: 0; }
+    .customer-price-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .customer-price-table tbody, .customer-price-table tr, .customer-price-table th, .customer-price-table td { display: block; }
+    .customer-price-table tbody tr { border-bottom: 1px solid var(--line); padding: .45rem .8rem; }
+    .customer-price-table tbody tr:last-child { border-bottom: 0; }
+    .customer-price-table tbody td, .customer-price-table tbody th { border-bottom: 0; padding: .42rem .15rem; overflow-wrap: anywhere; }
+    .customer-price-table td::before { content: attr(data-label); display: block; margin-bottom: .18rem; color: var(--muted); font-size: .83rem; }
+    .customer-price-filters .field { min-width: 0; }
+}
+
+/* Customer identities can be longer than the phone width. Keep the native
+   option list legible without letting it widen the surrounding grid. */
+.customer-price-filters .field { grid-template-columns: minmax(0, 1fr); max-width: 100%; }
+.customer-price-filters :is(select,input) { min-width: 0; max-width: 100%; width: 100%; }
+@media (max-width: 640px) {
+    .customer-price-filters .field { flex: 1 1 100%; }
+    .customer-price-filters .action-row { width: 100%; flex-wrap: wrap; }
+}

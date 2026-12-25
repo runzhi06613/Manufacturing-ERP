@@ -1,0 +1,30 @@
+{% extends "factory/base.html" %}
+{% load i18n money l10n %}
+{% block title %}{% translate "更换客户" %} · {{ order.number }}{% endblock %}
+{% block content %}
+<a href="{% url 'factory:order_detail' order.pk %}">‹ {{ order.number }}</a>
+<header class="page-head"><h1>{% translate "更换客户" %}</h1></header>
+<section class="panel panel-pad stack">
+  <h2>{% translate "原客户" %} · {{ order.customer.username }} · {{ order.customer.first_name }}</h2>
+  <p>{{ order.number }} · {{ order.total|money:order.currency }}</p>
+  <p class="muted">{% translate "仅限未拆发的待出库订单。保留商品、称重与库存预留，按新客户价格重算，清除原折扣、收货信息和备注。原客户将无法再查看此单。" %}</p>
+  <form method="post" class="stack">{% csrf_token %}
+    {% if quote %}
+      <input type="hidden" name="target" value="{{ new.pk|unlocalize }}">{{ form.revision }}
+      <input type="hidden" name="quote" value="{{ quote }}">
+      <h2>{% translate "新客户" %} · {{ new.username }} · {{ new.first_name }}</h2>
+      {% for line in lines %}
+        <div>{{ line.sku }} · {{ line.name }} {{ line.variant_label }} · {{ line.quantity }} × {{ line.unit_price|money:order.currency }}{% if line.price_per_pound %} / lb{% endif %} · <strong>{{ line.subtotal|money:order.currency }}</strong></div>
+      {% endfor %}
+      <p>{% translate "销售税" %} {{ new_order.tax_amount|money:order.currency }} · {% translate "合计" %} <strong>{{ new_order.total|money:order.currency }}</strong></p>
+      <div class="action-row">
+        <button class="button button-primary" name="confirm" value="{{ new.pk|unlocalize }}">{% translate "确认更换客户" %} · {{ new.username }} · {{ new.first_name }}</button>
+        <a href="{% url 'factory:order_transfer' order.pk %}">{% translate "返回重选" %}</a>
+      </div>
+    {% else %}
+      {% include "factory/form_fields.html" %}
+      <div class="action-row"><button class="button button-primary">{% translate "预览新价格" %}</button></div>
+    {% endif %}
+  </form>
+</section>
+{% endblock %}

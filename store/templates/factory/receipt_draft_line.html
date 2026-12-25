@@ -1,0 +1,35 @@
+{% load i18n %}
+<section class="receipt-review-line" id="{{ row.prefix }}">
+    {% if row.suggestion %}
+    <p class="receipt-line-source">
+        {{ row.suggestion.name }}{% if row.suggestion.sku %} · SKU {{ row.suggestion.sku }}{% endif %}{% if row.suggestion.asin %} · ASIN {{ row.suggestion.asin }}{% endif %}
+        {% if row.suggestion.quantity %} · {{ row.suggestion.quantity }} {{ row.suggestion.unit }}{% endif %}
+    </p>
+    {% if row.initial.matched_product %}
+        <p class="muted small">
+            <a href="{% url 'factory:product_detail' row.initial.matched_product.pk %}">{{ row.initial.matched_product.name }} · {{ row.initial.matched_product.sku }}</a>
+            {% if row.initial.matched_product.is_listed %}<span class="badge good">{% translate "已上架" %}</span>
+            {% else %}<span class="badge warn">{% translate "已建档，未上架" %}</span>{% endif %}
+        </p>
+    {% else %}
+        <p class="small receipt-link-warning"><span class="receipt-link-dot" aria-hidden="true"></span>{% translate "待关联商品" %}
+            <a href="{% url 'factory:products' %}#receipt-link-issues">{% translate "查看库存待关联" %}</a>
+        </p>
+    {% endif %}
+    {% endif %}
+    {% if row.initial.case_size %}
+    <p class="muted">{% blocktranslate with cases=row.suggestion.quantity size=row.initial.case_size total=row.initial.quantity %}{{ cases }} 箱 × {{ size }} 件/箱 = {{ total }} 件，请核对。{% endblocktranslate %}</p>
+    {% elif row.initial.check_units %}
+    <p class="form-error">{% translate "送货单使用包装单位，请换算后填写实际件数。" %}</p>
+    {% endif %}
+    {{ row.non_field_errors }}
+    <div class="receipt-line-fields">
+        {% for field in row.visible_fields %}
+        <div class="field{% if field.name == 'DELETE' %} factory-check{% endif %}">
+            {% if field.name == 'DELETE' %}{{ field }}<label for="{{ field.id_for_label }}">{% translate "移除此行" %}</label>
+            {% else %}{{ field.label_tag }}{{ field }}{% endif %}
+            {{ field.errors }}
+        </div>
+        {% endfor %}
+    </div>
+</section>

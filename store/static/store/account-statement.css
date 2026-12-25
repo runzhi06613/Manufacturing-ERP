@@ -1,0 +1,29 @@
+.account-statement-filters { margin-block-end: 1rem; }
+.account-statement-columns { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+.account-statement-address { border: 1px solid #d5deeb; border-radius: 8px; padding: 1rem; overflow-wrap: anywhere; }
+.account-statement-address h3 { margin: 0 0 .5rem; font-size: 1rem; }
+.account-statement-address p { margin: .3rem 0; }
+.account-statement-ledger { width: 100%; min-width: 32rem; border-collapse: collapse; }
+.account-statement-ledger th, .account-statement-ledger td { border-bottom: 1px solid #d5deeb; padding: .7rem; text-align: left; }
+.account-statement-ledger :is(th, td):nth-child(n + 3) { text-align: right; }
+.account-statement-ledger small { display: block; font-weight: 400; }
+.account-statement-ledger thead, .account-statement-ledger tfoot { background: #f2f5f9; }
+.invoice-print-ref { display: none; }
+.invoice-ledger .invoice-summary td { background: white; border: 0; white-space: normal; overflow-wrap: anywhere; }
+.invoice-summary p { margin: 0; }
+.invoice-summary p + p { margin-top: .5rem; }
+@media print {
+  .site-header, .account-statement-filters, .site-main > .page-head, .skip-link { display: none !important; }
+  body, .account-statement { background: white; color: black; }
+  .site-main, .account-statement { margin: 0; width: 100%; max-width: none; padding: 0; box-shadow: none; border: 0; }
+  .account-statement .table-wrap { overflow: visible; }
+  .account-statement-ledger { min-width: 0; }
+  .account-statement-ledger tr { break-inside: avoid; }
+  /* Repeat column labels and the invoice number, but print totals only once. */
+  .account-statement-ledger thead { display: table-header-group; break-inside: avoid; }
+  .account-statement-ledger tfoot { display: table-row-group; break-inside: avoid; }
+  .invoice-screen-ref { display: none; }
+  .invoice-print-ref { display: table-row; }
+  .invoice-ledger .invoice-print-ref th { padding: .3rem .7rem; font-size: 10pt; }
+  .invoice-ledger tfoot :is(th, td) { padding-block: .35rem; }
+}

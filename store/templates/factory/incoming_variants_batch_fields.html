@@ -1,0 +1,71 @@
+{% load i18n l10n %}
+{% if created_variants %}
+    <p>{% translate "规格已保存。" %}</p>
+    <ul>
+        {% for variant in created_variants %}
+        <li><strong>{{ variant.sku }}</strong>{% if variant.variant_label %} · {{ variant.variant_label }}{% endif %}</li>
+        {% endfor %}
+    </ul>
+    <div><a class="button button-secondary" href="{% url 'factory:incoming_new' %}">{% translate "返回在途登记" %}</a></div>
+{% else %}
+    {% url 'factory:incoming_variants_batch' as batch_url %}
+    {% include "factory/incoming_variant_product_picker.html" with picker_url=batch_url batch_mode=True %}
+    {% if formset %}
+    <form class="incoming-variant-editor" method="post" action="{{ batch_url }}?limit={{ limit|unlocalize }}" data-incoming-variant-next-step
+          data-variant-editor data-max-variants="{{ max_variants|unlocalize }}" data-variant-title="{% translate '变体' %}"
+          data-existing-combinations="{{ existing_combinations }}"
+          data-no-specs="{% translate '请先填写规格名称。' %}"
+          data-missing-values="{% translate '请为每种规格填写至少一个要生成的规格值。' %}"
+          data-limit="{% translate '生成的变体超出本商品可添加的数量。' %}"
+          data-generated="{% translate '规格组合已更新，请给每个变体填写 SKU 和售价。' %}">
+        {% csrf_token %}
+        {% if group.pk %}
+            <input type="hidden" name="group" value="{{ group.pk|unlocalize }}">
+            <p>{% blocktranslate with name=group.name %}为「{{ name }}」新增规格。{% endblocktranslate %}</p>
+        {% else %}
+            <input type="hidden" name="product_name" value="{{ group.name }}">
+            <p>{% blocktranslate with name=group.name %}将新建商品「{{ name }}」及所填规格。{% endblocktranslate %}</p>
+        {% endif %}
+        {{ form.non_field_errors }}
+        <div class="field">{{ form.asin.label_tag }} {{ form.asin }} {{ form.asin.errors }}</div>
+        <details class="factory-spec-builder" open>
+            <summary>{% translate "配置多规格" %}</summary>
+            <div class="factory-spec-fields">
+                {% for option in form.option_fields %}
+                <div class="factory-spec-axis" data-spec-axis{% if group.pk and not option.value %} hidden{% endif %}>
+                    <div class="field">{{ option.label_tag }} {{ option }} {{ option.errors }}</div>
+                    <div class="field" data-generator-field>
+                        <label for="incoming-generator-values-{{ forloop.counter }}">{% translate "要生成的规格值" %}</label>
+                        <input id="incoming-generator-values-{{ forloop.counter }}" type="text" data-generator-values
+                               placeholder="{% translate '多个值用逗号隔开' %}">
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            <button type="button" class="button button-secondary" data-generate-variants>{% translate "生成规格组合" %}</button>
+        </details>
+        {{ formset.management_form }}
+        {{ formset.non_form_errors }}
+        <p class="muted factory-generator-message" role="status" data-generator-message></p>
+        <div class="factory-variant-rows" data-variant-rows>
+            {% for row in formset %}
+                {% include "factory/variant_row.html" with row=row number=forloop.counter only %}
+            {% endfor %}
+        </div>
+        <template data-variant-template>
+            {% include "factory/variant_row.html" with row=formset.empty_form number="" only %}
+        </template>
+        <div><button type="button" class="button button-secondary" data-add-variant>{% translate "添加变体" %}</button></div>
+        <div class="incoming-variant-actions"><button class="button button-primary" type="submit">{% translate "保存规格" %}</button></div>
+    </form>
+    {% elif group %}
+    <div class="incoming-variant-editor" data-incoming-variant-next-step>
+        {% if group.pk and not group.option_names %}
+        <p class="muted">{% translate "请先在管理变体中为单规格商品设置规格名称。" %}</p>
+        <a href="{% url 'factory:product_group_edit' group.pk %}" target="_blank" rel="noopener">{% translate "管理变体" %}</a>
+        {% else %}
+        <p class="muted">{% translate "已达到可添加的变体上限。" %}</p>
+        {% endif %}
+    </div>
+    {% endif %}
+{% endif %}

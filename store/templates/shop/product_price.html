@@ -1,0 +1,6 @@
+{% load i18n %}
+<p class="shop-price-line" aria-live="polite" aria-atomic="true">
+  <span class="shop-product-price" data-variant-price>{{ price }}</span>
+  <del class="shop-discount-original" data-original-price{% if not original_price %} hidden{% endif %}><span class="shop-sr-only">{% translate "原价" %} </span><span data-original-amount>{{ original_price }}</span></del>
+  <span class="shop-discount-label" data-discount-label{% if not original_price %} hidden{% endif %}>{{ discount_label }}</span>
+</p>

@@ -1,0 +1,36 @@
+{% extends "store/base.html" %}
+{% load i18n %}
+{% block title %}{% translate "登录 · 工厂 ERP" %}{% endblock %}
+{% block content %}
+<div class="signin">
+  <a class="back-link" href="{% url 'home' %}">← {% translate "返回入口" %}</a>
+  <section class="panel signin-panel">
+    {% if login_workspace == 'factory' %}
+    <h1>{% translate "登录工厂端" %}</h1>
+    {% elif login_workspace == 'customer' %}
+    <h1>{% translate "登录客户端" %}</h1>
+    <p class="muted">{% translate "请使用工厂为你开通的账号。" %}</p>
+    {% elif login_workspace == "finance" %}
+    <h1>{% translate "登录财务端" %}</h1>
+    <p class="muted">{% translate "请使用工厂为你开通的账号。" %}</p>
+    {% else %}
+    <h1>{% translate "登录工厂 ERP" %}</h1>
+    {% endif %}
+    {% if login_error %}<p class="form-error" role="alert">{{ login_error }}</p>{% endif %}
+    <form method="post" class="stack">
+      {% csrf_token %}
+      {{ form.non_field_errors }}
+      <div class="field">
+        <label for="{{ form.username.id_for_label }}">{% translate "账号" %}</label>
+        {{ form.username }}{{ form.username.errors }}
+      </div>
+      <div class="field">
+        <label for="{{ form.password.id_for_label }}">{% translate "密码" %}</label>
+        {{ form.password }}{{ form.password.errors }}
+      </div>
+      <input type="hidden" name="next" value="{{ next }}">
+      <button class="button button-primary button-block" type="submit">{% translate "登录" %}</button>
+    </form>
+  </section>
+</div>
+{% endblock %}

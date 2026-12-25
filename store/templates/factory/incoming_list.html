@@ -1,0 +1,87 @@
+{% extends "factory/base.html" %}
+{% load i18n static workspace %}
+
+{% block title %}{% translate "入库在途" %}{% endblock %}
+{% block extra_head %}
+    {{ block.super }}
+    {% include 'store/scanner/assets.html' only %}
+{% endblock %}
+{% block content %}
+<a class="factory-back" href="{% url 'factory:products' %}">{% translate "返回商品与库存" %}</a>
+<header class="page-head factory-page-head">
+    <div>
+        <h1>{% translate "入库在途" %}</h1>
+        <p class="muted">{% translate "到仓时间使用北京时间。确认入库后增加实物库存。" %}</p>
+    </div>
+    <div class="action-row">
+        <a class="button button-secondary" href="{% url 'factory:receipt_drafts' %}">{% translate "AI 入库草稿" %}</a>
+        <a class="button button-primary" href="{% url 'factory:incoming_new' %}">{% translate "登记入库在途" %}</a>
+    </div>
+</header>
+<form class="panel factory-filters" method="get">
+    <div class="field">
+        <label for="incoming-search">{% translate "搜索商品" %}</label>
+        <input id="incoming-search" type="search" name="q" value="{{ q }}" maxlength="160" placeholder="{% translate '名称、SKU 或 ASIN' %}">
+        {% include 'store/scanner/dialog.html' with target_id='incoming-search' scanner_id='inbound-search' scan_type='product' only %}
+    </div>
+    <div class="field">
+        <label for="incoming-status">{% translate "状态" %}</label>
+        <select id="incoming-status" name="status">
+            <option value="">{% translate "全部状态" %}</option>
+            {% for value, label in statuses %}<option value="{{ value }}"{% if status == value %} selected{% endif %}>{{ label }}</option>{% endfor %}
+        </select>
+    </div>
+    <button class="button button-secondary" type="submit">{% translate "筛选" %}</button>
+</form>
+<section class="panel factory-table-panel">
+    <div class="table-wrap">
+        <table class="factory-table">
+            <thead>
+                <tr>
+                    <th scope="col">{% translate "商品" %}</th>
+                    <th scope="col">{% translate "状态" %}</th>
+                    <th scope="col" class="numeric">{% translate "数量" %}</th>
+                    <th scope="col">{% translate "预计到仓时间" %}</th>
+                    <th scope="col">{% translate "实际到仓时间" %}</th>
+                    <th scope="col">{% translate "操作" %}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in page %}
+                <tr>
+                    <th scope="row">
+                        <a class="factory-product-cell" href="{% url 'factory:incoming_detail' item.pk %}">
+                            {% if item.image or item.product.image or item.product.group.image %}
+                            <img src="{% if item.image %}{% url 'factory:incoming_image' item.pk %}{% elif item.product.image %}{% portal_url 'product_image' item.product_id prefix="factory" %}{% else %}{% portal_url 'product_group_image' item.product.group_id prefix="factory" %}{% endif %}" width="48" height="48" loading="lazy" alt="">
+                            {% endif %}
+                            <span>
+                                {{ item.display_name }}
+                                {% if item.product.variant_label %}<span class="muted factory-variant-label">{{ item.product.variant_label }}</span>{% endif %}
+                                {% if item.display_sku %}
+                                <span class="factory-code">SKU {{ item.display_sku }}</span>
+                                <span class="factory-code">ASIN {{ item.display_asin }}</span>
+                                {% else %}
+                                <span class="muted factory-variant-label">{% translate "待填写 ASIN / SKU" %}</span>
+                                {% endif %}
+                            </span>
+                        </a>
+                    </th>
+                    <td><span class="badge {% if item.received_at %}factory-status-closed{% else %}factory-status-transit{% endif %}">{{ item.status_label }}</span></td>
+                    <td class="numeric">{{ item.quantity }}</td>
+                    <td>{% include "factory/incoming_eta.html" %}</td>
+                    <td>{% include "factory/incoming_actual.html" %}</td>
+                    <td class="nowrap">
+                        {% if not item.received_at %}<a href="{% url 'factory:incoming_receive' item.pk %}">{% translate "确认入库" %}</a>
+                        {% else %}<a href="{% url 'factory:incoming_detail' item.pk %}">{% translate "查看详情" %}</a>{% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td class="factory-table-empty" colspan="6">{% translate "没有符合条件的入库记录。" %}</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% include "factory/pagination.html" %}
+</section>
+{% endblock %}
+

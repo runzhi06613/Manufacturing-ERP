@@ -1,0 +1,28 @@
+{% extends "store/base.html" %}
+{% load i18n %}
+{% block title %}{% translate "选择入口 · 工厂 ERP" %}{% endblock %}
+{% block content %}
+<div class="gateway">
+  <header class="gateway-title">
+    <h1>{% translate "工厂 ERP" %}</h1>
+    <p class="muted">{% translate "请选择要使用的入口。" %}</p>
+  </header>
+  <div class="gateway-grid">
+    <a class="gateway-card" href="{% url 'factory_login' %}">
+      <span class="gateway-icon" aria-hidden="true">▦</span>
+      <span><strong>{% translate "工厂端" %}</strong><small>{% translate "管理商品、库存、客户和订单" %}</small></span>
+      <span class="gateway-arrow" aria-hidden="true">→</span>
+    </a>
+    <a class="gateway-card" href="{% url 'shop_login' %}">
+      <span class="gateway-icon" aria-hidden="true">▤</span>
+      <span><strong>{% translate "客户端" %}</strong><small>{% translate "选购商品、下单并查看订单" %}</small></span>
+      <span class="gateway-arrow" aria-hidden="true">→</span>
+    </a>
+    <a class="gateway-card" href="{% url 'finance_login' %}">
+      <span class="gateway-icon" aria-hidden="true">$</span>
+      <span><strong>{% translate "财务端" %}</strong><small>{% translate "查看结单流水和货款截止日期" %}</small></span>
+      <span class="gateway-arrow" aria-hidden="true">→</span>
+    </a>
+  </div>
+</div>
+{% endblock %}

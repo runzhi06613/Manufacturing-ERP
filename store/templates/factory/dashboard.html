@@ -1,0 +1,137 @@
+{% extends "factory/base.html" %}
+{% load i18n static money %}
+
+{% block title %}{% translate "工厂工作台" %}{% endblock %}
+{% block content %}
+<header class="page-head factory-page-head">
+    <div><h1>{% translate "工厂工作台" %}</h1><p class="muted">{% translate "查看发货安排和库存变动。" %}</p></div>
+    <div class="action-row">
+        <a class="button button-secondary" href="{% url 'factory:warehouse_workbench' %}">{% translate "仓储工作台" %}</a>
+        <a class="button button-primary" href="{% url 'factory:product_new' %}">{% translate "新增商品" %}</a>
+    </div>
+</header>
+<section class="panel dashboard-tasks" aria-labelledby="dashboard-tasks-title">
+    <h2 id="dashboard-tasks-title">{% translate "待办事项" %}</h2>
+    <ul>
+        <li><a data-task="pending" href="{% url 'factory:orders' %}?status=pending"><span>{% translate "待出库" %}</span><strong>{{ queue_orders.pending }}</strong></a></li>
+        <li><a data-task="dispatched" href="{% url 'factory:orders' %}?status=dispatched"><span>{% translate "已出库待发货" %}</span><strong>{{ queue_orders.dispatched }}</strong></a></li>
+        <li><a data-task="inbound" href="{% url 'factory:incoming_list' %}?status=due"><span>{% translate "待确认入库" %}</span><strong>{{ incoming_due_count }}</strong></a></li>
+        {% if factory_admin %}<li><a data-task="restock" href="{% url 'factory:restock_board' %}?followup=1"><span>{% translate "待跟进补货" %}</span><strong>{{ restock_followup_count }}</strong></a></li>{% endif %}
+        <li><a data-task="receipt-draft" href="{% url 'factory:receipt_drafts' %}"><span>{% translate "AI 入库草稿" %}</span><span class="dashboard-task-arrow" aria-hidden="true"></span></a></li>
+    </ul>
+</section>
+<div class="factory-card-grid">
+    {% for metric in metrics %}
+    <div class="panel factory-metric">
+        <a class="factory-metric-total factory-metric-link" href="{% url metric.url %}{% if metric.status %}?status={{ metric.status }}{% endif %}">
+            <span class="muted">{{ metric.label }}</span><strong>{{ metric.value }}</strong>
+        </a>
+        {% include "store/dashboard_help.html" with title=metric.label description=metric.help only %}
+    </div>
+    {% endfor %}
+    <div class="panel factory-metric factory-metric-incoming">
+        <a class="factory-metric-total" href="{% url 'factory:incoming_list' %}?status={{ incoming_status }}">
+            <span class="muted">{% translate "在途商品" %}</span>
+            <div class="factory-metric-value">
+                <strong>{{ incoming_count }}</strong>
+                <span class="muted">{% blocktranslate count total=incoming_count %}批{% plural %}批{% endblocktranslate %}</span>
+            </div>
+        </a>
+        <a class="factory-metric-action" href="{% url 'factory:incoming_new' %}">{% translate "新增在途商品" %}</a>
+        {% translate "在途商品" as incoming_title %}
+        {% translate "已登记但还未确认入库的到仓批次。点数量看明细，也可直接新增在途商品。" as incoming_help %}
+        {% include "store/dashboard_help.html" with title=incoming_title description=incoming_help only %}
+    </div>
+</div>
+
+<section class="panel panel-pad settlement-dashboard" aria-labelledby="dashboard-settlement-title">
+    <div>
+        <h2 id="dashboard-settlement-title">{% translate "结单收款" %}</h2>
+        <p class="muted">{% translate "出货满 48 小时自动关单。发货满 15 天后，对尚未结清的订单提醒核对货款。" %}</p>
+    </div>
+    <div class="action-row">
+        <a class="badge warn" href="{% url 'factory:order_settlements' %}?due=1" data-settlement-due{% if not overdue_settlements %} hidden{% endif %}>
+            {% translate "待结单收款" %} <strong data-settlement-count>{{ overdue_settlements }}</strong>
+        </a>
+        <a class="button button-secondary" href="{% url 'factory:order_settlements' %}">{% translate "查看待结单订单" %}</a>
+    </div>
+</section>
+
+{% if not product_count %}
+<section class="panel factory-onboarding">
+    <div>
+        {% translate "开始营业" as onboarding_title %}
+        {% translate "先建立商品档案并登记库存，再由管理员开通客户账号。" as onboarding_help %}
+        <div class="dashboard-panel-title">
+            <h2>{{ onboarding_title }}</h2>
+            {% include "store/dashboard_help.html" with title=onboarding_title description=onboarding_help only %}
+        </div>
+        <p class="muted">{% translate "添加商品和库存，开通客户账号后即可接受订单。" %}</p>
+    </div>
+    {% if factory_admin %}<a class="button button-secondary" href="{% url 'factory:customer_new' %}">{% translate "开通客户账号" %}</a>{% endif %}
+</section>
+{% endif %}
+{% include "factory/dashboard_revenue.html" %}
+<section class="panel factory-table-panel" aria-labelledby="dashboard-recent-orders-title">
+    {% translate "最近订单" as orders_title %}
+    {% translate "按下单时间显示最近 5 笔订单。点订单号可看商品、当前状态和操作记录。" as orders_help %}
+    <div class="factory-panel-head">
+        <div class="dashboard-panel-title">
+            <h2 id="dashboard-recent-orders-title">{{ orders_title }}</h2>
+            {% include "store/dashboard_help.html" with title=orders_title description=orders_help only %}
+        </div>
+        <a href="{% url 'factory:orders' %}">{% translate "查看订单" %}</a>
+    </div>
+    <div data-live-recent="orders">
+    {% with order_count=recent_orders|length %}
+        {% include "factory/order_table.html" with entries=recent_orders|slice:":1" %}
+        {% if order_count > 1 %}
+        <details class="dashboard-disclosure dashboard-recent-disclosure">
+            <summary class="text-button">
+                <span class="dashboard-disclosure-expand">{% translate "展开其余订单" %}</span>
+                <span class="dashboard-disclosure-collapse">{% translate "收起其余订单" %}</span>
+            </summary>
+            {% include "factory/order_table.html" with entries=recent_orders|slice:"1:" %}
+        </details>
+        {% endif %}
+    {% endwith %}
+    </div>
+</section>
+<section class="panel factory-table-panel" aria-labelledby="dashboard-recent-movements-title">
+    {% translate "最近库存流水" as moves_title %}
+    {% translate "显示最近 5 笔入库、出库或盘点调整。点商品可查看该规格的库存流水。" as moves_help %}
+    <div class="factory-panel-head">
+        <div class="dashboard-panel-title">
+            <h2 id="dashboard-recent-movements-title">{{ moves_title }}</h2>
+            {% include "store/dashboard_help.html" with title=moves_title description=moves_help only %}
+        </div>
+        <a href="{% url 'factory:products' %}">{% translate "查看商品库存" %}</a>
+    </div>
+    <div data-live-recent="movements">
+    {% with movement_count=recent_movements|length %}
+        {% include "factory/movement_table.html" with entries=recent_movements|slice:":1" show_product=True %}
+        {% if movement_count > 1 %}
+        <details class="dashboard-disclosure dashboard-recent-disclosure">
+            <summary class="text-button">
+                <span class="dashboard-disclosure-expand">{% translate "展开其余库存流水" %}</span>
+                <span class="dashboard-disclosure-collapse">{% translate "收起其余库存流水" %}</span>
+            </summary>
+            {% include "factory/movement_table.html" with entries=recent_movements|slice:"1:" show_product=True %}
+        </details>
+        {% endif %}
+    {% endwith %}
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_head %}
+    {{ block.super }}
+    <link rel="stylesheet" href="{% static 'store/dashboard-help.css' %}">
+    <link rel="stylesheet" href="{% static 'store/dashboard-revenue.css' %}">
+    <link rel="stylesheet" href="{% static 'store/dashboard-tasks.css' %}">
+{% endblock %}
+
+{% block scripts %}
+    {{ block.super }}
+    <script defer src="{% static 'store/dashboard-help.js' %}"></script>
+{% endblock %}

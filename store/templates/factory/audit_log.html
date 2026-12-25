@@ -1,0 +1,40 @@
+{% extends "factory/base.html" %}
+{% load i18n static tz %}
+{% block extra_head %}{{ block.super }}<link rel="stylesheet" href="{% static 'store/order-log.css' %}">{% endblock %}
+{% block title %}{% translate "业务操作日志" %}{% endblock %}
+{% block content %}
+<header class="page-head"><h1>{% translate "业务操作日志" %}</h1></header>
+{% include "factory/order_log_nav.html" with current="audit" %}
+<form class="panel panel-pad stack" method="get" action="{% url 'factory:audit_log' %}">
+  <div class="factory-form-grid">
+    {% include "factory/form_fields.html" with form=filters only %}
+  </div>
+  <p class="muted small">{% translate "日期使用美国太平洋时间。" %}</p>
+  <div class="action-row">
+    <button class="button button-primary" type="submit">{% translate "筛选" %}</button>
+    <a class="button button-secondary" href="{% url 'factory:audit_log' %}">{% translate "清除筛选" %}</a>
+  </div>
+</form>
+<section class="panel panel-pad stack">
+  {% for event in page %}
+  <article class="stack">
+      <strong>{{ event.get_action_display }} · {{ event.get_target_type_display }} #{{ event.target_id }}</strong>
+      <p class="muted">{{ event.created_at|timezone:"America/Los_Angeles"|date:"Y-m-d H:i:s T" }} · {{ event.actor.username|default:"—" }}</p>
+      <details>
+          <summary>{% translate "查看变更前后" %}</summary>
+          <div class="factory-form-grid">
+              <div><strong>{% translate "变更前" %}</strong><dl>{% for key, value in event.before_fields %}<dt>{{ key }}</dt><dd>{{ value }}</dd>{% empty %}<dd>—</dd>{% endfor %}</dl></div>
+              <div><strong>{% translate "变更后" %}</strong><dl>{% for key, value in event.after_fields %}<dt>{{ key }}</dt><dd>{{ value }}</dd>{% empty %}<dd>—</dd>{% endfor %}</dl></div>
+          </div>
+      </details>
+  </article>
+  {% empty %}
+    <p class="muted">
+    {% if filters.errors %}{% translate "请修正筛选条件后再查询。" %}
+    {% elif filters.has_changed %}{% translate "没有符合筛选条件的业务操作记录。" %}
+    {% else %}{% translate "还没有业务操作记录。" %}{% endif %}
+    </p>
+  {% endfor %}
+</section>
+{% include "factory/pagination.html" %}
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends 'shop/base.html' %}
+{% load i18n l10n money %}
+{% block title %}{% translate '核对订单' %}{% endblock %}
+{% block content %}
+{% load ordering %}{% order_hours as order_hours_notice %}
+{% if order_hours_notice %}<p class="shop-direct-notice" role="status">{{ order_hours_notice }}</p>{% endif %}
+<header class="page-head shop-page-head"><h1>{% translate '核对订单' %}</h1></header>
+{% if notice %}<p class="shop-direct-notice" role="alert">{{ notice }}</p>{% endif %}
+<div class="shop-cart-layout shop-checkout-layout">
+  <section aria-labelledby="cart-review-lines" class="stack" tabindex="0">
+    <h2 id="cart-review-lines">{% translate '待下单商品' %}</h2>
+    <ul class="shop-review-list">
+      {% for row in rows %}
+        <li class="panel shop-review-item" data-review-product="{{ row.product.pk|unlocalize }}"
+            data-quantity="{{ row.item.quantity|unlocalize }}" data-currency="{{ currency }}"
+            data-price="{{ row.product.customer_price|floatformat:'2u' }}"
+            data-taxable="{{ row.line.taxable|yesno:'true,false' }}" data-tax="{{ row.line.tax_rate|floatformat:'3u' }}"
+            data-weight="{% if row.product.price_per_pound %}{{ row.product.weight_lb|floatformat:'3u' }}{% endif %}">
+          <div>
+            <h3>{{ row.product.name }}</h3>
+            {% if row.variant_label %}<p class="shop-variant-line">{{ row.variant_label }}</p>{% endif %}
+          </div>
+          <dl class="shop-review-metrics">
+            <div><dt>{% translate '数量' %}</dt><dd>{{ row.item.quantity }}{% if row.product.sold_by_case %} {% translate "箱" %}{% endif %}</dd></div>
+            <div><dt>{% translate '单价' %}</dt><dd>{% include "shop/discount_unit_price.html" with product=row.product only %}</dd></div>
+            <div><dt>{% if row.product.price_per_pound %}{% translate "预计小计" %}{% else %}{% translate '小计' %}{% endif %}</dt><dd>{{ row.subtotal|money:currency }}</dd></div>
+          </dl>
+          {% if row.line.tax_rate != None %}<p class="muted">{% translate "销售税" %} {{ row.line.tax_rate|floatformat:"-3" }}% · {{ row.line.tax_amount|money:currency }}</p>{% endif %}
+          {% if row.product.price_per_pound %}<p class="muted">{% translate "数量按箱，金额为估算，拣货称重后结算。" %}</p>{% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+  <aside class="panel shop-cart-summary">
+    <h2>{% translate '订单合计' %}</h2>
+    <p class="muted">{% translate "商品小计" %} {{ subtotal|money:currency }} · {% translate "销售税" %} {{ tax_amount|money:currency }}</p>
+    <div class="shop-summary-amount"><span>{% translate "合计" %}</span><strong>{{ total|money:currency }}</strong></div>
+    <p class="muted">{% translate '货款线下结算。' %}</p>
+    <form data-checkout-token="{{ token }}" method="post" action="{% url 'shop:checkout_confirm' %}">
+      {% csrf_token %}
+      {% if repeat_order %}
+        <div class="shop-repeat-order" data-repeat-order role="alert">
+          <div>{% translate '近 15 分钟内已有同款同数量订单' %}
+            <a href="{% url 'shop:order_detail' repeat_order.pk %}">{{ repeat_order.number }}</a>
+          </div>
+          <label><input type="checkbox" name="repeat_order" value="1" required autocomplete="off">
+            {% translate '我已核对原单，确实需要再下一单' %}</label>
+        </div>
+      {% endif %}
+      <div class="action-row shop-review-actions">
+        <button class="button button-secondary" type="submit" name="edit_quote" value="{{ quote }}" formnovalidate formaction="{% url 'shop:checkout' %}">{% translate '返回购物车' %}</button>
+        <button class="button button-primary" type="submit" name="quote" value="{{ quote }}">{% if repeat_order %}{% translate '确认再下一单' %}{% else %}{% translate '确认下单' %}{% endif %}</button>
+      </div>
+    </form>
+  </aside>
+</div>
+{% endblock %}

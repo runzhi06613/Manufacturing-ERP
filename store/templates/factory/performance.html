@@ -1,0 +1,98 @@
+{% extends "factory/base.html" %}
+{% load i18n %}
+{% block title %}{% translate "工厂端性能" %}{% endblock %}
+{% block content %}
+<a class="factory-back" href="{% url 'factory_settings' %}">{% translate "返回设置" %}</a>
+<header class="page-head factory-page-head">
+  <div>
+    <h1>{% translate "工厂端性能" %}</h1>
+    <p class="muted">{% translate "只统计当前服务进程最近 24 小时收到的最新 2,000 条样本。重启会清空数据，不同进程的结果可能不同。" %}</p>
+  </div>
+  <a class="button button-secondary" href="{% url 'factory:performance_report' %}">{% translate "查看全部" %}</a>
+</header>
+<form class="panel factory-filters" method="get">
+  {% for key, label, options, selected in filters %}
+    <div class="field">
+      <label for="perf-{{ key }}">{{ label }}</label>
+      <select id="perf-{{ key }}" name="{{ key }}">
+        <option value="">{% translate "全部" %}</option>
+        {% for value, text in options.items %}
+          <option value="{{ value }}"{% if value == selected %} selected{% endif %}>{{ text }}</option>
+        {% endfor %}
+      </select>
+    </div>
+  {% endfor %}
+  <button class="button button-primary" type="submit">{% translate "筛选" %}</button>
+</form>
+<section class="panel factory-table-panel" aria-labelledby="timing-overview">
+  <div class="factory-panel-head">
+    <h2 id="timing-overview">{% translate "操作耗时" %}</h2>
+    <span class="muted">{% blocktranslate %}{{ sample_count }} 条样本{% endblocktranslate %}</span>
+  </div>
+  {% if overview %}
+  <div class="table-wrap">
+    <table class="factory-table">
+      <thead>
+        <tr>
+          <th scope="col">{% translate "操作" %}</th>
+          <th scope="col" class="numeric">{% translate "样本数" %}</th>
+          <th scope="col" class="numeric">P75 (ms)</th>
+          <th scope="col" class="numeric">P95 (ms)</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for metric, stats in overview %}
+          <tr>
+            <th scope="row">{{ metric }}</th>
+            <td class="numeric">{{ stats.count }}</td>
+            <td class="numeric">{{ stats.p75 }}</td>
+            <td class="numeric">{{ stats.p95 }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="panel-pad muted">{% translate "暂无匹配的样本。使用工厂端后，可稍后回来查看或调整筛选条件。" %}</p>
+  {% endif %}
+</section>
+{% if rows %}
+<section class="panel factory-table-panel" aria-labelledby="timing-groups">
+  <div class="factory-panel-head"><h2 id="timing-groups">{% translate "分组明细" %}</h2></div>
+  <div class="table-wrap">
+    <table class="factory-table">
+      <thead>
+        <tr>
+          <th scope="col">{% translate "操作" %}</th>
+          <th scope="col">{% translate "板块" %}</th>
+          <th scope="col">{% translate "设备" %}</th>
+          <th scope="col">{% translate "网络" %}</th>
+          <th scope="col" class="numeric">{% translate "样本数" %}</th>
+          <th scope="col" class="numeric">P75 (ms)</th>
+          <th scope="col" class="numeric">P95 (ms)</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for metric, screen, device, network, stats in rows %}
+          <tr>
+            <th scope="row">{{ metric }}</th>
+            <td>{{ screen }}</td><td>{{ device }}</td><td>{{ network }}</td>
+            <td class="numeric">{{ stats.count }}</td>
+            <td class="numeric">{{ stats.p75 }}</td>
+            <td class="numeric">{{ stats.p95 }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endif %}
+<section class="panel panel-pad stack">
+  <h2>{% translate "如何解读" %}</h2>
+  <p>{% translate "耗时以毫秒计，数值越小越快。P75 和 P95 分别表示至少 75% 和 95% 的样本在该时间内完成。样本少时波动较大。" %}</p>
+  <p>{% translate "页面加载从浏览器开始导航算到加载事件结束。页面切换包含等待网络的时间，页面渲染只计算局部内容解析后更新页面的耗时。" %}</p>
+  <p>{% translate "交互响应仅统计支持事件计时的浏览器报告的点击和按键事件，报告门槛为 16 毫秒。该值不能用作 INP 指标。" %}</p>
+  <p class="muted">{% translate "样本来自工厂端浏览器，受设备、网络和浏览器支持情况影响，不能代表所有请求。样本数不等于用户数或订单数。" %}</p>
+  <p class="muted">{% translate "性能统计只保留板块、操作、设备类型、网络分组、耗时和接收时间，不记录账号、IP、网址或表单内容。" %}</p>
+</section>
+{% endblock %}

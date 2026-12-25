@@ -1,0 +1,12 @@
+{% load i18n %}
+<section class="incoming-notice panel" aria-labelledby="incoming-notice-title" data-incoming-notice hidden>
+    <div class="incoming-notice-heading">
+        <h2 id="incoming-notice-title">{% translate "到仓提醒" %}</h2>
+        <button class="text-button incoming-notice-dismiss" type="button" aria-label="{% translate '关闭提醒' %}" data-incoming-notice-dismiss>
+            <span aria-hidden="true">×</span>
+        </button>
+    </div>
+    <p role="status" data-incoming-notice-message></p>
+    <ul class="incoming-notice-items" data-incoming-notice-items></ul>
+    <a class="button button-secondary" href="{% url 'factory:incoming_list' %}?status=due">{% translate "查看待确认入库" %}</a>
+</section>

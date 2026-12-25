@@ -1,0 +1,9 @@
+{% load i18n %}
+<dialog id="incoming-variant-dialog" class="panel" aria-labelledby="incoming-variant-title">
+    <header class="incoming-variant-header">
+        <h2 id="incoming-variant-title">{% translate "新增规格" %}</h2>
+        <form method="dialog"><button class="button button-secondary" type="submit">{% translate "关闭" %}</button></form>
+    </header>
+    <div class="incoming-variant-body" data-incoming-variant-content
+         data-load-error="{% translate '规格表单加载失败。' %}"></div>
+</dialog>

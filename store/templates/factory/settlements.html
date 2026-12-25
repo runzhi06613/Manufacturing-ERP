@@ -1,0 +1,33 @@
+{% extends "factory/base.html" %}
+{% load i18n money tz %}
+
+{% block title %}{% translate "结单收款" %}{% endblock %}
+{% block content %}
+<header class="page-head factory-page-head">
+    <div>
+        <h1>{% translate "结单收款" %}</h1>
+        <p class="muted">{% translate "出货满 48 小时自动关单。发货满 15 天后，对尚未结清的订单提醒核对货款。" %}</p>
+    </div>
+</header>
+{% include "factory/order_log_nav.html" with current="settlement" %}
+<div class="action-row" role="group" aria-label="{% translate '订单状态' %}">
+    <a class="button {% if due_only %}button-secondary{% else %}button-primary{% endif %}" href="{% url 'factory:order_settlements' %}"{% if not due_only %} aria-current="true"{% endif %}>{% translate "所有已发货未结单" %}</a>
+    <a class="button {% if due_only %}button-primary{% else %}button-secondary{% endif %}" href="{% url 'factory:order_settlements' %}?due=1"{% if due_only %} aria-current="true"{% endif %}>{% translate "仅看已到期" %}</a>
+</div>
+<div class="settlement-list">
+    {% for order in page %}
+    <article class="panel panel-pad settlement-dashboard">
+        <div class="settlement-order-meta">
+            <h2><a href="{% url 'factory:order_detail' order.pk %}">{{ order.number }}</a></h2>
+            <p class="muted small">{{ order.customer.username }} · <strong>{{ order.total|money:order.currency }}</strong>{% if order.proposed_rate != None %}<br><span class="muted small">{{ order.proposed_rate|stringformat:"g" }}{% translate "折" %} · {% translate "预估实收" %} {{ order.settlement_paid|money:order.currency }}</span>{% endif %}</p>
+            {% if order.shipped_at %}<p class="muted small">{% translate "发货时间（北京时间）" %} <time datetime="{{ order.shipped_at|date:'c' }}">{{ order.shipped_at|timezone:"Asia/Shanghai"|date:"Y-m-d H:i:s" }}</time></p>{% endif %}
+        </div>
+        {% include "factory/settlement_time.html" with settlement=order.settlement %}
+        <a class="button button-secondary" href="{% url 'factory:order_detail' order.pk %}">{% translate "查看订单" %}</a>
+    </article>
+    {% empty %}
+    <p class="panel panel-pad muted">{% if due_only %}{% translate "暂无到期未结单的订单。" %}{% else %}{% translate "暂无已发货未结单的订单。" %}{% endif %}</p>
+    {% endfor %}
+</div>
+{% include "factory/pagination.html" %}
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends "factory/base.html" %}
+{% load i18n money %}
+{% block title %}{% translate "整单退货" %} · {{ order.number }}{% endblock %}
+{% block content %}
+<a class="factory-back" href="{% url 'factory:order_detail' order.pk %}">{% translate "返回订单" %} · {{ order.number }}</a>
+<header class="page-head factory-page-head">
+  <div>
+    <h1>{% translate "整单退货" %} · {{ order.number }}</h1>
+    <p>{% translate "客户账号" %} {{ order.customer.username }}{% if order.customer.first_name %} · {% translate "客户名称" %} {{ order.customer.first_name }}{% endif %} · {% translate "取消前货值" %} {{ order.total|money:order.currency }}</p>
+  </div>
+</header>
+<form method="post" class="stack">
+  {% csrf_token %}
+  <section class="panel panel-pad stack">
+    <p>{% translate "含之前已退仓的数量。只回补新增退仓数量，未退回的差异不补库存。" %}</p>
+    <p class="factory-notice">{% translate "退货后订单将取消，应收和销售税归零，已设置的收款折扣将撤销。" %}</p>
+    {{ form.non_field_errors }}
+    {% for hidden in form.hidden_fields %}{{ hidden }}{{ hidden.errors }}{% endfor %}
+  </section>
+  {% for row in rows %}
+    <fieldset class="panel panel-pad factory-form-grid">
+      <legend>{{ row.line.name }} · {{ row.line.sku }}{% if row.line.variant_label %} · {{ row.line.variant_label }}{% endif %} · {% if row.line.sold_by_case %}{% translate "箱" %}{% else %}{% translate "件" %}{% endif %}</legend>
+      <div>
+        <p>{% translate "已发货数量" %} {{ row.previous.shipped_quantity }} · {% translate "客户实收数量" %} {{ row.previous.received_quantity }} · {% translate "实际退回仓库数量" %} {{ row.previous.returned_quantity }}</p>
+        {% if row.previous.shipped_case_weights %}<p class="muted">{{ row.previous.shipped_case_weights|join:", " }} {% translate "磅" %}</p>{% endif %}
+      </div>
+      {% include "factory/form_fields.html" with form=row only %}
+    </fieldset>
+  {% endfor %}
+  {% if historical %}
+    <section class="panel panel-pad">
+      <p>{% translate "下列商品原实收为零，缺少历史库存或税率记录，保留原核对结果。" %}</p>
+      {% for row in historical %}<p>{{ row.name }} · {{ row.sku }} · {% translate "实际退回仓库数量" %} {{ row.returned_quantity }}</p>{% endfor %}
+    </section>
+  {% endif %}
+  <section class="panel panel-pad stack">
+    <div class="field">{{ form.reason.label_tag }}{{ form.reason }}{{ form.reason.errors }}</div>
+    <div class="field factory-check">{{ form.confirm_return }}{{ form.confirm_return.label_tag }}{{ form.confirm_return.errors }}</div>
+    <div class="action-row">
+      <button type="submit" class="button button-danger">{% translate "确认整单退货" %}</button>
+      <a class="button button-secondary" href="{% url 'factory:order_detail' order.pk %}">{% translate "取消" %}</a>
+    </div>
+  </section>
+</form>
+{% endblock %}

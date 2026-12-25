@@ -1,0 +1,11 @@
+{% load i18n %}
+<nav class="section-nav order-log-nav" aria-label="{% translate '订单与日志' %}">
+    <a href="{% url 'factory:orders' %}"{% if current == "orders" %} aria-current="page"{% endif %}>{% translate "订单记录" %}</a>
+    <a class="factory-alert-link" href="{% url 'factory:order_settlements' %}"{% if current == "settlement" %} aria-current="page"{% endif %}>
+        {% translate "结单收款" %}{% include "factory/settlement_badge.html" %}
+    </a>
+    <a href="{% url 'factory:orders' %}?status=cancelled"{% if current == "cancelled" %} aria-current="page"{% endif %}>{% translate "已取消订单" %}</a>
+    <a href="{% url 'factory:orders' %}?archive=1"{% if current == "archive" %} aria-current="page"{% endif %}>{% translate "归档订单" %}</a>
+    <a href="{% url 'factory:order_stock_report' %}"{% if current == "stock_report" %} aria-current="page"{% endif %}>{% translate "出入库统计" %}</a>
+    {% if factory_admin %}<a href="{% url 'factory:audit_log' %}"{% if current == "audit" %} aria-current="page"{% endif %}>{% translate "业务操作日志" %}</a>{% endif %}
+</nav>

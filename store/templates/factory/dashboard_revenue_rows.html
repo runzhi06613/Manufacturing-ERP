@@ -1,0 +1,10 @@
+{% load money %}
+{% for row in rows %}
+    {% with day=row.date|date:"Y-m-d" %}
+    <tr>
+        <th scope="row"><a href="{% url 'factory:orders' %}?status=closed&amp;start_date={{ day }}&amp;end_date={{ day }}{% if row.date < archive_cutoff %}&amp;archive=1{% endif %}"><time datetime="{{ day }}">{{ day }}</time></a></th>
+        <td>{{ row.order_count }}</td>
+        <td><div>{{ row.amount|money:"USD" }}</div></td>
+    </tr>
+    {% endwith %}
+{% endfor %}

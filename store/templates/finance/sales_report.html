@@ -1,0 +1,59 @@
+{% extends "finance/base.html" %}
+{% load i18n money %}
+{% block title %}{% translate "销售报表" %}{% endblock %}
+{% block content %}
+<header class="page-head"><div><h1>{% translate "销售报表" %}</h1>
+  <p class="muted">{% translate "按北京时间统计。销售总额含税，按出货月统计。实收总额含税，按财务确认收款月统计，自动关单不计入收款。" %}</p>
+</div></header>
+<section class="panel panel-pad stack">
+  <form class="stack" method="get">
+    <div class="factory-form-grid">{% include "factory/form_fields.html" %}</div>
+    <div class="action-row">
+      <button type="submit" class="button button-primary">{% translate "查看报表" %}</button>
+      <button type="submit" class="button button-secondary" name="export" value="xlsx">{% translate "导出 Excel" %}</button>
+    </div>
+  </form>
+  <div class="table-wrap">
+    <table class="factory-table">
+      <thead><tr><th scope="col">{% translate "客户" %}</th>
+        <th scope="col">{% translate "非应税金额" %}</th><th scope="col">{% translate "应税金额" %}</th>
+        <th scope="col">{% translate "税类待确认金额" %}</th><th scope="col">{% translate "销售税" %}</th>
+        <th scope="col">{% translate "销售总额" %}</th>
+        <th scope="col">{% translate "实收总额" %}</th><th scope="col">{% translate "实收税金" %}</th></tr></thead>
+      <tbody>
+        {% for group in groups %}
+        <tr>
+          <th scope="row">{{ group.name }}</th>
+          {% for amount in group.amounts %}<td>{{ amount|money:group.currency }}</td>{% endfor %}
+          <td>{{ group.tax|money:group.currency }}</td><td><strong>{{ group.total|money:group.currency }}</strong></td>
+          <td>{{ group.paid|money:group.currency }}</td><td><strong>{{ group.paid_tax|money:group.currency }}</strong></td>
+        </tr>
+        <tr><td colspan="8">
+          <details><summary>{% translate "出货单明细" %} · {{ group.rows|length }}</summary>
+            <ul class="stack">{% for row in group.rows %}
+            <li><a href="{% url 'finance:order_detail' row.order.pk %}">{{ row.order.number }}</a>
+              · {{ row.shipped|date:"Y-m-d H:i" }} · {{ row.total|money:group.currency }} · {% translate "销售税" %} {{ row.order.tax_amount|money:group.currency }}</li>
+            {% endfor %}</ul>
+          </details>
+          <details><summary>{% translate "收款明细" %} · {{ group.payments|length }}</summary>
+            <ul class="stack">{% for row in group.payments %}
+            <li><a href="{% url 'finance:order_detail' row.order.pk %}">{{ row.order.number }}</a>
+              · {{ row.paid_at|date:"Y-m-d H:i" }} · {{ row.order.total|money:group.currency }} · {% translate "实收税金" %} {{ row.order.tax_amount|money:group.currency }}</li>
+            {% endfor %}</ul>
+          </details>
+        </td></tr>
+        {% empty %}<tr><td colspan="8">{% translate "未找到符合条件的出货或收款记录。" %}</td></tr>{% endfor %}
+      </tbody>
+      <tfoot>
+        {% for currency, bucket in totals.items %}
+        <tr><th scope="row">{% translate "合计" %}</th>
+          {% for amount in bucket.amounts %}<td>{{ amount|money:currency }}</td>{% endfor %}
+          <td>{{ bucket.tax|money:currency }}</td><td><strong>{{ bucket.total|money:currency }}</strong></td>
+          <td>{{ bucket.paid|money:currency }}</td><td><strong>{{ bucket.paid_tax|money:currency }}</strong></td>
+        </tr>
+        {% endfor %}
+      </tfoot>
+    </table>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,50 @@
+{% load i18n tz %}
+<div data-stock-day-detail>
+    {% with date=day|date:"Y-m-d" %}
+    {% if not standalone %}<h3 class="stock-day-detail-title" id="stock-day-detail-{{ date }}" tabindex="-1">{% translate "当天出入库明细" %} · <time datetime="{{ date }}">{{ date }}</time></h3>{% endif %}
+    {% if page.object_list %}
+    <div class="table-wrap" role="region" tabindex="0" aria-labelledby="stock-day-detail-{{ date }}">
+        <table class="stock-day-table">
+            <thead>
+                <tr>
+                    <th scope="col">{% translate "时间" %}</th>
+                    <th scope="col">{% translate "商品" %}</th>
+                    <th scope="col">{% translate "操作" %}</th>
+                    <th scope="col" class="numeric">{% translate "变动数量" %}</th>
+                    <th scope="col">{% translate "经办人" %}</th>
+                    <th scope="col">{% translate "关联记录 / 说明" %}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for move in page %}
+                <tr>
+                    <td><time datetime="{{ move.created_at|timezone:'Asia/Shanghai'|date:'c' }}">{{ move.created_at|timezone:'Asia/Shanghai'|date:"H:i" }}</time></td>
+                    <th scope="row">
+                        <a href="{% url 'factory:product_detail' move.product_id %}">{{ move.product.name }}</a>
+                        <div class="factory-code muted">SKU {{ move.product.sku }}</div>
+                    </th>
+                    <td>{{ move.get_kind_display }}</td>
+                    <td class="numeric">{{ move.quantity_delta|stringformat:"+d" }}</td>
+                    <td>{{ move.actor.username }}</td>
+                    <td class="factory-note">
+                        {% if move.order_id %}<a href="{% url 'factory:order_detail' move.order_id %}">{{ move.order.number }}</a>
+                        {% elif move.incoming_stock_id %}<a href="{% url 'factory:incoming_detail' move.incoming_stock_id %}">{% translate "入库记录" %}</a>{% endif %}
+                        {% if move.note %} {{ move.note }}{% elif not move.order_id and not move.incoming_stock_id %}—{% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p class="muted">{% translate "当天没有发货或入库记录。" %}</p>
+    {% endif %}
+    {% if page.has_other_pages %}
+    <nav class="factory-pagination stock-daily-pagination" aria-label="{% translate '分页' %}">
+        {% if page.has_previous %}<a class="button button-secondary" data-stock-day-page href="{% url 'factory:order_stock_day' %}{% querystring page=page.previous_page_number fragment=None %}">{% translate "上一页" %}</a>{% endif %}
+        <span class="muted">{{ page.number }} / {{ page.paginator.num_pages }}</span>
+        {% if page.has_next %}<a class="button button-secondary" data-stock-day-page href="{% url 'factory:order_stock_day' %}{% querystring page=page.next_page_number fragment=None %}">{% translate "下一页" %}</a>{% endif %}
+    </nav>
+    {% endif %}
+    {% endwith %}
+</div>

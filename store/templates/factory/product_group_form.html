@@ -1,0 +1,156 @@
+{% extends "factory/base.html" %}
+{% load i18n l10n static workspace %}
+
+{% block title %}{{ page_title }}{% endblock %}
+{% block content %}
+<a class="factory-back" data-inventory-return="{{ request.GET.return_to }}" href="{% url 'factory:products' %}">{% translate "返回商品与库存" %}</a>
+<header class="page-head factory-page-head">
+    <div><h1>{{ page_title }}</h1>{% if group %}<p class="muted">{{ group.name }}</p>{% endif %}</div>
+    {% if group %}<a class="button button-secondary" href="{% url 'factory:sales_tax_settings' %}?group={{ group.pk|unlocalize }}">{% translate "销售税设置" %}</a>{% endif %}
+</header>
+<form method="post" enctype="multipart/form-data" class="factory-variant-editor" data-variant-editor data-guarded-edit{% if form.is_bound %} data-edit-pending{% endif %}
+      {% if group %}data-inventory-edit="{% url 'factory:product_group_edit' group.pk %}"{% endif %}
+      data-max-variants="{{ max_variants }}" data-variant-title="{% translate '变体' %}"
+      data-variant-mode="{% if has_multiple_variants %}multiple{% else %}single{% endif %}"
+      data-single-title="{% translate '销售信息' %}"
+      data-mode-required="{% translate '请至少填写一个规格主题。' %}"
+      data-combination-required="{% translate '请先生成规格组合，或添加一个组合。' %}"
+      data-single-blocked="{% translate '请先保留一个组合，再切换为单规格。' %}"
+      data-duplicate-themes="{% translate '规格名称不能重复。' %}"
+      data-no-new-variants="{% translate '这些组合已经在列表中。' %}"
+      data-remove-value-label="{% translate '移除规格值' %}"
+      data-incomplete-value-quote="{% translate '请补齐规格值两边的双引号。' %}"
+      data-saved-value="{% translate '这个规格值正由已保存的变体使用。' %}"
+      data-saved-theme-conflict="{% translate '移除此主题会让已保存的变体重复。' %}"
+      data-ordered-theme="{% translate '已有订单的变体正在使用这个规格主题。' %}"
+      data-duplicate-drafts="{% translate '部分变体的组合相同。请从重复项中保留需要的变体。' %}"
+      data-remove-filled-value="{% translate '移除此规格值会同时移除含有已填资料的草稿变体。继续吗？' %}"
+      data-remove-filled-row="{% translate '这个草稿变体已填写资料。移除它吗？' %}"
+      data-option-too-long="{% translate '规格值太长，请缩短后重试。' %}"
+      data-no-specs="{% translate '请先填写规格名称。' %}"
+      data-missing-values="{% translate '请为每种规格填写至少一个要生成的规格值。' %}"
+      data-limit="{% translate '生成的变体超出本商品可添加的数量。' %}"
+      data-generated="{% translate '组合已添加。原有变体已保留。' %}">
+    {% csrf_token %}
+    <input type="hidden" name="return_to" value="">
+    {{ form.non_field_errors }}
+    <section class="panel factory-edit-form factory-variant-section">
+        <h2>{% translate "商品资料" %}</h2>
+        {% if group.image %}<img class="factory-current-image" src="{% portal_url 'product_group_image' group.pk prefix="factory" %}" width="112" height="112" alt="{{ group.name }}">{% endif %}
+        <div class="factory-form-grid">
+            <div class="field">{{ form.name.label_tag }} {{ form.name }} {{ form.name.errors }}</div>
+            <div class="field">
+                {{ form.asin.label_tag }} {{ form.asin }} {{ form.asin.errors }}
+                <span class="muted factory-help">{% translate "同一商品的所有规格共用这个 ASIN。" %}</span>
+                {% if legacy_asins %}<span class="muted factory-help">{% translate "请核对这款商品的 ASIN。历史记录中的编号为" %} {{ legacy_asins|join:"、" }}</span>{% endif %}
+            </div>
+            <div class="field">{{ form.english_name.label_tag }} {{ form.english_name }} {{ form.english_name.errors }}</div>
+            <div class="field" data-listing-category{% if factory_admin and not group %} data-inline-category-choice{% endif %}>
+                {{ form.category.label_tag }} {{ form.category }} {{ form.category.errors }}
+                {% if form.category.help_text %}<span class="muted factory-help">{{ form.category.help_text }}</span>{% endif %}
+            </div>
+            <div class="field">{{ form.image.label_tag }} {{ form.image }} {{ form.image.errors }}<span class="muted factory-help">{{ form.image.help_text }}</span></div>
+            {% if form.remove_image %}<div class="field factory-check">{{ form.remove_image }} {{ form.remove_image.label_tag }} {{ form.remove_image.errors }}</div>{% endif %}
+        </div>
+        <details{% if form.extra_categories.errors %} open{% endif %}>
+            <summary>{{ form.extra_categories.label }}</summary>
+            <p class="muted">{% translate "库存分类决定计量方式。附加分类共用同一商品和库存。任一所属分类被隐藏时，该商品对相应客户不可见。" %}</p>
+            <input type="hidden" name="edit_sections" value="1">
+            <input type="hidden" name="section_version" value="{{ form.section_version }}">
+            {{ form.extra_categories.errors }}
+            <div class="action-row">
+                {% for choice in form.extra_categories %}<label class="factory-check">{{ choice.tag }} {{ choice.choice_label }}</label>{% endfor %}
+            </div>
+        </details>
+    </section>
+
+    <section class="panel factory-edit-form factory-variant-section listing-section stack" aria-labelledby="listing-variants-title">
+        <h2 id="listing-variants-title">{% translate "规格与变体" %}</h2>
+        <fieldset class="listing-mode" aria-label="{% translate '商品规格类型' %}">
+            <label><input type="radio" name="listing_mode" value="single"{% if not has_multiple_variants %} checked{% endif %}{% if variant_mode_locked %} disabled{% endif %}> {% translate "单规格" %}</label>
+            <label><input type="radio" name="listing_mode" value="multiple"{% if has_multiple_variants %} checked{% endif %}> {% translate "多规格" %}</label>
+        </fieldset>
+        <div class="listing-theme-setup stack" data-listing-theme-setup{% if not has_multiple_variants %} hidden{% endif %}>
+            <div class="factory-spec-fields">
+                {% for option in form.option_fields %}
+                <div class="factory-spec-axis listing-theme" data-spec-axis{% if group and forloop.counter <= group.option_names|length %} data-saved-theme{% endif %}{% if not forloop.first and not option.value and not option.errors %} hidden{% endif %}>
+                    <div class="field">
+                        <div class="listing-theme-heading">
+                            <label for="{{ option.id_for_label }}">{% translate "规格主题" %}</label>
+                            <button type="button" class="text-button listing-remove-theme" data-remove-listing-theme>{% translate "移除主题" %}</button>
+                        </div>
+                        {{ option }}{{ option.errors }}
+                    </div>
+                    <div class="field" data-generator-field>
+                        <label for="generator-values-{{ forloop.counter }}">{% translate "规格值" %}</label>
+                        <input id="generator-values-{{ forloop.counter }}" type="text" data-generator-values
+                               aria-describedby="listing-value-hint" placeholder="{% translate '空格或逗号分隔' %}">
+                        <div class="listing-value-list" data-listing-values></div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            <datalist id="listing-theme-suggestions">
+                <option value="{% translate '口味' %}"></option><option value="{% translate '包装' %}"></option>
+                <option value="{% translate '规格' %}"></option><option value="{% translate '尺寸' %}"></option>
+                <option value="{% translate '颜色' %}"></option><option value="{% translate '重量' %}"></option>
+            </datalist>
+            <p class="field-help" id="listing-value-hint">{% translate '按回车添加。带空格的值请加双引号，例如 “500 g”。' %}</p>
+            <div class="action-row">
+                <button type="button" class="button button-secondary" data-add-listing-theme>{% translate "添加规格主题" %}</button>
+                <button type="button" class="button button-primary" data-generate-variants>{% translate "生成规格组合" %}</button>
+            </div>
+        </div>
+        {{ formset.management_form }}
+        {{ formset.non_form_errors }}
+        <p class="muted factory-generator-message listing-generator-message" role="status" data-generator-message></p>
+        <div class="listing-table-lead" data-listing-rows-lead hidden>
+            <h3>{% translate "变体明细" %}</h3>
+            <p class="muted">{% translate "变体数量" %} <strong data-listing-row-count>{{ formset.total_form_count }}</strong></p>
+        </div>
+        <div class="factory-variant-rows listing-variant-rows" data-variant-rows>
+            {% for row in formset %}
+                {% include "factory/listing_variant_row.html" with row=row number=forloop.counter is_meat_category=is_meat_category only %}
+            {% endfor %}
+        </div>
+        <template data-variant-template>{% include "factory/listing_variant_row.html" with row=formset.empty_form number="" is_meat_category=is_meat_category only %}</template>
+        <div class="action-row" data-listing-row-actions{% if not has_multiple_variants %} hidden{% endif %}>
+            <button type="button" class="button button-secondary" data-add-variant>{% translate "添加单个组合" %}</button>
+        </div>
+    </section>
+    <div class="action-row factory-form-actions{% if group %} factory-save-bar{% endif %}">
+        <button class="button button-primary" type="submit">{% if group %}{% translate "保存编辑" %}{% else %}{% translate "保存商品" %}{% endif %}</button>
+        <a class="button button-secondary" data-inventory-return="{{ request.GET.return_to }}" href="{% url 'factory:products' %}">{% translate "取消" %}</a>
+    </div>
+</form>
+{{ meat_category_ids|json_script:"factory-meat-category-ids" }}
+{% if factory_admin and not group %}
+<dialog class="panel panel-pad inline-category-dialog" aria-labelledby="inline-category-title" data-inline-category
+        data-option-label="{% translate '新建分类' %}"
+        data-save-error="{% translate '无法保存分类，请重试。' %}">
+    <form class="stack" action="{% url 'factory:category_new' %}" method="post" data-factory-native>
+        {% csrf_token %}
+        <h2 id="inline-category-title">{% translate "新建分类" %}</h2>
+        <div class="field">
+            <label for="inline-category-name">{% translate "分类名称" %}</label>
+            <input id="inline-category-name" name="name" type="text" required autofocus aria-describedby="inline-category-error">
+            <p id="inline-category-error" class="field-help errorlist" role="alert" hidden></p>
+        </div>
+        <div class="field factory-check">
+            <input id="inline-category-meat" name="is_meat" type="checkbox" aria-describedby="inline-category-meat-help">
+            <label for="inline-category-meat">{% translate "肉类分类" %}</label>
+            <span class="muted factory-help" id="inline-category-meat-help">{% translate "此分类的商品按箱管理库存，拣货时录入每箱实重，按磅结算。" %}</span>
+        </div>
+        <div class="action-row">
+            <button class="button button-primary" type="submit">{% translate "保存分类" %}</button>
+            <button class="button button-secondary" type="button" data-category-cancel>{% translate "取消" %}</button>
+        </div>
+    </form>
+</dialog>
+{% endif %}
+{% endblock %}
+{% block scripts %}
+{% if factory_admin and not group %}<script src="{% static 'store/inline-category.js' %}" defer></script>{% endif %}
+<script src="{% static 'store/factory-variants.js' %}" defer></script>
+{% include "factory/edit_leave_dialog.html" %}
+{% endblock %}

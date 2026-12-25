@@ -1,0 +1,12 @@
+{% extends 'shop/base.html' %}
+{% load i18n money %}
+{% block title %}{% translate "订单已提交。" %} {{ order.number }}{% endblock %}
+{% block content %}
+<section class="panel panel-pad stack" data-receipt tabindex="-1">
+  <h1>{% translate "订单已提交。" %}</h1>
+  <p>{{ order.number }} · {{ order.total|money:order.currency }}</p>
+  <p class="muted">{% translate '货款线下结算。' %}</p>
+  <div class="action-row"><a class="button button-primary" href="{% url 'shop:order_detail' order.pk %}">{% translate "查看订单" %}</a>
+    <a class="button button-secondary" href="{% url 'shop:catalog' %}">{% translate "继续选购" %}</a></div>
+</section>
+{% endblock %}

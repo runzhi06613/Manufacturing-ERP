@@ -1,0 +1,39 @@
+{% extends 'shop/base.html' %}
+{% load i18n money %}
+{% block title %}{% translate '核对订单' %}{% endblock %}
+{% block content %}
+{% load ordering %}{% order_hours as order_hours_notice %}
+{% if order_hours_notice %}<p class="shop-direct-notice" role="status">{{ order_hours_notice }}</p>{% endif %}
+<header class="page-head shop-page-head"><h1>{% translate '核对订单' %}</h1></header>
+{% if notice %}<p class="shop-direct-notice" role="alert">{{ notice }}</p>{% endif %}
+{% if quote %}
+  <section class="panel shop-order-panel shop-direct-review" aria-labelledby="shop-direct-product">
+    <h2 id="shop-direct-product">{{ product.name }}</h2>
+    {% if product.variant_label %}<p class="shop-variant-line">{{ product.variant_label }}</p>{% endif %}
+
+    <dl class="shop-direct-totals">
+      <div><dt>{% translate '数量' %}</dt><dd>{{ quantity }}</dd></div>
+      <div><dt>{% translate '单价' %}</dt><dd>{{ product.price|money:product.currency }}</dd></div>
+      <div><dt>{% translate '订单货值' %}</dt><dd>{{ total|money:product.currency }}</dd></div>
+    </dl>
+
+    <form class="stack" method="post" action="{% url 'shop:direct_confirm' %}">
+      {% csrf_token %}
+      <input type="hidden" name="quote" value="{{ quote }}">
+        <div class="field">
+          <label for="delivery-note">{% translate '收货备注（选填）' %}</label>
+          <textarea id="delivery-note" name="delivery_note" maxlength="500" rows="2">{{ delivery_note }}</textarea>
+        </div>
+        <p class="muted">{% translate '货款线下结算。' %}</p>
+        <div class="action-row shop-review-actions">
+          <a class="button button-secondary" href="{{ back }}">{% translate '返回商品' %}</a>
+          <button type="submit" class="button button-primary">{% translate '确认下单' %}</button>
+        </div>
+    </form>
+  </section>
+{% else %}
+  <div class="action-row">
+    <a class="button button-secondary" href="{{ back }}">{% translate '返回商品' %}</a>
+  </div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "factory/base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "取消发货" %} · {{ order.number }}{% endblock %}
+{% block content %}
+<header class="page-head factory-page-head">
+    <h1>{% translate "取消发货" %} · {{ order.number }}</h1>
+</header>
+<form method="post" class="panel factory-edit-form stack">
+    {% csrf_token %}
+    <p>{% translate "请确认本单货物仍在仓库或已经退回。取消后，订单将回到待出库，库存会恢复并重新预留给本单。" %}</p>
+    {% include "factory/form_fields.html" %}
+    <div class="action-row">
+        <button type="submit" class="button button-danger">{% translate "确认取消发货" %}</button>
+        <a class="button button-secondary" href="{% url 'factory:order_detail' order.pk %}">{% translate "返回订单" %}</a>
+    </div>
+</form>
+{% endblock %}

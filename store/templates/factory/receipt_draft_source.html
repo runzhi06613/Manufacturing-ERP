@@ -1,0 +1,27 @@
+{% load i18n static %}
+<section class="panel panel-pad receipt-draft-source" aria-labelledby="receipt-source-title">
+    <header class="factory-panel-head receipt-draft-head">
+        <div>
+            {% if show_history %}<h2 id="receipt-source-title">{% translate "AI 入库草稿" %}</h2>
+            {% else %}<h2 id="receipt-source-title">{% translate "生成收货草稿" %}</h2>{% endif %}
+            <p class="muted">{% translate "粘贴送货单文字，或上传照片、表格。生成草稿后逐行核对，再确认入库。" %}</p>
+        </div>
+        {% if show_history %}<a href="{% url 'factory:receipt_drafts' %}">{% translate "查看草稿与收货记录" %}</a>{% endif %}
+    </header>
+    <p class="muted small">{% translate "批量提交请使用下方模板。填 SKU 和实际入库数量，批号与有效期可选。" %}</p>
+    <form class="stack" method="post" action="{% url 'factory:receipt_drafts' %}" enctype="multipart/form-data" data-receipt-photo-form>
+        {% csrf_token %}
+        {% include "factory/form_fields.html" with form=receipt_source_form only %}
+        <figure class="receipt-photo" hidden data-receipt-photo-preview>
+            <figcaption>{% translate "所选送货单照片" %}</figcaption>
+            <img alt="{% translate '所选送货单照片' %}">
+        </figure>
+        <div class="action-row small">
+            <a href="{% url 'factory:receipt_drafts' %}?template=xlsx">{% translate "下载 Excel 入库模板" %}</a>
+            <a href="{% url 'factory:receipt_drafts' %}?template=csv">{% translate "下载 CSV 入库模板" %}</a>
+        </div>
+        <p class="muted small">{% translate "照片在本机识别。只有勾选同意时，才会向 AI 服务提交送货单文字。" %}</p>
+        <div class="action-row"><button class="button button-primary" type="submit">{% translate "生成草稿" %}</button></div>
+    </form>
+</section>
+<script src="{% static 'store/receipt-draft.js' %}" defer></script>

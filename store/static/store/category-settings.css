@@ -1,0 +1,11 @@
+.category-settings-table { min-width: 0; }
+.category-settings-table th[scope="row"] { overflow-wrap: anywhere; }
+.category-settings-actions form { margin: 0; }
+.category-settings-actions .button { white-space: nowrap; }
+
+@media (max-width: 600px) {
+    .category-settings-table th, .category-settings-table td { padding-inline: .5rem; }
+    .category-settings-table thead th { white-space: normal; }
+    .category-settings-actions { gap: .35rem; }
+    .category-settings-actions .button { padding-inline: .55rem; }
+}

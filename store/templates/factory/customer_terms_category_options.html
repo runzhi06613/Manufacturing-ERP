@@ -1,0 +1,8 @@
+{% load i18n l10n %}
+<option value="">{{ empty_label }}</option>
+{% if has_uncategorized %}
+<option value="uncategorized"{% if category == "uncategorized" %} selected{% endif %}>{% translate "未分类" %}</option>
+{% endif %}
+{% for entry in categories %}
+<option value="{{ entry.pk|unlocalize }}"{% if category == entry.pk|stringformat:"s" %} selected{% endif %}>{{ entry.name }}{% if entry.is_internal %} · {% translate "仅后台可见" %}{% endif %}{% if not entry.is_active %} · {% translate "已停用" %}{% endif %}</option>
+{% endfor %}

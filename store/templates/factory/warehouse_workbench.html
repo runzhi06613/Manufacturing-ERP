@@ -1,0 +1,114 @@
+{% extends "factory/warehouse_base.html" %}
+{% load i18n tz %}
+
+{% block title %}{% translate "仓储工作台" %}{% endblock %}
+{% block content %}
+<section class="warehouse-overview" aria-labelledby="warehouse-heading">
+    <div class="warehouse-overview-head">
+        <h1 id="warehouse-heading">{% translate "仓储工作台" %}</h1>
+        <div class="action-row">
+            <a class="button warehouse-outline" href="{% url 'factory:incoming_new' %}">{% translate "登记入库在途" %}</a>
+            <a class="button warehouse-primary" href="{% url 'factory:warehouse_stocktake' %}">{% translate "批量盘点" %}</a>
+        </div>
+    </div>
+    <dl class="warehouse-stock-totals" aria-label="{% translate '按 SKU 的库存单位汇总' %}">
+        <div><dt>{% translate "实物库存" %}</dt><dd>{{ stock_cases.on_hand }} {% translate "箱" %}</dd><dd>{{ stock_totals.on_hand }} {% translate "件" %}</dd></div>
+        <div><dt>{% translate "已占用" %}</dt><dd>{{ stock_cases.reserved }} {% translate "箱" %}</dd><dd>{{ stock_totals.reserved }} {% translate "件" %}</dd></div>
+        <div><dt>{% translate "可下单" %}</dt><dd>{{ stock_cases.available }} {% translate "箱" %}</dd><dd>{{ stock_totals.available }} {% translate "件" %}</dd></div>
+    </dl>
+</section>
+
+<div class="warehouse-lanes">
+    <section class="panel warehouse-lane warehouse-inbound" aria-labelledby="warehouse-inbound">
+        <h2 id="warehouse-inbound">{% translate "收货入库" %}</h2>
+        <div class="warehouse-queues">
+            <a href="{% url 'factory:incoming_list' %}?status=due"><span>{% translate "待确认入库" %}</span><strong>{{ incoming_totals.due }}</strong></a>
+            <a href="{% url 'factory:incoming_list' %}?status=in_transit"><span>{% translate "在途批次" %}</span><strong>{{ incoming_totals.total }}</strong></a>
+        </div>
+        {% if arrival_queue %}
+        <ul class="warehouse-items">
+            {% for item in arrival_queue %}
+            <li>
+                <div>
+                    <a href="{% url 'factory:incoming_detail' item.pk %}">{{ item.display_name }}</a>
+                    <span class="badge {% if item.expected_at <= arrival_now %}warn{% else %}neutral{% endif %}">
+                        {% if item.expected_at <= arrival_now %}{% translate "已到预计时间" %}{% else %}{% translate "在途" %}{% endif %}
+                    </span>
+                </div>
+                {% include "factory/incoming_eta.html" with item=item arrival_now=arrival_now only %}
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p class="warehouse-empty">{% translate "暂无待入库批次。" %}</p>
+        {% endif %}
+        <div class="warehouse-lane-actions">
+            <a href="{% url 'factory:incoming_list' %}">{% translate "入库在途" %}</a>
+            <a href="{% url 'factory:receipt_drafts' %}">{% translate "AI 入库草稿" %}</a>
+        </div>
+    </section>
+
+    <section class="panel warehouse-lane warehouse-inventory" aria-labelledby="warehouse-inventory">
+        <h2 id="warehouse-inventory">{% translate "库存与盘点" %}</h2>
+        <div class="warehouse-queues">
+            <a href="{% url 'factory:inventory_shortages' %}?status=out"><span>{% translate "缺货 SKU" %}</span><strong>{{ stock_totals.out }}</strong></a>
+            <a href="{% url 'factory:inventory_shortages' %}?status=low"><span>{% translate "临近缺货" %}</span><strong>{{ stock_totals.low }}</strong></a>
+        </div>
+        {% if restock_queue %}
+        <ul class="warehouse-items">
+            {% for product in restock_queue %}
+            <li>
+                <div>
+                    <a href="{% url 'factory:product_detail' product.pk %}">{{ product.group.name }}</a>
+                    <span class="badge {% if product.available_stock %}warn{% else %}danger{% endif %}">{% translate "可下单" %} {{ product.available_stock }}</span>
+                </div>
+                <span class="warehouse-item-meta">{{ product.sku }}{% if product.variant_label %} · {{ product.variant_label }}{% endif %}</span>
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p class="warehouse-empty">{% translate "暂无缺货或临近缺货的 SKU。" %}</p>
+        {% endif %}
+        <div class="warehouse-lane-actions">
+            <a href="{% url 'factory:inventory_report' %}">{% translate "库存明细分布" %}</a>
+            <a href="{% url 'factory:warehouse_stocktake' %}">{% translate "批量盘点" %}</a>
+        </div>
+    </section>
+
+    <section class="panel warehouse-lane warehouse-outbound" aria-labelledby="warehouse-outbound">
+        <h2 id="warehouse-outbound">{% translate "出库发货" %}</h2>
+        <div class="warehouse-queues">
+            <a href="{% url 'factory:orders' %}?status=pending"><span>{% translate "待出库" %}</span><strong>{{ outbound_totals.pending }}</strong></a>
+            <a href="{% url 'factory:orders' %}?status=transit"><span>{% translate "已发货" %}</span><strong>{{ outbound_totals.shipped }}</strong></a>
+        </div>
+        {% if shipping_queue %}
+        <ul class="warehouse-items">
+            {% for order in shipping_queue %}
+            <li>
+                <div>
+                    <a href="{% url 'factory:order_detail' order.pk %}">{{ order.number }}</a>
+                    <span class="badge {% if order.status == 'pending' %}warn{% else %}neutral{% endif %}">{{ order.status_label }}</span>
+                </div>
+                <span class="warehouse-item-meta">{{ order.cases }} {% translate "箱" %} · {{ order.loose }} {% translate "件" %}</span>
+                <div class="warehouse-item-meta">{% translate "客户账号" %} {{ order.customer.username }}{% if order.customer.first_name %} · {% translate "客户名称" %} {{ order.customer.first_name }}{% endif %}</div>
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p class="warehouse-empty">{% translate "暂无待发货订单。" %}</p>
+        {% endif %}
+        <div class="warehouse-lane-actions">
+            <a href="{% url 'factory:orders' %}">{% translate "订单与日志" %}</a>
+            {% if outbound_totals.dispatched %}<a href="{% url 'factory:orders' %}?status=dispatched">{% translate "已出库" %} {{ outbound_totals.dispatched }}</a>{% endif %}
+        </div>
+    </section>
+</div>
+
+<section class="panel factory-table-panel warehouse-movements" aria-labelledby="warehouse-movement-title">
+    <div class="factory-panel-head">
+        <h2 id="warehouse-movement-title">{% translate "最近库存流水" %}</h2>
+        <a class="button button-secondary" href="{% url 'factory:order_stock_report' %}">{% translate "出入库统计" %}</a>
+    </div>
+    {% include "factory/movement_table.html" with entries=recent_movements show_product=True %}
+</section>
+{% endblock %}

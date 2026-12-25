@@ -1,0 +1,5 @@
+<fieldset class="panel panel-pad factory-form-grid">
+  <legend data-product-name aria-live="polite">{{ form.initial.name }} {{ form.initial.variant_label }}</legend>
+  {% include "factory/form_fields.html" %}
+  {% include "factory/order_line_preview.html" with line=form.initial only %}
+</fieldset>

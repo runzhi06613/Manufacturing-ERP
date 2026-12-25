@@ -1,0 +1,242 @@
+{% extends "factory/base.html" %}
+{% load i18n l10n money static tz workspace %}
+
+{% block title %}{{ order.number }}{% endblock %}
+{% block extra_head %}
+{{ block.super }}
+{% if split_rows %}<script defer src="{% static 'store/order-actions.js' %}"></script>{% endif %}
+{% if order.status == "pending" or order.status == "dispatched" %}
+{% include 'store/scanner/assets.html' only %}
+<link rel="stylesheet" href="{% static 'store/order-sku-scan.css' %}">
+{% endif %}
+<script defer src="{% static 'store/order-sku-scan.js' %}"></script>
+{% endblock %}
+{% block content %}
+<a data-order-back class="factory-back" href="{% url 'factory:orders' %}{% if archived %}?archive=1{% endif %}">
+    {% if archived %}{% translate "归档订单" %}{% else %}{% translate "返回订单与日志" %}{% endif %}
+</a>
+<p class="factory-form-message" hidden role="status" data-order-stale>{% translate "这张订单已更新，已保留你的输入。请核对最新状态后再操作。" %} <a href="{% url 'factory:order_detail' order.pk %}">{% translate "查看最新订单" %}</a></p>
+<header class="page-head factory-page-head" data-live-detail="{% url 'factory:order_detail' order.pk %}"
+    data-live-order="{{ order.status }}-{{ order.warehouse_revision|unlocalize }}-{{ has_shortage|yesno:'1,0' }}-{{ can_cancel_shipment|yesno:'1,0' }}-{{ delivery_receipt.pk|default:0 }}{% for line, maximum in split_rows %}-{{ line.pk|unlocalize }}.{{ maximum|unlocalize }}{% endfor %}">
+    <div><h1>{{ order.number }}</h1><p class="muted">{% translate "客户" %} {{ order.customer.first_name|default:order.customer.username }} · {{ order.created_at|date:"Y-m-d H:i" }}</p></div>
+    <div class="action-row factory-shipping-links">
+        {% include "factory/order_badge.html" %}
+        {% if can_adjust_payment %}<a class="button button-primary" href="{% url 'factory:order_payment' order.pk %}">{% translate "打折" %}</a>{% endif %}
+        {% if order.status == "transit" and can_adjust_payment %}<a class="button button-secondary" href="{% url 'factory:shipment_correction' order.pk %}">{% translate "修正发货与收货" %}</a>{% endif %}
+        {% if can_reconcile_delivery %}<a class="button button-primary" href="{% url 'factory:order_delivery_receipt' order.pk %}">{% translate "收货核对" %}</a>{% endif %}
+        {% if delivery_receipt %}<a class="button button-secondary" href="#delivery-receipt">{% translate "查看收货核对" %}</a>{% endif %}
+        {% if can_edit_order %}<a class="button button-secondary" href="{% url 'factory:order_edit' order.pk %}">{% translate "修改待出库订单" %}</a>
+        {% if can_transfer_order and not shipment_splits %}<a class="button button-secondary" href="{% url 'factory:order_transfer' order.pk %}">{% translate "更换客户" %}</a>{% endif %}{% endif %}
+        {% if can_edit_shipped %}<a class="button button-secondary" href="{% url 'factory:order_edit_shipped' order.pk %}">{% translate "修改订单" %}</a>{% endif %}
+        {% if can_weigh_order %}<a class="button button-secondary" href="{% url 'factory:order_restock_weights' order.pk %}">{% translate "录入实际磅数" %}</a>{% endif %}
+        {% if order.status != 'cancelled' %}
+        <a class="button button-secondary" href="{% url 'factory:order_picking' order.pk %}">{% translate "拣货单" %}</a>
+        <a class="button button-secondary" href="{% url 'factory:order_picking' order.pk %}?document=invoice">{% translate "打印账单" %}</a>
+        <a class="button button-secondary" href="{% url 'factory:order_picking' order.pk %}?document=both">{% translate "打印拣货单和账单" %}</a>
+        {% endif %}
+        {% if order.status == "dispatched" or order.status == "pending" and not has_shortage %}
+        <a class="button button-secondary" href="#order-actions">{% translate "整单发货" %}</a>
+        {% endif %}
+        {% if split_rows %}<a class="button button-secondary" href="#order-split" data-open-order-split>{% translate "分批发货" %}</a>{% endif %}
+        {% if can_cancel_shipment %}<a class="button button-secondary" href="{% url 'factory:order_cancel_shipment' order.pk %}">{% translate "取消发货" %}</a>{% endif %}
+        {% if can_reconcile_delivery %}<a class="button button-danger" href="{% url 'factory:order_cancel_shipped' order.pk %}">{% translate "取消订单" %}</a>{% endif %}
+        {% if order.status == "transit" and can_adjust_payment and delivery_receipt.outcome == "confirmed" %}
+        <a class="button button-danger" href="{% url 'factory:return_delivery' order.pk %}">{% translate "整单退货" %}</a>
+        {% endif %}
+    </div>
+</header>
+{% if order.status == "transit" %}
+{% if can_reconcile_delivery %}
+    <p class="muted small">{% translate "整单退回后还需重新发货，选「取消发货」。客户未签收且不再配送，选「取消订单」。部分签收请用「收货核对」。" %}</p>
+{% endif %}
+{% timezone "America/Los_Angeles" %}
+    {% if order.fulfillment_closed_at %}
+    <p class="factory-notice">{% translate "出货满 48 小时已自动关单，货款待人工核对。" %} · {{ order.fulfillment_closed_at|date:"Y-m-d H:i T" }}</p>
+    {% elif order.fulfillment_close_due_at %}
+    <p class="factory-notice">{% translate "预计自动关单" %} · {{ order.fulfillment_close_due_at|date:"Y-m-d H:i T" }}</p>
+    {% endif %}
+{% endtimezone %}
+{% endif %}
+{% include "factory/delivery_receipt_summary.html" %}
+{% if settlement %}
+<section class="panel panel-pad settlement-order" aria-labelledby="order-settlement-title">
+    <h2 id="order-settlement-title">{% translate "结单收款" %}</h2>
+    {% include "factory/settlement_time.html" with settlement_pacific=True %}
+    {% if can_reconcile_delivery %}
+    <p class="muted small">{% translate "可先核对客户实际收到的商品，再确认收款。" %}</p>
+    {% endif %}
+    {% if settlement.deadline %}
+    <p class="muted small">{% translate "请核对收款后确认结单。" %}</p>
+    <a href="#order-actions" class="button button-secondary" data-settlement-action{% if settlement.state != "due" %} hidden{% endif %}>{% translate "去结单" %}</a>
+    {% endif %}
+</section>
+{% endif %}
+{% if has_shortage %}<div class="factory-notice" role="status">{% translate "按下单顺序分配后，本单可发库存不足。可分批发货，或在补货后继续。" %}</div>{% endif %}
+<section class="panel factory-table-panel">
+    <div class="factory-panel-head">
+        {% if delivery_receipt.outcome == "cancelled" %}
+        <h2>{% translate "取消前商品明细" %}</h2><strong>{% translate "取消前货值" %} {{ order.total|money:order.currency }}</strong>
+        {% else %}
+        <h2>{% translate "订单商品" %}</h2>
+        {% endif %}
+    </div>
+    {% if order.delivery_contact or order.delivery_phone or order.delivery_address %}
+    <p class="factory-panel-head">{{ order.delivery_contact }} {{ order.delivery_phone }} {{ order.delivery_address }}</p>
+    {% endif %}
+    {% if order.warehouse_note %}<p class="factory-panel-head">{% translate "仓库备注" %} · {{ order.warehouse_note|linebreaksbr }}</p>{% endif %}
+    {% if order.delivery_note %}<p class="factory-panel-head"><strong>{% translate "收货备注" %}</strong> {{ order.delivery_note|linebreaksbr }}</p>{% endif %}
+    {% if order.status == "pending" or order.status == "dispatched" %}
+    <form class="factory-order-sku-scan field" data-order-sku-scan data-factory-native
+          data-found="{% translate '已定位订单商品。' %}"
+          data-missing="{% translate '此订单中没有这个 SKU。' %}" hidden>
+        <label for="order-line-sku">{% translate "核对出库 SKU" %}</label>
+        <div class="action-row">
+            <input type="search" id="order-line-sku" maxlength="64" spellcheck="false">
+            {% include 'store/scanner/dialog.html' with target_id='order-line-sku' scanner_id='outbound-line' scan_type='sku' only %}
+            <button class="button button-secondary" type="submit">{% translate "定位商品" %}</button>
+        </div>
+        <div class="muted" role="status" data-order-sku-result></div>
+    </form>
+    {% endif %}
+    <div class="table-wrap factory-order-line-table">
+        <table class="factory-table" role="table">
+            <thead role="rowgroup"><tr role="row"><th scope="col">{% translate "商品" %}</th><th scope="col">{% translate "SKU / ASIN" %}</th><th class="numeric" scope="col">{% translate "下单单价" %}</th><th class="numeric" scope="col">{% translate "数量" %}</th><th class="numeric" scope="col">{% translate "小计" %}</th></tr></thead>
+            <tbody role="rowgroup">
+                {% for line in order.lines.all %}
+                <tr role="row"{% if order.status == "pending" or order.status == "dispatched" %} data-order-line-sku="{{ line.sku }}" tabindex="-1"{% endif %}>
+                    <th role="rowheader" scope="row">
+                        <div class="factory-order-product">
+                            {% if line.product.image or line.product.group.image %}
+                                {% if line.product.image %}
+                                    {% portal_url 'product_image' line.product_id prefix='factory' as photo %}
+                                {% else %}
+                                    {% portal_url 'product_group_image' line.product.group_id prefix='factory' as photo %}
+                                {% endif %}
+                                <button type="button" class="factory-order-zoom" popovertarget="order-photo-{{ line.pk|unlocalize }}"
+                                        aria-label="{% translate '查看原图' %} · {{ line.sku }}" title="{% translate '查看原图' %}">
+                                    <img class="factory-order-thumb" src="{{ photo }}?thumb=1" width="56" height="56" alt="" loading="lazy" decoding="async">
+                                </button>
+                                <div class="factory-order-preview" id="order-photo-{{ line.pk|unlocalize }}" popover>
+                                    <div>
+                                        <span class="factory-code">{{ line.sku }}</span>
+                                        <button type="button" class="text-button" popovertarget="order-photo-{{ line.pk|unlocalize }}" popovertargetaction="hide">{% translate '关闭' %}</button>
+                                    </div>
+                                    <img data-order-photo-src="{{ photo }}" alt="{{ line.name }} {{ line.variant_label }}" decoding="async">
+                                    <span data-order-photo-error hidden>{% translate "商品图片暂不可用" %}</span>
+                                    <noscript><a href="{{ photo }}">{% translate '查看原图' %}</a></noscript>
+                                </div>
+                            {% else %}
+                                <span class="factory-order-thumb" aria-hidden="true">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+                                        <rect x="3" y="4" width="18" height="16" rx="3"/>
+                                        <circle cx="9" cy="9.5" r="1.5"/>
+                                        <path d="m3 16 4-3 3 2 5-5 6 6"/>
+                                    </svg>
+                                </span>
+                            {% endif %}
+                            <div>
+                                <a href="{% url 'factory:product_detail' line.product_id %}">{{ line.name }}</a>
+                                {% if line.variant_label %}<span class="muted factory-variant-label">{{ line.variant_label }}</span>{% endif %}
+                                {% if line.warehouse_note %}<span class="muted factory-variant-label">{% translate "商品备注" %} · {{ line.warehouse_note }}</span>{% endif %}
+                            </div>
+                        </div>
+                    </th>
+                    <td role="cell" data-label="{% translate 'SKU / ASIN' %}"><span class="factory-code">{{ line.sku }}</span><span class="factory-code muted">{{ line.asin }}</span></td>
+                    <td class="numeric" role="cell" data-label="{% translate '下单单价' %}">{{ line.unit_price|money:order.currency }}{% if line.price_per_pound %} / {% translate "磅" %}{% endif %}</td>
+                    <td class="numeric" role="cell" data-label="{% translate '数量' %}">{{ line.quantity }}{% if line.sold_by_case %} {% translate "箱" %}{% endif %}{% if line.price_per_pound %}<span class="muted factory-variant-label">{% if line.case_weights %}{{ line.case_weights|join:", " }} {% translate "磅" %}{% else %}{% translate "待逐箱称重" %}{% endif %}</span>{% endif %}</td>
+                    <td class="numeric" role="cell" data-label="{% translate '小计' %}">{{ line.subtotal|money:order.currency }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% if delivery_receipt.outcome != "cancelled" %}
+    <div class="panel-pad stack">
+      <div class="action-row">{% translate "商品小计" %} {{ order.merchandise_total|money:order.currency }} ·
+        {% translate "销售税" %} {{ order.tax_amount|money:order.currency }}
+        {% if order.discount_amount and order.settlement_paid == None %} · {% translate "订单折扣金额" %} {{ order.discount_amount|money:order.currency }}{% endif %}
+      </div>
+      {% if order.status == "closed" and order.settlement_paid != None or order.proposed_rate != None %}
+        <div>{% translate "应付款" %} {{ order.settlement_payable|money:order.currency }}{% if order.settlement_rate != None %} · {{ order.settlement_rate|stringformat:"g" }}{% translate "折" %}{% endif %}</div>
+        {% if order.status == "closed" %}
+          <strong>{% translate "实际收款" %} {{ order.settlement_paid|money:order.currency }} · {% translate "已结清" %}</strong>
+        {% else %}
+          <strong>{% translate "预估实收" %} {{ order.settlement_paid|money:order.currency }} · {% translate "待确认结单" %}</strong>
+          {% if not order.active_settlement %}<p class="muted">{% translate "订单已变更，请核对重算后的实收金额再结单。" %}</p>{% endif %}
+        {% endif %}
+      {% else %}
+        <strong>{% translate "应付款" %} {{ order.total|money:order.currency }}</strong>
+      {% endif %}
+    </div>
+    {% endif %}
+</section>
+{% if split_source or shipment_splits %}
+<section class="panel panel-pad stack">
+  <h2>{% translate "分批发货记录" %}</h2>
+  {% if split_source %}<p>{% translate "原订单" %} <a href="{% url 'factory:order_detail' split_source.source_id %}">{{ split_source.source.number }}</a></p>{% endif %}
+  {% for split in shipment_splits %}
+  <p><a href="{% url 'factory:order_detail' split.shipped_order_id %}">{{ split.shipped_order.number }}</a> · {{ split.shipped_order.status_label }} · {% include "store/delivery_order_total.html" with order=split.shipped_order only %}</p>
+  {% endfor %}
+</section>
+{% endif %}
+{% if actions or form.errors %}
+<section class="panel factory-edit-form factory-order-actions" id="order-actions">
+    <h2>{% translate "订单操作" %}</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.revision.errors }}
+        {% if form.non_field_errors or form.revision.errors %}
+            <a href="{% url 'factory:order_detail' order.pk %}">{% translate "返回订单" %}</a>
+        {% endif %}
+        {% include "factory/form_fields.html" %}
+        {% if actions %}
+        <div class="action-row factory-form-actions">
+            {% if can_adjust_payment %}<a class="button button-secondary" href="{% url 'factory:order_payment' order.pk %}">{% translate "打折" %}</a>{% endif %}
+            {% for action in actions %}<button type="submit" {% if action.code == 'close' and order.proposed_rate != None %}name="reviewed_paid" value="{{ order.settlement_paid|unlocalize }}" {% endif %}formaction="{% url 'factory:order_action' order.pk action.code %}" class="button {% if action.code == 'cancel' %}button-secondary{% else %}button-primary{% endif %}">{% if action.code == 'close' and order.proposed_rate != None %}{% translate "按实收结清并关单" %} · {{ order.settlement_paid|money:order.currency }}{% else %}{{ action.label }}{% endif %}</button>{% endfor %}
+        </div>
+        {% endif %}
+    </form>
+</section>
+{% endif %}
+{% if split_rows or split_error %}
+<details class="panel panel-pad" id="order-split"{% if split_error %} open{% endif %}>
+    <summary>{% translate "分批发货" %}</summary>
+    {% if split_error %}<p class="form-error" role="alert">{{ split_error }}</p>{% endif %}
+    {% if split_rows %}
+    <form class="stack" method="post" action="{% url 'factory:order_ship_part' order.pk %}">
+        {% csrf_token %}
+        <input type="hidden" name="token" value="{{ split_token }}">
+        <input type="hidden" name="revision" value="{{ order.warehouse_revision|unlocalize }}">
+        <p class="muted">{% translate "本批生成关联发货单，剩余商品继续留在原订单。" %}</p>
+        {% for line, maximum in split_rows %}
+        <div class="field">
+            <label for="ship-{{ line.pk }}">{{ line.name }} · {{ line.sku }} · {% translate "本批最多" %} {{ maximum }}</label>
+            <input type="number" id="ship-{{ line.pk }}" name="ship_qty_{{ line.pk|unlocalize }}" min="0" max="{{ maximum|unlocalize }}" inputmode="numeric"{% if not maximum %} disabled{% endif %}>
+        </div>
+        {% endfor %}
+        <label for="split-note">{% translate "操作说明" %}</label><input id="split-note" name="note" maxlength="300">
+        <div><button type="submit" class="button button-primary">{% translate "确认本批发货" %}</button></div>
+    </form>
+    {% endif %}
+</details>
+{% endif %}
+<section class="panel factory-table-panel">
+    <div class="factory-panel-head"><h2>{% translate "操作日志" %}</h2></div>
+    <ol class="factory-timeline">
+        {% for event in order.events.all %}
+        <li>
+            <strong>{{ event.get_kind_display }}</strong>
+            <span class="muted">
+                {% if event.kind == "delivery" or event.kind == "cancelled" and delivery_receipt %}
+                {% timezone "America/Los_Angeles" %}{{ event.created_at|date:"Y-m-d H:i T" }}{% endtimezone %}
+                {% else %}
+                {{ event.created_at|date:"Y-m-d H:i" }}
+                {% endif %}
+                · {{ event.actor.username }}
+            </span>
+            {% if event.note %}<p>{{ event.note }}</p>{% endif %}
+        </li>
+        {% endfor %}
+    </ol>
+</section>
+{% endblock %}

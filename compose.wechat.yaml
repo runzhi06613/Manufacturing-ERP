@@ -1,0 +1,48 @@
+services:
+  wechat-web:
+    image: factory-commerce-web:latest
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-factory_commerce}
+      POSTGRES_USER: ${POSTGRES_USER:-factory_commerce}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      POSTGRES_HOST: db
+      POSTGRES_PORT: "5432"
+      DJANGO_SECRET_KEY: ${ERP_WECHAT_SECRET_KEY:?Set ERP_WECHAT_SECRET_KEY in .env.wechat}
+      DJANGO_ALLOWED_HOSTS: ${ERP_WECHAT_HOST:?Set ERP_WECHAT_HOST in .env.wechat},127.0.0.1
+      DJANGO_DEBUG: "0"
+      DJANGO_SECURE_HTTPS: "1"
+      DJANGO_TIME_ZONE: Asia/Shanghai
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
+      ERP_AI_ENABLED: ${ERP_AI_ENABLED:-1}
+      ERP_AI_PER_HOUR: ${ERP_AI_PER_HOUR:-60}
+      ERP_AI_PER_DAY: ${ERP_AI_PER_DAY:-100}
+      ERP_AI_DAILY_TOKEN_ALERT: ${ERP_AI_DAILY_TOKEN_ALERT:-100000}
+      ERP_RECEIPT_CLOUD_AI: ${ERP_RECEIPT_CLOUD_AI:-0}
+    volumes:
+      - product-media:/app/media
+    networks: [database, wechat-proxy]
+    depends_on:
+      db: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, python, -c, 'import urllib.request; urllib.request.urlopen("http://127.0.0.1:8000/health/", timeout=3).close()']
+      interval: 5s
+      timeout: 4s
+      start_period: 15s
+      retries: 5
+    restart: unless-stopped
+
+  wechat-gateway:
+    image: caddy@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
+    environment:
+      ERP_WECHAT_HOST: ${ERP_WECHAT_HOST:?Set ERP_WECHAT_HOST in .env.wechat}
+    volumes:
+      - ./deploy/Caddyfile.wechat:/etc/caddy/Caddyfile:ro
+    ports:
+      - 127.0.0.1:18842:8080
+    networks: [wechat-proxy]
+    depends_on:
+      wechat-web: {condition: service_healthy}
+    restart: unless-stopped
+
+networks:
+  wechat-proxy:

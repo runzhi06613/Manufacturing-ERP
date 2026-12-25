@@ -1,0 +1,13 @@
+{
+    admin off
+}
+
+{$ERP_DOMAIN} {
+    @internal path /health /health/
+    respond @internal 404
+
+    reverse_proxy web:8000 {
+        header_up -Forwarded
+        header_up X-Real-IP {remote_host}
+    }
+}

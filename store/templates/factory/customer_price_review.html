@@ -1,0 +1,45 @@
+{% extends "factory/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "客户价格核查" %}{% endblock %}
+{% block extra_head %}
+    {{ block.super }}
+    <link rel="stylesheet" href="{% static 'store/customer-price-review.css' %}">
+{% endblock %}
+{% block content %}
+<a class="factory-back" href="{% if scope_product %}{% url 'factory:product_detail' scope_product.pk %}#customer-price-preview{% elif scope_group %}{% url 'factory:product_group_detail' scope_group.pk %}#customer-price-preview{% else %}{% url 'factory:products' %}{% endif %}">{% translate "返回商品与库存" %}</a>
+<header class="page-head factory-page-head">
+    <div>
+        <h1>{% translate "客户价格核查" %}</h1>
+        <p class="muted">{% translate "核对客户专属价、折扣和成本。Excel 会包含所有符合筛选条件的记录。" %}</p>
+    </div>
+    {% if scope_product or scope_group %}
+        <a class="button button-secondary" href="{% url 'factory:customer_price_review' %}">{% translate "浏览所有商品" %}</a>
+    {% endif %}
+</header>
+{% if scope_product or scope_group %}
+<p class="factory-notice">{% translate "商品范围" %} · {% if scope_product %}{{ scope_product.name }} · {{ scope_product.sku }}{% else %}{{ scope_group.name }}{% endif %}</p>
+{% endif %}
+<form class="panel factory-filters customer-price-filters" method="get">
+    {{ form.product }}{{ form.group }}
+    {{ form.product.errors }}{{ form.group.errors }}{{ form.non_field_errors }}
+    {% for field in form.visible_fields %}
+        <div class="field">{{ field.label_tag }}{{ field }}{{ field.errors }}</div>
+    {% endfor %}
+    <div class="action-row">
+        <button class="button button-secondary" type="submit">{% translate "筛选" %}</button>
+        <button class="button button-primary" type="submit" name="export" value="xlsx">{% translate "批量导出 Excel" %}</button>
+    </div>
+</form>
+{% if not form.errors %}
+    <section class="panel factory-table-panel customer-price-review" aria-label="{% translate '各客户价格与折扣' %}">
+        {% include "factory/customer_price_review_table.html" with rows=rows show_product=show_product only %}
+    </section>
+    {% if previous_page or next_page %}
+    <nav class="factory-pagination" aria-label="{% translate '分页' %}">
+        {% if previous_page %}<a class="button button-secondary" href="{% querystring page=previous_page %}">{% translate "上一页" %}</a>{% endif %}
+        <span class="muted">{{ page_number }}</span>
+        {% if next_page %}<a class="button button-secondary" href="{% querystring page=next_page %}">{% translate "下一页" %}</a>{% endif %}
+    </nav>
+    {% endif %}
+{% endif %}
+{% endblock %}

@@ -1,0 +1,141 @@
+{% extends "factory/base.html" %}
+{% load i18n static %}
+
+{% block title %}{% translate "出入库统计" %}{% endblock %}
+{% block extra_head %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static 'store/order-filters.css' %}">
+<link rel="stylesheet" href="{% static 'store/order-log.css' %}">
+<link rel="stylesheet" href="{% static 'store/stock-daily.css' %}">
+<script defer src="{% static 'store/stock-daily.js' %}"></script>
+{% endblock %}
+{% block content %}
+<header class="page-head factory-page-head"><div><h1>{% translate "出入库统计" %}</h1>
+    <p class="muted">{% translate "取消发货退回的数量计入撤回当天，冲减当日出库数量。" %}</p></div></header>
+{% include "factory/order_log_nav.html" with current="stock_report" %}
+
+<form class="panel factory-filters" method="get" action="{% url 'factory:order_stock_report' %}" data-stock-date-filter>
+    <div class="field">
+        <label for="stock-report-search">{% translate "搜索商品" %}</label>
+        <input id="stock-report-search" name="q" type="search" value="{{ q }}" placeholder="{% translate '商品名称、SKU 或 ASIN' %}" maxlength="160">
+    </div>
+    <div class="field">
+        <label for="stock-report-sort">{% translate "排序" %}</label>
+        <select id="stock-report-sort" name="sort">
+            {% for value, label in sorts %}<option value="{{ value }}"{% if sort == value %} selected{% endif %}>{{ label }}</option>{% endfor %}
+        </select>
+    </div>
+    <input type="hidden" name="period" value="{{ period }}">
+    <div class="stock-report-date-filter">
+        {% include 'factory/report_date_fields.html' with date_form=date_form only %}
+        <button class="button button-secondary" type="submit">{% translate "筛选" %}</button>
+    </div>
+    <div class="order-date-presets">
+        <p class="muted">{% translate "按库存流水登记时间筛选（北京时间）" %}</p>
+        <div class="action-row" role="group" aria-label="{% translate '时间范围' %}">
+            {% for value, label in periods %}
+            <button class="button {% if period == value %}button-primary{% else %}button-secondary{% endif %}" type="submit" name="preset" value="{{ value }}" formnovalidate aria-pressed="{% if period == value %}true{% else %}false{% endif %}">{{ label }}</button>
+            {% endfor %}
+        </div>
+    </div>
+</form>
+
+{% if daily_rows %}
+<section class="panel stock-daily-board" id="stock-daily-board" aria-labelledby="stock-daily-title" data-stock-daily
+    data-loading="{% translate '加载当天明细中…' %}" data-error="{% translate '当天明细加载失败，请重试。' %}">
+    <header class="factory-panel-head stock-daily-head">
+        <div>
+            <h2 id="stock-daily-title">{% translate "每日出入库记录" %}</h2>
+            <p class="muted small">{% translate "点日期查看当天的发货和入库明细。" %}</p>
+        </div>
+        <div class="stock-daily-export">
+            <p class="muted small stock-daily-period">
+                {% with earliest=daily_rows|last latest=daily_rows|first %}
+                {{ earliest.date|date:"Y-m-d" }}{% if earliest.date != latest.date %} – {{ latest.date|date:"Y-m-d" }}{% endif %}
+                {% endwith %}
+            </p>
+            {% if stock_daily_export_url and stock_detail_export_url %}
+            <div class="action-row">
+                <a class="button button-secondary" href="{{ stock_daily_export_url }}">{% translate "导出每日汇总 Excel" %}</a>
+                <a class="button button-secondary" href="{{ stock_detail_export_url }}">{% translate "导出逐笔明细 Excel" %}</a>
+            </div>
+            {% endif %}
+        </div>
+    </header>
+    <div class="stock-daily-columns" aria-hidden="true">
+        <span>{% translate "日期" %}</span>
+        <span>{% translate "发货数量" %}</span>
+        <span>{% translate "入库数量" %}</span>
+    </div>
+    {% include "factory/stock_daily_row.html" with row=daily_rows.0 %}
+    {% if daily_rows|length > 1 %}
+    <details class="stock-daily-more" data-stock-days-more>
+        <summary>
+            <span class="stock-daily-more-label-closed">{% translate "展开其余日期" %}</span>
+            <span class="stock-daily-more-label-open">{% translate "收起其余日期" %}</span>
+        </summary>
+        <div>
+            {% for row in daily_rows|slice:"1:" %}
+            {% include "factory/stock_daily_row.html" %}
+            {% endfor %}
+        </div>
+    </details>
+    {% endif %}
+</section>
+{% endif %}
+
+<dl class="stock-report-totals">
+    <div class="panel"><dt class="muted">{% translate "入库数量" %}</dt><dd>{{ totals.receipt }}</dd></div>
+    <div class="panel"><dt class="muted">{% translate "出库数量" %}</dt><dd>{{ totals.outbound }}</dd></div>
+    <div class="panel"><dt class="muted">{% translate "盘点净调整" %}</dt><dd>{% if totals.count_delta > 0 %}+{% endif %}{{ totals.count_delta }}</dd></div>
+</dl>
+
+<section class="panel factory-table-panel" aria-labelledby="stock-report-detail">
+    <header class="factory-panel-head stock-report-head">
+        <h2 id="stock-report-detail">{% translate "按 SKU 汇总" %}</h2>
+        <p class="muted">{% translate "入库包含期初库存。出库包含订单出库和手工出库。盘点差异单独统计。" %}</p>
+    </header>
+    {% if page.object_list %}
+    <div class="table-wrap" role="region" tabindex="0" aria-labelledby="stock-report-detail">
+        <table class="factory-table stock-report-table">
+            <thead>
+                <tr>
+                    <th scope="col">{% translate "商品" %}</th>
+                    <th class="numeric" scope="col">{% translate "入库数量" %}</th>
+                    <th class="numeric" scope="col">{% translate "出库数量" %}</th>
+                    <th class="numeric" scope="col">{% translate "盘点净调整" %}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in page %}
+                <tr>
+                    <th scope="row">
+                        <a href="{% url 'factory:product_detail' row.product_id %}" aria-describedby="stock-report-sku-{{ row.product_id }}">{{ row.name }}</a>
+                        {% if row.variant_label %}<span class="factory-variant-label muted">{{ row.variant_label }}</span>{% endif %}
+                        <span class="stock-report-codes">
+                            <span class="factory-code" id="stock-report-sku-{{ row.product_id }}">SKU {{ row.sku }}</span>
+                            <span class="factory-code muted">ASIN {{ row.asin }}</span>
+                        </span>
+                    </th>
+                    <td class="numeric">{{ row.receipt }}</td>
+                    <td class="numeric">
+                        {{ row.outbound }}
+                        {% if row.outbound %}
+                        <span class="stock-report-breakdown muted">
+                            {% if row.shipment %}<span>{% translate "订单出库" %} {{ row.shipment }}</span>{% endif %}
+                            {% if row.issue %}<span>{% translate "手工出库" %} {{ row.issue }}</span>{% endif %}
+                        </span>
+                        {% endif %}
+                    </td>
+                    <td class="numeric">{% if row.count_delta > 0 %}+{% endif %}{{ row.count_delta }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p class="empty-state">{% translate "所选范围内没有库存流水。" %}</p>
+    {% endif %}
+    {% include "factory/pagination.html" %}
+</section>
+{% endblock %}

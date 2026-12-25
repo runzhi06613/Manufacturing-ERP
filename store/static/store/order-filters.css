@@ -1,0 +1,3 @@
+.order-date-presets { flex: 1 0 100%; display: grid; gap: .55rem; margin-top: .1rem; }
+.order-date-presets p { font-size: .85rem; }
+.order-date-presets .button { min-height: 36px; padding: .4rem .7rem; font-size: .87rem; }

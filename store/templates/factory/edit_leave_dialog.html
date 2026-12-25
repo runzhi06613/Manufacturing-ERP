@@ -1,0 +1,11 @@
+{% load i18n static %}
+<dialog class="panel panel-pad edit-leave-dialog" aria-labelledby="edit-leave-title" aria-describedby="edit-leave-hint" data-edit-leave-dialog>
+    <h2 id="edit-leave-title">{% translate "保存修改？" %}</h2>
+    <p class="muted" id="edit-leave-hint">{% translate "你有尚未保存的修改。离开前可以保存，或继续编辑。" %}</p>
+    <div class="action-row">
+        <button class="button button-primary" type="button" data-edit-leave-choice="save">{% translate "保存并离开" %}</button>
+        <button class="button button-secondary" type="button" data-edit-leave-choice="discard">{% translate "放弃修改" %}</button>
+        <button class="text-button" type="button" data-edit-leave-choice="continue" autofocus>{% translate "继续编辑" %}</button>
+    </div>
+</dialog>
+<script src="{% static 'store/edit-guard.js' %}" defer></script>

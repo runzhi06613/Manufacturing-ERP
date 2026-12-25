@@ -1,0 +1,35 @@
+{% load i18n %}
+<article class="factory-variant-row" data-incoming-sku-line{% if additional and line.DELETE.value %} hidden{% endif %}>
+    <div class="factory-variant-row-head">
+        <h3 data-incoming-line-title>{% translate "变体" %} {{ number }}</h3>
+        {% if additional %}
+        <button class="button button-secondary factory-remove-variant" type="button" data-remove-incoming-line hidden>{% translate "移除变体" %}</button>
+        {% endif %}
+    </div>
+    {{ line.sku_mode }} {{ line.sku_mode.errors }}
+    {% if additional %}
+        <span hidden>{{ line.DELETE }}</span>
+        {{ line.non_field_errors }}
+    {% endif %}
+    <div class="incoming-sku-grid">
+        <div class="field incoming-registration-product">
+            <div class="action-row">
+                {{ line.product.label_tag }}
+                <a href="{% url 'factory:incoming_variant_new' %}" data-incoming-variant-link target="_blank" rel="noopener">{% translate "新增规格" %}</a>
+            </div>
+            <div data-incoming-product-control>{{ line.product }}</div>
+            {% if line.product.help_text %}<span class="muted factory-help" id="{{ line.product.auto_id }}_helptext">{{ line.product.help_text }}</span>{% endif %}
+            {{ line.product.errors }}
+        </div>
+        {% include "factory/incoming_registration_field.html" with field=line.quantity only %}
+    </div>
+    {% if additional %}
+    <details class="incoming-line-overrides"{% if line.name.value or line.name.errors or line.image.errors %} open{% endif %}>
+        <summary>{% translate "单独填写此变体的名称或图片" %}</summary>
+        <div class="factory-form-grid">
+            {% include "factory/incoming_registration_field.html" with field=line.name only %}
+            {% include "factory/incoming_registration_field.html" with field=line.image only %}
+        </div>
+    </details>
+    {% endif %}
+</article>

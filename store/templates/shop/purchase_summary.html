@@ -1,0 +1,81 @@
+{% extends 'shop/base.html' %}
+{% load i18n money %}
+{% block title %}{% translate '消费合集' %}{% endblock %}
+{% block content %}
+<header class="page-head shop-page-head">
+  <div>
+    <h1>{% translate '消费合集' %}</h1>
+    <p class="muted">{% translate '按北京时间的订单完成日汇总，金额按下单时的单价计算。' %}</p>
+  </div>
+</header>
+{% url 'shop:purchase_summary' as report_url %}
+<div class="panel shop-purchase-filters">
+  <div class="shop-purchase-filter-head">
+    <nav class="action-row" aria-label="{% translate '时间范围' %}">
+      <a class="button {% if selected_period == 'all' %}button-primary{% else %}button-secondary{% endif %}" href="{{ report_url }}?period=all"{% if selected_period == 'all' %} aria-current="true"{% endif %}>{% translate '全部时间' %}</a>
+      <a class="button {% if selected_period == '7d' %}button-primary{% else %}button-secondary{% endif %}" href="{{ report_url }}?period=7d"{% if selected_period == '7d' %} aria-current="true"{% endif %}>{% translate '近 7 天' %}</a>
+      <a class="button {% if selected_period == '30d' %}button-primary{% else %}button-secondary{% endif %}" href="{{ report_url }}?period=30d"{% if selected_period == '30d' %} aria-current="true"{% endif %}>{% translate '近 30 天' %}</a>
+    </nav>
+    {% if report_start %}
+    <p class="muted small shop-purchase-window">
+      <time datetime="{{ report_start|date:'Y-m-d' }}">{{ report_start|date:'Y-m-d' }}</time>
+      {% if report_end != report_start %} – <time datetime="{{ report_end|date:'Y-m-d' }}">{{ report_end|date:'Y-m-d' }}</time>{% endif %}
+    </p>
+    {% endif %}
+  </div>
+  <form class="shop-purchase-date-form" method="get" action="{{ report_url }}">
+    {% include 'factory/report_date_fields.html' with date_form=date_form only %}
+    <div class="action-row shop-purchase-date-actions">
+      <button class="button button-secondary" type="submit">{% translate '筛选' %}</button>
+      <button class="button button-primary" type="submit" name="export" value="xlsx">{% translate '导出 Excel' %}</button>
+    </div>
+  </form>
+</div>
+{% if not date_form.errors %}
+<dl class="panel shop-purchase-totals">
+  <div>
+    <dt>{% translate '购买数量' %}</dt>
+    <dd>{{ total_quantity|floatformat:'0g' }}</dd>
+  </div>
+  <div>
+    <dt>{% translate '消费金额' %}</dt>
+    <dd>{{ total_amount|money:"USD" }}</dd>
+  </div>
+</dl>
+{% if products %}
+<section class="shop-purchase-section" aria-labelledby="purchase-products">
+  <h2 id="purchase-products">{% translate '按商品汇总' %}</h2>
+  <ul class="shop-purchase-products" role="list">
+    {% for product in products %}
+    <li class="panel shop-purchase-product">
+      <details>
+        <summary class="shop-purchase-row">
+          <strong class="shop-purchase-name">{{ product.name }}</strong>
+          <span class="shop-purchase-number"><span>{% translate '购买数量' %}</span><strong>{{ product.quantity|floatformat:'0g' }}</strong></span>
+          <span class="shop-purchase-number"><span>{% translate '消费金额' %}</span><strong>{{ product.amount|money:"USD" }}</strong></span>
+          <span class="shop-purchase-chevron" aria-hidden="true"></span>
+        </summary>
+        <ul class="shop-purchase-variants" role="list" aria-label="{% translate '规格明细' %}">
+          {% for variant in product.variants %}
+          <li class="shop-purchase-row">
+            <div class="shop-purchase-name">
+              <strong>{% if variant.variant_label %}{{ variant.variant_label }}{% else %}{% translate '单规格' %}{% endif %}</strong>
+            </div>
+            <span class="shop-purchase-number"><span>{% translate '购买数量' %}</span><strong>{{ variant.quantity|floatformat:'0g' }}</strong></span>
+            <span class="shop-purchase-number"><span>{% translate '消费金额' %}</span><strong>{{ variant.amount|money:"USD" }}</strong></span>
+          </li>
+          {% endfor %}
+        </ul>
+      </details>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% else %}
+<div class="panel empty-state shop-empty">
+  <p>{% if report_start %}{% translate '所选日期内没有已完成的订单。' %}{% else %}{% translate '还没有已完成的订单。' %}{% endif %}</p>
+  <a class="button button-secondary" href="{% url 'shop:orders' %}">{% translate '查看历史订单' %}</a>
+</div>
+{% endif %}
+{% endif %}
+{% endblock %}

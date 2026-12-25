@@ -1,0 +1,130 @@
+{% extends "factory/base.html" %}
+{% load i18n static workspace %}
+
+{% block title %}{{ page_title }}{% endblock %}
+{% block extra_head %}
+    {{ block.super }}
+    {% if confirm_receipt %}
+        {% include 'store/scanner/assets.html' only %}
+    {% endif %}
+{% endblock %}
+{% block content %}
+<a class="factory-back" href="{% if item %}{% url 'factory:incoming_detail' item.pk %}{% else %}{% url 'factory:incoming_list' %}{% endif %}">
+    {% if item %}{% translate "返回入库记录" %}{% else %}{% translate "返回入库在途" %}{% endif %}
+</a>
+<header class="page-head factory-page-head">
+    <div>
+        <h1>{{ page_title }}</h1>
+    </div>
+</header>
+<form class="{% if is_registration %}factory-variant-editor factory-incoming-registration{% else %}panel factory-edit-form factory-narrow-form{% endif %}" method="post"{% if is_registration %} enctype="multipart/form-data" data-incoming-registration data-incoming-variant-title="{% translate '变体' %}"{% endif %}>
+    {% csrf_token %}
+    {% if item %}
+    <div class="factory-product-cell">
+        {% if item.image or item.product.image or item.product.group.image %}
+        <img src="{% if item.image %}{% url 'factory:incoming_image' item.pk %}{% elif item.product.image %}{% portal_url 'product_image' item.product_id prefix="factory" %}{% else %}{% portal_url 'product_group_image' item.product.group_id prefix="factory" %}{% endif %}" width="64" height="64" alt="">
+        {% endif %}
+        <span>
+            <strong>{{ item.display_name }}</strong>
+            {% if item.display_sku %}<span class="factory-code">SKU {{ item.display_sku }} · ASIN {{ item.display_asin }}</span>{% endif %}
+        </span>
+    </div>
+    {% endif %}
+    {% if confirm_receipt %}
+    <p class="factory-help">
+        {% if item.product.sold_by_case %}
+            {% blocktranslate with quantity=item.quantity %}确认入库后，此规格的实物库存将增加 {{ quantity }} 箱。{% endblocktranslate %}
+        {% else %}
+            {% blocktranslate with quantity=item.quantity %}确认入库后，此规格的实物库存将增加 {{ quantity }}。{% endblocktranslate %}
+        {% endif %}
+    </p>
+    {% endif %}
+    {% if is_registration %}
+        {{ form.non_field_errors }}
+        {{ form.token }} {{ form.token.errors }}
+        <section class="panel factory-edit-form factory-variant-section">
+            <div class="factory-variant-section-head">
+                <h2>{% translate "商品资料" %}</h2>
+                <p class="muted">{% translate "可填写本次登记共用的商品名称和图片，也可沿用已选规格的商品档案。" %}</p>
+            </div>
+            <div class="factory-form-grid">
+                {% include "factory/incoming_registration_field.html" with field=form.name only %}
+                {% include "factory/incoming_registration_field.html" with field=form.image only %}
+            </div>
+        </section>
+        <section class="panel factory-edit-form factory-variant-section">
+            <div class="factory-variant-section-head">
+                <h2>{% translate "规格与变体" %}</h2>
+                <p class="muted">{% translate "选好商品规格后填写本次在途数量。多个新规格可先配置并生成组合。" %}</p>
+            </div>
+            <a class="factory-spec-builder incoming-configure-variants"
+               href="{% url 'factory:incoming_variants_batch' %}" target="_blank" rel="noopener"
+               data-incoming-variant-batch-link data-incoming-batch-title="{% translate '配置多规格' %}">{% translate "配置多规格" %}</a>
+            <p class="muted factory-generator-message" role="status" data-incoming-variant-message
+               data-limit="{% translate '已达到在途明细上限。' %}"
+               data-added="{% translate '已加入新变体，请分别填写数量。' %}"></p>
+            <div class="factory-variant-rows">
+                {% include "factory/incoming_registration_line.html" with line=form number=1 only %}
+                {% if lines %}
+                    {{ lines.management_form }}
+                    {{ lines.non_form_errors }}
+                    <div class="incoming-sku-lines" id="incoming-sku-lines">
+                        {% for line in lines %}
+                            {% include "factory/incoming_registration_line.html" with line=line number=forloop.counter|add:1 additional=True only %}
+                        {% endfor %}
+                    </div>
+                    <template id="incoming-sku-line-template">
+                        {% include "factory/incoming_registration_line.html" with line=lines.empty_form number="" additional=True only %}
+                    </template>
+                {% endif %}
+            </div>
+            {% if lines %}
+            <div class="action-row factory-form-actions">
+                <button class="button button-secondary" type="button" data-add-incoming-line hidden>{% translate "添加变体" %}</button>
+            </div>
+            {% endif %}
+        </section>
+        <section class="panel factory-edit-form factory-variant-section">
+            <h2>{% translate "到仓信息" %}</h2>
+            <div class="factory-form-grid">
+                {% include "factory/incoming_registration_field.html" with field=form.expected_at only %}
+                {% include "factory/incoming_registration_field.html" with field=form.note only %}
+            </div>
+        </section>
+    {% elif confirm_receipt %}
+        {{ form.non_field_errors }}
+        {% for field in form %}
+            <div class="field">
+                {{ field.label_tag }} {{ field }}
+                {% if field.name == 'asin' %}
+                    {% translate "扫描 ASIN 二维码" as scan_label %}
+                    {% include 'store/scanner/dialog.html' with target_id=field.auto_id scanner_id='inbound-asin' scan_type='asin' trigger_label=scan_label only %}
+                {% elif field.name == 'sku' %}
+                    {% translate "扫描 SKU 二维码" as scan_label %}
+                    {% include 'store/scanner/dialog.html' with target_id=field.auto_id scanner_id='inbound-sku' scan_type='sku' trigger_label=scan_label only %}
+                {% endif %}
+                {% if field.help_text %}<span class="muted factory-help" id="{{ field.auto_id }}_helptext">{{ field.help_text }}</span>{% endif %}
+                {{ field.errors }}
+            </div>
+        {% endfor %}
+    {% else %}
+        {% include "factory/form_fields.html" %}
+    {% endif %}
+    <div class="action-row factory-form-actions">
+        <button class="button button-primary" type="submit">{{ button_label }}</button>
+        <a class="button button-secondary" href="{% if item %}{% url 'factory:incoming_detail' item.pk %}{% else %}{% url 'factory:incoming_list' %}{% endif %}">{% translate "取消" %}</a>
+    </div>
+    {% if confirm_receipt and not item.product_id %}
+    <p class="factory-help muted">{% translate "找不到对应规格时，请先登记商品，再返回确认入库。" %} <a href="{% url 'factory:product_new' %}">{% translate "新增商品" %}</a></p>
+    {% endif %}
+</form>
+{% if is_registration %}{% include "factory/incoming_variant_dialog.html" %}{% endif %}
+{% endblock %}
+
+{% block scripts %}
+    {{ block.super }}
+    {% if is_registration %}
+        <script defer src="{% static 'store/factory-variants.js' %}"></script>
+        <script defer src="{% static 'store/incoming-variant.js' %}"></script>
+    {% endif %}
+{% endblock %}

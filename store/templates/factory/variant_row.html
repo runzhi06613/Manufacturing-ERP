@@ -1,0 +1,41 @@
+{% load i18n workspace %}
+<article class="factory-variant-row" data-variant-row {% if row.product %}data-existing-variant{% endif %}>
+    <div class="factory-variant-row-head">
+        <h3 data-variant-row-title>{% translate "变体" %} {{ number }}</h3>
+        {% if row.product %}
+        <div class="factory-variant-stock">
+            <span>{% translate "实物库存" %} <strong>{{ row.product.stock_owner.stock }}</strong></span>
+            <span>{% translate "已占用" %} <strong>{{ row.product.stock_owner.reserved }}</strong></span>
+            <a href="{% url 'factory:shared_stock' row.product.pk %}">{% translate "共享库存" %}</a>
+            {% if row.product.stock_source_id %}<a href="{% url 'factory:product_detail' row.product.stock_source_id %}">{% translate "来源" %} {{ row.product.stock_source.sku }}</a>{% else %}<a href="{% url 'factory:product_stock' row.product.pk %}">{% translate "登记库存" %}</a>{% endif %}
+        </div>
+        {% else %}
+        <button type="button" class="button button-secondary factory-remove-variant" data-remove-variant>{% translate "移除变体" %}</button>
+        {% endif %}
+    </div>
+    {{ row.variant_id }}{{ row.variant_id.errors }}{{ row.non_field_errors }}
+    {% if row.product.image %}
+    <img class="factory-current-image" src="{% portal_url 'product_image' row.product.pk prefix="factory" %}" width="80" height="80" alt="{{ row.product.variant_label }}">
+    {% endif %}
+    <div class="factory-variant-options">
+        {% for field in row.option_fields %}
+        <div class="field" data-variant-option>
+            <label for="{{ field.id_for_label }}" data-option-value-label>{{ field.label }}</label>
+            {{ field }} {{ field.errors }}
+        </div>
+        {% endfor %}
+    </div>
+    <div class="factory-variant-fields">
+        {% for field in row.detail_fields %}
+        <div class="field{% if field.field.widget.input_type == 'checkbox' %} factory-check{% endif %}">
+            {% if field.field.widget.input_type == 'checkbox' %}
+            {{ field }} {{ field.label_tag }}
+            {% else %}
+            {{ field.label_tag }} {{ field }}
+            {% endif %}
+            {% if field.help_text %}<span class="muted factory-help">{{ field.help_text }}</span>{% endif %}
+            {{ field.errors }}
+        </div>
+        {% endfor %}
+    </div>
+</article>

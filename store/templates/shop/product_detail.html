@@ -1,0 +1,63 @@
+{% extends 'shop/base.html' %}
+{% load i18n l10n static %}
+{% block title %}{{ group.shop_title }}{% endblock %}
+{% block content %}
+{% load ordering %}{% order_hours as order_hours_notice %}
+{% if order_hours_notice %}<p class="shop-direct-notice" role="status">{{ order_hours_notice }}</p>{% endif %}
+<a class="shop-back" href="{% url 'shop:catalog' %}">‹ {% translate '返回商品' %}</a>
+<div class="panel shop-variant-detail" data-variant-detail>
+  <div class="shop-product-media shop-variant-media">
+    <img data-variant-image {% if image_url %}src="{{ image_url }}"{% else %}hidden{% endif %} alt="{{ group.shop_title }}">
+    <span data-variant-placeholder class="shop-placeholder" aria-hidden="true" {% if image_url %}hidden{% endif %}></span>
+  </div>
+  <div class="shop-variant-content">
+    <h1>{{ group.shop_title }}</h1>
+    {% translate "不限购" as unlimited %}
+    <div class="shop-detail-pricing">
+      {% include 'shop/product_price.html' with price=price original_price=original_price discount_label=selected.discount_label only %}
+      <span class="shop-detail-limit" data-order-limit data-unlimited="{{ unlimited }}" role="status"
+            {% if not selected %}hidden{% elif not limit_label %}data-no-limit{% endif %}>{% if selected %}{{ limit_label|default:unlimited }}{% endif %}</span>
+    </div>
+    <p class="muted" data-purchase-unavailable role="status"{% if not selected or selected_available %} hidden{% endif %}>{% translate "暂不可下单" %}</p>
+    <p class="muted" data-variant-selection-hint role="status"{% if selected or not selection_hint %} hidden{% endif %}>{{ selection_hint }}</p>
+    {% if options %}
+    <form method="get" class="shop-variant-options" data-variant-options>
+      {% for option in options %}
+        <fieldset>
+          <legend>{{ option.name }}</legend>
+          <div class="shop-variant-choices" data-variant-option>
+            {% for value in option.values %}
+              <label class="shop-variant-choice">
+                <input class="shop-sr-only" type="radio" name="{{ option.field }}" value="{{ value }}" {% if option.selected == value %}checked{% endif %} required>
+                <span>{{ value }}</span>
+              </label>
+            {% endfor %}
+          </div>
+        </fieldset>
+      {% endfor %}
+      <button class="button button-secondary" type="submit" data-variant-confirm>{% translate '确认规格' %}</button>
+    </form>
+    {% endif %}
+    <form method="post" class="shop-variant-purchase" id="shop-variant-purchase" data-variant-cart
+      {% if selected %}action="{% url 'shop:cart_add' selected.pk %}"
+        data-available="{% if selected_available %}true{% else %}false{% endif %}"
+        data-case="{{ selected.sold_by_case|yesno:'1,0' }}" data-limit-quantity="{{ selected.max_order_quantity|default_if_none:''|unlocalize }}"{% endif %}>
+      {% csrf_token %}
+      <input type="hidden" name="source" value="detail">
+      <input type="hidden" name="product" value="{% if selected %}{{ selected.pk|unlocalize }}{% endif %}">
+      <label for="variant-quantity" class="field">
+        <span>{% translate '数量' %}</span>
+        <input id="variant-quantity" type="number" name="quantity" min="1" value="{{ cart_quantity|default:'1'|unlocalize }}" inputmode="numeric" required
+          aria-describedby="shop-purchase-error-detail"{% if cart_error %} aria-invalid="true"{% endif %}
+          {% if selected.max_order_quantity %}max="{{ selected.max_order_quantity|unlocalize }}"{% endif %} {% if not selected %}disabled{% endif %}>
+      </label>
+      {% include 'shop/purchase_feedback.html' with error_id='detail' error=cart_error only %}
+      <div class="shop-variant-purchase-actions">
+        <button data-variant-add class="button button-primary shop-add-button" type="submit" {% if not selected_available or cart_error %}disabled{% endif %}>{% translate '加入购物车' %}</button>
+      </div>
+    </form>
+  </div>
+</div>
+{{ variant_data|json_script:'shop-variant-data' }}
+{% endblock %}
+{% block scripts %}<script src="{% static 'store/shop-variants.js' %}" defer></script>{% endblock %}

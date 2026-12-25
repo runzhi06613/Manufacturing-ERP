@@ -1,0 +1,40 @@
+{% extends workspace_base %}
+{% load i18n tz %}
+{% block title %}{% if factory %}{% translate "客服处" %}{% else %}{% translate "历史缺货需求" %}{% endif %}{% endblock %}
+{% block content %}
+<header class="page-head">
+  <div><h1>{% if factory %}{% translate "客服处" %}{% else %}{% translate "历史缺货需求" %}{% endif %}</h1></div>
+  {% if factory %}<a class="button button-secondary" href="{% url 'factory:feedback' %}">{% translate "客户接待" %}</a>{% endif %}
+</header>
+{% if factory %}
+<h2>{% translate "补货与分批配送审核" %}</h2>
+<nav class="action-row" aria-label="{% translate '申请筛选' %}">
+  <a class="button {% if followups_only %}button-secondary{% else %}button-primary{% endif %}" href="{% url 'factory:restock_board' %}"{% if not followups_only %} aria-current="true"{% endif %}>{% translate "全部申请" %}</a>
+  <a class="button {% if followups_only %}button-primary{% else %}button-secondary{% endif %}" href="{% url 'factory:restock_board' %}?followup=1"{% if followups_only %} aria-current="true"{% endif %}>{% translate "待跟进补货" %}</a>
+</nav>
+{% endif %}
+{% if rows %}
+  <div class="stack">
+    {% for row in rows %}
+      <section class="panel panel-pad">
+        <div class="action-row">
+          <h3><a href="{% url detail_route row.demand.pk %}">{{ row.demand.product.name }}{% if row.unread_count %}<span class="support-badge" title="{% translate '未读消息' %}">{{ row.unread_count }}</span>{% endif %}</a></h3>
+          <span class="badge">{{ row.status_label }}</span>{% if row.overdue %}<span class="form-error">{% translate "期望收货日已过" %}</span>{% endif %}
+        </div>
+        <p class="muted small">{% if factory %}{{ row.demand.customer.username }} · SKU {{ row.demand.sku }} · {% endif %} {{ row.demand.created_at|timezone:"America/Los_Angeles"|date:"Y-m-d H:i T" }}</p>
+        <p>
+          {% if row.demand.product.sold_by_case %}
+            {% blocktranslate with total=row.demand.quantity remaining=row.remaining %}共需 {{ total }} 箱，剩余 {{ remaining }} 箱{% endblocktranslate %}
+          {% else %}
+            {% blocktranslate with total=row.demand.quantity remaining=row.remaining %}共需 {{ total }} 件，剩余 {{ remaining }} 件{% endblocktranslate %}
+          {% endif %}
+          · {% if row.demand.allow_split %}{% translate "申请分批配送" %}{% else %}{% translate "等补齐一次送" %}{% endif %}
+        </p>
+      </section>
+    {% endfor %}
+  </div>
+  {% if factory %}{% include "factory/pagination.html" %}{% else %}{% include "shop/pagination.html" %}{% endif %}
+{% else %}
+  <p class="panel empty-state">{% if followups_only %}{% translate "暂无待跟进的补货申请。" %}{% else %}{% translate "暂无补货或分批配送申请。" %}{% endif %}</p>
+{% endif %}
+{% endblock %}

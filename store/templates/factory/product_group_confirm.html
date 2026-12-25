@@ -1,0 +1,28 @@
+{% extends "factory/base.html" %}
+{% load i18n %}
+
+{% block title %}{% if action == "delete" %}{% translate "确认删除商品" %}{% else %}{% translate "确认下架商品" %}{% endif %}{% endblock %}
+{% block content %}
+<header class="page-head factory-page-head">
+    <h1>{% if action == "delete" %}{% translate "确认删除商品" %}{% else %}{% translate "确认下架商品" %}{% endif %}</h1>
+</header>
+<section class="panel panel-pad stack factory-product-confirm">
+    <div>
+        <h2>{{ group.name }}</h2>
+        <p class="muted">{% if group.asin %}ASIN {{ group.asin }} · {% endif %}{{ variants }} SKU</p>
+    </div>
+    {% if action == "delete" %}
+        <p>{% translate "商品会移入「已删除」，所有规格同时下架。库存和订单记录会保留，可在「已删除」中恢复商品。" %}</p>
+    {% else %}
+        <p>{% translate "此商品的所有规格将从客户端下架，客户将无法新下单。已有订单可以继续处理。" %}</p>
+    {% endif %}
+    <form class="action-row" method="post" action="{% url 'factory:product_group_status' group.pk action %}">
+        {% csrf_token %}
+        <input type="hidden" name="return_to" value="{{ return_to }}">
+        <a class="button button-secondary" href="{{ cancel_url }}">{% translate "取消" %}</a>
+        <button class="button {% if action == 'delete' %}factory-delete-confirm{% else %}button-primary{% endif %}" type="submit" name="confirm" value="yes">
+            {% if action == "delete" %}{% translate "确认删除" %}{% else %}{% translate "确认下架" %}{% endif %}
+        </button>
+    </form>
+</section>
+{% endblock %}

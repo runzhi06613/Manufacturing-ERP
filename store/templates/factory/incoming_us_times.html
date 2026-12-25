@@ -1,0 +1,11 @@
+{% load i18n tz %}
+<span class="incoming-us-times">
+    <span class="incoming-us-time">
+        <span>{% translate "美东" %}</span>
+        <time datetime="{{ value|date:'c' }}"{% if track_expected and not received %} data-incoming-eta-eastern{% endif %}>{{ value|timezone:'America/New_York'|date:"Y-m-d H:i" }}</time>
+    </span>
+    <span class="incoming-us-time">
+        <span>{% translate "美西" %}</span>
+        <time datetime="{{ value|date:'c' }}"{% if track_expected and not received %} data-incoming-eta-pacific{% endif %}>{{ value|timezone:'America/Los_Angeles'|date:"Y-m-d H:i" }}</time>
+    </span>
+</span>

@@ -1,0 +1,37 @@
+{% extends "factory/base.html" %}
+{% load i18n %}
+{% block title %}{% translate "核对客户账号" %}{% endblock %}
+{% block content %}
+<section class="panel panel-pad stack access-review" data-access-review>
+    <header>
+        <h1 id="review-title">{% translate "核对客户账号" %}</h1>
+        <p class="muted">{% translate "客户名称可能重复。请对照登录账号确认本次设置的对象。" %}</p>
+    </header>
+    <dl class="review-recipient">
+        <div><dt>{% translate "登录账号" %}</dt><dd><bdi data-login>{{ customer.username }}</bdi></dd></div>
+        <div><dt>{% translate "客户名称" %}</dt><dd><bdi>{{ customer.first_name|default:_("未填写") }}</bdi></dd></div>
+    </dl>
+    {% if not customer.is_active %}<strong class="badge warning">{% translate "已停用" %}</strong>{% endif %}
+    <div>
+        <strong>{{ operation }}{% if items|length > 1 %} · {{ items|length }}{% endif %}</strong>
+        {% if price_note %}<div>{{ price_note }}</div>{% endif %}
+        <ul class="review-products">{% for item in items %}<li>{{ item }}</li>{% endfor %}</ul>
+    </div>
+    <form method="post" action="{{ back }}" class="stack" autocomplete="off">
+        {% csrf_token %}
+        {% for name,values in review_fields %}{% for value in values %}<input type="hidden" name="{{ name }}" value="{{ value }}">{% endfor %}{% endfor %}
+        <input type="hidden" name="access_ticket" value="{{ access_ticket }}">
+        <div class="field">
+            <label for="review-login">{% translate "输入登录账号以确认" %}</label>
+            <input type="text" id="review-login" name="verify_login" required maxlength="150" autocomplete="off"
+                   spellcheck="false" autocapitalize="none" aria-describedby="review-help">
+            <small id="review-help" class="muted">{% translate "区分大小写，请勿填写客户名称或密码。" %}</small>
+            <span hidden role="alert" class="form-error">{% translate "登录账号不匹配，未保存任何更改。" %}</span>
+        </div>
+        <div class="action-row">
+            <a class="button button-secondary" data-review-cancel href="{{ back }}">{% translate "取消" %}</a>
+            <button type="submit" class="button button-primary">{% translate "确认并保存" %}</button>
+        </div>
+    </form>
+</section>
+{% endblock %}

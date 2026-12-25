@@ -1,0 +1,36 @@
+{% extends 'shop/order_live_base.html' %}
+{% load i18n static %}
+{% block title %}{% if shipment_alerts_only %}{% translate '发货提醒' %}{% else %}{% translate '历史订单' %}{% endif %}{% endblock %}
+{% block extra_head %}
+    {{ block.super }}
+    <link rel="stylesheet" href="{% static 'store/order-export.css' %}">
+    <link rel="stylesheet" href="{% static 'store/dashboard-help.css' %}">
+{% endblock %}
+{% block content %}
+{% translate "历史订单" as orders_title %}
+{% translate "查看本人未结订单和最近一年的已完成、已取消订单。点订单号看明细，也可导出订单。" as orders_help %}
+<header class="page-head shop-page-head">
+  {% if shipment_alerts_only %}
+  <h1>{% translate '发货提醒' %}</h1>
+  <a class="button button-secondary" href="{% url 'shop:orders' %}">{% translate '查看全部订单' %}</a>
+  {% else %}
+  <div class="dashboard-panel-title"><h1>{{ orders_title }}</h1>
+      {% include "store/dashboard_help.html" with title=orders_title description=orders_help only %}
+  </div>
+  <form class="shop-search" method="get" action="{% url 'shop:orders' %}">
+    <label class="shop-sr-only" for="order-search">{% translate '搜索订单' %}</label>
+    <input type="search" id="order-search" name="q" maxlength="160" value="{{ q }}" placeholder="{% translate '订单号、商品名或规格' %}" title="{% translate '空格组合多个词，双引号匹配连续短语' %}">
+    <button class="button button-secondary" type="submit">{% translate '搜索' %}</button>
+  </form>
+  {% endif %}
+</header>
+{% if not shipment_alerts_only %}{% include "store/order_export_controls.html" %}{% endif %}
+<div data-order-update-url="{% url 'shop:order_history_updates' %}{% if request.GET %}?{{ request.GET.urlencode }}{% endif %}">
+  {% include "shop/order_history_content.html" %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+    {{ block.super }}
+    <script defer src="{% static 'store/dashboard-help.js' %}"></script>
+{% endblock %}

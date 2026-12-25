@@ -1,0 +1,39 @@
+{% extends 'store/base.html' %}
+{% load i18n static l10n %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'store/shop.css' %}">
+<script defer src="{% static 'store/shop-navigation.js' %}" data-shop-method="{{ request.method }}" data-shop-viewer="{{ request.user.pk|unlocalize }}"></script>
+{% if request.resolver_match.url_name == "catalog" or request.resolver_match.url_name == "product_detail" or request.resolver_match.url_name == "cart" %}
+<link rel="stylesheet" href="{% static 'store/cart-drawer.css' %}">
+<script defer src="{% static 'store/cart-drawer.js' %}"></script>
+{% endif %}{% endblock %}
+{% block workspace_layout %}
+{{ block.super }}
+{% with view=request.resolver_match.url_name %}
+{% if view == "catalog" or view == "product_detail" or view == "cart" %}
+{% include "shop/drawer.html" %}
+{% endif %}
+{% endwith %}
+{% endblock %}
+{% block header_status %}
+<a class="text-button shop-shipment-reminder" href="{% url 'shop:orders' %}?shipment=reversed"
+   data-support-channel="customer_shipment_reversal"{% if not support_counts.customer_shipment_reversal %} hidden{% endif %}>
+  <span class="shop-shipment-dot" aria-hidden="true"></span>
+  {% translate "发货提醒" %}
+  <span class="shop-sr-only" data-support-count>{{ support_counts.customer_shipment_reversal|default:0 }}</span>
+</a>
+{% endblock %}
+{% block navigation %}
+<nav class="workspace-nav shell" aria-label="{% translate '客户端导航' %}">
+{% with view=request.resolver_match.url_name %}
+<a href="{% url 'shop:catalog' %}" {% if view == 'catalog' or view == 'product_detail' or 'cart_batch' in view and source == 'catalog' %}aria-current="page"{% endif %}>{% translate '商品' %}</a>
+<a href="{% url 'shop:cart' %}" {% if view == 'cart' or 'checkout' in view or view == 'direct_review' or view == 'direct_confirm' %}aria-current="page"{% endif %}>{% translate '购物车' %}</a>
+<a href="{% url 'shop:orders' %}" {% if view == 'orders' or view == 'order_detail' or view == 'order_cancel' or view == 'receipt' %}aria-current="page"{% endif %}>{% translate '历史订单' %}</a>
+{% if "customer_restock" in support_counts %}
+<a href="{% url 'shop:restock_board' %}" {% if 'restock' in view %}aria-current="page"{% endif %}>{% translate '历史缺货需求' %}{% include "store/support_badge.html" with channel="customer_restock" count=support_counts.customer_restock only %}</a>
+{% endif %}
+<a href="{% url 'shop:purchase_summary' %}" {% if view == 'purchase_summary' %}aria-current="page"{% endif %}>{% translate '消费合集' %}</a>
+<a href="{% url 'shop:statement' %}"{% if view == 'statement' %} aria-current="page"{% endif %}>{% translate '月结单' %}</a>
+<a href="{% url 'shop:assistant' %}"{% if view == 'assistant' or 'cart_batch' in view and source == 'assistant' %} aria-current="page"{% endif %}>{% translate 'AI 助手' %}</a>
+{% endwith %}
+</nav>
+{% endblock %}

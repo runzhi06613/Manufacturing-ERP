@@ -1,0 +1,22 @@
+{% extends 'shop/base.html' %}
+{% load i18n l10n %}
+{% block title %}{% translate '确认取消订单' %}{% endblock %}
+{% block content %}
+<header class="page-head shop-page-head"><h1>{% translate '确认取消订单' %}</h1></header>
+<section class="panel panel-pad stack" aria-labelledby="cancel-order-number">
+  <h2 id="cancel-order-number">{{ order.number }}</h2>
+  <p class="muted">{% translate '取消后将释放该订单占用的库存。' %}</p>
+  <form class="stack" method="post" action="{% url 'shop:order_cancel' order.pk %}">
+    {% csrf_token %}
+    <input type="hidden" name="revision" value="{{ order.warehouse_revision|unlocalize }}">
+    <div class="field">
+      <label for="cancel-note">{% translate '取消原因（选填）' %}</label>
+      <textarea id="cancel-note" name="note" maxlength="300" rows="2"></textarea>
+    </div>
+    <div class="action-row">
+      <a class="button button-secondary" href="{% url 'shop:order_detail' order.pk %}">{% translate '保留订单' %}</a>
+      <button class="button button-danger" type="submit">{% translate '确认取消订单' %}</button>
+    </div>
+  </form>
+</section>
+{% endblock %}

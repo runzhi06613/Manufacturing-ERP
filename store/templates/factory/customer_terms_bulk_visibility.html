@@ -1,0 +1,105 @@
+{% load i18n l10n %}
+<section class="panel customer-terms-bulk" id="terms-category-visibility" aria-labelledby="terms-bulk-title">
+    <h2 id="terms-bulk-title">{% translate "已隐藏的分类" %}</h2>
+    {% if bulk_error %}<p class="form-error" role="alert">{{ bulk_error }}</p>{% endif %}
+    {% if category_unlock_choices %}
+    <details class="category-unlock">
+        <summary>{% translate "批量解锁分类" %} · {{ category_unlock_choices|length }}</summary>
+        <form method="post" action="{% url 'factory:customer_terms' customer.pk %}{% querystring visibility_done=None %}#terms-category-visibility">
+            {% csrf_token %}
+            <input type="hidden" name="bulk_action" value="unlock_categories">
+            {% include "factory/category_picker.html" with choices=category_unlock_choices %}
+            <button class="button button-secondary" type="submit">{% translate "解锁勾选的分类" %}</button>
+        </form>
+    </details>
+    {% endif %}
+    {% if category_visibility_rows %}
+        <p class="muted customer-terms-bulk-note">{% translate "解锁分类后，商品按原有权限显示，单独隐藏仍然有效。" %}</p>
+        <ul class="customer-terms-hidden-categories" aria-label="{% translate '已隐藏的分类' %}">
+            {% for entry in category_visibility_rows %}
+            <li class="customer-terms-hidden-category" data-terms-hidden-category="{{ entry.key }}">
+                <div>
+                    <h3 id="terms-category-title-{{ entry.key }}">
+                        <a href="{{ entry.category_url }}#terms-product-list">{{ entry.name }}</a>
+                        {% if not entry.is_active %}<span class="muted">{% translate "已停用" %}</span>{% endif %}
+                    </h3>
+                    <div class="customer-terms-category-status">
+                        {% if entry.locked %}
+                            <span class="badge warning">{% translate "分类已锁定" %}</span>
+                        {% elif entry.hidden_count == entry.total_count %}
+                            <span class="badge neutral">{% translate "所有规格均被单独隐藏" %}</span>
+                        {% else %}
+                            <span class="badge neutral">{% translate "部分规格被单独隐藏" %}</span>
+                        {% endif %}
+                        {% if entry.hidden_count %}
+                            <span class="muted">{% blocktranslate with hidden=entry.hidden_count total=entry.total_count %}单独隐藏 {{ hidden }} / {{ total }} 个规格{% endblocktranslate %}</span>
+                        {% else %}
+                            <span class="muted">{% blocktranslate with count=entry.total_count %}{{ count }} 种规格{% endblocktranslate %}</span>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="action-row customer-terms-category-actions">
+                    {% if entry.locked %}
+                        <form method="post" action="{% url 'factory:customer_terms' customer.pk %}{% querystring visibility_done=None %}#terms-category-visibility">
+                            {% csrf_token %}
+                            <input type="hidden" name="bulk_action" value="unlock_category">
+                            <input type="hidden" name="category" value="{{ entry.key }}">
+                            <button class="button button-secondary" type="submit" aria-describedby="terms-category-title-{{ entry.key }}">{% translate "解锁分类" %}</button>
+                        </form>
+                    {% endif %}
+                    {% if entry.hidden_count %}
+                        <a href="{{ entry.individual_url }}#terms-product-list" aria-describedby="terms-category-title-{{ entry.key }}">{% translate "查看单独隐藏" %}</a>
+                        <form method="post" action="{% url 'factory:customer_terms' customer.pk %}{% querystring visibility_done=None %}#terms-category-visibility">
+                            {% csrf_token %}
+                            <input type="hidden" name="bulk_action" value="restore_category_products">
+                            <input type="hidden" name="category" value="{{ entry.key }}">
+                            <button class="button button-secondary" type="submit" aria-describedby="terms-category-title-{{ entry.key }}">{% translate "批量解除单独隐藏" %}</button>
+                        </form>
+                    {% endif %}
+                </div>
+            </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p class="muted customer-terms-bulk-note">{% translate "此客户暂无隐藏分类或单独隐藏的商品。" %}</p>
+    {% endif %}
+    <div class="customer-terms-bulk-options">
+        <form id="customer-terms-lock-category" method="post" action="{% url 'factory:customer_terms' customer.pk %}{% querystring visibility_done=None %}#terms-category-visibility">
+            {% csrf_token %}
+            <input type="hidden" name="bulk_action" value="lock_categories">
+            <h3>{% translate "按分类隐藏" %}</h3>
+            <p class="muted">{% translate "锁定后，此客户无法查看该分类中的商品，之后加入该分类的商品也会隐藏。" %}</p>
+            {% if category_lock_choices %}
+                {% include "factory/category_picker.html" with choices=category_lock_choices %}
+                <button class="button button-secondary" type="submit">{% translate "锁定分类并隐藏商品" %}</button>
+            {% else %}
+                <p class="muted">{% translate "暂无可锁定的分类。" %}</p>
+            {% endif %}
+        </form>
+        <form id="customer-terms-hide-products" method="post" action="{% url 'factory:customer_terms' customer.pk %}{% querystring visibility_done=None %}#terms-category-visibility"
+              data-terms-viewer="{{ request.user.pk|unlocalize }}" data-terms-customer="{{ customer.pk|unlocalize }}"
+              {% if visibility_done %}data-terms-reset{% endif %}>
+            {% csrf_token %}
+            <h3>{% translate "勾选商品批量设置" %}</h3>
+            <p class="muted">{% translate "勾选下方商品后，可以批量隐藏其规格，或解除单独隐藏。分类锁定仍然有效。" %}</p>
+            <p class="muted">{% translate "解除单独隐藏时，优先恢复有记录的原权限，其余按商品默认权限处理。" %}</p>
+            <div data-terms-selection hidden>
+                <div class="customer-terms-selection-controls">
+                    <label class="customer-terms-check">
+                        <input type="checkbox" data-terms-select-page> <span>{% translate "勾选本页商品" %}</span>
+                    </label>
+                    <button class="button button-secondary" type="button" data-terms-clear>{% translate "清空勾选" %}</button>
+                </div>
+                <p class="muted" role="status">
+                    {% translate "已勾选商品数" %} <strong data-terms-selection-count>0</strong>
+                    <span data-terms-off-page hidden> · {% translate "其中不在本页" %} <span data-terms-off-page-count>0</span></span>
+                </p>
+                <div data-terms-extra-fields></div>
+            </div>
+            <div class="action-row customer-terms-product-actions">
+                <button class="button button-secondary" type="submit" name="bulk_action" value="hide_products">{% translate "隐藏已勾选商品" %}</button>
+                <button class="button button-secondary" type="submit" name="bulk_action" value="restore_products">{% translate "解除已勾选商品的单独隐藏" %}</button>
+            </div>
+        </form>
+    </div>
+</section>

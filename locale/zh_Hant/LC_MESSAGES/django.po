@@ -1,0 +1,7180 @@
+# Factory ERP Traditional Chinese translations.
+msgid ""
+msgstr ""
+"Project-Id-Version: Factory ERP 1.0\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-08 10:26+0800\n"
+"PO-Revision-Date: 2026-12-08 10:26+0800\n"
+"Last-Translator: Factory ERP\n"
+"Language-Team: Traditional Chinese\n"
+"Language: zh_Hant\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.17.0\n"
+
+msgid "DeepSeek 无法验证 API 凭据或账户余额，请联系管理员。"
+msgstr "DeepSeek 無法驗證 API 憑證或帳戶餘額，請聯絡管理員。"
+
+msgid "DeepSeek 当前请求较多，请稍后重试。"
+msgstr "DeepSeek 目前的請求較多，請稍後再試。"
+
+msgid "DeepSeek 暂时无法回答，请稍后重试。"
+msgstr "DeepSeek 暫時無法回答，請稍後重試。"
+
+msgid "ERP 操作条规暂不可读取，请联系管理员。"
+msgstr "ERP 操作條規暫不可讀取，請聯絡管理員。"
+
+msgid "查询步骤过多，请缩小问题范围后再试。"
+msgstr "查詢步驟過多，請縮小問題範圍後再試。"
+
+msgid "AI 助手尚未配置。"
+msgstr "AI 助手尚未設定。"
+
+msgid "请输入有效的问题。"
+msgstr "請輸入有效的問題。"
+
+msgid "已完成订单"
+msgstr "已完成訂單"
+
+msgid "销量统计"
+msgstr "銷量統計"
+
+msgid "入库在途"
+msgstr "入庫在途"
+
+msgid "销售曲线"
+msgstr "銷售曲線"
+
+msgid "库存明细分布"
+msgstr "庫存明細分布"
+
+msgid "出入库统计"
+msgstr "出入庫統計"
+
+msgid "订单详情"
+msgstr "訂單詳情"
+
+msgid "订单与日志"
+msgstr "訂單與日誌"
+
+msgid "历史订单"
+msgstr "歷史訂單"
+
+msgid "商品"
+msgstr "商品"
+
+msgid "购物车"
+msgstr "購物車"
+
+msgid "消费合集"
+msgstr "消費總覽"
+
+msgid "你的问题"
+msgstr "你的問題"
+
+msgid "DeepSeek 会处理提交的问题及回答所需的 ERP 数据。"
+msgstr "DeepSeek 會處理提交的問題及回答所需的 ERP 資料。"
+
+msgid "我的订单现在是什么状态？"
+msgstr "我的訂單現在是什麼狀態？"
+
+msgid "我一共买过哪些商品？"
+msgstr "我一共買過哪些商品？"
+
+msgid "如何在购物车里修改商品数量？"
+msgstr "如何在購物車裡修改商品數量？"
+
+msgid "最近卖得最好的是哪个商品？"
+msgstr "最近賣得最好的是哪個商品？"
+
+msgid "今天一共出了多少货？"
+msgstr "今天一共出了多少貨？"
+
+msgid "如何给同一商品的多个规格统一增减库存？"
+msgstr "如何給同一商品的多個規格統一增減庫存？"
+
+msgid "怎么开通客户账号？"
+msgstr "怎麼開通客戶帳號？"
+
+msgid "分类名称已存在。"
+msgstr "分類名稱已存在。"
+
+msgid "分类已更新。"
+msgstr "分類已更新。"
+
+msgid "分类已创建。"
+msgstr "分類已建立。"
+
+msgid "编辑分类"
+msgstr "編輯分類"
+
+msgid "新增分类"
+msgstr "新增分類"
+
+msgid "分类已启用。"
+msgstr "分類已啟用。"
+
+msgid "分类已停用。"
+msgstr "分類已停用。"
+
+#, python-format
+msgid "当前可下单数量为 %(available)s，请调整数量。"
+msgstr "目前可下單數量為 %(available)s，請調整數量。"
+
+msgid "请先选择规格。"
+msgstr "請先選擇規格。"
+
+msgid "所选商品已下架。"
+msgstr "所選商品已下架。"
+
+msgid "请填写有效的数量。"
+msgstr "請填寫有效的數量。"
+
+msgid "订单确认已失效，请重新选择商品。"
+msgstr "訂單確認已失效，請重新選擇商品。"
+
+msgid "订单已提交。"
+msgstr "訂單已提交。"
+
+msgid "发货"
+msgstr "發貨"
+
+msgid "确认结单"
+msgstr "確認結單"
+
+msgid "取消订单"
+msgstr "取消訂單"
+
+msgid "已上架商品"
+msgstr "已上架商品"
+
+msgid "有至少一个规格已上架的商品，每款只计一次。点卡片打开商品与库存。"
+msgstr "有至少一個規格已上架的商品，每款只計一次。點卡片開啟商品與庫存。"
+
+msgid "待出库订单"
+msgstr "待出庫訂單"
+
+msgid "客户已下单、等待仓库处理的订单。点卡片查看待出库清单。"
+msgstr "客戶已下單、等待倉庫處理的訂單。點卡片查看待出庫清單。"
+
+msgid "最近一年内已确认结单的订单。点卡片查看清单，可按完成日期筛选。"
+msgstr "最近一年內已確認結單的訂單。點卡片查看清單，可按完成日期篩選。"
+
+msgid "已发货订单"
+msgstr "已發貨訂單"
+
+msgid "已标记发货并等待结单的客户订单。点卡片查看发货清单。"
+msgstr "已標記發貨並等待結單的客戶訂單。點卡片查看發貨清單。"
+
+msgid "该分类已停用，请选择其他分类。"
+msgstr "該分類已停用，請選擇其他分類。"
+
+msgid "建立商品期初库存"
+msgstr "建立商品期初庫存"
+
+msgid "SKU、ASIN 或规格组合已被使用。请检查变体后重试。"
+msgstr "此 SKU、ASIN 或規格組合已在使用中。請確認變體資料後再試一次。"
+
+msgid "商品与变体已保存。"
+msgstr "商品與變體已儲存。"
+
+msgid "管理商品变体"
+msgstr "管理商品變體"
+
+msgid "新增商品"
+msgstr "新增商品"
+
+msgid "SKU 或 ASIN 已被使用，请核对后重试。"
+msgstr "此 SKU 或 ASIN 已在使用中，請確認後再試一次。"
+
+msgid "商品已保存。"
+msgstr "商品已儲存。"
+
+msgid "编辑变体"
+msgstr "編輯變體"
+
+msgid "库存流水已登记。"
+msgstr "庫存流水已登記。"
+
+msgid "已取消订单"
+msgstr "已取消訂單"
+
+msgid "归档订单"
+msgstr "歸檔訂單"
+
+msgid "订单状态已更新。"
+msgstr "訂單狀態已更新。"
+
+msgid "订单状态更新异常"
+msgstr "訂單狀態更新異常"
+
+msgid "订单状态暂时无法更新，系统会自动重试。"
+msgstr "訂單狀態暫時無法更新，系統會自動重試。"
+
+msgid "该账号已存在。"
+msgstr "該帳號已存在。"
+
+msgid "客户账号已开通。"
+msgstr "客戶帳號已開通。"
+
+msgid "开通客户账号"
+msgstr "開通客戶帳號"
+
+msgid "客户账号已启用。"
+msgstr "客戶帳號已啟用。"
+
+msgid "客户账号已停用。"
+msgstr "客戶帳號已停用。"
+
+msgid "客户密码已重设。"
+msgstr "客戶密碼已重設。"
+
+msgid "重设客户密码"
+msgstr "重設客戶密碼"
+
+msgid "ASIN 必须由 10 个字母或数字组成。"
+msgstr "ASIN 必須由 10 個字母或數字組成。"
+
+msgid "ASIN"
+msgstr "ASIN"
+
+msgid "产品图片"
+msgstr "產品圖片"
+
+msgid "支持 JPG、PNG 或 WebP，文件大小最多 5 MB。"
+msgstr "支援 JPG、PNG 或 WebP，檔案大小最多 5 MB。"
+
+msgid "移除当前图片"
+msgstr "移除目前圖片"
+
+msgid "期初库存"
+msgstr "期初庫存"
+
+msgid "商品名称"
+msgstr "商品名稱"
+
+msgid "SKU"
+msgstr "SKU"
+
+msgid "统一售价（元）"
+msgstr "統一售價（元）"
+
+msgid "上架给客户"
+msgstr "上架給客戶"
+
+msgid "该商品已有订单，编码已锁定。"
+msgstr "該商品已有訂單，編碼已鎖定。"
+
+msgid "产品图片不能超过 5 MB。"
+msgstr "產品圖片不能超過 %(limit)s MB。"
+
+msgid "请选择 JPG、PNG 或 WebP 图片。"
+msgstr "請選擇 JPG、PNG 或 WebP 圖片。"
+
+msgid "图片像素过多，请缩小图片后重试。"
+msgstr "圖片像素過多，請縮小圖片後重試。"
+
+msgid "请选择静态产品图片。"
+msgstr "請選擇靜態產品圖片。"
+
+msgid "无法读取产品图片，请重新上传。"
+msgstr "無法讀取產品圖片，請重新上傳。"
+
+msgid "库存调整凭据无效，请刷新后重试。"
+msgstr "庫存調整憑證無效，請重新整理後重試。"
+
+msgid "操作"
+msgstr "操作"
+
+msgid "入库"
+msgstr "入庫"
+
+msgid "出库"
+msgstr "出庫"
+
+msgid "盘点"
+msgstr "盤點"
+
+msgid "数量"
+msgstr "數量"
+
+msgid "操作说明"
+msgstr "操作說明"
+
+msgid "例如：补货、样品出库或盘点差异"
+msgstr "例如：補貨、樣品出庫或盤點差異"
+
+msgid "账号"
+msgstr "帳號"
+
+msgid "密码"
+msgstr "密碼"
+
+msgid "使用至少 10 个字符的密码。"
+msgstr "使用至少 10 個字元的密碼。"
+
+msgid "新密码"
+msgstr "新密碼"
+
+msgid "查询天数"
+msgstr "查詢天數"
+
+msgid "销量排序"
+msgstr "銷量排序"
+
+msgid "从高到低"
+msgstr "從高到低"
+
+msgid "从低到高"
+msgstr "從低到高"
+
+msgid "SKU 或 ASIN"
+msgstr "SKU 或 ASIN"
+
+msgid "库存分类"
+msgstr "庫存分類"
+
+msgid "未分类"
+msgstr "未分類"
+
+msgid "商品主图"
+msgstr "商品主圖"
+
+msgid "规格名称"
+msgstr "規格名稱"
+
+msgid "当前分类已停用，可保留或重新选择。"
+msgstr "目前分類已停用，可保留或重新選擇。"
+
+msgid "口味"
+msgstr "口味"
+
+msgid "包装"
+msgstr "包裝"
+
+msgid "规格"
+msgstr "規格"
+
+msgid "规格名称不能重复。"
+msgstr "規格名稱不能重複。"
+
+msgid "规格值"
+msgstr "規格值"
+
+msgid "变体图片"
+msgstr "變體圖片"
+
+msgid "变体列表已更新，请刷新页面。"
+msgstr "變體清單已更新，請重新整理頁面。"
+
+msgid "请为每种已配置规格填写一个值。"
+msgstr "請為每種已設定規格填寫一個值。"
+
+msgid "已有订单的变体不能更换规格组合。请添加新的 SKU。"
+msgstr "已有訂單的變體不能更換規格組合。請新增新的 SKU。"
+
+msgid "每个规格组合只能有一个变体。"
+msgstr "每個規格組合只能有一個變體。"
+
+msgid "变体的 SKU 和 ASIN 都不能重复。"
+msgstr "變體的 SKU 和 ASIN 都不能重複。"
+
+msgid "该 SKU 已被使用。"
+msgstr "該 SKU 已被使用。"
+
+msgid "该 ASIN 已被使用。"
+msgstr "該 ASIN 已被使用。"
+
+msgid "搜索或输入名称"
+msgstr "搜尋或輸入名稱"
+
+msgid "生成的变体超出本商品可添加的数量。"
+msgstr "產生的變體超出本商品可新增的數量。"
+
+msgid "已有同名商品，请按名称查找后选择。"
+msgstr "已有同名商品，請按名稱搜尋後選擇。"
+
+msgid "该商品不存在。"
+msgstr "找不到此商品。"
+
+#, python-format
+msgid "搜索 %(query)s"
+msgstr "搜尋 %(query)s"
+
+msgid "已上架"
+msgstr "已上架"
+
+msgid "未上架"
+msgstr "未上架"
+
+msgid "全部库存"
+msgstr "全部庫存"
+
+msgid "在库"
+msgstr "在庫"
+
+msgctxt "inventory report column"
+msgid "出库"
+msgstr "出庫"
+
+msgid "完成"
+msgstr "完成"
+
+msgid "可下单"
+msgstr "可下單"
+
+msgid "单规格"
+msgstr "單規格"
+
+msgid "分类名称"
+msgstr "分類名稱"
+
+msgid "启用"
+msgstr "啟用"
+
+msgid "单价"
+msgstr "單價"
+
+msgid "商品图片"
+msgstr "商品圖片"
+
+msgid "实物库存"
+msgstr "實物庫存"
+
+msgid "已占用"
+msgstr "已占用"
+
+msgid "待出库"
+msgstr "待出庫"
+
+msgid "已出库"
+msgstr "已出庫"
+
+msgid "已发货"
+msgstr "已發貨"
+
+msgid "已完成"
+msgstr "已完成"
+
+msgid "已取消"
+msgstr "已取消"
+
+msgid "订单货值"
+msgstr "訂單貨值"
+
+msgid "商品规格"
+msgstr "商品規格"
+
+msgid "下单单价"
+msgstr "下單單價"
+
+msgid "客户下单"
+msgstr "客戶下單"
+
+msgid "确认出库"
+msgstr "確認出庫"
+
+msgid "备注"
+msgstr "備註"
+
+msgid "在途"
+msgstr "在途"
+
+msgid "已入库"
+msgstr "已入庫"
+
+msgid "预计到仓时间"
+msgstr "預計到倉時間"
+
+msgid "实际到仓时间"
+msgstr "實際到倉時間"
+
+msgid "手工出库"
+msgstr "手工出庫"
+
+msgid "订单出库"
+msgstr "訂單出庫"
+
+msgid "变动数量"
+msgstr "變動數量"
+
+msgid "变动后库存"
+msgstr "變動後庫存"
+
+msgid "订单号"
+msgstr "訂單號"
+
+msgid "客户账号"
+msgstr "客戶帳號"
+
+msgid "下单时间（北京时间）"
+msgstr "下單時間（北京時間）"
+
+msgid "订单状态"
+msgstr "訂單狀態"
+
+msgid "完成时间（北京时间）"
+msgstr "完成時間（北京時間）"
+
+msgid "取消时间（北京时间）"
+msgstr "取消時間（北京時間）"
+
+msgid "下单单价（元）"
+msgstr "下單單價（元）"
+
+msgid "小计（元）"
+msgstr "小計（元）"
+
+msgid "订单货值（元）"
+msgstr "訂單貨值（元）"
+
+msgid "订单商品明细"
+msgstr "訂單商品明細"
+
+msgid "订单汇总"
+msgstr "訂單匯總"
+
+msgid "北京时间"
+msgstr "北京時間"
+
+msgid "是否新增 SKU"
+msgstr "是否新增 SKU"
+
+msgid "否，使用已有 SKU"
+msgstr "否，使用已有 SKU"
+
+msgid "是，新增 SKU"
+msgstr "是，新增 SKU"
+
+msgid "请先创建并选择新的 SKU。"
+msgstr "請先建立並選擇新的 SKU。"
+
+msgid "已到预计时间"
+msgstr "已到預計時間"
+
+msgid "已登记入库在途。"
+msgstr "已登記入庫在途。"
+
+#, python-format
+msgid "已登记 %(count)d 条在途明细。"
+msgstr "已登記 %(count)d 條在途明細。"
+
+msgid "这次入库登记已提交，请刷新后重试。"
+msgstr "這次入庫登記已提交，請重新整理後重試。"
+
+msgid "登记入库在途"
+msgstr "登記入庫在途"
+
+msgid "已入库的记录无法修改预计到仓时间。"
+msgstr "已入庫的記錄無法修改預計到倉時間。"
+
+msgid "预计到仓时间已更新。"
+msgstr "預計到倉時間已更新。"
+
+msgid "修改预计到仓时间"
+msgstr "修改預計到倉時間"
+
+msgid "保存"
+msgstr "儲存"
+
+msgid "已确认入库并更新实物库存。"
+msgstr "已確認入庫並更新實物庫存。"
+
+msgid "按 ASIN / SKU 入库"
+msgstr "按 ASIN / SKU 入庫"
+
+msgid "确认入库"
+msgstr "確認入庫"
+
+msgid "全部时间"
+msgstr "全部時間"
+
+msgid "今日"
+msgstr "今日"
+
+msgid "昨日"
+msgstr "昨日"
+
+msgid "近 7 天"
+msgstr "近 7 天"
+
+msgid "近 30 天"
+msgstr "近 30 天"
+
+msgid "备注最多填写 500 个字符。"
+msgstr "備註最多填寫 500 個字元。"
+
+msgid "请选择要结算的商品，每张订单最多 100 款。"
+msgstr "請選擇要結算的商品，每張訂單最多 100 款。"
+
+msgid "购物车数据有误，请刷新后重试。"
+msgstr "購物車資料有誤，請重新整理後重試。"
+
+msgid "购物车价格有误，请刷新后重试。"
+msgstr "購物車價格有誤，請重新整理後重試。"
+
+msgid "订单提交凭据无效，请刷新后重试。"
+msgstr "訂單提交憑證無效，請重新整理後重試。"
+
+msgid "这次结算已处理，请刷新购物车后再提交。"
+msgstr "這次結算已處理，請重新整理購物車後再提交。"
+
+msgid "这次下单已处理，请在历史订单中查看。"
+msgstr "這次下單已處理，請在歷史訂單中查看。"
+
+msgid "购物车数量已变化，请核对后重新提交。"
+msgstr "購物車數量已變化，請核對後重新提交。"
+
+msgid "所选商品已下架，请核对购物车后重试。"
+msgstr "所選商品已下架，請核對購物車後重試。"
+
+#, python-format
+msgid "商品「%(name)s」已下架。"
+msgstr "商品「%(name)s」已下架。"
+
+msgid "商品规格已变更，请返回商品页重新核对。"
+msgstr "商品規格已變更，請返回商品頁重新核對。"
+
+#, python-format
+msgid "商品「%(name)s」库存有变化，当前最多可买 %(quantity)s 件。"
+msgstr "商品「%(name)s」庫存有變化，目前最多可買 %(quantity)s 件。"
+
+#, python-format
+msgid "商品「%(name)s」价格已更新，请核对新金额后再提交。"
+msgstr "商品「%(name)s」價格已更新，請核對新金額後再提交。"
+
+msgid "可出库数量不足，待发订单占用的库存不能手工出库。"
+msgstr "可出庫數量不足，待發訂單占用的庫存不能手工出庫。"
+
+msgid "请选择有效的库存操作。"
+msgstr "請選擇有效的庫存操作。"
+
+msgid "统一增减库存"
+msgstr "統一增減庫存"
+
+msgid "请至少选择一个有效规格。"
+msgstr "請至少選擇一個有效規格。"
+
+msgid "这次库存调整已处理，请刷新页面后再提交。"
+msgstr "這次庫存調整已處理，請重新整理頁面後再提交。"
+
+msgid "所选规格已变更，请刷新页面后再试。"
+msgstr "所選規格已變更，請重新整理頁面後再試。"
+
+#, python-format
+msgid "SKU %(sku)s：%(detail)s"
+msgstr "SKU %(sku)s：%(detail)s"
+
+msgid "请填写实际到仓时间。"
+msgstr "請填寫實際到倉時間。"
+
+msgid "实际到仓时间不能晚于当前时间。"
+msgstr "實際到倉時間不能晚於目前時間。"
+
+msgid "请填写有效的 ASIN 和 SKU。"
+msgstr "請填寫有效的 ASIN 和 SKU。"
+
+msgid "该进仓记录不存在。"
+msgstr "該進倉記錄不存在。"
+
+msgid "这批货已经入库，请刷新后查看实际到仓时间。"
+msgstr "這批貨已經入庫，請重新整理後查看實際到倉時間。"
+
+msgid "ASIN 和 SKU 与原先关联的商品规格不符。"
+msgstr "ASIN 和 SKU 與原先關聯的商品規格不符。"
+
+msgid "ASIN 和 SKU 必须对应同一个已登记的商品规格。"
+msgstr "ASIN 和 SKU 必須對應同一個已登記的商品規格。"
+
+msgid "订单缺少商品，无法办理。"
+msgstr "訂單缺少商品，無法辦理。"
+
+msgid "订单占用库存有误，无法办理。"
+msgstr "訂單占用庫存有誤，無法辦理。"
+
+#, python-format
+msgid "商品「%(name)s」实物库存低于订单占用，补货后可继续出库。"
+msgstr "商品「%(name)s」實物庫存低於訂單占用，補貨後可繼續出庫。"
+
+msgid "历史出库流水与订单商品不符，请核对后再发货。"
+msgstr "歷史出庫流水與訂單商品不符，請核對後再發貨。"
+
+msgid "请选择有效的订单操作。"
+msgstr "請選擇有效的訂單操作。"
+
+msgid "该订单不存在。"
+msgstr "找不到此訂單。"
+
+msgid "订单状态已变化，请刷新后再办理。"
+msgstr "訂單狀態已變化，請重新整理後再辦理。"
+
+msgid "订单已有出库流水，请核对后再办理。"
+msgstr "訂單已有出庫流水，請核對後再辦理。"
+
+msgid "暂时缺货"
+msgstr "暫時缺貨"
+
+#, python-format
+msgid "可下单 %(available)s 件"
+msgstr "可下單 %(available)s 件"
+
+msgid "该规格组合暂未上架，请选择其他规格。"
+msgstr "該規格組合暫未上架，請選擇其他規格。"
+
+msgid "已下架"
+msgstr "已下架"
+
+msgid "库存不足，请调低数量。"
+msgstr "庫存不足，請調低數量。"
+
+msgid "该商品已下架，可以从购物车移除。"
+msgstr "該商品已下架，可以從購物車移除。"
+
+msgid "购物车已满，请先结算或移除部分商品。"
+msgstr "購物車已滿，請先結算或移除部分商品。"
+
+msgid "已加入购物车。"
+msgstr "已加入購物車。"
+
+msgid "购物车数量已更新。"
+msgstr "購物車數量已更新。"
+
+msgid "请选择要结算的有货商品。"
+msgstr "請選擇要結算的有貨商品。"
+
+msgid "仅待出库的订单可以取消。"
+msgstr "僅待出庫的訂單可以取消。"
+
+msgid "订单已取消。"
+msgstr "訂單已取消。"
+
+msgid "增加库存"
+msgstr "增加庫存"
+
+msgid "减少库存"
+msgstr "減少庫存"
+
+msgid "每个选中的规格各增减此数量。"
+msgstr "每個選中的規格各增減此數量。"
+
+msgid "请至少选择一个规格。"
+msgstr "請至少選擇一個規格。"
+
+#, python-format
+msgid "已登记 %(count)d 个规格的库存变动。"
+msgid_plural "已登记 %(count)d 个规格的库存变动。"
+msgstr[0] "已登記 %(count)d 個規格的庫存變動。"
+
+msgid "访问受限"
+msgstr "存取受限"
+
+msgid "当前账号无权打开这个页面。"
+msgstr "目前帳號無法開啟這個頁面。"
+
+msgid "返回首页"
+msgstr "返回首頁"
+
+msgid "未找到页面"
+msgstr "未找到頁面"
+
+msgid "这个页面可能已经移除或不可访问。"
+msgstr "這個頁面可能已經移除或不可存取。"
+
+msgid "距预计到仓"
+msgstr "距預計到倉"
+
+msgid "已到预计时间，待确认入库"
+msgstr "已到預計時間，待確認入庫"
+
+msgid "已确认入库"
+msgstr "已確認入庫"
+
+#, python-brace-format
+msgid "有 {count} 批货已到预计时间，待确认入库。"
+msgstr "有 {count} 批貨已到預計時間，待確認入庫。"
+
+msgid "工厂端导航"
+msgstr "工廠端導航"
+
+msgid "工作台"
+msgstr "工作台"
+
+msgid "商品与库存"
+msgstr "商品與庫存"
+
+msgid "AI 助手"
+msgstr "AI 助手"
+
+msgid "到仓提醒"
+msgstr "到倉提醒"
+
+msgid "返回分类设置"
+msgstr "返回分類設定"
+
+msgid "保存分类"
+msgstr "儲存分類"
+
+msgid "取消"
+msgstr "取消"
+
+msgid "库存分类设置"
+msgstr "庫存分類設定"
+
+msgid "返回商品与库存"
+msgstr "返回商品與庫存"
+
+msgid "在商品的「管理变体」中指定分类。启用且有上架商品的分类会显示在客户端。"
+msgstr "在商品的「管理變體」中指定分類。啟用且有上架商品的分類會顯示在客戶端。"
+
+msgid "关联商品数"
+msgstr "關聯商品數"
+
+msgid "状态"
+msgstr "狀態"
+
+msgid "已启用"
+msgstr "已啟用"
+
+msgid "已停用"
+msgstr "已停用"
+
+msgid "编辑"
+msgstr "編輯"
+
+msgid "停用"
+msgstr "停用"
+
+msgid "暂无库存分类"
+msgstr "暫無庫存分類"
+
+msgid "返回客户账号"
+msgstr "返回客戶帳號"
+
+msgid "开通时间"
+msgstr "開通時間"
+
+msgid "最近登录"
+msgstr "最近登入"
+
+msgid "重设密码"
+msgstr "重設密碼"
+
+msgid "停用账号"
+msgstr "停用帳號"
+
+msgid "启用账号"
+msgstr "啟用帳號"
+
+msgid "返回"
+msgstr "返回"
+
+msgid "保存密码"
+msgstr "儲存密碼"
+
+msgid "开通账号"
+msgstr "開通帳號"
+
+msgid "搜索账号"
+msgstr "搜尋帳號"
+
+msgid "搜索"
+msgstr "搜尋"
+
+msgid "管理"
+msgstr "管理"
+
+msgid "暂无客户账号"
+msgstr "暫無客戶帳號"
+
+msgid "工厂工作台"
+msgstr "工廠工作台"
+
+msgid "查看发货安排和库存变动。"
+msgstr "查看發貨安排和庫存變動。"
+
+msgid "在途商品"
+msgstr "在途商品"
+
+msgid "批"
+msgid_plural "批"
+msgstr[0] "批"
+
+msgid "新增在途商品"
+msgstr "新增在途商品"
+
+msgid "已登记但还未确认入库的到仓批次。点数量看明细，也可直接新增在途商品。"
+msgstr "已登記但還未確認入庫的到倉批次。點數量看明細，也可直接新增在途商品。"
+
+msgid "开始营业"
+msgstr "開始營業"
+
+msgid "先建立商品档案并登记库存，再由管理员开通客户账号。"
+msgstr "先建立商品檔案並登記庫存，再由管理員開通客戶帳號。"
+
+msgid "添加商品和库存，开通客户账号后即可接受订单。"
+msgstr "新增商品和庫存，開通客戶帳號後即可接受訂單。"
+
+msgid "最近订单"
+msgstr "最近訂單"
+
+msgid "按下单时间显示最近 5 笔订单。点订单号可看商品、当前状态和操作记录。"
+msgstr "按下單時間顯示最近 5 筆訂單。點訂單號可看商品、目前狀態和操作記錄。"
+
+msgid "查看订单"
+msgstr "查看訂單"
+
+msgid "最近库存流水"
+msgstr "最近庫存流水"
+
+msgid "显示最近 5 笔入库、出库或盘点调整。点商品可查看该规格的库存流水。"
+msgstr "顯示最近 5 筆入庫、出庫或盤點調整。點商品可查看該規格的庫存流水。"
+
+msgid "查看商品库存"
+msgstr "查看商品庫存"
+
+msgid "选择规格"
+msgstr "選擇規格"
+
+msgid "选择"
+msgstr "選擇"
+
+msgid "全选"
+msgstr "全選"
+
+msgid "SKU / ASIN"
+msgstr "SKU / ASIN"
+
+msgid "此商品暂无规格。"
+msgstr "此商品暫無規格。"
+
+msgid "确认调整"
+msgstr "確認調整"
+
+msgid "入库记录"
+msgstr "入庫記錄"
+
+msgid "返回入库在途"
+msgstr "返回入庫在途"
+
+msgid "待填写 ASIN / SKU"
+msgstr "待填寫 ASIN / SKU"
+
+msgid "查看库存流水"
+msgstr "查看庫存流水"
+
+msgid "返回入库记录"
+msgstr "返回入庫記錄"
+
+msgid "变体"
+msgstr "變體"
+
+#, python-format
+msgid "确认入库后，此规格的实物库存将增加 %(quantity)s。"
+msgstr "確認入庫後，此規格的實物庫存將增加 %(quantity)s。"
+
+msgid "商品资料"
+msgstr "商品資料"
+
+msgid "可填写本次登记共用的商品名称和图片，也可沿用已选规格的商品档案。"
+msgstr "可填寫本次登記共用的商品名稱和圖片，也可沿用已選規格的商品檔案。"
+
+msgid "规格与变体"
+msgstr "規格與變體"
+
+msgid "选好商品规格后填写本次在途数量。多个新规格可先配置并生成组合。"
+msgstr "選好商品規格後填寫本次在途數量。多個新規格可先設定並產生組合。"
+
+msgid "配置多规格"
+msgstr "設定多規格"
+
+msgid "已达到在途明细上限。"
+msgstr "已達到在途明細上限。"
+
+msgid "已加入新变体，请分别填写数量。"
+msgstr "已加入新變體，請分別填寫數量。"
+
+msgid "添加变体"
+msgstr "新增變體"
+
+msgid "到仓信息"
+msgstr "到倉資訊"
+
+msgid "找不到对应规格时，请先登记商品，再返回确认入库。"
+msgstr "找不到對應規格時，請先登記商品，再返回確認入庫。"
+
+msgid "到仓时间使用北京时间。确认入库后增加实物库存。"
+msgstr "到倉時間使用北京時間。確認入庫後增加實物庫存。"
+
+msgid "搜索商品"
+msgstr "搜尋商品"
+
+msgid "名称、SKU 或 ASIN"
+msgstr "名稱、SKU 或 ASIN"
+
+msgid "全部状态"
+msgstr "全部狀態"
+
+msgid "筛选"
+msgstr "篩選"
+
+msgid "查看详情"
+msgstr "查看詳情"
+
+msgid "没有符合条件的入库记录。"
+msgstr "沒有符合條件的入庫記錄。"
+
+msgid "移除变体"
+msgstr "移除變體"
+
+msgid "新增规格"
+msgstr "新增規格"
+
+msgid "单独填写此变体的名称或图片"
+msgstr "單獨填寫此變體的名稱或圖片"
+
+msgid "关闭提醒"
+msgstr "關閉提醒"
+
+msgid "查看待确认入库"
+msgstr "查看待確認入庫"
+
+msgid "美东"
+msgstr "美東"
+
+msgid "美西"
+msgstr "美西"
+
+msgid "返回在途登记"
+msgstr "返回在途登記"
+
+msgid "关闭"
+msgstr "關閉"
+
+msgid "规格表单加载失败。"
+msgstr "規格表單載入失敗。"
+
+msgid "规格已保存。"
+msgstr "規格已儲存。"
+
+msgid "可输入新商品名称，也可选择已有商品。"
+msgstr "可輸入新商品名稱，也可選擇已有商品。"
+
+msgid "已有商品"
+msgstr "已有商品"
+
+msgid "没有匹配的商品。可以手动填写新名称后继续。"
+msgstr "沒有符合的商品。可以手動填寫新名稱後繼續。"
+
+msgid "填写规格"
+msgstr "填寫規格"
+
+msgid "找到多个同名商品，请选择对应的商品。"
+msgstr "找到多個同名商品，請選擇對應的商品。"
+
+msgid "选择商品"
+msgstr "選擇商品"
+
+#, python-format
+msgid "为「%(name)s」新增规格。"
+msgstr "為「%(name)s」新增規格。"
+
+#, python-format
+msgid "将新建商品「%(name)s」及其首个规格。"
+msgstr "將新建商品「%(name)s」及其首個規格。"
+
+msgid "新增规格初始库存为 0，状态为未上架。"
+msgstr "新增規格初始庫存為 0，狀態為未上架。"
+
+msgid "保存规格"
+msgstr "儲存規格"
+
+msgid "请先在管理变体中为单规格商品设置规格名称。"
+msgstr "請先在管理變體中為單規格商品設定規格名稱。"
+
+msgid "管理变体"
+msgstr "管理變體"
+
+msgid "请先填写规格名称。"
+msgstr "請先填寫規格名稱。"
+
+msgid "请为每种规格填写至少一个要生成的规格值。"
+msgstr "請為每種規格填寫至少一個要產生的規格值。"
+
+msgid "规格组合已更新，请给每个变体填写 SKU、ASIN 和售价。"
+msgstr "規格組合已更新，請給每個變體填寫 SKU、ASIN 和售價。"
+
+#, python-format
+msgid "将新建商品「%(name)s」及所填规格。"
+msgstr "將新建商品「%(name)s」及所填規格。"
+
+msgid "要生成的规格值"
+msgstr "要產生的規格值"
+
+msgid "多个值用逗号隔开"
+msgstr "多個值用逗號隔開"
+
+msgid "生成规格组合"
+msgstr "產生規格組合"
+
+msgid "已达到可添加的变体上限。"
+msgstr "已達到可新增的變體上限。"
+
+msgid "导出记录"
+msgstr "匯出記錄"
+
+msgid "返回库存明细分布"
+msgstr "返回庫存明細分布"
+
+msgid "导出时间"
+msgstr "匯出時間"
+
+msgid "导出人"
+msgstr "匯出人"
+
+msgid "筛选范围"
+msgstr "篩選範圍"
+
+msgid "明细条数"
+msgstr "明細條數"
+
+msgid "文件"
+msgstr "檔案"
+
+msgid "下载 CSV"
+msgstr "下載 CSV"
+
+msgid "暂无导出记录"
+msgstr "暫無匯出記錄"
+
+#, python-format
+msgid "%(total)s 条明细"
+msgid_plural "%(total)s 条明细"
+msgstr[0] "%(total)s 條明細"
+
+msgid "出库为已出库且尚未完成的订单件数（含在途），完成为累计已完成订单件数。"
+msgstr "出庫為已出庫且尚未完成的訂單件數（含在途），完成為累計已完成訂單件數。"
+
+msgid "分类设置"
+msgstr "分類設定"
+
+msgid "打印"
+msgstr "列印"
+
+msgid "全部分类"
+msgstr "全部分類"
+
+msgid "上架状态"
+msgstr "上架狀態"
+
+msgid "导出"
+msgstr "匯出"
+
+msgid "更多"
+msgstr "更多"
+
+msgid "清除筛选"
+msgstr "清除篩選"
+
+msgid "没有符合筛选条件的商品"
+msgstr "沒有符合篩選條件的商品"
+
+msgid "时间"
+msgstr "時間"
+
+msgid "经办人"
+msgstr "經辦人"
+
+msgid "关联记录 / 说明"
+msgstr "關聯記錄 / 說明"
+
+msgid "暂无库存流水"
+msgstr "暫無庫存流水"
+
+msgid "返回订单与日志"
+msgstr "返回訂單與日誌"
+
+msgid "客户"
+msgstr "客戶"
+
+msgid "实物库存不足。请核对库存后再发货。"
+msgstr "實物庫存不足。請核對庫存後再發貨。"
+
+msgid "订单商品"
+msgstr "訂單商品"
+
+msgid "小计"
+msgstr "小計"
+
+msgid "订单操作"
+msgstr "訂單操作"
+
+msgid "操作日志"
+msgstr "操作日誌"
+
+msgid "订单记录"
+msgstr "訂單記錄"
+
+msgid "取消时间"
+msgstr "取消時間"
+
+msgid "完成时间"
+msgstr "完成時間"
+
+msgid "下单时间"
+msgstr "下單時間"
+
+msgid "货值"
+msgstr "貨值"
+
+msgid "暂无订单"
+msgstr "暫無訂單"
+
+msgid "这里可以查找和导出超过一年的已完成或已取消订单，用于核对历史记录。"
+msgstr "這裡可以搜尋和匯出超過一年的已完成或已取消訂單，用於核對歷史記錄。"
+
+msgid "日常列表显示未结订单和最近一年的已完成、已取消订单。可筛选、查看明细或导出。"
+msgstr "日常清單顯示未結訂單和最近一年的已完成、已取消訂單。可篩選、查看明細或匯出。"
+
+msgid "搜索订单"
+msgstr "搜尋訂單"
+
+msgid "订单号或客户账号"
+msgstr "訂單號或客戶帳號"
+
+msgid "按取消时间筛选（北京时间）"
+msgstr "按取消時間篩選（北京時間）"
+
+msgid "按完成时间筛选（北京时间）"
+msgstr "按完成時間篩選（北京時間）"
+
+msgid "按下单时间筛选（北京时间）"
+msgstr "按下單時間篩選（北京時間）"
+
+msgid "时间范围"
+msgstr "時間範圍"
+
+msgid "全部可见"
+msgstr "全部可見"
+
+msgid "分页"
+msgstr "分頁"
+
+msgid "上一页"
+msgstr "上一頁"
+
+msgid "下一页"
+msgstr "下一頁"
+
+msgid "登记库存"
+msgstr "登記庫存"
+
+msgid "统一售价"
+msgstr "統一售價"
+
+msgid "库存流水"
+msgstr "庫存流水"
+
+msgid "保存商品"
+msgstr "儲存商品"
+
+msgid "规格组合已更新，请给每个变体填写编码、价格和库存。"
+msgstr "規格組合已更新，請給每個變體填寫編碼、價格和庫存。"
+
+msgid "单规格商品可以直接填写第一个变体。多规格商品先填写规格名称，再添加或生成组合。"
+msgstr "單規格商品可以直接填寫第一個變體。多規格商品先填寫規格名稱，再新增或產生組合。"
+
+msgid "全部规格"
+msgstr "全部規格"
+
+#, python-format
+msgid "近 %(count)s 天"
+msgstr "近 %(count)s 天"
+
+msgid "近一年"
+msgstr "近一年"
+
+msgid "查询"
+msgstr "查詢"
+
+msgid "每日销量"
+msgstr "每日銷量"
+
+msgid "正在加载销售曲线…"
+msgstr "正在載入銷售曲線…"
+
+msgid "暂时无法加载销售曲线，请重试。"
+msgstr "暫時無法載入銷售曲線，請重試。"
+
+msgid "请启用 JavaScript 查看销售曲线。"
+msgstr "請啟用 JavaScript 以查看銷售曲線。"
+
+msgid "重试"
+msgstr "重試"
+
+msgid "按北京时间的结单日汇总成交件数。"
+msgstr "按北京時間的結單日匯總成交件數。"
+
+msgid "本期销量"
+msgstr "本期銷量"
+
+msgid "日均销量"
+msgstr "日均銷量"
+
+msgid "上期销量"
+msgstr "上期銷量"
+
+msgid "所选期间暂无已完成订单。"
+msgstr "所選期間內沒有已完成的訂單。"
+
+msgid "选择日期"
+msgstr "選擇日期"
+
+msgid "每日销量明细"
+msgstr "每日銷量明細"
+
+msgid "日期"
+msgstr "日期"
+
+msgid "返回商品详情"
+msgstr "返回商品詳情"
+
+msgid "入库和出库填写本次数量。盘点填写现场实数。"
+msgstr "入庫和出庫填寫本次數量。盤點填寫現場實數。"
+
+msgid "代表 ASIN"
+msgstr "代表 ASIN"
+
+msgid "记库存"
+msgstr "記庫存"
+
+msgid "暂无商品"
+msgstr "暫無商品"
+
+msgid "快捷周期"
+msgstr "快捷週期"
+
+#, python-format
+msgid "%(rows)s 款商品 · 合计 %(units)s 件"
+msgstr "%(rows)s 款商品 · 合計 %(units)s 件"
+
+msgid "销量列表"
+msgstr "銷量清單"
+
+msgid "较上期增减"
+msgstr "較上期增減"
+
+msgid "没有匹配的商品"
+msgstr "沒有符合的商品"
+
+msgid "商品名称、SKU 或 ASIN"
+msgstr "商品名稱、SKU 或 ASIN"
+
+msgid "按库存流水登记时间筛选（北京时间）"
+msgstr "按庫存流水登記時間篩選（北京時間）"
+
+msgid "入库数量"
+msgstr "入庫數量"
+
+msgid "出库数量"
+msgstr "出庫數量"
+
+msgid "盘点净调整"
+msgstr "盤點淨調整"
+
+msgid "按 SKU 汇总"
+msgstr "按 SKU 匯總"
+
+msgid "入库包含期初库存。出库包含订单出库和手工出库。盘点差异单独统计。"
+msgstr "入庫包含期初庫存。出庫包含訂單出庫和手工出庫。盤點差異單獨統計。"
+
+msgid "所选范围内没有库存流水。"
+msgstr "所選範圍內沒有庫存流水。"
+
+msgid "客户端导航"
+msgstr "客戶端導航"
+
+#, python-format
+msgid "选择 %(name)s"
+msgstr "選擇 %(name)s"
+
+#, python-format
+msgid "%(name)s 的数量"
+msgstr "%(name)s 的數量"
+
+msgid "更新数量"
+msgstr "更新數量"
+
+#, python-format
+msgid "购物车内 %(quantity)s 件"
+msgstr "購物車內 %(quantity)s 件"
+
+#, python-format
+msgid "移除 %(name)s"
+msgstr "移除 %(name)s"
+
+msgid "移除"
+msgstr "移除"
+
+msgid "结算"
+msgstr "結算"
+
+msgid "所选商品金额"
+msgstr "所選商品金額"
+
+msgid "货款线下结算。"
+msgstr "貨款線下結算。"
+
+msgid "提交订单"
+msgstr "提交訂單"
+
+msgid "购物车是空的。"
+msgstr "購物車是空的。"
+
+msgid "查看商品"
+msgstr "查看商品"
+
+msgid "商品分类"
+msgstr "商品分類"
+
+msgid "全部商品"
+msgstr "全部商品"
+
+msgid "加入购物车"
+msgstr "加入購物車"
+
+#, python-format
+msgid "%(count)s 种规格"
+msgstr "%(count)s 種規格"
+
+msgid "没有找到匹配的商品。"
+msgstr "沒有找到符合的商品。"
+
+msgid "工厂暂未上架商品。"
+msgstr "工廠暫未上架商品。"
+
+msgid "查看全部商品"
+msgstr "查看全部商品"
+
+msgid "确认订单"
+msgstr "確認訂單"
+
+msgid "返回商品"
+msgstr "返回商品"
+
+msgid "确认下单"
+msgstr "確認下單"
+
+msgid "确认取消订单"
+msgstr "確認取消訂單"
+
+msgid "取消后将释放该订单占用的库存。"
+msgstr "取消後將釋放該訂單占用的庫存。"
+
+msgid "保留订单"
+msgstr "保留訂單"
+
+msgid "返回历史订单"
+msgstr "返回歷史訂單"
+
+#, python-format
+msgid "下单时间 %(created)s"
+msgstr "下單時間 %(created)s"
+
+msgid "商品明细"
+msgstr "商品明細"
+
+msgid "订单进度"
+msgstr "訂單進度"
+
+msgid "查看本人未结订单和最近一年的已完成、已取消订单。点订单号看明细，也可导出订单。"
+msgstr "查看本人未結訂單和最近一年的已完成、已取消訂單。點訂單號看明細，也可匯出訂單。"
+
+msgid "还没有订单。"
+msgstr "還沒有訂單。"
+
+#, python-format
+msgid "第 %(number)s / %(total)s 页"
+msgstr "第 %(number)s / %(total)s 頁"
+
+msgid "确认规格"
+msgstr "確認規格"
+
+msgid "直接下单"
+msgstr "直接下單"
+
+msgid "汇总所有已完成订单，金额按下单时的单价计算。"
+msgstr "匯總所有已完成訂單，金額按下單時的單價計算。"
+
+msgid "累计购买数量"
+msgstr "累計購買數量"
+
+msgid "累计消费金额"
+msgstr "累計消費金額"
+
+msgid "按商品汇总"
+msgstr "按商品匯總"
+
+msgid "购买数量"
+msgstr "購買數量"
+
+msgid "金额合计"
+msgstr "金額合計"
+
+msgid "规格明细"
+msgstr "規格明細"
+
+msgid "还没有已完成的订单。"
+msgstr "還沒有已完成的訂單。"
+
+msgid "查看历史订单"
+msgstr "查看歷史訂單"
+
+msgid "查询 ERP 数据和操作步骤。"
+msgstr "查詢 ERP 資料和操作步驟。"
+
+msgid "回答"
+msgstr "回答"
+
+msgid "ERP 来源"
+msgstr "ERP 來源"
+
+msgid "提交问题"
+msgstr "提交問題"
+
+msgid "AI 助手待启用"
+msgstr "AI 助手待啟用"
+
+msgid "在服务器配置 DeepSeek API Key 后即可启用。"
+msgstr "在伺服器設定 DeepSeek API Key 後即可啟用。"
+
+msgid "请联系工厂管理员启用。"
+msgstr "請聯絡工廠管理員啟用。"
+
+msgid "示例问题"
+msgstr "示例問題"
+
+msgid "工厂 ERP"
+msgstr "工廠 ERP"
+
+msgid "跳到内容"
+msgstr "跳到內容"
+
+msgid "工厂端"
+msgstr "工廠端"
+
+msgid "客户端"
+msgstr "客戶端"
+
+msgid "界面语言"
+msgstr "介面語言"
+
+msgid "退出登录"
+msgstr "登出"
+
+#, python-format
+msgid "%(title)s的说明"
+msgstr "%(title)s的說明"
+
+msgid "选择入口 · 工厂 ERP"
+msgstr "選擇入口 · 工廠 ERP"
+
+msgid "请选择要使用的入口。"
+msgstr "請選擇要使用的入口。"
+
+msgid "管理商品、库存、客户和订单"
+msgstr "管理商品、庫存、客戶和訂單"
+
+msgid "选购商品、下单并查看订单"
+msgstr "選購商品、下單並查看訂單"
+
+msgid "登录 · 工厂 ERP"
+msgstr "登入 · 工廠 ERP"
+
+msgid "返回入口"
+msgstr "返回入口"
+
+msgid "登录工厂端"
+msgstr "登入工廠端"
+
+msgid "登录客户端"
+msgstr "登入客戶端"
+
+msgid "请使用工厂为你开通的账号。"
+msgstr "請使用工廠為你開通的帳號。"
+
+msgid "登录工厂 ERP"
+msgstr "登入工廠 ERP"
+
+msgid "登录"
+msgstr "登入"
+
+msgid "导出订单"
+msgstr "匯出訂單"
+
+msgid "导出当前筛选结果，包含其他页的匹配订单。"
+msgstr "匯出目前篩選結果，包含其他頁的符合訂單。"
+
+msgid "导出当前账号的可见订单，包含其他页。"
+msgstr "匯出目前帳號的可見訂單，包含其他頁。"
+
+msgid "导出内容"
+msgstr "匯出內容"
+
+msgid "导出方式"
+msgstr "匯出方式"
+
+msgid "Excel 工作簿（.xlsx）"
+msgstr "Excel 工作簿（.xlsx）"
+
+msgid "CSV 表格（.csv）"
+msgstr "CSV 表格（.csv）"
+
+msgid "打印或另存为 PDF"
+msgstr "列印或另存為 PDF"
+
+msgid "返回订单"
+msgstr "返回訂單"
+
+msgid "登录尝试次数过多，请稍后再试。"
+msgstr "登入嘗試次數過多，請稍後再試。"
+
+msgid "问题反馈"
+msgstr "問題回饋"
+
+msgid "写邮件"
+msgstr "寫郵件"
+
+msgid "写留言"
+msgstr "寫留言"
+
+msgid "全部留言"
+msgstr "全部留言"
+
+msgid "我的留言"
+msgstr "我的留言"
+
+msgid "暂无留言。"
+msgstr "目前沒有留言。"
+
+msgid "返回留言板"
+msgstr "返回留言板"
+
+msgid "提交留言"
+msgstr "送出留言"
+
+msgid "发送回复"
+msgstr "送出回覆"
+
+msgid "工厂管理员"
+msgstr "工廠管理員"
+
+msgid "你"
+msgstr "你"
+
+#, python-format
+msgid "%(count)s 条回复"
+msgstr "%(count)s 則回覆"
+
+msgid "主题"
+msgstr "主旨"
+
+msgid "留言内容"
+msgstr "留言內容"
+
+msgid "回复内容"
+msgstr "回覆內容"
+
+msgid "留言已提交。"
+msgstr "留言已送出。"
+
+msgid "回复已发送。"
+msgstr "回覆已送出。"
+
+msgid "前往相关页面"
+msgstr "前往相關頁面"
+
+msgid "在新标签页打开"
+msgstr "在新分頁開啟"
+
+msgid "请输入有效的截止日期。"
+msgstr "請輸入有效的截止日期。"
+
+msgid "查看最新销量"
+msgstr "查看最新銷量"
+
+msgid "排序"
+msgstr "排序"
+
+msgid "最多可下单"
+msgstr "最多可下單"
+
+msgid "商品详情"
+msgstr "商品詳情"
+
+#, python-format
+msgid "可下单数量不超过 %(quantity)s"
+msgstr "可下單數量不超過 %(quantity)s"
+
+msgid "当前对话"
+msgstr "目前對話"
+
+msgid "开始新对话"
+msgstr "開始新對話"
+
+msgid "继续追问"
+msgstr "繼續追問"
+
+msgid "AI 助手会处理本次问题、相关对话上下文及回答所需的 ERP 数据。"
+msgstr "AI 助手會處理本次問題、相關對話內容及回答所需的 ERP 資料。"
+
+msgid "对话已在其他页面更新，请核对后重试。"
+msgstr "對話已在其他分頁更新，請確認後再試。"
+
+msgid "无法重置对话，请刷新后重试。"
+msgstr "無法重設對話，請重新整理後再試。"
+
+msgid "查询天数必须在 1 到 365 天之间。"
+msgstr "查詢天數必須在 1 到 365 天之間。"
+
+msgid "营收表"
+msgstr "營收表"
+
+msgid "按北京时间结单日统计已完成订单货值。"
+msgstr "以北京時間的結單日統計已完成訂單貨值。"
+
+msgid "货值按下单时的金额计算，货款线下结算。"
+msgstr "貨值依下單時的金額計算，貨款採線下結算。"
+
+msgid "本期订单数"
+msgstr "本期訂單數"
+
+msgid "查看已完成订单"
+msgstr "查看已完成訂單"
+
+msgid "开始日期"
+msgstr "開始日期"
+
+msgid "结束日期"
+msgstr "結束日期"
+
+msgid "请输入有效的日期。"
+msgstr "請輸入有效的日期。"
+
+msgid "请选择开始日期和结束日期。"
+msgstr "請選擇開始日期和結束日期。"
+
+msgid "开始日期不能晚于结束日期。"
+msgstr "開始日期不得晚於結束日期。"
+
+msgid "日期须在 1900-01-01 至今天之间。"
+msgstr "請選擇 1900-01-01 至今天之間的日期。"
+
+msgid "查询时间范围最多 365 天。"
+msgstr "查詢範圍最多 365 天。"
+
+msgid "单次最多查询 365 天。"
+msgstr "單次最多查詢 365 天。"
+
+msgid "按天数查询"
+msgstr "按天數查詢"
+
+msgid "每日出入库记录"
+msgstr "每日出入庫紀錄"
+
+msgid "点日期查看当天的发货和入库明细。"
+msgstr "點選日期查看當天的出貨與入庫明細。"
+
+msgid "发货数量"
+msgstr "出貨數量"
+
+msgid "展开其余日期"
+msgstr "展開其餘日期"
+
+msgid "收起其余日期"
+msgstr "收合其餘日期"
+
+msgid "加载当天明细中…"
+msgstr "正在載入當天明細…"
+
+msgid "当天明细加载失败，请重试。"
+msgstr "無法載入當天明細，請再試一次。"
+
+msgid "单独打开明细"
+msgstr "開啟明細頁"
+
+msgid "当天出入库明细"
+msgstr "當天出入庫明細"
+
+msgid "当天没有发货或入库记录。"
+msgstr "當天沒有出貨或入庫紀錄。"
+
+msgid "返回出入库统计"
+msgstr "返回出入庫統計"
+
+msgid "导出每日汇总 Excel"
+msgstr "匯出每日彙總 Excel"
+
+msgid "导出逐笔明细 Excel"
+msgstr "匯出逐筆明細 Excel"
+
+msgid "时间（北京时间）"
+msgstr "時間（北京時間）"
+
+msgid "入库记录编号"
+msgstr "入庫紀錄編號"
+
+msgid "展开其余订单"
+msgstr "展開其餘訂單"
+
+msgid "收起其余订单"
+msgstr "收合其餘訂單"
+
+msgid "展开其余库存流水"
+msgstr "展開其餘庫存流水"
+
+msgid "收起其余库存流水"
+msgstr "收合其餘庫存流水"
+
+msgid "按北京时间的订单完成日汇总，金额按下单时的单价计算。"
+msgstr "按北京時間的訂單完成日彙總，金額按下單時的單價計算。"
+
+msgid "所选日期内没有已完成的订单。"
+msgstr "所選日期內沒有已完成的訂單。"
+
+msgid "导出 Excel"
+msgstr "匯出 Excel"
+
+msgid "合计"
+msgstr "合計"
+
+msgid "金额合计（元）"
+msgstr "金額合計（元）"
+
+msgid "历史记录"
+msgstr "歷史紀錄"
+
+msgid "返回当前对话"
+msgstr "返回目前對話"
+
+#, python-format
+msgid "保留最近 %(limit)s 条问答，时间为北京时间。"
+msgstr "保留最近 %(limit)s 則問答，時間為北京時間。"
+
+msgid "时间未记录"
+msgstr "時間未記錄"
+
+msgid "暂无历史问答。"
+msgstr "暫無歷史問答。"
+
+msgid "没有符合筛选条件的问答。"
+msgstr "沒有符合篩選條件的問答。"
+
+msgid "关键词"
+msgstr "關鍵字"
+
+msgid "全部 SKU"
+msgstr "全部 SKU"
+
+msgid "请选择本人订单中的 SKU。"
+msgstr "請選擇本人訂單中的 SKU。"
+
+msgid "导出筛选"
+msgstr "匯出篩選"
+
+msgid "下单日期按北京时间计算，单次最多 365 天。"
+msgstr "下單日期按北京時間計算，單次最多 365 天。"
+
+msgid "按 SKU 导出时，汇总显示整单金额，商品明细只列所选 SKU。"
+msgstr "按 SKU 匯出時，彙總顯示整筆訂單金額，商品明細只列出所選 SKU。"
+
+msgid "导出 SKU（可多选）"
+msgstr "匯出 SKU（可複選）"
+
+msgid "未勾选时，导出当前筛选下的全部 SKU。"
+msgstr "未勾選時，匯出目前篩選下的全部 SKU。"
+
+msgid "请选择当前筛选结果中的 SKU。"
+msgstr "請選擇目前篩選結果中的 SKU。"
+
+msgid "导出所选日期销量（Excel）"
+msgstr "匯出所選日期銷量（Excel）"
+
+msgid "币种"
+msgstr "幣別"
+
+msgid "人民币"
+msgstr "人民幣（CNY）"
+
+msgid "美元"
+msgstr "美元（USD）"
+
+msgid "请选择有效的币种。"
+msgstr "請選擇有效的幣別。"
+
+msgid "请勾选同一币种的商品提交订单。"
+msgstr "請勾選同一幣別的商品再提交訂單。"
+
+msgid "客服处"
+msgstr "客服處"
+
+msgid "缺货需求"
+msgstr "缺貨需求"
+
+msgid "提交缺货需求"
+msgstr "提交缺貨需求"
+
+msgid "填写希望买到的总数量。客服会在缺货需求中回复发货安排。"
+msgstr "填寫希望購買的總數量。客服會在缺貨需求中回覆出貨安排。"
+
+msgid "当前可下单 %(available)s 件"
+msgstr "目前可下單 %(available)s 件"
+
+msgid "提交需求"
+msgstr "提交需求"
+
+msgid "需求数量"
+msgstr "需求數量"
+
+msgid "期望收货日"
+msgstr "期望收貨日"
+
+msgid "接受分批发货"
+msgstr "接受分批出貨"
+
+msgid "本批可安排数量"
+msgstr "本批可安排數量"
+
+msgid "本批预计发货日"
+msgstr "本批預計出貨日"
+
+msgid "余量预计发货日"
+msgstr "餘量預計出貨日"
+
+msgid "给客户的回复"
+msgstr "給客戶的回覆"
+
+msgid "期望收货日不能早于今天。"
+msgstr "期望收貨日不能早於今天。"
+
+msgid "交期未定时，可先只填写回复。"
+msgstr "交期未定時，可先只填寫回覆。"
+
+msgid "请填写给客户的回复。"
+msgstr "請填寫給客戶的回覆。"
+
+msgid "填写发货日期时，请同时填写本批数量。"
+msgstr "填寫出貨日期時，請同時填寫本批數量。"
+
+msgid "本批数量不能超过剩余需求。"
+msgstr "本批數量不能超過剩餘需求。"
+
+msgid "客户要求一次发齐时，本批数量须等于剩余需求。"
+msgstr "客戶要求一次出貨時，本批數量須等於剩餘需求。"
+
+msgid "预计发货日不能早于今天。"
+msgstr "預計出貨日不能早於今天。"
+
+msgid "可用库存不足，请填写本批预计发货日。"
+msgstr "可用庫存不足，請填寫本批預計出貨日。"
+
+msgid "有余量时才填写，日期不能早于本批预计发货日。"
+msgstr "有餘量時才填寫，日期不能早於本批預計出貨日。"
+
+msgid "已转订单"
+msgstr "已轉訂單"
+
+msgid "待客户确认"
+msgstr "待客戶確認"
+
+msgid "等待补货安排"
+msgstr "等待補貨安排"
+
+msgid "部分已转订单"
+msgstr "部分已轉訂單"
+
+msgid "待客服回复"
+msgstr "待客服回覆"
+
+msgid "当前库存已满足该数量，可返回商品页直接下单。"
+msgstr "目前庫存已滿足該數量，可返回商品頁直接下單。"
+
+msgid "缺货需求已提交，客服回复将在这里显示。"
+msgstr "缺貨需求已提交，客服回覆將在這裡顯示。"
+
+msgid "此需求当前无法回复，请核对剩余数量及商品规格。"
+msgstr "此需求目前無法回覆，請核對剩餘數量及商品規格。"
+
+msgid "客服回复已更新，请重新核对。"
+msgstr "客服回覆已更新，請重新核對。"
+
+msgid "已回复客户。"
+msgstr "已回覆客戶。"
+
+msgid "方案已更新，请按最新回复确认。"
+msgstr "方案已更新，請按最新回覆確認。"
+
+msgid "查看留言板"
+msgstr "查看留言板"
+
+msgid "共需 %(total)s 件，剩余 %(remaining)s 件"
+msgstr "共需 %(total)s 件，剩餘 %(remaining)s 件"
+
+msgid "暂无缺货需求。"
+msgstr "暫無缺貨需求。"
+
+msgid "返回客服处"
+msgstr "返回客服處"
+
+msgid "返回缺货需求"
+msgstr "返回缺貨需求"
+
+msgid "需求详情"
+msgstr "需求詳情"
+
+msgid "已转订单数量"
+msgstr "已轉訂單數量"
+
+msgid "剩余需求"
+msgstr "剩餘需求"
+
+msgid "发货方式"
+msgstr "出貨方式"
+
+msgid "一次发齐"
+msgstr "一次出貨"
+
+msgid "商品规格已变更或已下架，请重新核对需求。"
+msgstr "商品規格已變更或已下架，請重新核對需求。"
+
+msgid "回复发货安排"
+msgstr "回覆出貨安排"
+
+msgid "客户确认时按 SKU 的价格和可用库存下单。"
+msgstr "客戶確認時會核對 SKU 的價格與可用庫存。"
+
+msgid "回复客户"
+msgstr "回覆客戶"
+
+msgid "客服回复"
+msgstr "客服回覆"
+
+msgid "已更新"
+msgstr "已更新"
+
+msgid "确认本批并下单"
+msgstr "確認本批並下單"
+
+msgid "等本批库存备齐后可确认下单。"
+msgstr "等本批庫存備齊後可確認下單。"
+
+msgid "请等待客服更新发货安排。"
+msgstr "請等待客服更新出貨安排。"
+
+msgid "暂无客服回复。"
+msgstr "暫無客服回覆。"
+
+msgid "等待到货"
+msgstr "等待到貨"
+
+msgid "客服部"
+msgstr "客服部"
+
+msgid "添加图片"
+msgstr "新增圖片"
+
+msgid "可从手机相册或电脑选图。每条最多 4 张，单张最多 5 MB，支持 JPG、PNG、WebP。"
+msgstr "可從手機相簿或電腦選圖。每則最多 4 張，單張最多 5 MB，支援 JPG、PNG、WebP。"
+
+msgid "每条消息最多 4 张图片。"
+msgstr "每則訊息最多可附 4 張圖片。"
+
+msgid "请填写文字或添加图片。"
+msgstr "請填寫文字或新增圖片。"
+
+msgid "图片不能超过 %(limit)s MB。"
+msgstr "圖片不能超過 %(limit)s MB。"
+
+msgid "请选择静态图片。"
+msgstr "請選擇靜態圖片。"
+
+msgid "无法读取图片，请重新上传。"
+msgstr "無法讀取圖片，請重新上傳。"
+
+msgid "全部会话"
+msgstr "所有對話"
+
+msgid "我的会话"
+msgstr "我的對話"
+
+msgid "已回复"
+msgstr "已回覆"
+
+msgid "返回客服部"
+msgstr "返回客服部"
+
+msgid "工厂客服"
+msgstr "工廠客服"
+
+msgid "查看原图"
+msgstr "查看原圖"
+
+msgid "怎么把图片和文字一起发给客服？"
+msgstr "如何把圖片和文字一起傳給客服？"
+
+msgid "在哪里给客户回复图片和文字？"
+msgstr "在哪裡用圖片和文字回覆客戶？"
+
+msgid "客户接待"
+msgstr "客戶接待"
+
+msgid "客户会话"
+msgstr "客戶對話"
+
+msgid "返回客户接待"
+msgstr "返回客戶接待"
+
+msgid "返回问题反馈"
+msgstr "返回問題回報"
+
+msgid "筛选会话"
+msgstr "篩選對話"
+
+msgid "待回复"
+msgstr "待回覆"
+
+msgid "暂无客户会话。"
+msgstr "暫無客戶對話。"
+
+msgid "暂无待回复的客户会话。"
+msgstr "暫無待回覆的客戶對話。"
+
+msgid "AI 入库草稿"
+msgstr "AI 入庫草稿"
+
+msgid "送货单文字"
+msgstr "送貨單文字"
+
+msgid "送货单照片"
+msgstr "送貨單照片"
+
+msgid "例如 SKU ABC-001 2 箱，批号 A123，有效期 2027-06-30"
+msgstr "例如 SKU ABC-001 2 箱，批號 A123，有效期 2027-06-30"
+
+msgid "JPG、PNG 或 WebP，最大 10 MB。"
+msgstr "JPG、PNG 或 WebP，最大 10 MB。"
+
+msgid "请选择一种来源：粘贴送货单文字或上传一张照片。"
+msgstr "請選擇一種來源：貼上送貨單文字或上傳一張照片。"
+
+msgid "实际入库数量"
+msgstr "實際入庫數量"
+
+msgid "批号"
+msgstr "批號"
+
+msgid "有效期"
+msgstr "有效期"
+
+msgid "没有读到清晰文字，请重拍送货单或直接粘贴文字。"
+msgstr "沒有讀到清晰文字，請重拍送貨單或直接貼上文字。"
+
+msgid "送货单内容过长，请分段粘贴文字生成草稿。"
+msgstr "送貨單內容過長，請分段貼上文字產生草稿。"
+
+msgid "已保留送货单文字和基础识别结果，请逐行补全。"
+msgstr "已保留送貨單文字和基本辨識結果，請逐列補齊。"
+
+msgid "一份草稿最多 40 行，请核对送货单是否还有未列出的商品。"
+msgstr "一份草稿最多 40 列，請核對送貨單是否還有未列出的商品。"
+
+msgid "未找到该 SKU，请核对商品档案。"
+msgstr "未找到該 SKU，請核對商品資料。"
+
+msgid "请至少确认一条入库明细。"
+msgstr "請至少確認一筆入庫明細。"
+
+msgid "有 SKU 无法匹配，请核对后重试。"
+msgstr "有 SKU 無法配對，請核對後再試。"
+
+msgid "送货单入库草稿 #%(number)s"
+msgstr "送貨單入庫草稿 #%(number)s"
+
+msgid "批号 %(lot)s"
+msgstr "批號 %(lot)s"
+
+msgid "有效期 %(date)s"
+msgstr "有效期 %(date)s"
+
+msgid "生成收货草稿"
+msgstr "產生收貨草稿"
+
+msgid "粘贴送货单文字或上传照片。识别后逐行核对，再确认入库。"
+msgstr "貼上送貨單文字或上傳照片。辨識後逐列核對，再確認入庫。"
+
+msgid "查看草稿与收货记录"
+msgstr "查看草稿與收貨紀錄"
+
+msgid "照片在本机识别。送货单文字会交给 AI 整理。"
+msgstr "照片在本機辨識。送貨單文字會交由 AI 整理。"
+
+msgid "生成草稿"
+msgstr "產生草稿"
+
+msgid "草稿与收货记录"
+msgstr "草稿與收貨紀錄"
+
+msgid "收货单"
+msgstr "收貨單"
+
+msgid "待核对"
+msgstr "待核對"
+
+msgid "暂无草稿或收货记录。"
+msgstr "暫無草稿或收貨紀錄。"
+
+msgid "移除此行"
+msgstr "移除此列"
+
+msgid "查看送货单文字"
+msgstr "查看送貨單文字"
+
+msgid "逐行核对收货明细"
+msgstr "逐列核對收貨明細"
+
+msgid "实际入库数量以 SKU 的库存单位为准。送货单上的箱、包等请先核对换算。"
+msgstr "實際入庫數量以 SKU 的庫存單位為準。送貨單上的箱、包等請先核對換算。"
+
+msgid "已经登记过在途的货物，请到原批次确认入库，避免重复登记。"
+msgstr "已登記在途的貨物，請到原批次確認入庫，避免重複登記。"
+
+msgid "添加一行"
+msgstr "新增一列"
+
+msgid "确认收货并入库"
+msgstr "確認收貨並入庫"
+
+msgid "已确认的收货明细"
+msgstr "已確認的收貨明細"
+
+msgid "修改密码"
+msgstr "修改密碼"
+
+msgid "确认密码"
+msgstr "確認密碼"
+
+msgid "当前密码"
+msgstr "目前密碼"
+
+msgid "当前密码不正确。"
+msgstr "目前密碼不正確。"
+
+msgid "新密码必须与当前密码不同。"
+msgstr "請設定與目前密碼不同的新密碼。"
+
+msgid "两次输入的密码不一致。"
+msgstr "兩次輸入的密碼不一致。"
+
+msgid "密码过于常见，请选择更难猜的密码。"
+msgstr "密碼過於常見，請選擇較難猜測的密碼。"
+
+msgid "密码不能只包含数字。"
+msgstr "密碼不能只包含數字。"
+
+msgid "密码与账号资料过于相似。"
+msgstr "密碼與帳號資料過於相似。"
+
+msgid "这是临时密码。请设置自己的密码后继续。"
+msgstr "這是臨時密碼。請設定自己的密碼後繼續。"
+
+msgid "密码已修改。"
+msgstr "密碼已修改。"
+
+msgid "收货备注"
+msgstr "收貨備註"
+
+msgid "收货备注（选填）"
+msgstr "收貨備註（選填）"
+
+msgid "收货备注最多 500 字。"
+msgstr "收貨備註最多 500 字。"
+
+msgid "取消原因（选填）"
+msgstr "取消原因（選填）"
+
+msgid "客户已撤回"
+msgstr "客戶已撤回"
+
+msgid "客服已关闭"
+msgstr "客服已關閉"
+
+msgid "关闭缺货需求"
+msgstr "關閉缺貨需求"
+
+msgid "确认关闭"
+msgstr "確認關閉"
+
+msgid "撤回缺货需求"
+msgstr "撤回缺貨需求"
+
+msgid "确认撤回"
+msgstr "確認撤回"
+
+msgid "关闭原因（客户可见）"
+msgstr "關閉原因（客戶可見）"
+
+msgid "请填写关闭原因，最多 500 字。"
+msgstr "請填寫關閉原因，最多 500 字。"
+
+msgid "需求已更新，当前无法关闭或撤回。"
+msgstr "需求已更新，目前無法關閉或撤回。"
+
+msgid "期望收货日已过"
+msgstr "期望收貨日已過"
+
+msgid "AI 查询已达到使用上限，请稍后重试。"
+msgstr "AI 查詢已達使用上限，請稍後重試。"
+
+msgid "北京时间 %(day)s，订单发货 %(units)s 件。"
+msgstr "北京時間 %(day)s，訂單出貨 %(units)s 件。"
+
+msgid "同意将送货单文字提交给 AI 整理"
+msgstr "同意將送貨單文字提交給 AI 整理"
+
+msgid "照片在本机识别。只有勾选同意时，才会向 AI 服务提交送货单文字。"
+msgstr "照片在本機辨識。只有勾選同意時，才會向 AI 服務提交送貨單文字。"
+
+msgid "每箱件数"
+msgstr "每箱件數"
+
+msgid "送货单使用包装单位，请换算后填写实际件数。"
+msgstr "送貨單使用包裝單位，請換算後填寫實際件數。"
+
+msgid "%(cases)s 箱 × %(size)s 件/箱 = %(total)s 件，请核对。"
+msgstr "%(cases)s 箱 × %(size)s 件／箱 = %(total)s 件，請核對。"
+
+msgid "盘点与系统库存一致。"
+msgstr "盤點與系統庫存一致。"
+
+msgid "盘点确认"
+msgstr "盤點確認"
+
+msgid "分批发货"
+msgstr "分批出貨"
+
+msgid "分批发货记录"
+msgstr "分批出貨紀錄"
+
+msgid "按下单顺序分配后，本单可发库存不足。可分批发货，或在补货后继续。"
+msgstr "按下單順序分配後，本單可出貨庫存不足。可分批出貨，或在補貨後繼續。"
+
+msgid "本批生成关联发货单，剩余商品继续留在原订单。"
+msgstr "本批將建立關聯出貨單，剩餘商品繼續留在原訂單。"
+
+msgid "本批最多"
+msgstr "本批最多"
+
+msgid "确认本批发货"
+msgstr "確認本批出貨"
+
+msgid "原订单"
+msgstr "原訂單"
+
+msgid "本批已发货，剩余商品保留在原订单。"
+msgstr "本批已出貨，剩餘商品保留在原訂單。"
+
+msgid "请填写本批发货数量。"
+msgstr "請填寫本批出貨數量。"
+
+msgid "发货凭据无效，请刷新后重试。"
+msgstr "出貨憑據無效，請重新載入後再試。"
+
+msgid "这次发货已处理，请刷新后再操作。"
+msgstr "這次出貨已處理，請重新載入後再操作。"
+
+msgid "请按缺货需求中已确认的批次发货。"
+msgstr "請按缺貨需求中已確認的批次出貨。"
+
+msgid "本批数量超过订单剩余数量，请刷新后核对。"
+msgstr "本批數量超過訂單剩餘數量，請重新載入後核對。"
+
+msgid "本批包含全部剩余商品，请使用整单发货。"
+msgstr "本批包含全部剩餘商品，請使用整單出貨。"
+
+msgid "商品「%(name)s」实物库存按订单顺序分配后不足，请核对或分批发货。"
+msgstr "商品「%(name)s」實物庫存按訂單順序分配後不足，請核對或分批出貨。"
+
+msgid "业务操作日志"
+msgstr "業務操作紀錄"
+
+msgid "SKU 规格"
+msgstr "SKU 規格"
+
+msgid "查看变更前后"
+msgstr "查看變更前後"
+
+msgid "变更前"
+msgstr "變更前"
+
+msgid "变更后"
+msgstr "變更後"
+
+msgid "还没有业务操作记录。"
+msgstr "尚無業務操作紀錄。"
+
+msgid "客户订单"
+msgstr "客戶訂單"
+
+msgid "已完成订单金额"
+msgstr "已完成訂單金額"
+
+msgid "查看该客户的订单"
+msgstr "查看該客戶的訂單"
+
+msgid "共 %(count)s 款"
+msgstr "共 %(count)s 款"
+
+msgid "消费金额"
+msgstr "消費金額"
+
+msgid "每日出入库"
+msgstr "每日出入庫"
+
+msgid "订单明细"
+msgstr "訂單明細"
+
+msgid "上方金额为所选期间合计。下方先显示 %(day)s。"
+msgstr "上方金額為所選期間合計。下方先顯示 %(day)s。"
+
+msgid "结单收款"
+msgstr "結單收款"
+
+msgid "待结单收款"
+msgstr "待結單收款"
+
+msgid "查看到期订单"
+msgstr "查看到期訂單"
+
+msgid "请核对收款后确认结单。"
+msgstr "請核對收款後確認結單。"
+
+msgid "去结单"
+msgstr "前往結單"
+
+msgid "确认发货满 15 天后提醒结单收款。"
+msgstr "確認發貨滿 15 天後提醒結單收款。"
+
+msgid "查看发货倒计时"
+msgstr "查看發貨倒數"
+
+#, python-format
+msgid "%(days)s 天 %(clock)s"
+msgstr "%(days)s 天 %(clock)s"
+
+msgid "已到期，待结单收款"
+msgstr "已到期，待結單收款"
+
+msgid "提醒时间（北京时间）"
+msgstr "提醒時間（北京時間）"
+
+msgid "缺少发货时间，待核对"
+msgstr "缺少發貨時間，待核對"
+
+msgid "所有已发货未结单"
+msgstr "所有已發貨未結單"
+
+msgid "仅看已到期"
+msgstr "僅看已到期"
+
+msgid "发货时间（北京时间）"
+msgstr "發貨時間（北京時間）"
+
+msgid "暂无到期未结单的订单。"
+msgstr "暫無到期未結單的訂單。"
+
+msgid "暂无已发货未结单的订单。"
+msgstr "暫無已發貨未結單的訂單。"
+
+msgid "财务端"
+msgstr "財務端"
+
+msgid "登录财务端"
+msgstr "登入財務端"
+
+msgid "查看结单流水和货款截止日期"
+msgstr "查看結單流水和貨款截止日期"
+
+msgid "财务工作台"
+msgstr "財務工作台"
+
+msgid "订单货款线下结算。以下时间均为北京时间。"
+msgstr "訂單貨款線下結算。以下時間均為北京時間。"
+
+msgid "待收货款"
+msgstr "待收貨款"
+
+msgid "收款截止时间为实际发货后 15 天。"
+msgstr "收款截止時間為實際發貨後 15 天。"
+
+msgid "全部待收"
+msgstr "全部待收"
+
+msgid "应收金额"
+msgstr "應收金額"
+
+msgid "收款截止时间"
+msgstr "收款截止時間"
+
+msgid "近期结单流水"
+msgstr "近期結單流水"
+
+msgid "按结单时间和订单货值统计。"
+msgstr "按結單時間和訂單貨值統計。"
+
+msgid "财务账号"
+msgstr "財務帳號"
+
+msgid "开通财务账号"
+msgstr "開通財務帳號"
+
+msgid "财务账号已开通。"
+msgstr "財務帳號已開通。"
+
+msgid "财务账号已启用。"
+msgstr "財務帳號已啟用。"
+
+msgid "财务账号已停用。"
+msgstr "財務帳號已停用。"
+
+msgid "财务密码已重设。"
+msgstr "財務密碼已重設。"
+
+msgid "重设财务密码"
+msgstr "重設財務密碼"
+
+msgid "暂无财务账号"
+msgstr "暫無財務帳號"
+
+msgid "财务人员使用独立账号登录财务端，只读查看订单流水和收款截止时间。"
+msgstr "財務人員使用獨立帳號登入財務端，只讀查看訂單流水和收款截止時間。"
+
+msgid "结单时间"
+msgstr "結單時間"
+
+msgid "近 7 天已结单的订单金额是多少？"
+msgstr "近 7 天已結單的訂單金額是多少？"
+
+msgid "现在哪些货款已到期？按币种汇总。"
+msgstr "現在哪些貨款已到期？按幣種彙總。"
+
+msgid "在哪里查看待收货款和截止时间？"
+msgstr "在哪裡查看待收貨款和截止時間？"
+
+msgid "全部币种"
+msgstr "全部幣種"
+
+msgid "返回财务工作台"
+msgstr "返回財務工作台"
+
+msgid "库存分类按商品当前分类显示。"
+msgstr "庫存分類按商品目前的分類顯示。"
+
+msgid "暂无商品明细。"
+msgstr "暫無商品明細。"
+
+msgid "近期流水"
+msgstr "近期流水"
+
+msgid "账单笔数"
+msgstr "帳單筆數"
+
+msgid "请选择有效的时间范围。"
+msgstr "請選擇有效的時間範圍。"
+
+msgid "打开流水工作台"
+msgstr "開啟流水工作台"
+
+msgid "返回流水工作台"
+msgstr "返回流水工作台"
+
+msgid "按北京时间查看历史结单账单，支持按日期和币种筛选。"
+msgstr "按北京時間查看歷史結單帳單，支援按日期和幣種篩選。"
+
+msgid "账单汇总"
+msgstr "帳單彙總"
+
+msgid "导出流水"
+msgstr "匯出流水"
+
+msgid "导出所有符合筛选条件的账单，包含其他页。"
+msgstr "匯出所有符合篩選條件的帳單，包含其他頁。"
+
+msgid "结单时间（北京时间）"
+msgstr "結單時間（北京時間）"
+
+msgid "当前库存分类"
+msgstr "目前庫存分類"
+
+msgid "送货单表格"
+msgstr "送貨單試算表"
+
+msgid "Excel（.xlsx）或 CSV，最大 5 MB，每份最多 40 行。"
+msgstr "Excel（.xlsx）或 CSV，最大 5 MB，每份最多 40 列。"
+
+msgid "送货单号（选填）"
+msgstr "送貨單號（選填）"
+
+msgid "有送货单号时请填写，换一张照片或换成表格时也能识别同一张送货单。"
+msgstr "有送貨單號時請填寫，更換照片或改用試算表時也能識別同一張送貨單。"
+
+msgid "请选择一种来源：粘贴送货单文字、上传照片或上传表格。"
+msgstr "請選擇一種來源：貼上送貨單文字、上傳照片或上傳試算表。"
+
+msgid "这张送货单已经确认入库，请勿重复入库。"
+msgstr "這張送貨單已確認入庫，請勿重複入庫。"
+
+msgid "已读入表格，请核对明细后确认入库。"
+msgstr "已讀取試算表，請核對明細後確認入庫。"
+
+msgid "入库模板"
+msgstr "入庫範本"
+
+msgid "表格内容太大，请把入库明细复制到新的模板。"
+msgstr "試算表內容過大，請將入庫明細複製到新的範本。"
+
+msgid "请在 Excel 中保留一张入库明细工作表后重新上传。"
+msgstr "請在 Excel 中保留一張入庫明細工作表後重新上傳。"
+
+#, python-format
+msgid "第 %(row)s 行含有公式或错误值，请粘贴为值。"
+msgstr "第 %(row)s 列含有公式或錯誤值，請貼上為值。"
+
+msgid "表格包含重复列名，请使用入库模板。"
+msgstr "試算表包含重複的欄名，請使用入庫範本。"
+
+msgid "第一行必须包含「SKU」和「实际入库数量」。请下载入库模板，填写本次实际收到的数量。"
+msgstr "第一列必須包含「SKU」和「實際入庫數量」。請下載入庫範本，填寫本次實際收到的數量。"
+
+msgid "一份入库表格最多 40 行，请分开上传。"
+msgstr "每份入庫試算表最多 40 列明細，請分開上傳。"
+
+msgid "表格里没有入库明细。"
+msgstr "試算表沒有入庫明細。"
+
+#, python-format
+msgid "第 %(row)s 行的 SKU 无效，请按商品档案填写。"
+msgstr "第 %(row)s 列的 SKU 無效，請依商品資料填寫。"
+
+#, python-format
+msgid "第 %(row)s 行的实际入库数量必须是正整数。"
+msgstr "第 %(row)s 列的實際入庫數量必須是正整數。"
+
+#, python-format
+msgid "第 %(row)s 行的批号无效，最多 64 个字符。"
+msgstr "第 %(row)s 列的批號無效，最多 64 個字元。"
+
+#, python-format
+msgid "第 %(row)s 行的有效期无效，请用 YYYY-MM-DD。"
+msgstr "第 %(row)s 列的有效期無效，請使用 YYYY-MM-DD。"
+
+msgid "请上传 Excel（.xlsx）或 CSV 文件。"
+msgstr "請上傳 Excel（.xlsx）或 CSV 檔案。"
+
+msgid "入库表格最大 5 MB。"
+msgstr "入庫試算表最大 5 MB。"
+
+msgid "无法读取入库表格，请按模板保存为 Excel（.xlsx）或 CSV 后重新上传。"
+msgstr "無法讀取入庫試算表，請依範本儲存為 Excel（.xlsx）或 CSV 後重新上傳。"
+
+#, python-format
+msgid "第 %(row)s 行未找到 SKU「%(sku)s」。含前导零的 SKU 请设为文本。"
+msgstr "第 %(row)s 列找不到 SKU「%(sku)s」。開頭為零的 SKU 請設為文字。"
+
+msgid "粘贴送货单文字，或上传照片、表格。生成草稿后逐行核对，再确认入库。"
+msgstr "貼上送貨單文字，或上傳照片或試算表。產生草稿後逐列核對，再確認入庫。"
+
+msgid "下载 Excel 入库模板"
+msgstr "下載 Excel 入庫範本"
+
+msgid "下载 CSV 入库模板"
+msgstr "下載 CSV 入庫範本"
+
+msgid "送货单号"
+msgstr "送貨單號"
+
+msgid ""
+"打开「AI 入库草稿」，粘贴送货单文字或上传照片（最多 10 MB），也可上传 Excel/CSV。生成草稿后逐行核对 "
+"SKU、实际数量、单位、批号和有效期，最后点「确认收货并入库」。"
+msgstr ""
+"打開「AI 入庫草稿」，粘貼送貨單文字或上傳照片（最多 10 MB），也可上傳 Excel/CSV。生成草稿後逐行核對 "
+"SKU、實際數量、單位、批號和有效期，最後點「確認收貨併入庫」。"
+
+msgid "实际发货后开始倒计时，满 15 天显示到期并提醒。在「结单收款」点「查看到期订单」，核对货款后点「确认结单」。"
+msgstr "實際發貨後開始倒計時，滿 15 天顯示到期並提醒。在「結單收款」點「查看到期訂單」，核對貨款後點「確認結單」。"
+
+msgid ""
+"在工厂工作台的「在途商品」卡片点「新增在途商品」，也可从「入库在途」点「登记入库在途」。填写商品名称、图片、规格与变体、各行数量及预计到仓时间。已有规格用「添加变体」继续加行；新增规格时可手填商品名称，点「填写规格」，填写"
+" SKU、ASIN 和售价。多个新规格用「配置多规格」录入选项，点「生成规格组合」，再给每个 SKU "
+"填数量。详情显示倒计时及北京时间、美东、美西时间。到点从「到仓提醒」查看，实际收货时点「确认入库」，填写实际到仓时间并核对 ASIN 和 SKU。"
+msgstr ""
+"在工廠工作台的「在途商品」卡片點「新增在途商品」，也可從「入庫在途」點「登記入庫在途」。填寫商品名稱、圖片、規格與變體、各行數量及預計到倉時間。已有規格用「添加變體」繼續加行；新增規格時可手填商品名稱，點「填寫規格」，填寫"
+" SKU、ASIN 和售價。多個新規格用「配置多規格」錄入選項，點「生成規格組合」，再給每個 SKU "
+"填數量。詳情顯示倒計時及北京時間、美東、美西時間。到點從「到倉提醒」查看，實際收貨時點「確認入庫」，填寫實際到倉時間並核對 ASIN 和 SKU。"
+
+msgid ""
+"在待出库订单里打开订单号，点「分批发货」，填各 SKU "
+"的本批数量并确认。系统生成本批发货单，只扣本批实物库存和占用，剩余商品留在原订单，可继续分批发货。"
+msgstr ""
+"在待出庫訂單里打開訂單號，點「分批發貨」，填各 SKU "
+"的本批數量並確認。系統生成本批發貨單，只扣本批實物庫存和佔用，剩餘商品留在原訂單，可繼續分批發貨。"
+
+msgid ""
+"在「订单与日志」点订单号进入详情。客户提交后先占用库存；点「发货」扣减实物库存并释放相应占用。已出库的历史订单沿用原扣库记录。发货后核对货款，再点「确认结单」。"
+msgstr ""
+"在「訂單與日誌」點訂單號進入詳情。客戶提交後先佔用庫存；點「發貨」扣減實物庫存並釋放相應佔用。已出庫的歷史訂單沿用原扣庫記錄。發貨後核對貨款，再點「確認結單」。"
+
+msgid ""
+"打开「订单与日志 → 出入库统计」，选日期和商品后应用筛选。点「导出每日汇总 Excel」或「导出逐笔明细 "
+"Excel」分别下载。点列表中的日期可看当天明细，自选范围最多 365 天。"
+msgstr ""
+"打開「訂單與日誌 → 出入庫統計」，選日期和商品後應用篩選。點「導出每日匯總 Excel」或「導出逐筆明細 "
+"Excel」分別下載。點列表中的日期可看當天明細，自選範圍最多 365 天。"
+
+msgid ""
+"在「商品与库存」展开商品，点「统一增减库存」，勾选要调整的 SKU，填共同增减数量并确认。单独调整一个 SKU 时，从对应规格进入「记库存」。"
+msgstr ""
+"在「商品與庫存」展開商品，點「統一增減庫存」，勾選要調整的 SKU，填共同增減數量並確認。單獨調整一個 SKU 時，從對應規格進入「記庫存」。"
+
+msgid "打开「库存明细分布」，设置筛选后点「导出」生成 CSV。之前生成的文件可在「导出记录」下载。"
+msgstr "打開「庫存明細分布」，設置篩選後點「導出」生成 CSV。之前生成的文件可在「導出記錄」下載。"
+
+msgid ""
+"打开「销量统计」，选日期和 SKU，对应行最右侧显示销售曲线，按北京时间结单日统计完成件数。导出时可勾选多个 "
+"SKU，再点「导出所选日期销量（Excel）」。"
+msgstr ""
+"打開「銷量統計」，選日期和 SKU，對應行最右側顯示銷售曲線，按北京時間結單日統計完成件數。導出時可勾選多個 "
+"SKU，再點「導出所選日期銷量（Excel）」。"
+
+msgid ""
+"点「新增商品」，填写商品资料并上传主图。多规格商品先点「配置多规格」，再为每个变体填 SKU、ASIN、售价、币种及库存，勾选「上架给客户」后保存。"
+msgstr ""
+"點「新增商品」，填寫商品資料並上傳主圖。多規格商品先點「配置多規格」，再為每個變體填 SKU、ASIN、售價、幣種及庫存，勾選「上架給客戶」後保存。"
+
+msgid "在「工厂工作台」点「待出库订单」卡片查看对应订单，点订单号打开详情。"
+msgstr "在「工廠工作台」點「待出庫訂單」卡片查看對應訂單，點訂單號打開詳情。"
+
+msgid "在「客户账号 → 财务账号」新增独立的只读账号。财务人员从财务端登录，可看近期流水和货款期限。"
+msgstr "在「客戶帳號 → 財務帳號」新增獨立的只讀帳號。財務人員從財務端登錄，可看近期流水和貨款期限。"
+
+msgid "在「商品与库存 → 分类设置」新增商品分类，再打开商品的「管理变体」，选该分类后保存。客户端会显示已上架商品所属的启用分类。"
+msgstr "在「商品與庫存 → 分類設置」新增商品分類，再打開商品的「管理變體」，選該分類後保存。客戶端會顯示已上架商品所屬的啓用分類。"
+
+msgid "在「客户账号」点「新增客户」开通。已有账户点进客户详情，再选重设密码。"
+msgstr "在「客戶帳號」點「新增客戶」開通。已有帳戶點進客戶詳情，再選重設密碼。"
+
+msgid "在「客服处」打开客户提交的缺货需求，填写本批可发数量、预计发货日及剩余数量的预计发货日，然后发送回复。"
+msgstr "在「客服處」打開客戶提交的缺貨需求，填寫本批可發數量、預計發貨日及剩餘數量的預計發貨日，然後發送回復。"
+
+msgid "从右上角点「客户接待」，可先筛「待回复」。打开客户会话，输入文字、点「添加图片」选择手机相册或电脑中的图片，然后点「发送回复」。"
+msgstr "從右上角點「客戶接待」，可先篩「待回復」。打開客戶會話，輸入文字、點「添加圖片」選擇手機相冊或電腦中的圖片，然後點「發送回復」。"
+
+msgid "在商品详情选定规格，点「提交缺货需求」，填写总数量、期望收货日和是否接受分批。打开「缺货需求」查看工厂答复，备齐后点「确认本批并下单」。"
+msgstr "在商品詳情選定規格，點「提交缺貨需求」，填寫總數量、期望收貨日和是否接受分批。打開「缺貨需求」查看工廠答復，備齊後點「確認本批並下單」。"
+
+msgid ""
+"在右上角语言选择旁点「客服部」，点「写留言」。填主题和文字，再点「添加图片」从手机相册或电脑选图，提交后可在原会话看回复。要发邮件，可在客服部点「写邮件」，由本机邮件应用打开。"
+msgstr ""
+"在右上角語言選擇旁點「客服部」，點「寫留言」。填主題和文字，再點「添加圖片」從手機相冊或電腦選圖，提交後可在原會話看回復。要發郵件，可在客服部點「寫郵件」，由本機郵件應用打開。"
+
+msgid ""
+"打开「消费合集」，按北京时间结单日选近 7 天、近 30 天或自选起止日期，再点「导出 "
+"Excel」。文件包含该期间本人已完成订单的商品汇总和规格明细，自选范围最多 365 天。"
+msgstr ""
+"打開「消費合集」，按北京時間結單日選近 7 天、近 30 天或自選起止日期，再點「導出 "
+"Excel」。文件包含該期間本人已完成訂單的商品匯總和規格明細，自選範圍最多 365 天。"
+
+msgid "从「历史订单」打开本人的待出库订单，点「取消订单」并确认。详情会显示「已取消」，并释放该订单的占用库存。"
+msgstr "從「歷史訂單」打開本人的待出庫訂單，點「取消訂單」並確認。詳情會顯示「已取消」，並釋放該訂單的佔用庫存。"
+
+msgid "打开商品详情，选规格和数量，点「直接下单」。核对规格、购买数量、单价及合计金额，再点「确认下单」。"
+msgstr "打開商品詳情，選規格和數量，點「直接下單」。核對規格、購買數量、單價及合計金額，再點「確認下單」。"
+
+msgid "打开「购物车」，在商品行改数量，选择可下单且币种相同的商品，再提交订单。其他币种的商品可另下单。"
+msgstr "打開「購物車」，在商品行改數量，選擇可下單且幣種相同的商品，再提交訂單。其他幣種的商品可另下單。"
+
+msgid ""
+"打开「近期流水」，按北京时间结单日选起止日期和币种。可选择账单汇总或订单商品明细，点「导出流水」，格式有 Excel 和 CSV。自选范围最多 365 "
+"天。"
+msgstr ""
+"打開「近期流水」，按北京時間結單日選起止日期和幣種。可選擇帳單匯總或訂單商品明細，點「導出流水」，格式有 Excel 和 CSV。自選範圍最多 365 "
+"天。"
+
+msgid ""
+"在「财务工作台」的待收货款点「查看到期订单」。截止日按实际发货时间加 15 天计算。点订单号可核对商品明细，由工厂端有权限的人员核对货款并结单。"
+msgstr ""
+"在「財務工作台」的待收貨款點「查看到期訂單」。截止日按實際發貨時間加 15 天計算。點訂單號可核對商品明細，由工廠端有權限的人員核對貨款並結單。"
+
+msgid "AI 助手只能查阅 ERP 和提供操作指引。请在有权限的页面核对并提交这项操作。"
+msgstr "AI 助手只能查閱 ERP 和提供操作指引。請在有權限的頁面核對並提交這項操作。"
+
+msgid "在右上角打开语言选择，点「简体中文」「繁體中文」或 English。"
+msgstr "在右上角打開語言選擇，點「簡體中文」「繁體中文」或 English。"
+
+msgid "AI 助手只能查阅 ERP 和提供操作指引。请从反馈页面点「写邮件」，在邮件应用核对收件人和内容后发送。"
+msgstr "AI 助手只能查閱 ERP 和提供操作指引。請從反饋頁面點「寫郵件」，在郵件應用核對收件人和內容後發送。"
+
+msgid "只有工厂管理员可以开通客户账号。"
+msgstr "只有工廠管理員可以開通客戶帳號。"
+
+msgid "在当前可查范围内未找到匹配记录。"
+msgstr "在當前可查範圍內未找到匹配記錄。"
+
+msgid "北京时间 %(start)s 至 %(end)s"
+msgstr "北京時間 %(start)s 至 %(end)s"
+
+msgid "%(units)s 件"
+msgstr "%(units)s 件"
+
+msgid "出库合计"
+msgstr "出庫合計"
+
+msgid "订单发货"
+msgstr "訂單發貨"
+
+msgid "有货"
+msgstr "有貨"
+
+msgid "库存不足"
+msgstr "庫存不足"
+
+msgid "按结单日"
+msgstr "按結單日"
+
+msgid "按取消日期"
+msgstr "按取消日期"
+
+msgid "按下单日"
+msgstr "按下單日"
+
+msgid "货款截止时间（北京）：%(time)s"
+msgstr "貨款截止時間（北京）：%(time)s"
+
+msgid "本次查询未取得数据。请核对商品、订单号或日期范围。"
+msgstr "本次查詢未取得數據。請核對商品、訂單號或日期範圍。"
+
+msgid "请指定其中一个 SKU："
+msgstr "請指定其中一個 SKU："
+
+msgid "请指定其中一个商品："
+msgstr "請指定其中一個商品："
+
+msgid "按结单日统计，已完成销量 %(quantity)s。"
+msgstr "按結單日統計，已完成銷量 %(quantity)s。"
+
+msgid "没有已完成销量。"
+msgstr "沒有已完成銷量。"
+
+msgid "本期合计 %(quantity)s"
+msgstr "本期合計 %(quantity)s"
+
+msgid "购买数量 %(quantity)s，金额合计 %(amount)s。"
+msgstr "購買數量 %(quantity)s，金額合計 %(amount)s。"
+
+msgid "匹配规格 %(count)s 个，可下单 %(quantity)s。"
+msgstr "匹配規格 %(count)s 個，可下單 %(quantity)s。"
+
+msgid "购物车共 %(total)s 项，当前可结算 %(eligible)s 项。"
+msgstr "購物車共 %(total)s 項，當前可結算 %(eligible)s 項。"
+
+msgid "共 %(batches)s 批，在途 %(pending)s，已入库 %(received)s。"
+msgstr "共 %(batches)s 批，在途 %(pending)s，已入庫 %(received)s。"
+
+msgid "共 %(orders)s 笔，%(quantity)s。"
+msgstr "共 %(orders)s 筆，%(quantity)s。"
+
+msgid "共 %(orders)s 笔。"
+msgstr "共 %(orders)s 筆。"
+
+msgid "已到期货款"
+msgstr "已到期貨款"
+
+msgid "打开对应页面可查看其余记录。"
+msgstr "打開對應頁面可查看其餘記錄。"
+
+msgid "单日最高 %(quantity)s，日期：%(dates)s。"
+msgstr "單日最高 %(quantity)s，日期：%(dates)s。"
+
+msgid "其余同销量日期及完整每日明细可在销售曲线查看。"
+msgstr "其餘同銷量日期及完整每日明細可在銷售曲線查看。"
+
+msgid "%(item)s：在库 %(stock)s，已占用 %(reserved)s，可下单 %(available)s。"
+msgstr "%(item)s：在庫 %(stock)s，已佔用 %(reserved)s，可下單 %(available)s。"
+
+msgid "%(item)s：可下单 %(quantity)s，单价 %(price)s。"
+msgstr "%(item)s：可下單 %(quantity)s，單價 %(price)s。"
+
+msgid "订单货值 %(amount)s。"
+msgstr "訂單貨值 %(amount)s。"
+
+msgid "订单货值（按结单日）"
+msgstr "訂單貨值（按結單日）"
+
+msgid "待核对实际发货时间"
+msgstr "待核對實際發貨時間"
+
+msgid "较上期 %(change)s"
+msgstr "較上期 %(change)s"
+
+msgid "%(orders)s 笔"
+msgstr "%(orders)s 筆"
+
+msgid "已完成销量"
+msgstr "已完成銷量"
+
+msgid "本人已完成订单"
+msgstr "本人已完成訂單"
+
+msgid "%(label)s：北京 %(beijing)s / 美东 %(east)s / 美西 %(west)s"
+msgstr "%(label)s：北京 %(beijing)s / 美東 %(east)s / 美西 %(west)s"
+
+msgid "本人订单"
+msgstr "本人訂單"
+
+msgid "工厂订单"
+msgstr "工廠訂單"
+
+msgid "单价 %(currency)s %(price)s"
+msgstr "單價 %(currency)s %(price)s"
+
+msgid "小计 %(currency)s %(amount)s"
+msgstr "小計 %(currency)s %(amount)s"
+
+msgid "请先说明要查的商品、订单或报表。"
+msgstr "請先說明要查的商品、訂單或報表。"
+
+msgid "已确认收货明细"
+msgstr "已確認收貨明細"
+
+msgid "待核对收货草稿"
+msgstr "待核對收貨草稿"
+
+msgid "导出收货明细 Excel"
+msgstr "匯出收貨明細 Excel"
+
+msgid "导出收货明细 CSV"
+msgstr "匯出收貨明細 CSV"
+
+msgid "待核对的导出使用已保存的草稿。确认入库后可导出实际入库明细。"
+msgstr "待核對的匯出使用已儲存的草稿。確認入庫後可匯出實際入庫明細。"
+
+msgid "批量提交请使用下方模板。填 SKU 和实际入库数量，批号与有效期可选。"
+msgstr "批次提交請使用下方範本。填 SKU 和實際入庫數量，批號與有效期可選。"
+
+msgid "未读消息"
+msgstr "未讀訊息"
+
+msgid "选择 SKU（可多选）"
+msgstr "選擇 SKU（可多選）"
+
+msgid "可勾选多个 SKU 导出，或勾选 2 到 6 个 SKU 对比。未勾选时导出全部筛选结果。"
+msgstr "可勾選多個 SKU 匯出，或勾選 2 到 6 個 SKU 比較。未勾選時匯出全部篩選結果。"
+
+msgid "请从当前结果中选择 2 到 6 个 SKU 进行对比。"
+msgstr "請從目前結果中選擇 2 到 6 個 SKU 進行比較。"
+
+msgid "对比所选 SKU 曲线"
+msgstr "比較所選 SKU 曲線"
+
+msgid "SKU 销量曲线对比"
+msgstr "SKU 銷量曲線比較"
+
+msgid "同一纵轴，按北京时间结单日统计"
+msgstr "共用縱軸，按北京時間結單日統計"
+
+msgid "对比 SKU"
+msgstr "比較 SKU"
+
+msgid "下月销量与备货预测"
+msgstr "下月銷量與備貨預測"
+
+msgid "按最近 30 个完整自然日（%(first)s 至 %(last)s）的已完成销量计算日均，乘以下月天数并向上取整。"
+msgstr "按最近 30 個完整自然日（%(first)s 至 %(last)s）的已完成銷量計算日均，乘以下月天數並無條件進位。"
+
+msgid "建议备货量按月底前和下月的预计需求，扣除当前可下单库存及下月底前预计到仓的数量计算。已过预计到仓时间且未入库的批次不计入可用供给。"
+msgstr "建議備貨量按月底前和下月的預計需求，扣除目前可下單庫存及下月底前預計到倉的數量計算。已過預計到倉時間且未入庫的批次不計入可用供給。"
+
+msgid "预测下月销量"
+msgstr "預測下月銷量"
+
+msgid "建议备货量"
+msgstr "建議備貨量"
+
+msgid "本月剩余预计需求"
+msgstr "本月剩餘預計需求"
+
+msgid "可下单库存"
+msgstr "可下單庫存"
+
+msgid "计入预测的在途量"
+msgstr "計入預測的在途量"
+
+msgid "历史样本"
+msgstr "歷史樣本"
+
+msgid "近 30 个完整日无已完成销量"
+msgstr "近 30 個完整日無已完成銷量"
+
+msgid "搜索方式"
+msgstr "搜尋方式"
+
+msgid "按 SKU"
+msgstr "按 SKU"
+
+msgid "按 ASIN"
+msgstr "按 ASIN"
+
+msgid "搜索 SKU 或 ASIN"
+msgstr "搜尋 SKU 或 ASIN"
+
+msgid "输入编号"
+msgstr "輸入編號"
+
+msgid "未找到匹配的 SKU"
+msgstr "未找到相符的 SKU"
+
+msgid "已选 {count} 个 SKU"
+msgstr "已選 {count} 個 SKU"
+
+msgid "批量搜索"
+msgstr "批次搜尋"
+
+msgid "粘贴多个 SKU 或 ASIN"
+msgstr "貼上多個 SKU 或 ASIN"
+
+msgid "在当前筛选结果中精确匹配，支持混贴 SKU 和 ASIN。用换行、逗号或空格分隔。"
+msgstr "在目前篩選結果中精確比對，支援混合貼上 SKU 與 ASIN。用換行、逗號或空格分隔。"
+
+msgid "勾选匹配项"
+msgstr "勾選相符項目"
+
+msgid "清空已选"
+msgstr "清除已選項目"
+
+msgid "未匹配编号"
+msgstr "未相符的編號"
+
+msgid "匹配 {count} 个 SKU"
+msgstr "符合 {count} 個 SKU"
+
+msgid "调整对比商品"
+msgstr "調整比較商品"
+
+msgid "销量口径"
+msgstr "銷量計算方式"
+
+msgid "累计销量"
+msgstr "累計銷量"
+
+msgid "缩小时间范围"
+msgstr "縮小時間範圍"
+
+msgid "恢复全区间"
+msgstr "還原完整區間"
+
+msgid "日期须在报表范围内，开始日期不能晚于结束日期。"
+msgstr "日期須在報表範圍內，開始日期不可晚於結束日期。"
+
+msgid "悬停或点按查看日期，点击商品旁的色标切换曲线。"
+msgstr "懸停或點按查看日期，點擊商品旁的色標切換曲線。"
+
+msgid "点选商品旁的开关来显示曲线。"
+msgstr "點選商品旁的開關來顯示曲線。"
+
+msgid "对比商品销量明细"
+msgstr "比較商品銷量明細"
+
+msgid "销量明细"
+msgstr "銷量明細"
+
+msgid "当日"
+msgstr "當日"
+
+msgid "截至当日"
+msgstr "截至當日"
+
+msgid "区间合计"
+msgstr "區間合計"
+
+msgid "显示 %(sku)s 曲线"
+msgstr "顯示 %(sku)s 曲線"
+
+msgid "所选送货单照片"
+msgstr "選取的送貨單照片"
+
+msgid "查看大图"
+msgstr "查看大圖"
+
+msgid "已建档，未上架"
+msgstr "已建檔，未上架"
+
+msgid "待关联商品"
+msgstr "待關聯商品"
+
+msgid "查看库存待关联"
+msgstr "查看庫存待關聯"
+
+msgid "待关联明细"
+msgstr "待關聯明細"
+
+msgid "入库待关联"
+msgstr "入庫待關聯"
+
+msgid "按送货单核对编号，建档或回到草稿选择已有 SKU，再确认入库。"
+msgstr "按送貨單核對編號，建檔或回到草稿選擇已有 SKU，再確認入庫。"
+
+msgid "识别到的商品"
+msgstr "辨識到的商品"
+
+msgid "送货单"
+msgstr "送貨單"
+
+msgid "未识别编号"
+msgstr "未辨識編號"
+
+msgid "核对草稿"
+msgstr "核對草稿"
+
+msgid "设置"
+msgstr "設定"
+
+msgid "功能介绍"
+msgstr "功能介紹"
+
+msgid "返回设置"
+msgstr "返回設定"
+
+msgid "查看各项功能的用途、操作提示和入口。"
+msgstr "查看各項功能的用途、操作提示和入口。"
+
+msgid "更新当前账号的登录密码。"
+msgstr "更新目前帳號的登入密碼。"
+
+msgid "库存分布"
+msgstr "庫存分布"
+
+msgid "入库草稿"
+msgstr "入庫草稿"
+
+msgid "查看待出库、在途和待结单情况，也可登记新批次或建立入库草稿。"
+msgstr "查看待出庫、在途和待結單情況，也可登記新批次或建立入庫草稿。"
+
+msgid "维护商品、规格、价格与上架状态，并查看或调整库存。"
+msgstr "維護商品、規格、價格與上架狀態，並查看或調整庫存。"
+
+msgid "按商品和规格查看库存、预留量与可售量，并导出筛选后的结果。"
+msgstr "按商品和規格查看庫存、預留量與可售量，並匯出篩選後的結果。"
+
+msgid "登记预计到仓的批次，查看到仓提醒，收到货后核对数量并确认入库。"
+msgstr "登記預計到倉的批次，查看到倉提醒，收到貨後核對數量並確認入庫。"
+
+msgid "从工作台导入送货单文字、照片或表格，在草稿中逐行核对 SKU 和数量后入库。"
+msgstr "從工作台匯入送貨單文字、照片或表格，在草稿中逐行核對 SKU 和數量後入庫。"
+
+msgid "查看订单、处理发货和取消记录，也可查找归档订单。"
+msgstr "查看訂單、處理出貨和取消記錄，也可查找封存訂單。"
+
+msgid "查看已发货未结单的订单。核对实际收款，再完成结单。"
+msgstr "查看已出貨未結單的訂單。核對實際收款，再完成結單。"
+
+msgid "按日期和 SKU 核对实际入库、出库和库存调整记录，支持导出。"
+msgstr "按日期和 SKU 核對實際入庫、出庫和庫存調整記錄，支援匯出。"
+
+msgid "按日期查看已完成订单的销量和金额，可按商品或规格查看趋势。"
+msgstr "按日期查看已完成訂單的銷量和金額，可按商品或規格查看趨勢。"
+
+msgid "提交工厂端使用中遇到的问题，查看管理员的回复。"
+msgstr "提交工廠端使用中遇到的問題，查看管理員的回覆。"
+
+msgid "用自然语言询问操作步骤，或查询当前账号有权访问的 ERP 数据。"
+msgstr "用自然語言詢問操作步驟，或查詢目前帳號有權存取的 ERP 資料。"
+
+msgid "浏览已上架的商品，用分类或 SKU 查找规格，查看价格并选购。"
+msgstr "瀏覽已上架的商品，用分類或 SKU 查找規格，查看價格並選購。"
+
+msgid "确认要购买的规格、数量和金额后提交订单。"
+msgstr "確認要購買的規格、數量和金額後提交訂單。"
+
+msgid "查看自己的订单状态与明细，也可导出记录或取消符合条件的订单。"
+msgstr "查看自己的訂單狀態與明細，也可匯出記錄或取消符合條件的訂單。"
+
+msgid "查看已提交的缺货需求和工厂回复，并确认或撤回可处理的需求。"
+msgstr "查看已提交的缺貨需求和工廠回覆，並確認或撤回可處理的需求。"
+
+msgid "按日期汇总已完成的采购，核对商品和金额，也可导出。"
+msgstr "按日期彙總已完成的採購，核對商品和金額，也可匯出。"
+
+msgid "查看与工厂的沟通记录，并在会话中回复文字或图片。"
+msgstr "查看與工廠的溝通記錄，並在對話中回覆文字或圖片。"
+
+msgid "向工厂提交新问题或建议，可添加图片说明。"
+msgstr "向工廠提交新問題或建議，可加入圖片說明。"
+
+msgid "查看待收款与近期结单情况，按订单核对发货和收款记录。"
+msgstr "查看待收款與近期結單情況，按訂單核對出貨和收款記錄。"
+
+msgid "按结单日期和币种筛选流水，查看订单明细并导出 Excel 或 CSV。"
+msgstr "按結單日期和幣別篩選流水，查看訂單明細並匯出 Excel 或 CSV。"
+
+msgid "新建或修改库存分类，按需要启用或停用。"
+msgstr "新增或修改庫存分類，按需要啟用或停用。"
+
+msgid "按时间或操作查阅业务记录，核对操作者与变更内容。"
+msgstr "按時間或操作查閱業務記錄，核對操作者與變更內容。"
+
+msgid "开通客户账号，按需要调整账号状态或重置密码。"
+msgstr "開通客戶帳號，按需要調整帳號狀態或重設密碼。"
+
+msgid "开通财务端账号，管理账号状态和登录密码。"
+msgstr "開通財務端帳號，管理帳號狀態和登入密碼。"
+
+msgid "查看客户的缺货需求，回复可供应的数量与后续安排。"
+msgstr "查看客戶的缺貨需求，回覆可供應的數量與後續安排。"
+
+msgid "收取客户反馈，并在会话中回复文字或图片。"
+msgstr "收取客戶回饋，並在對話中回覆文字或圖片。"
+
+msgid "新建分类"
+msgstr "新增分類"
+
+msgid "无法保存分类，请重试。"
+msgstr "無法儲存分類，請重試。"
+
+msgid "销售信息"
+msgstr "銷售資訊"
+
+msgid "商品规格类型"
+msgstr "商品規格類型"
+
+msgid "多规格"
+msgstr "多規格"
+
+msgid "请至少填写一个规格主题。"
+msgstr "請至少填寫一個規格主題。"
+
+msgid "请先生成规格组合，或添加一个组合。"
+msgstr "請先產生規格組合，或新增一個組合。"
+
+msgid "请先保留一个组合，再切换为单规格。"
+msgstr "請先保留一個組合，再切換為單規格。"
+
+msgid "这些组合已经在列表中。"
+msgstr "這些組合已在清單中。"
+
+msgid "移除规格值"
+msgstr "移除規格值"
+
+msgid "规格值太长，请缩短后重试。"
+msgstr "規格值太長，請縮短後重試。"
+
+msgid "组合已添加。原有变体已保留。"
+msgstr "已新增組合。原有變體已保留。"
+
+msgid "规格主题"
+msgstr "規格主題"
+
+msgid "输入后按回车，可粘贴多个值"
+msgstr "輸入後按 Enter，可貼上多個值"
+
+msgid "添加规格主题"
+msgstr "新增規格主題"
+
+msgid "变体明细"
+msgstr "變體明細"
+
+msgid "变体数量"
+msgstr "變體數量"
+
+msgid "添加单个组合"
+msgstr "新增一個組合"
+
+msgid "变体图片与包装"
+msgstr "變體圖片與包裝"
+
+msgid "尺寸"
+msgstr "尺寸"
+
+msgid "颜色"
+msgstr "顏色"
+
+msgid "重量"
+msgstr "重量"
+
+msgid "请补齐规格值两边的双引号。"
+msgstr "請補齊規格值兩側的雙引號。"
+
+msgid "这个规格值正由已保存的变体使用。"
+msgstr "已有儲存的變體使用此規格值。"
+
+msgid "移除此主题会让已保存的变体重复。"
+msgstr "移除此主題會讓已儲存的變體重複。"
+
+msgid "已有订单的变体正在使用这个规格主题。"
+msgstr "已有訂單的變體正在使用這個規格主題。"
+
+msgid "部分变体的组合相同。请从重复项中保留需要的变体。"
+msgstr "部分變體的組合相同。請從重複項目中保留所需的變體。"
+
+msgid "移除此规格值会同时移除含有已填资料的草稿变体。继续吗？"
+msgstr "移除此規格值會一併移除已填資料的草稿變體。要繼續嗎？"
+
+msgid "这个草稿变体已填写资料。移除它吗？"
+msgstr "這個草稿變體已填寫資料。要移除嗎？"
+
+msgid "移除主题"
+msgstr "移除主題"
+
+msgid "空格或逗号分隔"
+msgstr "用空格或逗號分隔"
+
+msgid "按回车添加。带空格的值请加双引号，例如 “500 g”。"
+msgstr "按 Enter 新增。含空格的值請加雙引號，例如「“500 g”」。"
+
+msgid "商品 ASIN"
+msgstr "商品 ASIN"
+
+msgid "同一商品的所有规格共用这个 ASIN。"
+msgstr "同一商品的所有規格共用此 ASIN。"
+
+msgid "请核对这款商品的 ASIN。历史记录中的编号为"
+msgstr "請核對此商品的 ASIN。歷史紀錄中的編號為"
+
+msgid "待补商品 ASIN"
+msgstr "待補商品 ASIN"
+
+msgid "该 ASIN 已被其他商品使用。"
+msgstr "此 ASIN 已由其他商品使用。"
+
+msgid "变体的 SKU 不能重复。"
+msgstr "變體的 SKU 不可重複。"
+
+msgid "用 ASIN 查整款商品，用 SKU 查单个规格。"
+msgstr "用 ASIN 查詢整款商品，用 SKU 查詢單一規格。"
+
+#, python-format
+msgid "%(products)s 款商品 · %(skus)s 个 SKU · 合计 %(units)s 件"
+msgstr "%(products)s 款商品 · %(skus)s 個 SKU · 合計 %(units)s 件"
+
+msgid "规格组合已更新，请给每个变体填写 SKU 和售价。"
+msgstr "規格組合已更新，請為每個變體填寫 SKU 和售價。"
+
+msgid "保存编辑"
+msgstr "儲存編輯"
+
+msgid "保存修改？"
+msgstr "儲存修改？"
+
+msgid "你有尚未保存的修改。离开前可以保存，或继续编辑。"
+msgstr "你有尚未儲存的修改。離開前可以儲存，或繼續編輯。"
+
+msgid "保存并离开"
+msgstr "儲存並離開"
+
+msgid "放弃修改"
+msgstr "捨棄修改"
+
+msgid "继续编辑"
+msgstr "繼續編輯"
+
+msgid "收起提醒"
+msgstr "收起提醒"
+
+msgid "整单发货"
+msgstr "整單發貨"
+
+msgid "已删除"
+msgstr "已刪除"
+
+msgid "上架"
+msgstr "上架"
+
+msgid "下架"
+msgstr "下架"
+
+msgid "删除"
+msgstr "刪除"
+
+msgid "恢复商品"
+msgstr "還原商品"
+
+msgid "确认下架商品"
+msgstr "確認下架商品"
+
+msgid "确认删除商品"
+msgstr "確認刪除商品"
+
+msgid "确认下架"
+msgstr "確認下架"
+
+msgid "确认删除"
+msgstr "確認刪除"
+
+msgid "商品会移入「已删除」，所有规格同时下架。库存和订单记录会保留，可在「已删除」中恢复商品。"
+msgstr "商品會移入「已刪除」，所有規格同時下架。庫存和訂單記錄會保留，可在「已刪除」中還原商品。"
+
+msgid "此商品的所有规格将从客户端下架，客户将无法新下单。已有订单可以继续处理。"
+msgstr "此商品的所有規格將從客戶端下架，客戶將無法新下單。已有訂單可以繼續處理。"
+
+msgid "商品已上架。"
+msgstr "商品已上架。"
+
+msgid "商品已下架。"
+msgstr "商品已下架。"
+
+msgid "商品已移至「已删除」。"
+msgstr "商品已移至「已刪除」。"
+
+msgid "商品已恢复，可重新上架。"
+msgstr "商品已還原，可重新上架。"
+
+msgid "商品已删除，请先恢复。"
+msgstr "商品已刪除，請先還原。"
+
+msgid "请先确认此操作。"
+msgstr "請先確認此操作。"
+
+msgid "勾选商品可批量上架、下架或删除。下架和删除需要确认，可在「已删除」中恢复商品。展开商品可管理规格、价格和库存。"
+msgstr "勾選商品可批次上架、下架或刪除。下架和刪除需要確認，可在「已刪除」中還原商品。展開商品可管理規格、價格和庫存。"
+
+msgid "已批量上架 %(count)d 款商品。"
+msgstr "已批量上架 %(count)d 款商品。"
+
+msgid "已批量下架 %(count)d 款商品。"
+msgstr "已批次下架 %(count)d 款商品。"
+
+msgid "已将 %(count)d 款商品移至「已删除」。"
+msgstr "已將 %(count)d 款商品移至「已刪除」。"
+
+msgid "请先勾选商品。"
+msgstr "請先勾選商品。"
+
+msgid "勾选的商品无效，请重新选择。"
+msgstr "勾選的商品無效，請重新選擇。"
+
+msgid "批量确认已失效，请重新勾选商品。"
+msgstr "批次確認已失效，請重新勾選商品。"
+
+msgid "请选择批量操作。"
+msgstr "請選擇批次操作。"
+
+msgid "有商品已删除或不可用，请重新勾选。"
+msgstr "有商品已刪除或無法操作，請重新勾選。"
+
+msgid "所选商品已变更，请重新勾选后再操作。"
+msgstr "所選商品已變更，請重新勾選後再操作。"
+
+msgid "商品批量操作"
+msgstr "商品批次操作"
+
+msgid "勾选"
+msgstr "勾選"
+
+msgid "全选本页"
+msgstr "全選本頁"
+
+msgid "已勾选"
+msgstr "已勾選"
+
+msgid "其他页"
+msgstr "其他頁"
+
+msgid "清空选择"
+msgstr "清空選取"
+
+msgid "批量上架"
+msgstr "批次上架"
+
+msgid "批量下架"
+msgstr "批次下架"
+
+msgid "批量删除"
+msgstr "批次刪除"
+
+msgid "确认批量下架"
+msgstr "確認批次下架"
+
+msgid "确认批量删除"
+msgstr "確認批次刪除"
+
+msgid "本次操作只处理以下 %(count)s 款商品。"
+msgstr "本次操作只處理以下 %(count)s 款商品。"
+
+msgid "勾选的商品会移入「已删除」，全部规格同时下架。订单、库存数量和库存流水会保留，可从「已删除」中恢复商品。"
+msgstr "勾選的商品會移入「已刪除」，全部規格同時下架。訂單、庫存數量和庫存流水會保留，可從「已刪除」中還原商品。"
+
+msgid "勾选商品的全部规格将从客户端下架。已有订单可以继续处理，库存数量和库存流水会保留。"
+msgstr "勾選商品的全部規格將從客戶端下架。已有訂單可以繼續處理，庫存數量和庫存流水會保留。"
+
+msgid "批量加减购物车"
+msgstr "批次增減購物車"
+
+msgid "AI 识别需要启用 DeepSeek，单次可处理最多 1600 个字符。"
+msgstr "AI 辨識需啟用 DeepSeek，單次最多處理 1600 個字元。"
+
+msgid "购物车核对已失效，请重新生成清单。"
+msgstr "購物車核對已失效，請重新產生清單。"
+
+msgid "填写的 ASIN 和 SKU 不属于同一商品。"
+msgstr "填寫的 ASIN 和 SKU 不屬於同一商品。"
+
+msgid "找不到已上架的商品。"
+msgstr "找不到已上架的商品。"
+
+msgid "购物车里没有匹配的商品。"
+msgstr "購物車中沒有相符的商品。"
+
+msgid "AI 无法整理出完整清单，请补充各行商品编码和件数。"
+msgstr "AI 無法整理出完整清單，請補充各行商品編碼及件數。"
+
+msgid "购物车内容已变化，请重新生成清单。"
+msgstr "購物車內容已變更，請重新產生清單。"
+
+msgid "商品资料或价格已更新，请重新生成清单。"
+msgstr "商品資料或價格已更新，請重新產生清單。"
+
+msgid "所选商品的可购状态或库存已变化，请重新生成清单。"
+msgstr "所選商品的可購狀態或庫存已變更，請重新產生清單。"
+
+msgid "购物车已更新 %(count)s 个规格。请核对订单后下单。"
+msgstr "購物車已更新 %(count)s 個規格。請核對訂單後下單。"
+
+msgid "同一个 SKU 有不同的加减方向，请填写最终要增减的件数。"
+msgstr "同一 SKU 有不同的增減方向，請輸入實際要增減的件數。"
+
+msgid "此编码匹配多个规格，请填写具体的 SKU。"
+msgstr "此編碼符合多個規格，請填寫指定規格的 SKU。"
+
+msgid "减量超过购物车现有的 %(quantity)s 件。"
+msgstr "減量超過購物車現有的 %(quantity)s 件。"
+
+msgid "库存不足，购物车最多可保留 %(quantity)s 件。"
+msgstr "庫存不足，購物車最多可保留 %(quantity)s 件。"
+
+msgid "请先生成购物车核对清单。"
+msgstr "請先產生購物車核對清單。"
+
+msgid "部分所选商品已变更，请核对购物车中的数量和可购状态。"
+msgstr "部分所選商品已變更，請核對購物車中的數量及可購狀態。"
+
+msgid "订单核对已失效，请从购物车重新核对。"
+msgstr "訂單核對已失效，請從購物車重新核對。"
+
+msgid "单行内容过长，请将不同商品分行填写。"
+msgstr "單行內容過長，請將不同商品分行填寫。"
+
+msgid "无法识别这一行。请填写 SKU 或 ASIN 和件数。"
+msgstr "無法辨識這一行。請輸入 SKU 或 ASIN 及件數。"
+
+msgid "请填写有效的商品编码。"
+msgstr "請填寫有效的商品編碼。"
+
+msgid "同一行只填写一个件数。"
+msgstr "同一行只填寫一個件數。"
+
+msgid "同一行只填写一个加减方向。"
+msgstr "同一行只填寫一個增減方向。"
+
+msgid "数量的正负号与加减方向不一致。"
+msgstr "數量的正負號與增減方向不一致。"
+
+msgid "请用 +2、-2 或“移除”注明要怎样改数量。"
+msgstr "請用 +2、-2 或「移除」註明如何變更數量。"
+
+msgid "请在 AI 助手的批量加减购物车中处理减量或移除。"
+msgstr "請從 AI 助手的「批次增減購物車」減量或移除。"
+
+msgid "同一行可以填写一个 ASIN 和一个 SKU。"
+msgstr "同一行可填寫一個 ASIN 及一個 SKU。"
+
+msgid "请填写大于零的有效件数。"
+msgstr "請填寫大於零的有效件數。"
+
+msgid "购物车清单过长，请分批处理。"
+msgstr "購物車清單過長，請分批處理。"
+
+msgid "每次请填写 1 至 100 行商品清单。"
+msgstr "每次請填寫 1 至 100 行商品清單。"
+
+msgid "请为这一行填写要加减的件数。"
+msgstr "請為這一行填寫要增減的件數。"
+
+msgid "商品资料已变更，请重新核对购物车。"
+msgstr "商品資料已變更，請重新核對購物車。"
+
+msgid "核对订单"
+msgstr "核對訂單"
+
+msgid "AI 批量添加商品"
+msgstr "AI 批次加入購物車"
+
+msgid "返回 AI 助手"
+msgstr "返回 AI 助手"
+
+msgid "AI 已整理清单。请对照原文核对编码、件数和加减方向。"
+msgstr "AI 已整理清單。請對照原文核對編碼、件數及增減方向。"
+
+msgid "查看原文"
+msgstr "查看原文"
+
+msgid "请核对以下内容后重试"
+msgstr "請核對以下內容後重試"
+
+msgid "修改输入清单"
+msgstr "修改輸入清單"
+
+msgid "输入商品编码和数量"
+msgstr "輸入商品編碼及數量"
+
+msgid "商品清单"
+msgstr "商品清單"
+
+msgid "每行填写一个 SKU 或 ASIN。用 +2 加 2 件、-2 减 2 件，或输入「移除 SKU ABC-01」。"
+msgstr "每行填寫一個 SKU 或 ASIN。用 +2 增加 2 件、-2 減少 2 件，或輸入「移除 SKU ABC-01」。"
+
+msgid "每行填写一个 SKU 或 ASIN 和件数，可直接粘贴表格。未写件数时按 1 件处理。"
+msgstr "每行填寫一個 SKU 或 ASIN 及件數，可直接貼上表格。未填件數時按 1 件處理。"
+
+msgid "如果一个 ASIN 对应多个规格，请填写具体 SKU。"
+msgstr "如果一個 ASIN 對應多個規格，請填寫指定規格的 SKU。"
+
+msgid "核对购物车变更"
+msgstr "核對購物車變更"
+
+msgid "用 AI 整理文本"
+msgstr "用 AI 整理文字"
+
+msgid "选择 AI 整理时，本次输入会发送给 DeepSeek。"
+msgstr "選擇 AI 整理時，本次輸入會傳送給 DeepSeek。"
+
+msgid "购物车变更清单"
+msgstr "購物車變更清單"
+
+msgid "确认更新购物车"
+msgstr "確認更新購物車"
+
+msgid "待下单商品"
+msgstr "待下單商品"
+
+msgid "订单合计"
+msgstr "訂單合計"
+
+msgid "返回购物车"
+msgstr "返回購物車"
+
+msgid "可输入「SKU ABC-01 加 2 件」或「ASIN B012345678 减 1 件」，核对清单后再更新购物车。"
+msgstr "可輸入「SKU ABC-01 加 2 件」或「ASIN B012345678 減 1 件」，核對清單後再更新購物車。"
+
+msgid "浏览已上架的商品，用分类、SKU 或 ASIN 查找商品，也可按编码批量加入购物车。"
+msgstr "瀏覽已上架商品，用分類、SKU 或 ASIN 尋找商品，也可按編碼批次加入購物車。"
+
+msgid "勾选要买的商品，进入核对页确认规格、数量和金额，再提交订单。"
+msgstr "勾選要購買的商品，進入核對頁確認規格、數量及金額，再提交訂單。"
+
+msgid "查询自己的购物车和订单，也可用 SKU 或 ASIN 生成购物车加减清单，核对后确认更新。"
+msgstr "查詢自己的購物車及訂單，也可用 SKU 或 ASIN 產生購物車增減清單，核對後確認更新。"
+
+msgid ""
+"从商品页点「AI 批量添加商品」，或在 AI 助手点「批量加减购物车」。填写 SKU 或 ASIN 和件数，一个 ASIN 对应多个规格时填写具体 "
+"SKU。先核对变更前后的数量，再确认更新购物车。"
+msgstr ""
+"從商品頁點「AI 批次加入購物車」，或在 AI 助手點「批次增減購物車」。填寫 SKU 或 ASIN 及件數，若一個 ASIN 對應多個規格，請填寫指定"
+" SKU。先核對變更前後的數量，再確認更新購物車。"
+
+msgid "打开「购物车」，在商品行改数量，选择可下单且币种相同的商品。点「核对订单」，核对规格、数量、单价和合计金额，再点「确认下单」。"
+msgstr "開啟「購物車」，在商品行修改數量，選擇可下單且幣別相同的商品。點「核對訂單」，確認規格、數量、單價及合計金額，再點「確認下單」。"
+
+msgid "请先点「更新数量」，再核对订单。"
+msgstr "請先點「更新數量」，再核對訂單。"
+
+msgid "缺货与临近缺货"
+msgstr "缺貨與臨近缺貨"
+
+msgid "返回缺货与临近缺货"
+msgstr "返回缺貨與臨近缺貨"
+
+msgid "缺货"
+msgstr "缺貨"
+
+msgid "临近缺货"
+msgstr "臨近缺貨"
+
+msgid "缺货标记"
+msgstr "缺貨標記"
+
+msgid "自动判断"
+msgstr "自動判斷"
+
+msgid "手动标记"
+msgstr "手動標記"
+
+msgid "取消标记"
+msgstr "取消標記"
+
+msgid "已取消标记"
+msgstr "已取消標記"
+
+msgid "缺货标记已更新。"
+msgstr "缺貨標記已更新。"
+
+msgid "请选择有效的缺货标记。"
+msgstr "請選擇有效的缺貨標記。"
+
+msgid "没有符合条件的 SKU。"
+msgstr "沒有符合條件的 SKU。"
+
+#, python-format
+msgid "可下单库存为 0 时归为缺货，1 至 %(limit)s 件时自动标记为临近缺货。"
+msgstr "可下單庫存為 0 時歸為缺貨，1 至 %(limit)s 件時自動標記為臨近缺貨。"
+
+#, python-format
+msgid "采购需求为 %(quantity)s %(unit)s。"
+msgstr "採購需求為 %(quantity)s %(unit)s。"
+
+#, python-format
+msgid "按每箱件数折算，最多可订 %(quantity)s 箱。"
+msgstr "按每箱件數折算，最多可訂 %(quantity)s 箱。"
+
+msgid "部分商品未设置每箱件数，请按对应 SKU 核对箱规。"
+msgstr "部分商品未設定每箱件數，請按對應 SKU 核對箱規。"
+
+msgid "箱"
+msgstr "箱"
+
+msgid "盒"
+msgstr "盒"
+
+msgid "包"
+msgstr "包"
+
+msgid "袋"
+msgstr "袋"
+
+msgid "瓶"
+msgstr "瓶"
+
+msgid "罐"
+msgstr "罐"
+
+msgid "件"
+msgstr "件"
+
+msgid ""
+"在「商品与库存」打开「缺货与临近缺货」。可下单库存为 0 的 SKU 归为缺货，1 至 100 "
+"件时自动标记为临近缺货。每行可直接点「记库存」，也可手动标记、取消标记或恢复自动判断。"
+msgstr ""
+"在「商品與庫存」打開「缺貨與臨近缺貨」。可下單庫存為 0 的 SKU 歸為缺貨，1 至 100 "
+"件時自動標記為臨近缺貨。每列可直接點「記庫存」，也可手動標記、取消標記或恢復自動判斷。"
+
+msgid "打开客户端的「历史订单」或订单详情，页面会每 5 秒检查状态。工厂发货后会自动显示「已发货」。状态暂时无法更新时，右上角会显示红点。"
+msgstr "打開客戶端的「歷史訂單」或訂單詳情，頁面每 5 秒檢查狀態。工廠發貨後會自動顯示「已發貨」。狀態暫時無法更新時，右上角會顯示紅點。"
+
+msgid "仓储工作台"
+msgstr "倉儲工作台"
+
+msgid "返回仓储工作台"
+msgstr "返回倉儲工作台"
+
+msgid "批量盘点"
+msgstr "批量盤點"
+
+msgid "返回批量盘点"
+msgstr "返回批量盤點"
+
+msgid "按 SKU 的库存单位汇总"
+msgstr "按 SKU 的庫存單位彙總"
+
+msgid "收货入库"
+msgstr "收貨入庫"
+
+msgid "待确认入库"
+msgstr "待確認入庫"
+
+msgid "在途批次"
+msgstr "在途批次"
+
+msgid "暂无待入库批次。"
+msgstr "暫無待入庫批次。"
+
+msgid "库存与盘点"
+msgstr "庫存與盤點"
+
+msgid "缺货 SKU"
+msgstr "缺貨 SKU"
+
+msgid "暂无缺货或临近缺货的 SKU。"
+msgstr "暫無缺貨或臨近缺貨的 SKU。"
+
+msgid "出库发货"
+msgstr "出庫發貨"
+
+msgid "暂无待发货订单。"
+msgstr "暫無待發貨訂單。"
+
+msgid "填写本页要盘点的 SKU。留空则跳过，填 0 表示实盘为零。"
+msgstr "填寫本頁要盤點的 SKU。留空則跳過，填 0 表示實盤為零。"
+
+msgid "账面库存"
+msgstr "帳面庫存"
+
+msgid "实盘数量"
+msgstr "實盤數量"
+
+#, python-format
+msgid "实盘数量 · %(sku)s"
+msgstr "實盤數量 · %(sku)s"
+
+msgid "核对盘点差异"
+msgstr "核對盤點差異"
+
+#, python-format
+msgid "共盘点 %(total)s 个 SKU，其中 %(changed)s 个有差异。"
+msgstr "共盤點 %(total)s 個 SKU，其中 %(changed)s 個有差異。"
+
+msgid "盘点差异"
+msgstr "盤點差異"
+
+msgid "低于已占用"
+msgstr "低於已占用"
+
+msgid "确认盘点入账"
+msgstr "確認盤點入帳"
+
+msgid "盘点列表已变化，请重新核对商品。"
+msgstr "盤點清單已變化，請重新核對商品。"
+
+msgid "请填写至少一个 SKU 的实盘数量。"
+msgstr "請填寫至少一個 SKU 的實盤數量。"
+
+#, python-format
+msgid "SKU %(sku)s 的库存或规格已变化，请重新核对本批盘点。"
+msgstr "SKU %(sku)s 的庫存或規格已變化，請重新核對本批盤點。"
+
+msgid "盘点核对已失效，请重新核对。"
+msgstr "盤點核對已失效，請重新核對。"
+
+#, python-format
+msgid "已确认 %(count)s 个 SKU 的盘点，登记 %(moves)s 条库存变动。"
+msgstr "已確認 %(count)s 個 SKU 的盤點，登記 %(moves)s 筆庫存變動。"
+
+msgid "在「仓储工作台」打开「批量盘点」，按 SKU 填实盘数量。留空则跳过，填 0 代表实盘为零。先核对账面数量和盘点差异，再点「确认盘点入账」。"
+msgstr ""
+"在「倉儲工作台」打開「批量盤點」，按 SKU 填實盤數量。留空則跳過，填 0 代表實盤為零。先核對帳面數量和盤點差異，再點「確認盤點入帳」。"
+
+msgid "打开「仓储工作台」，查看待确认入库、库存预警及待出库订单。点击对应记录进入收货、记库存或发货页面，也可以直接进入批量盘点。"
+msgstr "打開「倉儲工作台」，查看待確認入庫、庫存預警及待出庫訂單。點擊對應記錄進入收貨、記庫存或發貨頁面，也可以直接進入批量盤點。"
+
+msgid "取消发货"
+msgstr "取消出貨"
+
+msgid "发货撤回"
+msgstr "出貨撤回"
+
+msgid "出库流水与订单商品不符，请核对后再操作。"
+msgstr "出庫流水與訂單商品不符，請核對後再操作。"
+
+msgid "发货记录已变化，请重新核对订单。"
+msgstr "出貨記錄已變更，請重新核對訂單。"
+
+msgid "仅已发货且未结单的订单可以取消发货。"
+msgstr "僅已出貨且未結單的訂單可以取消出貨。"
+
+msgid "如需取消，请电话联系工厂客服。"
+msgstr "如需取消，請致電工廠客服。"
+
+msgid "订单缺少发货记录，请核对后再操作。"
+msgstr "訂單缺少出貨記錄，請核對後再操作。"
+
+msgid "发货已取消。订单已退回待出库，库存已恢复。"
+msgstr "出貨已取消。訂單已退回待出庫，庫存已恢復。"
+
+msgid "取消发货未提交，请重新打开确认页后检查填写内容。"
+msgstr "取消出貨未送出，請重新開啟確認頁後檢查填寫內容。"
+
+msgid "收到 {count} 笔新订单。"
+msgstr "收到 {count} 筆新訂單。"
+
+msgid "工厂订单暂时无法自动更新，系统会自动重试。"
+msgstr "工廠訂單暫時無法自動更新，系統會自動重試。"
+
+msgid "新订单"
+msgstr "新訂單"
+
+msgid "请确认本单货物仍在仓库或已经退回。取消后，订单将回到待出库，库存会恢复并重新预留给本单。"
+msgstr "請確認本單貨物仍在倉庫或已經退回。取消後，訂單將回到待出庫，庫存會恢復並重新預留給本單。"
+
+msgid "确认取消发货"
+msgstr "確認取消出貨"
+
+msgid "取消发货退回的数量计入撤回当天，冲减当日出库数量。"
+msgstr "取消出貨退回的數量計入撤回當天，沖減當日出庫數量。"
+
+msgid "发货提醒"
+msgstr "出貨提醒"
+
+msgid "查看全部订单"
+msgstr "查看所有訂單"
+
+msgid "发货已撤回"
+msgstr "出貨已撤回"
+
+msgid "本次发货已撤回，订单仍保留，等待工厂重新发货。"
+msgstr "本次出貨已撤回，訂單仍保留，等待工廠重新出貨。"
+
+msgid "目前没有待重新发货的订单。"
+msgstr "目前沒有待重新出貨的訂單。"
+
+msgid "按实际磅数计价"
+msgstr "按實際磅數計價"
+
+msgid "按箱下单和计算库存"
+msgstr "按箱下單和計算庫存"
+
+msgid "库存与下单数量直接按箱计。启用前请核对当前库存单位。"
+msgstr "庫存與下單數量直接按箱計。啟用前請核對目前庫存單位。"
+
+msgid "标称重量（磅）"
+msgstr "標稱重量（磅）"
+
+msgid "启用后售价为每磅价格，按标称重量估算，揀货按每箱实际重量结算。"
+msgstr "啟用後售價為每磅價格，先按標稱重量估算，揀貨按每箱實際重量結算。"
+
+msgid "按磅计价需要同时启用按箱下单并填写每箱标称重量。"
+msgstr "按磅計價須啟用按箱下單，並填寫每箱標稱重量。"
+
+msgid "数量按箱，金额为估算，拣货称重后结算。"
+msgstr "數量按箱，金額為估算，揀貨稱重後結算。"
+
+msgid "金额为估算，拣货称重后结算。"
+msgstr "金額為估算，揀貨稱重後結算。"
+
+msgid "每磅"
+msgstr "每磅"
+
+msgid "磅"
+msgstr "磅"
+
+msgid "有待出库订单占用库存时，须先处理这些订单才能变更库存单位。"
+msgstr "待出庫訂單尚有庫存占用，請先處理這些訂單，再變更庫存單位。"
+
+msgid "待逐箱称重"
+msgstr "待逐箱稱重"
+
+msgid "每箱实际磅数"
+msgstr "每箱實際磅數"
+
+msgid "按拣货顺序填写，每箱一个数，用换行、空格或逗号隔开。按固定价格销售的商品留空。"
+msgstr "按揀貨順序填寫，每箱一個數字，用換行、空格或逗號分隔。固定售價商品留空。"
+
+msgid "SKU %(sku)s 须完成逐箱称重后才能发货。"
+msgstr "SKU %(sku)s 須完成逐箱稱重後才能出貨。"
+
+msgid "SKU %(sku)s 的实际磅数必须与箱数逐一对应。"
+msgstr "SKU %(sku)s 的實際磅數必須與箱數逐一對應。"
+
+msgid "应计销售税"
+msgstr "應計銷售稅"
+
+msgid "仅标记应税商品。"
+msgstr "僅標記應稅商品。"
+
+msgid "每单限购数量"
+msgstr "每單限購數量"
+
+msgid "仅指定客户可见"
+msgstr "僅指定客戶可見"
+
+msgid "客户可见性与专属价格"
+msgstr "客戶可見性與專屬價格"
+
+msgid "客户专属价格"
+msgstr "客戶專屬價格"
+
+msgid "留空时使用商品的统一售价。"
+msgstr "留空時使用商品的統一售價。"
+
+msgid "客户显示名称"
+msgstr "客戶顯示名稱"
+
+msgid "保存显示名称"
+msgstr "儲存顯示名稱"
+
+msgid "客户显示名称已保存。"
+msgstr "已儲存客戶顯示名稱。"
+
+msgid "拣货分区"
+msgstr "揀貨分區"
+
+msgid "冻货"
+msgstr "凍貨"
+
+msgid "干货"
+msgstr "乾貨"
+
+msgid "拣货单"
+msgstr "揀貨單"
+
+msgid "打印所选订单拣货单"
+msgstr "列印所選訂單揀貨單"
+
+msgid "导出所选订单拣货单"
+msgstr "匯出所選訂單揀貨單"
+
+msgid "下单数量"
+msgstr "下單數量"
+
+msgid "整箱数量"
+msgstr "整箱數量"
+
+msgid "未折算件数"
+msgstr "未換算件數"
+
+msgid "批次总计"
+msgstr "批次總計"
+
+msgid "订单整箱数 %(boxes)s · 未折算件数 %(loose)s"
+msgstr "訂單整箱數 %(boxes)s · 未換算件數 %(loose)s"
+
+msgid "批次整箱数 %(total_cases)s · 未折算件数 %(total_loose)s"
+msgstr "批次整箱數 %(total_cases)s · 未換算件數 %(total_loose)s"
+
+msgid "请选择 1 至 100 张订单。"
+msgstr "請選擇 1 至 100 張訂單。"
+
+msgid "部分订单已取消或找不到，请重新选择。"
+msgstr "部分訂單已取消或找不到，請重新選擇。"
+
+msgid "修改待出库订单"
+msgstr "修改待出庫訂單"
+
+msgid "收货联系人"
+msgstr "收貨聯絡人"
+
+msgid "收货联系电话"
+msgstr "收貨聯絡電話"
+
+msgid "收货地址"
+msgstr "收貨地址"
+
+msgid "仓库备注"
+msgstr "倉庫備註"
+
+msgid "商品备注"
+msgstr "商品備註"
+
+msgid "添加商品"
+msgstr "新增商品"
+
+msgid "保存订单"
+msgstr "儲存訂單"
+
+msgid "订单已更新。"
+msgstr "訂單已更新。"
+
+msgid "订单折扣金额"
+msgstr "訂單折扣金額"
+
+msgid "订单折扣金额不能超过商品小计。"
+msgstr "訂單折扣金額不能超過商品小計。"
+
+msgid "商品小计"
+msgstr "商品小計"
+
+msgid "新增商品时填写 SKU。单价留空会使用客户对应的售价，现有商品保留原下单单价。"
+msgstr "新增商品時填寫 SKU。單價留空會使用客戶售價，既有商品保留原下單單價。"
+
+msgid "订单状态或内容已经变化，请刷新后再修改。"
+msgstr "訂單狀態或內容已變更，請重新整理後再修改。"
+
+msgid "已关单 · 待收款"
+msgstr "已關單 · 待收款"
+
+msgid "预计自动关单"
+msgstr "預計自動關單"
+
+msgid "出货满 48 小时已自动关单。"
+msgstr "出貨滿 48 小時已自動關單。"
+
+msgid "出货满 48 小时已自动关单，货款待人工核对。"
+msgstr "出貨滿 48 小時已自動關單，貨款待人工核對。"
+
+msgid "月结单"
+msgstr "月結單"
+
+msgid "结单月份"
+msgstr "結單月份"
+
+msgid "结单数"
+msgstr "結單數"
+
+msgid "结单总额"
+msgstr "結單總額"
+
+msgid "查看月结单"
+msgstr "查看月結單"
+
+msgid "月结汇总"
+msgstr "月結彙總"
+
+msgid "结单明细"
+msgstr "結單明細"
+
+msgid "按北京时间的结单日期、客户和币种统计。销售税目前仅标记应税商品。"
+msgstr "按北京時間的結單日期、客戶和幣別統計。銷售稅目前僅標記應稅商品。"
+
+msgid "未找到符合条件的结单记录。"
+msgstr "未找到符合條件的結單記錄。"
+
+msgid "历史缺货需求"
+msgstr "歷史缺貨需求"
+
+msgid "商品已不可购买，请从购物车移除。"
+msgstr "商品已無法購買，請從購物車移除。"
+
+msgid "当前无法按所选数量下单，请调低数量。"
+msgstr "目前無法按所選數量下單，請降低數量。"
+
+msgid "暂不可下单"
+msgstr "暫無法下單"
+
+msgid "账单地址"
+msgstr "帳單地址"
+
+msgid "保存客户账单资料"
+msgstr "儲存客戶帳單資料"
+
+msgid "客户账单资料已保存。"
+msgstr "客戶帳單資料已儲存。"
+
+msgid "请选择客户"
+msgstr "請選擇客戶"
+
+msgid "对账月份"
+msgstr "對帳月份"
+
+msgid "客户对账单"
+msgstr "客戶對帳單"
+
+msgid "查看对账单"
+msgstr "查看對帳單"
+
+msgid "账单客户"
+msgstr "帳單客戶"
+
+msgid "收款方"
+msgstr "收款方"
+
+msgid "期初欠款"
+msgstr "期初欠款"
+
+msgid "本月应收"
+msgstr "本月應收"
+
+msgid "本月已收"
+msgstr "本月已收"
+
+msgid "期末欠款"
+msgstr "期末欠款"
+
+msgid "明细"
+msgstr "明細"
+
+msgid "订单号 / 明细"
+msgstr "訂單號 / 明細"
+
+msgid "收款金额"
+msgstr "收款金額"
+
+msgid "累计欠款"
+msgstr "累計欠款"
+
+msgid "订单出货"
+msgstr "訂單出貨"
+
+msgid "已确认收款"
+msgstr "已確認收款"
+
+msgid "账目明细"
+msgstr "帳目明細"
+
+msgid "按北京时间的出货和确认收款日期统计。"
+msgstr "按北京時間的出貨和確認收款日期統計。"
+
+msgid "销售报表"
+msgstr "銷售報表"
+
+msgid "出货月份"
+msgstr "出貨月份"
+
+msgid "按北京时间实际出货月份和客户统计。销售税尚未计算，历史税类缺失单独列出。"
+msgstr "按北京時間實際出貨月份和客戶統計。銷售稅尚未計算，歷史稅類缺失單獨列出。"
+
+msgid "查看报表"
+msgstr "查看報表"
+
+msgid "非应税金额"
+msgstr "非應稅金額"
+
+msgid "应税金额"
+msgstr "應稅金額"
+
+msgid "税类待确认金额"
+msgstr "稅類待確認金額"
+
+msgid "销售税"
+msgstr "銷售稅"
+
+msgid "销售总额"
+msgstr "銷售總額"
+
+msgid "客户销售汇总"
+msgstr "客戶銷售彙總"
+
+msgid "出货单明细"
+msgstr "出貨單明細"
+
+msgid "未找到符合条件的出货记录。"
+msgstr "未找到符合條件的出貨記錄。"
+
+msgid "Invoice 单张账单"
+msgstr "Invoice 單張帳單"
+
+msgid "账单操作"
+msgstr "帳單操作"
+
+msgid "打印或另存 PDF"
+msgstr "列印或另存 PDF"
+
+msgid "送货地址"
+msgstr "送貨地址"
+
+msgid "实际发货日期"
+msgstr "實際出貨日期"
+
+msgid "付款到期日"
+msgstr "付款到期日"
+
+msgid "付款状态"
+msgstr "付款狀態"
+
+msgid "待收款"
+msgstr "待收款"
+
+msgid "商品与规格"
+msgstr "商品與規格"
+
+msgid "出货数量"
+msgstr "出貨數量"
+
+msgid "实际磅数"
+msgstr "實際磅數"
+
+msgid "账单金额"
+msgstr "帳單金額"
+
+msgid "实际称重合计"
+msgstr "實際稱重合計"
+
+msgid "收货核对"
+msgstr "收貨核對"
+
+msgid "收货结果"
+msgstr "收貨結果"
+
+msgid "确认实收数量"
+msgstr "確認實收數量"
+
+msgid "核对送达"
+msgstr "核對送達"
+
+msgid "整单未交付，取消订单"
+msgstr "整單未交付，取消訂單"
+
+msgid "差异或取消原因"
+msgstr "差異或取消原因"
+
+msgid "我已核对实收、退回仓库的数量及本次处理结果。"
+msgstr "我已核對實收、退回倉庫的數量及本次處理結果。"
+
+msgid "未签收箱号"
+msgstr "未簽收箱號"
+
+msgid "留空表示全部签收。输入未签收的箱号，可用逗号分隔，也可填范围，如 2-4。"
+msgstr "留空表示全部簽收。輸入未簽收的箱號，可用逗號分隔，也可填範圍，如 2-4。"
+
+msgid "勾选客户实收的箱子"
+msgstr "勾選客戶實收的箱子"
+
+msgid "第 %(number)s 箱 · %(weight)s 磅"
+msgstr "第 %(number)s 箱 · %(weight)s 磅"
+
+msgid "客户实收数量"
+msgstr "客戶實收數量"
+
+msgid "实际退回仓库数量"
+msgstr "實際退回倉庫數量"
+
+msgid "请填写有效的未签收箱号。"
+msgstr "請填寫有效的未簽收箱號。"
+
+msgid "请输入实收数量。没有收到时填 0。"
+msgstr "請輸入實收數量。沒有收到時填 0。"
+
+msgid "只有已实际发货且未确认收款的订单可核对收货。"
+msgstr "只有已實際出貨且未確認收款的訂單可核對收貨。"
+
+msgid "实收数量和实际应收金额已确认。"
+msgstr "實收數量和實際應收金額已確認。"
+
+msgid "订单已取消并保存收货核对记录。"
+msgstr "訂單已取消並儲存收貨核對紀錄。"
+
+msgid "实际发货时间"
+msgstr "實際出貨時間"
+
+msgid "已发货数量"
+msgstr "已出貨數量"
+
+msgid "原订单货值"
+msgstr "原訂單貨值"
+
+msgid "美国太平洋时间"
+msgstr "美國太平洋時間"
+
+msgid "收货确认时间（美国太平洋时间）"
+msgstr "收貨確認時間（美國太平洋時間）"
+
+msgid "记录时间（美国太平洋时间）"
+msgstr "紀錄時間（美國太平洋時間）"
+
+msgid "选择整单取消时，所有商品实收记为 0。只有实际退回仓库的商品才会加回库存，撒漏、破损或尚未退回的商品留作差异记录。"
+msgstr "選擇整單取消時，所有商品實收記為 0。只有實際退回倉庫的商品才會加回庫存，灑漏、破損或尚未退回的商品留作差異紀錄。"
+
+msgid "查看已发货箱号及重量"
+msgstr "查看已出貨箱號及重量"
+
+msgid "确认并保存收货结果"
+msgstr "確認並儲存收貨結果"
+
+msgid "原发货商品"
+msgstr "原出貨商品"
+
+msgid "可先核对客户实际收到的商品，再确认收款。"
+msgstr "可先核對客戶實際收到的商品，再確認收款。"
+
+msgid "查看收货核对"
+msgstr "查看收貨核對"
+
+msgid "核对前货值"
+msgstr "核對前貨值"
+
+msgid "实际应收金额"
+msgstr "實際應收金額"
+
+msgid "整单已取消"
+msgstr "整單已取消"
+
+msgid "未退回差异"
+msgstr "未退回差異"
+
+msgid "调整后折扣"
+msgstr "調整後折扣"
+
+msgid "实收数量"
+msgstr "實收數量"
+
+msgid "已确认收货"
+msgstr "已確認收貨"
+
+msgid "已确认实收"
+msgstr "已確認實收"
+
+msgid "送达取消"
+msgstr "送達時取消"
+
+msgid "送达取消，无需付款"
+msgstr "送達時取消，無需付款"
+
+msgid "送达处理说明"
+msgstr "送達處理說明"
+
+msgid "原出货商品明细"
+msgstr "原出貨商品明細"
+
+msgid "原出货货值"
+msgstr "原出貨貨值"
+
+msgid "实收商品明细"
+msgstr "實收商品明細"
+
+msgid "实收商品货值"
+msgstr "實收商品貨值"
+
+msgid "确认实收前，账单暂按出货数量列示。"
+msgstr "確認實收前，帳單暫按出貨數量列示。"
+
+msgid "核对后应收金额"
+msgstr "核對後應收金額"
+
+msgid "收货结果已确认，请查看订单的收货核对记录。"
+msgstr "收貨結果已確認，請查看訂單的收貨核對紀錄。"
+
+msgid "该订单已核对送达，不能撤回发货。"
+msgstr "該訂單已核對送達，無法撤回出貨。"
+
+msgid "收货商品资料无效，请重新打开订单。"
+msgstr "收貨商品資料無效，請重新開啟訂單。"
+
+msgid "逐箱收货资料无效，请重新选择。"
+msgstr "逐箱收貨資料無效，請重新選擇。"
+
+msgid "只有按磅计价的商品需要逐箱选择。"
+msgstr "只有按磅計價的商品需要逐箱選擇。"
+
+msgid "原始发货的实重记录缺失，请核对订单。"
+msgstr "原始出貨的實重紀錄缺失，請核對訂單。"
+
+msgid "按磅商品「%(name)s」须选择实际签收的箱，箱数应与签收数量一致。"
+msgstr "按磅商品「%(name)s」須選擇實際簽收的箱，箱數應與簽收數量一致。"
+
+msgid "商品「%(name)s」的实收和退回数量合计不能超过发货数量。"
+msgstr "商品「%(name)s」的實收和退回數量合計不能超過出貨數量。"
+
+msgid "商品「%(name)s」的库存单位已变化，请核对箱数与件数后办理退回。"
+msgstr "商品「%(name)s」的庫存單位已變更，請核對箱數與件數後辦理退回。"
+
+msgid "收货凭据无效，请刷新订单。"
+msgstr "收貨憑據無效，請重新整理訂單。"
+
+msgid "请选择有效的收货处理方式。"
+msgstr "請選擇有效的收貨處理方式。"
+
+msgid "此订单已经核对送达，请查看原处理记录。"
+msgstr "此訂單已經核對送達，請查看原處理紀錄。"
+
+msgid "订单已变化，或货款已确认，请刷新并核对订单。"
+msgstr "訂單已變更，或貨款已確認，請重新整理並核對訂單。"
+
+msgid "收货商品与本次发货单不符，请刷新订单。"
+msgstr "收貨商品與本次出貨單不符，請重新整理訂單。"
+
+msgid "原发货金额与商品明细不符，请核对后再办理。"
+msgstr "原出貨金額與商品明細不符，請核對後再辦理。"
+
+msgid "请填写每项商品的实收数量。"
+msgstr "請填寫每項商品的實收數量。"
+
+msgid "若客户仍有实收商品，请确认实收数量。整单取消须将实收数量填为零。"
+msgstr "若客戶仍有實收商品，請確認實收數量。整單取消須將實收數量填為零。"
+
+msgid "实收为零时，请明确选择整单取消。"
+msgstr "實收為零時，請明確選擇整單取消。"
+
+msgid "有配送差异或取消整单时，请填写原因。"
+msgstr "有配送差異或取消整單時，請填寫原因。"
+
+msgid "提醒时间（美国太平洋时间）"
+msgstr "提醒時間（美國太平洋時間）"
+
+msgid "请选择本人订单中的商品。"
+msgstr "請選擇本人訂單中的商品。"
+
+msgid "按商品筛选时，汇总显示整单金额，明细只显示所选商品。"
+msgstr "按商品篩選時，彙總顯示整單金額，明細只顯示所選商品。"
+
+msgid "打开「客服部」点「写留言」，把商品名称、规格、所需数量和期望收货日期发给工厂。"
+msgstr "打開「客服部」點「寫留言」，把商品名稱、規格、所需數量和期望收貨日期發給工廠。"
+
+msgid ""
+"从商品页点「AI 批量添加商品」，或在 AI "
+"助手点「批量加减购物车」。粘贴清单并填写件数，遇到多个匹配规格时请选择对应规格。先核对变更前后的数量，再确认更新购物车。"
+msgstr ""
+"從商品頁點「AI 批量添加商品」，或在 AI "
+"助手點「批量加減購物車」。貼上清單並填寫件數，遇到多個相符規格時請選擇對應規格。先核對變更前後的數量，再確認更新購物車。"
+
+msgid "专属折扣"
+msgstr "專屬折扣"
+
+msgid "原价"
+msgstr "原價"
+
+#, python-format
+msgid "每单限购 %(quantity)s 箱"
+msgstr "每單限購 %(quantity)s 箱"
+
+#, python-format
+msgid "每单限购 %(quantity)s 件"
+msgstr "每單限購 %(quantity)s 件"
+
+msgid "依规格限购"
+msgstr "依規格限購"
+
+msgid "成本价"
+msgstr "成本價"
+
+msgid "商品可见性"
+msgstr "商品可見性"
+
+msgid "跟随商品设置"
+msgstr "依商品設定"
+
+msgid "对此客户可见"
+msgstr "對此客戶可見"
+
+msgid "对此客户隐藏"
+msgstr "對此客戶隱藏"
+
+msgid "成本价（仅工厂可见）"
+msgstr "成本價（僅工廠可見）"
+
+msgid "与统一售价使用相同币种和计价单位，留空表示未填写。"
+msgstr "與統一售價使用相同幣種和計價單位，留空表示未填寫。"
+
+msgid "更改币种或计价单位时，请重新填写成本价，或清空后保存。"
+msgstr "更改幣種或計價單位時，請重新填寫成本價，或清空後儲存。"
+
+msgid "销售税设置"
+msgstr "銷售稅設定"
+
+msgid "按商品规格查看及调整应税标记。"
+msgstr "按商品規格查看及調整應稅標記。"
+
+msgid "按规格标记应税商品"
+msgstr "按規格標記應稅商品"
+
+msgid "同一商品的每个 SKU 可单独标记。核对商品和规格后，选择「设为应税」或「取消应税标记」。"
+msgstr "同一商品的每個 SKU 可單獨標記。核對商品和規格後，選擇「設為應稅」或「取消應稅標記」。"
+
+msgid "应税标记仅用于内部识别。税率和实收税额待定，修改标记不会调整售价、订单应收或库存。"
+msgstr "應稅標記僅用於內部識別。稅率和實收稅額待定，修改標記不會調整售價、訂單應收或庫存。"
+
+msgid "应税状态"
+msgstr "應稅狀態"
+
+msgid "应税"
+msgstr "應稅"
+
+msgid "未标记应税"
+msgstr "未標記應稅"
+
+msgid "取消应税标记"
+msgstr "取消應稅標記"
+
+msgid "设为应税"
+msgstr "設為應稅"
+
+msgid "应税标记已保存。"
+msgstr "應稅標記已儲存。"
+
+msgid "未找到符合条件的商品。"
+msgstr "未找到符合條件的商品。"
+
+msgid "请选择有效的商品可见范围。"
+msgstr "請選擇有效的商品可見範圍。"
+
+msgid "商品币种已变更，请刷新后重新设置专属价格。"
+msgstr "商品幣種已變更，請重新整理後再次設定專屬價格。"
+
+msgid "默认仅指定客户可见。"
+msgstr "預設僅指定客戶可見。"
+
+msgid "默认对所有客户可见。"
+msgstr "預設對所有客戶可見。"
+
+msgid "商品规格或可购状态已变更，请重新核对需求。"
+msgstr "商品規格或可購狀態已變更，請重新核對需求。"
+
+msgid "客户确认时会核对当前客户价格、可见范围和可用库存。"
+msgstr "客戶確認時會核對目前的客戶價格、可見範圍及可用庫存。"
+
+msgid "保存此商品设置"
+msgstr "儲存此商品設定"
+
+msgid "允许此客户查看"
+msgstr "允許此客戶查看"
+
+msgid "商品折扣与可见范围"
+msgstr "商品折扣與可見範圍"
+
+msgid "商品设置未保存，请检查该行输入后重试。"
+msgstr "商品設定未儲存，請檢查該行輸入後再試。"
+
+msgid "已设专属价或权限"
+msgstr "已設定專屬價或權限"
+
+msgid "当前客户不可见"
+msgstr "目前客戶不可見"
+
+msgid "当前客户价"
+msgstr "目前客戶價"
+
+msgid "当前客户可见"
+msgstr "目前客戶可見"
+
+msgid "按商品默认规则"
+msgstr "依商品預設規則"
+
+msgid "按规格为此客户设置专属售价及可见范围。专属售价留空时使用统一售价。每行单独保存。"
+msgstr "按規格為此客戶設定專屬售價及可見範圍。專屬售價留空時使用統一售價。每行單獨儲存。"
+
+msgid "按规格编辑这位客户的商品权限和专属价格，并参考内部成本价。"
+msgstr "按規格編輯這位客戶的商品權限和專屬價格，並參考內部成本價。"
+
+msgid "此客户价低于成本价，请核对。"
+msgstr "此客戶價低於成本價，請核對。"
+
+msgid "此客户的可见范围"
+msgstr "此客戶的可見範圍"
+
+msgid "此客户的商品价格和可见范围已保存。"
+msgstr "此客戶的商品價格和可見範圍已儲存。"
+
+msgid "每件"
+msgstr "每件"
+
+msgid "每箱"
+msgstr "每箱"
+
+msgid "没有匹配的商品。"
+msgstr "沒有相符的商品。"
+
+msgid "编辑商品折扣与可见范围"
+msgstr "編輯商品折扣與可見範圍"
+
+msgid "返回客户账号资料"
+msgstr "返回客戶帳號資料"
+
+msgid "默认仅指定客户可见"
+msgstr "預設僅指定客戶可見"
+
+msgid "默认所有客户可见"
+msgstr "預設所有客戶可見"
+
+msgid "订单数"
+msgstr "訂單數"
+
+msgid ""
+"在工厂端右上角打开「设置 → 销售税设置」，按商品名称或 SKU 搜索，再设为应税或取消应税标记。标记用于内部识别，操作不调整售价、应收金额或库存。"
+msgstr ""
+"在工廠端右上角開啟「設定 → 銷售稅設定」，按商品名稱或 SKU 搜尋，再設為應稅或取消應稅標記。標記供內部識別，操作不會調整售價、應收金額或庫存。"
+
+msgid ""
+"在「客户账号」找到对应客户，打开「商品折扣与可见范围」，按规格修改专属价格和可见范围。可以参考统一售价和工厂内部成本。专属价留空时使用统一售价，同一 "
+"SKU 的各客户共用库存。"
+msgstr ""
+"在「客戶帳號」找到相應客戶，開啟「商品折扣與可見範圍」，按規格修改專屬價格和可見範圍。可參考統一售價和工廠內部成本。專屬價留空時使用統一售價，同一 "
+"SKU 的各客戶共用庫存。"
+
+msgid "保存客户和价格"
+msgstr "儲存客戶和價格"
+
+msgid "客户可见范围和专属价格"
+msgstr "客戶可見範圍和專屬價格"
+
+msgid "客户可见范围和专属价格已更新。"
+msgstr "客戶可見範圍和專屬價格已更新。"
+
+msgid "更改可见范围"
+msgstr "更改可見範圍"
+
+msgid "全部"
+msgstr "全部"
+
+msgid "无折扣"
+msgstr "無折扣"
+
+msgid "固定金额折扣"
+msgstr "固定金額折扣"
+
+msgid "百分比折扣"
+msgstr "百分比折扣"
+
+msgid "计价基准"
+msgstr "計價基準"
+
+msgid "价格增减"
+msgstr "價格增減"
+
+msgid "折扣方式"
+msgstr "折扣方式"
+
+msgid "折扣数值"
+msgstr "折扣數值"
+
+msgid "请选择有效的折扣方式。"
+msgstr "請選擇有效的折扣方式。"
+
+msgid "折扣不能小于零。"
+msgstr "折扣不能小於零。"
+
+msgid "百分比折扣不能超过 100%。"
+msgstr "百分比折扣不能超過 100%。"
+
+msgid "计算专属价需要统一售价。"
+msgstr "計算專屬價需要統一售價。"
+
+msgid "加减价后的价格不能小于零。"
+msgstr "加減價後的價格不能小於零。"
+
+msgid "折扣金额不能超过加减价后的价格。"
+msgstr "折扣金額不能超過加減價後的價格。"
+
+msgid "统一售价已变更，请刷新后重新核对折扣。"
+msgstr "統一售價已變更，請重新整理後再核對折扣。"
+
+msgid "折后客户价低于成本价，无法保存。请调整加减价或折扣。"
+msgstr "折後客戶價低於成本價，無法儲存。請調整加減價或折扣。"
+
+msgid "请选择有效的客户定价方式。"
+msgstr "請選擇有效的客戶定價方式。"
+
+msgid "客户价格核查"
+msgstr "客戶價格核查"
+
+msgid "从工厂端商品详情查看各客户的最终售价、加减价、折扣和成本差额。打开「客户价格核查」，按商品、账号或成本风险筛选后导出 Excel。"
+msgstr "從工廠端商品詳情查看各客戶的最終售價、加減價、折扣與成本差額。開啟「客戶價格核查」，按商品、帳號或成本風險篩選後匯出 Excel。"
+
+msgid ""
+"在「客户账号」找到对应客户，打开「商品折扣与可见范围」。按规格先填加减价，再设置金额或百分比折扣，核对折后价与内部成本。低于已填写成本的报价无法保存为可见售价。同一"
+" SKU 的各客户共用库存。"
+msgstr ""
+"在「客戶帳號」找到相應客戶，開啟「商品折扣與可見範圍」。按規格先填加減價，再設定金額或百分比折扣，核對折後價與內部成本。低於已填成本的報價無法儲存為可見售價。同一"
+" SKU 的各客戶共用庫存。"
+
+msgid "不低于成本"
+msgstr "不低於成本"
+
+msgid "不可见"
+msgstr "不可見"
+
+msgid "与成本差额"
+msgstr "與成本差額"
+
+msgid "与统一售价差额"
+msgstr "與統一售價差額"
+
+msgid "仅启用账号"
+msgstr "僅啟用帳號"
+
+msgid "低于已填成本。请调整价格或折扣后保存。"
+msgstr "低於已填成本。請調整價格或折扣後儲存。"
+
+msgid "低于成本"
+msgstr "低於成本"
+
+msgid "全部核价结果"
+msgstr "全部核價結果"
+
+msgid "减免"
+msgstr "減免"
+
+msgid "减固定金额"
+msgstr "減固定金額"
+
+msgid "减百分比"
+msgstr "減百分比"
+
+msgid "加减价"
+msgstr "加減價"
+
+msgid "加减价与折扣"
+msgstr "加減價與折扣"
+
+msgid "加减价金额"
+msgstr "加減價金額"
+
+msgid "单价减成本"
+msgstr "單價減成本"
+
+msgid "可见"
+msgstr "可見"
+
+msgid "可见性"
+msgstr "可見性"
+
+msgid "各客户价格与折扣"
+msgstr "各客戶價格與折扣"
+
+msgid "否"
+msgstr "否"
+
+msgid "商品范围"
+msgstr "商品範圍"
+
+msgid "固定专属价"
+msgstr "固定專屬價"
+
+msgid "定价方式"
+msgstr "定價方式"
+
+msgid "客户价"
+msgstr "客戶價"
+
+msgid "客户名称"
+msgstr "客戶名稱"
+
+msgid "导出当前商品 Excel"
+msgstr "匯出目前商品 Excel"
+
+msgid "尚未填写成本，无法核对是否亏本。"
+msgstr "尚未填寫成本，無法核對是否虧本。"
+
+msgid "待保存的客户价"
+msgstr "待儲存的客戶價"
+
+msgid "成本与核价"
+msgstr "成本與核價"
+
+msgid "所有客户账号"
+msgstr "所有客戶帳號"
+
+msgid "所有账号（含停用）"
+msgstr "所有帳號（含停用）"
+
+msgid "批量导出 Excel"
+msgstr "批量匯出 Excel"
+
+msgid "折扣值"
+msgstr "折扣值"
+
+msgid "按加减价与折扣计算"
+msgstr "按加減價與折扣計算"
+
+msgid "按规格设置客户价与可见范围。先加减价，再减折扣。每行单独保存。"
+msgstr "按規格設定客戶價與可見範圍。先加減價，再扣除折扣。每列單獨儲存。"
+
+msgid "是"
+msgstr "是"
+
+msgid "查看全部客户价格"
+msgstr "查看全部客戶價格"
+
+msgid "核价结果"
+msgstr "核價結果"
+
+msgid "核对客户专属价、折扣和成本。Excel 会包含所有符合筛选条件的记录。"
+msgstr "核對客戶專屬價、折扣和成本。Excel 會包含所有符合篩選條件的記錄。"
+
+msgid "正数加价，负数减价。"
+msgstr "正數加價，負數減價。"
+
+msgid "此处仅预览前 8 条。完整记录可查看或导出。"
+msgstr "此處僅預覽前 8 筆。完整記錄可查看或匯出。"
+
+msgid "没有符合条件的客户价格记录。"
+msgstr "沒有符合條件的客戶價格記錄。"
+
+msgid "浏览所有商品"
+msgstr "瀏覽所有商品"
+
+msgid "现行客户价的计算基准"
+msgstr "現行客戶價的計算基準"
+
+msgid "用当前统一售价重新计算"
+msgstr "用目前統一售價重新計算"
+
+msgid "留空时使用统一售价。"
+msgstr "留空時使用統一售價。"
+
+msgid "直接填专属价"
+msgstr "直接填專屬價"
+
+msgid "统一售价已变"
+msgstr "統一售價已變"
+
+msgid "缺少成本价"
+msgstr "缺少成本價"
+
+msgid "计价单位"
+msgstr "計價單位"
+
+msgid "计算时统一售价"
+msgstr "計算時統一售價"
+
+msgid "请单独选择一个规格或一个商品范围。"
+msgstr "請單獨選擇一個規格或一個商品範圍。"
+
+msgid "账号状态"
+msgstr "帳號狀態"
+
+msgid "账号范围"
+msgstr "帳號範圍"
+
+msgid "选百分比时，填 10 表示减 10%。"
+msgstr "選百分比時，填 10 表示減 10%。"
+
+msgid "对此客户批量隐藏商品"
+msgstr "對此客戶批量隱藏商品"
+
+msgid "按分类隐藏"
+msgstr "按分類隱藏"
+
+msgid "隐藏所选分类中的现有商品及其全部规格，包括当前筛选结果之外的商品。"
+msgstr "隱藏所選分類中的現有商品及其全部規格，包括目前篩選結果之外的商品。"
+
+msgid "要隐藏的分类"
+msgstr "要隱藏的分類"
+
+msgid "选择分类"
+msgstr "選擇分類"
+
+msgid "隐藏此分类的商品"
+msgstr "隱藏此分類的商品"
+
+msgid "勾选商品隐藏"
+msgstr "勾選商品隱藏"
+
+msgid "勾选下方商品。所勾选商品的全部规格都会向此客户隐藏。"
+msgstr "勾選下方商品。所勾選商品的全部規格都會向此客戶隱藏。"
+
+msgid "勾选本页商品"
+msgstr "勾選本頁商品"
+
+msgid "清空勾选"
+msgstr "清空勾選"
+
+msgid "已勾选商品数"
+msgstr "已勾選商品數"
+
+msgid "其中不在本页"
+msgstr "其中不在本頁"
+
+msgid "隐藏已勾选商品"
+msgstr "隱藏已勾選商品"
+
+msgid "勾选商品"
+msgstr "勾選商品"
+
+msgid "部分所选商品已不存在，请刷新后重新选择。"
+msgstr "部分所選商品已不存在，請重新整理後再選擇。"
+
+msgid "所选范围内没有可隐藏的商品。"
+msgstr "所選範圍內沒有可隱藏的商品。"
+
+msgid "请选择要隐藏的分类。"
+msgstr "請選擇要隱藏的分類。"
+
+msgid "商品选择无效，请刷新后重新选择。"
+msgstr "商品選擇無效，請重新整理後再選擇。"
+
+msgid "请至少勾选一件要隐藏的商品。"
+msgstr "請至少勾選一項要隱藏的商品。"
+
+msgid "请选择有效的批量操作。"
+msgstr "請選擇有效的批量操作。"
+
+msgid "已为此客户隐藏 %(count)d 个商品规格。"
+msgstr "已為此客戶隱藏 %(count)d 個商品規格。"
+
+msgid "所选商品已对此客户隐藏。"
+msgstr "所選商品已對此客戶隱藏。"
+
+msgid "已隐藏的分类"
+msgstr "已隱藏的分類"
+
+msgid "解锁分类后，商品按原有权限显示，单独隐藏仍然有效。"
+msgstr "解鎖分類後，商品依原有權限顯示，單獨隱藏仍然有效。"
+
+msgid "分类已锁定"
+msgstr "分類已鎖定"
+
+msgid "所有规格均被单独隐藏"
+msgstr "所有規格均被單獨隱藏"
+
+msgid "部分规格被单独隐藏"
+msgstr "部分規格被單獨隱藏"
+
+msgid "单独隐藏 %(hidden)s / %(total)s 个规格"
+msgstr "單獨隱藏 %(hidden)s / %(total)s 個規格"
+
+msgid "解锁分类"
+msgstr "解鎖分類"
+
+msgid "查看单独隐藏"
+msgstr "查看單獨隱藏"
+
+msgid "确定批量解除该分类内各规格的单独隐藏设置？"
+msgstr "確定批量解除該分類內各規格的單獨隱藏設定？"
+
+msgid "批量解除单独隐藏"
+msgstr "批量解除單獨隱藏"
+
+msgid "此客户暂无隐藏分类或单独隐藏的商品。"
+msgstr "此客戶暫無隱藏分類或單獨隱藏的商品。"
+
+msgid "锁定后，此客户无法查看该分类中的商品，之后加入该分类的商品也会隐藏。"
+msgstr "鎖定後，此客戶無法查看該分類中的商品，之後加入該分類的商品也會隱藏。"
+
+msgid "锁定分类并隐藏商品"
+msgstr "鎖定分類並隱藏商品"
+
+msgid "暂无可锁定的分类。"
+msgstr "暫無可鎖定的分類。"
+
+msgid "勾选商品批量设置"
+msgstr "勾選商品批量設定"
+
+msgid "勾选下方商品后，可以批量隐藏其规格，或解除单独隐藏。分类锁定仍然有效。"
+msgstr "勾選下方商品後，可以批量隱藏其規格，或解除單獨隱藏。分類鎖定仍然有效。"
+
+msgid "解除单独隐藏时，优先恢复有记录的原权限，其余按商品默认权限处理。"
+msgstr "解除單獨隱藏時，優先恢復有記錄的原權限，其餘依商品預設權限處理。"
+
+msgid "解除已勾选商品的单独隐藏"
+msgstr "解除已勾選商品的單獨隱藏"
+
+msgid "单独隐藏"
+msgstr "單獨隱藏"
+
+msgid "此设置会保留，分类解锁后生效。"
+msgstr "此設定會保留，分類解鎖後生效。"
+
+msgid "仅看单独隐藏的商品"
+msgstr "僅查看單獨隱藏的商品"
+
+msgid "请选择有效的分类。"
+msgstr "請選擇有效的分類。"
+
+msgid "已对此客户隐藏此分类。"
+msgstr "已對此客戶隱藏此分類。"
+
+msgid "此分类已对此客户隐藏。"
+msgstr "此分類已對此客戶隱藏。"
+
+msgid "已解锁此分类。单独隐藏的商品保持原有设置。"
+msgstr "已解鎖此分類。單獨隱藏的商品保留原有設定。"
+
+msgid "此分类已经解锁。"
+msgstr "此分類已經解鎖。"
+
+msgid "请至少勾选一件商品。"
+msgstr "請至少勾選一項商品。"
+
+msgid "已解除 %(count)d 个商品规格的单独隐藏。"
+msgstr "已解除 %(count)d 個商品規格的單獨隱藏。"
+
+msgid "所选范围没有需要解除的单独隐藏。"
+msgstr "所選範圍沒有需要解除的單獨隱藏。"
+
+msgid "所选分类已不存在，请刷新后重新选择。"
+msgstr "所選分類已不存在，請重新整理後再選擇。"
+
+msgid "该分类仍有售价低于成本的商品，请先调整对应售价，再解锁。"
+msgstr "該分類仍有售價低於成本的商品，請先調整相應售價，再解鎖。"
+
+msgid "整类已隐藏"
+msgstr "整類已隱藏"
+
+msgid "分类可见规则"
+msgstr "分類可見規則"
+
+msgid ""
+"在「客户账号 → "
+"商品折扣与可见范围」查看已隐藏的分类。解锁整类后，单独隐藏的规格仍需在该分类内或勾选商品解除隐藏。整类规则适用于分类当前及后来加入的商品。"
+msgstr ""
+"在「客戶帳號 → "
+"商品折扣與可見範圍」查看已隱藏的分類。解鎖整類後，單獨隱藏的規格仍需在該分類內或勾選商品解除隱藏。整類規則適用於分類目前及後來加入的商品。"
+
+msgid "默认税率"
+msgstr "預設稅率"
+
+msgid "标记应税的 SKU 未设置专属税率时，使用此默认税率。"
+msgstr "標記應稅的 SKU 未設定專屬稅率時，使用此預設稅率。"
+
+msgid "应税标记和税率目前用于内部配置，订单仍按现行规则结算。"
+msgstr "應稅標記和稅率目前用於內部設定，訂單仍依現行規則結算。"
+
+msgid "默认税率（百分比）"
+msgstr "預設稅率（百分比）"
+
+msgid "保存默认税率"
+msgstr "儲存預設稅率"
+
+msgid "输入 0 至 100，最多三位小数。留空并保存可清除默认税率。"
+msgstr "輸入 0 至 100，最多三位小數。留空並儲存可清除預設稅率。"
+
+msgid "按 SKU 设置应税状态和税率"
+msgstr "按 SKU 設定應稅狀態和稅率"
+
+msgid "每个 SKU 可设置专属税率。留空并保存可改用默认税率，填 0 则明确设为 0%。"
+msgstr "每個 SKU 可設定專屬稅率。留空並儲存即可改用預設稅率，填 0 則明確設為 0%。"
+
+msgid "取消应税标记会保留已保存的专属税率。"
+msgstr "取消應稅標記會保留已儲存的專屬稅率。"
+
+msgid "SKU 税率未保存。"
+msgstr "SKU 稅率未儲存。"
+
+msgid "税率设置"
+msgstr "稅率設定"
+
+msgid "SKU 专属税率"
+msgstr "SKU 專屬稅率"
+
+msgid "使用默认税率"
+msgstr "使用預設稅率"
+
+msgid "未配置税率"
+msgstr "未設定稅率"
+
+msgid "已保存专属税率"
+msgstr "已儲存專屬稅率"
+
+msgid "SKU 专属税率（百分比）"
+msgstr "SKU 專屬稅率（百分比）"
+
+msgid "保存 SKU 税率"
+msgstr "儲存 SKU 稅率"
+
+msgid ""
+"在工厂端打开「设置 → 销售税设置」，可填写默认税率，也可按 SKU 填写专属税率。已标记应税的 SKU "
+"有专属税率时优先采用专属设置。税率当前仅保存为配置，订单计税规则待定。"
+msgstr ""
+"在工廠端開啟「設定 → 銷售稅設定」，可填寫預設稅率，也可按 SKU 填寫專屬稅率。已標記應稅的 SKU "
+"有專屬稅率時優先採用專屬設定。稅率目前僅儲存為設定，訂單計稅規則待定。"
+
+msgid "SKU 自定义税率（%）"
+msgstr "SKU 自訂稅率（%）"
+
+msgid "默认税率（%）"
+msgstr "預設稅率（%）"
+
+msgid "默认税率已保存。"
+msgstr "預設稅率已儲存。"
+
+msgid "SKU 自定义税率已保存。"
+msgstr "SKU 自訂稅率已儲存。"
+
+msgid "选择规格后查看可购买数量"
+msgstr "選擇規格後查看可購買數量"
+
+msgid "所填数量超过当前可购买数量。请调低数量，或提交申请让工厂审核。"
+msgstr "所填數量超過目前可購買數量。請調低數量，或提交申請讓工廠審核。"
+
+msgid "申请补货或分批配送"
+msgstr "申請補貨或分批配送"
+
+msgid "申请分批配送"
+msgstr "申請分批配送"
+
+msgid "配送方式"
+msgstr "配送方式"
+
+msgid "等补齐一次送"
+msgstr "等補齊後一次送達"
+
+msgid "本批数量不能超过该商品的每单限购数量。"
+msgstr "本批數量不能超過該商品的每單限購數量。"
+
+msgid "待工厂更新方案"
+msgstr "等待工廠更新方案"
+
+msgid "待工厂审核"
+msgstr "等待工廠審核"
+
+msgid "提交凭据已用于其他商品，请重新打开此页面。"
+msgstr "這次提交已用於其他商品，請重新開啟此頁面。"
+
+msgid "当前库存充足，请按每单限购数量下单。"
+msgstr "目前庫存充足，請按每單限購數量下單。"
+
+msgid "需求总量超过每单限购数量，请选择分批配送或调低需求数量。"
+msgstr "需求總量超過每單限購數量，請選擇分批配送或調低需求數量。"
+
+msgid "申请已提交，工厂审核结果将在这里显示。"
+msgstr "申請已提交，工廠審核結果將在這裡顯示。"
+
+msgid "已发送配送方案。"
+msgstr "已發送配送方案。"
+
+msgid "补货与分批配送"
+msgstr "補貨與分批配送"
+
+msgid "返回申请列表"
+msgstr "返回申請列表"
+
+msgid "当前可购买"
+msgstr "目前可購買"
+
+msgid "日期使用美国太平洋时间。"
+msgstr "日期使用美國太平洋時間。"
+
+msgid "审核申请并回复"
+msgstr "審核申請並回覆"
+
+msgid "可填写本批可安排的数量与预计发货日。有剩余时，可填写余量的预计发货日。"
+msgstr "可填寫本批可安排的數量與預計出貨日。有餘量時，可填寫餘量的預計出貨日。"
+
+msgid "提交审核回复"
+msgstr "提交審核回覆"
+
+msgid "无法安排，关闭申请"
+msgstr "無法安排，關閉申請"
+
+msgid "撤回申请"
+msgstr "撤回申請"
+
+msgid "工厂审核回复"
+msgstr "工廠審核回覆"
+
+msgid "预计本批金额"
+msgstr "預計本批金額"
+
+msgid "本批以外的剩余数量"
+msgstr "本批以外的剩餘數量"
+
+msgid "等待工厂审核。"
+msgstr "等待工廠審核。"
+
+msgid "补货与分批配送审核"
+msgstr "補貨與分批配送審核"
+
+#, python-format
+msgid "共需 %(total)s 箱，剩余 %(remaining)s 箱"
+msgstr "共需 %(total)s 箱，剩餘 %(remaining)s 箱"
+
+msgid "暂无补货或分批配送申请。"
+msgstr "暫無補貨或分批配送申請。"
+
+msgid "填写整单所需的总数量，工厂审核后会回复可安排的批次和预计发货日。"
+msgstr "填寫所需的總數量，工廠審核後會回覆可安排的批次和預計出貨日。"
+
+#, python-format
+msgid "当前可购买 %(available)s 箱"
+msgstr "目前可購買 %(available)s 箱"
+
+#, python-format
+msgid "当前可购买 %(available)s 件"
+msgstr "目前可購買 %(available)s 件"
+
+msgid "数量按箱填写。"
+msgstr "數量按箱填寫。"
+
+msgid "选分批配送时，可请求先送现有数量，余量到货后再安排。"
+msgstr "選擇分批配送時，可申請先送現有數量，餘量到貨後再安排。"
+
+msgid "确认工厂方案后才生成订单并预留库存。"
+msgstr "確認工廠方案後才會建立訂單並預留庫存。"
+
+msgid "提交工厂审核"
+msgstr "提交工廠審核"
+
+#, python-format
+msgid "可购买 %(quantity)s 箱"
+msgstr "可購買 %(quantity)s 箱"
+
+#, python-format
+msgid "可购买 %(quantity)s 件"
+msgstr "可購買 %(quantity)s 件"
+
+#, python-format
+msgid "库存不足，当前还可加购 %(quantity)s 箱。"
+msgstr "庫存不足，目前還可加購 %(quantity)s 箱。"
+
+#, python-format
+msgid "库存不足，当前还可加购 %(quantity)s 件。"
+msgstr "庫存不足，目前還可加購 %(quantity)s 件。"
+
+#, python-format
+msgid "库存不足，%(available)s。"
+msgstr "庫存不足，%(available)s。"
+
+msgid "所填数量超过每单限购，请调整数量。"
+msgstr "所填數量超過每單限購，請調整數量。"
+
+msgid "申请补货"
+msgstr "申請補貨"
+
+msgid "待办事项"
+msgstr "待辦事項"
+
+msgid "已出库待发货"
+msgstr "已出庫待出貨"
+
+msgid "待跟进补货"
+msgstr "待跟進補貨"
+
+msgid "申请筛选"
+msgstr "申請篩選"
+
+msgid "全部申请"
+msgstr "全部申請"
+
+msgid "暂无待跟进的补货申请。"
+msgstr "暫無待跟進的補貨申請。"
+
+msgid "操作者"
+msgstr "操作者"
+
+msgid "操作类型"
+msgstr "操作類型"
+
+msgid "对象类型"
+msgstr "對象類型"
+
+msgid "对象编号"
+msgstr "對象編號"
+
+msgid "请修正筛选条件后再查询。"
+msgstr "請修正篩選條件後再查詢。"
+
+msgid "没有符合筛选条件的业务操作记录。"
+msgstr "沒有符合篩選條件的業務操作記錄。"
+
+msgid "录入实际磅数"
+msgstr "錄入實際磅數"
+
+#, python-format
+msgid "本批 %(quantity)s 箱。按拣货顺序每箱填写一个磅数，用换行、空格或逗号分隔。"
+msgstr "本批 %(quantity)s 箱。按揀貨順序每箱填寫一個磅數，用換行、空格或逗號分隔。"
+
+msgid "实际磅数必须与本批箱数逐一对应。"
+msgstr "實際磅數必須與本批箱數逐一對應。"
+
+msgid "只有待出库且按磅计价的补货订单可以录入实重。"
+msgstr "只有待出庫且按磅計價的補貨訂單可以錄入實重。"
+
+msgid "已保存实际磅数并更新订单金额。"
+msgstr "已儲存實際磅數並更新訂單金額。"
+
+msgid "按客户已确认的箱数称重。保存后按原下单单价和实际磅数重算货值。"
+msgstr "按客戶已確認的箱數稱重。儲存後按原下單單價和實際磅數重算貨值。"
+
+msgid "保存实际磅数"
+msgstr "儲存實際磅數"
+
+msgid "业务导航"
+msgstr "業務導覽"
+
+msgid "有待处理提醒"
+msgstr "有待處理提醒"
+
+msgid "运营概览"
+msgstr "營運概覽"
+
+msgid "库存管理"
+msgstr "庫存管理"
+
+msgid "订单作业"
+msgstr "訂單作業"
+
+msgid "业务报表"
+msgstr "業務報表"
+
+msgid "客户与服务"
+msgstr "客戶與客服"
+
+msgid "系统管理"
+msgstr "系統管理"
+
+msgid "出货满 48 小时自动关单。发货满 15 天后，对尚未结清的订单提醒核对货款。"
+msgstr "出貨滿 48 小時自動關單。出貨滿 15 天後，對尚未結清的訂單提醒核對貨款。"
+
+msgid "查看待结单订单"
+msgstr "查看待結單訂單"
+
+msgid ""
+"在「订单与日志」勾选订单查看或导出拣货单。按冻货和干货分区拣货。按磅计价的普通订单在「修改待出库订单」逐箱填实际磅数。补货转成的待出库订单，从订单详情点「录入实际磅数」。保存后再确认发货。"
+msgstr ""
+"在「訂單與日誌」勾選訂單以查看或匯出揀貨單。按凍貨和乾貨分區揀貨。按磅計價的一般訂單，在「修改待出庫訂單」逐箱填寫實際磅數。由補貨申請轉成的待出庫訂單，請在訂單詳情點「錄入實際磅數」。儲存後再確認出貨。"
+
+msgid "在「工厂工作台」的「待办事项」查看待出库、已出库待发货和待确认入库。管理员还可以打开待跟进补货。点待办可进入已筛选的处理清单。"
+msgstr "在「工廠工作台」的「待辦事項」查看待出庫、已出庫待出貨和待確認入庫。管理員還可以開啟待跟進補貨。點選待辦即可進入已篩選的處理清單。"
+
+msgid ""
+"从业务导航的「系统管理」打开「操作日志」。可组合筛选操作者、操作类型、对象类型、对象编号和日期。日期使用美国太平洋时间。展开一条记录可查看变更前后。"
+msgstr ""
+"從業務導覽的「系統管理」開啟「操作日誌」。可組合篩選操作者、操作類型、物件類型、物件編號和日期。日期使用美國太平洋時間。展開一筆記錄可查看變更前後。"
+
+msgid "财务跟进备注"
+msgstr "財務跟進備註"
+
+msgid "暂无财务跟进备注。"
+msgstr "暫無財務跟進備註。"
+
+msgid "找不到可调整的商品，请核对 SKU。"
+msgstr "找不到可調整的商品，請核對 SKU。"
+
+msgid "请输入要调整的完整 SKU。"
+msgstr "請輸入要調整的完整 SKU。"
+
+msgid "此 SKU 有多个匹配项，请核对后再试。"
+msgstr "此 SKU 有多個符合項目，請核對後再試。"
+
+msgid "请选择增加或减少库存。"
+msgstr "請選擇增加或減少庫存。"
+
+msgid "请输入有效的库存数量。"
+msgstr "請輸入有效的庫存數量。"
+
+msgid "库存调整备注最多 500 字。"
+msgstr "庫存調整備註最多 500 字。"
+
+msgid "调整后的库存超出系统上限。"
+msgstr "調整後的庫存超出系統上限。"
+
+msgid "找不到指定的客户会话，请核对会话编号。"
+msgstr "找不到指定的客戶對話，請核對對話編號。"
+
+msgid "请填写 1 到 4000 字的回复。"
+msgstr "請填寫 1 到 4000 字的回覆。"
+
+#, python-format
+msgid "客服会话 #%(number)s · %(title)s"
+msgstr "客服對話 #%(number)s · %(title)s"
+
+msgid "发送客服回复"
+msgstr "傳送客服回覆"
+
+msgid "找不到可备注的财务订单，请核对已发货或已完成的订单号。"
+msgstr "找不到可備註的財務訂單，請核對已出貨或已完成的訂單號。"
+
+msgid "请填写 1 到 500 字的财务跟进备注。"
+msgstr "請填寫 1 到 500 字的財務跟進備註。"
+
+msgid "财务跟进备注没有变化。"
+msgstr "財務跟進備註沒有變更。"
+
+msgid "修改内容格式不正确。"
+msgstr "修改內容格式不正確。"
+
+msgid "数量单位与该 SKU 的库存单位不符，请按商品库存单位填写。"
+msgstr "數量單位與該 SKU 的庫存單位不符，請按商品庫存單位填寫。"
+
+msgid "助手板块"
+msgstr "助手分區"
+
+msgid "待确认更改"
+msgstr "待確認變更"
+
+msgid "请核对对象与更改内容，确认后才会写入。"
+msgstr "請核對對象及變更內容，確認後才會寫入。"
+
+msgid "确认并执行"
+msgstr "確認並執行"
+
+msgid "取消更改"
+msgstr "取消變更"
+
+msgid "工厂作业"
+msgstr "工廠作業"
+
+msgid "查商品库存、出入库和发货，核对后调整库存。"
+msgstr "查詢商品庫存、出入庫和出貨，核對後調整庫存。"
+
+msgid "查看待回复会话，核对后发送客户回复。"
+msgstr "查看待回覆的會話，核對後傳送客戶回覆。"
+
+msgid "财务对账"
+msgstr "財務對帳"
+
+msgid "查流水、到期货款和订单商品，核对后记录对账备注。"
+msgstr "查詢流水、到期貨款和訂單商品，核對後記錄對帳備註。"
+
+msgid "商品与订单"
+msgstr "商品與訂單"
+
+msgid "搜商品、查自己的订单，核对后调整购物车。"
+msgstr "搜尋商品、查詢自己的訂單，核對後調整購物車。"
+
+#, python-format
+msgid "有 %(count)s 条客户会话待回复。"
+msgstr "有 %(count)s 條客戶會話待回覆。"
+
+msgid "查看待回复会话"
+msgstr "查看待回覆會話"
+
+msgid "请先切换到与这项操作对应的 AI 助手板块。"
+msgstr "請先切換到這項操作所屬的 AI 助手區塊。"
+
+msgid "这项操作已失效，请重新发起。"
+msgstr "這項操作已失效，請重新發起。"
+
+msgid "数据已变化。请重新发起操作，并核对最新内容。"
+msgstr "資料已變更。請重新發起操作並核對最新內容。"
+
+#, python-format
+msgid "已确认并完成 %(target)s 的操作。"
+msgstr "已確認並完成 %(target)s 的操作。"
+
+msgid "查看操作结果"
+msgstr "查看操作結果"
+
+msgid "这项操作已取消。"
+msgstr "這項操作已取消。"
+
+msgid "搜索 牛肉"
+msgstr "搜尋 牛肉"
+
+msgid "把牛奶 2 盒加入购物车"
+msgstr "把牛奶 2 盒加入購物車"
+
+msgid "给订单 SO-000012 记录对账备注：已联系客户核对"
+msgstr "替訂單 SO-000012 記錄對帳備註：已聯絡客戶核對"
+
+msgid "哪些客户会话待回复？"
+msgstr "哪些客戶會話待回覆？"
+
+msgid "回复客服会话 #12：预计周五发货"
+msgstr "回覆客服會話 #12：預計週五出貨"
+
+msgid "给 SKU ABC-001 增加库存 10"
+msgstr "替 SKU ABC-001 增加庫存 10"
+
+msgid "已完成经确认的操作。"
+msgstr "已完成確認的操作。"
+
+msgid "已生成待确认操作，请核对后提交。"
+msgstr "已建立待確認操作，請核對後提交。"
+
+msgid "牛奶 +2"
+msgstr "牛奶 +2"
+
+msgid "牛肉酱 -1"
+msgstr "牛肉醬 -1"
+
+msgid "每行填写一个完整商品名称。用 +2 增加、-2 减少，或输入「移除 牛奶」。同名规格请从候选中选择。"
+msgstr "每行填寫一個完整商品名稱。用 +2 增加、-2 減少，或輸入「移除 牛奶」。同名規格請從候選中選擇。"
+
+msgid "有多个匹配规格，请选择要操作的规格。"
+msgstr "有多個相符的規格，請選擇要操作的規格。"
+
+msgid "这个商品按件下单，请填写件数。"
+msgstr "此商品按件下單，請填寫件數。"
+
+msgid "这个商品按箱下单，请填写箱数。"
+msgstr "此商品按箱下單，請填寫箱數。"
+
+msgid "正在读取二维码…"
+msgstr "正在讀取 QR Code…"
+
+msgid "请将二维码放入取景框。"
+msgstr "請將 QR Code 放入取景框。"
+
+msgid "无法打开摄像头。请检查浏览器权限，或选择二维码图片。"
+msgstr "無法開啟相機。請檢查瀏覽器權限，或選擇 QR Code 圖片。"
+
+msgid "未能识别二维码，请换一张清晰的图片。"
+msgstr "無法辨識 QR Code，請改用清晰的圖片。"
+
+msgid "请选择 8 MB 以内的二维码图片。"
+msgstr "請選擇 8 MB 以內的 QR Code 圖片。"
+
+msgid "二维码内容为空、过长或无法填入此字段。"
+msgstr "QR Code 內容為空、過長或無法填入此欄位。"
+
+msgid "扫码组件加载失败，请重试。"
+msgstr "掃碼元件載入失敗，請重試。"
+
+msgid "二维码已识别，请核对内容。"
+msgstr "已辨識 QR Code，請核對內容。"
+
+msgid "扫码"
+msgstr "掃碼"
+
+msgid "扫描二维码"
+msgstr "掃描 QR Code"
+
+msgid "用摄像头或选择图片识别二维码，核对后填入当前字段。"
+msgstr "使用相機或選擇圖片辨識 QR Code，核對後填入目前欄位。"
+
+msgid "打开摄像头"
+msgstr "開啟相機"
+
+msgid "选择二维码图片"
+msgstr "選擇 QR Code 圖片"
+
+msgid "填入识别结果"
+msgstr "填入辨識結果"
+
+msgid "请按当前板块的示例填写操作对象和内容。"
+msgstr "請依照目前區塊的範例填寫操作對象和內容。"
+
+msgid "订单号、客户账号或 SKU"
+msgstr "訂單號、客戶帳號或 SKU"
+
+msgid "扫描 ASIN 二维码"
+msgstr "掃描 ASIN 二維碼"
+
+msgid "扫描 SKU 二维码"
+msgstr "掃描 SKU 二維碼"
+
+msgid "请在服务器配置中启用 ERP AI 助手。"
+msgstr "請在伺服器設定中啟用 ERP AI 助手。"
+
+msgid "核对出库 SKU"
+msgstr "核對出庫 SKU"
+
+msgid "定位商品"
+msgstr "定位商品"
+
+msgid "已定位订单商品。"
+msgstr "已定位訂單商品。"
+
+msgid "此订单中没有这个 SKU。"
+msgstr "此訂單中沒有這個 SKU。"
+
+msgid "打开「历史缺货需求」查看之前提交的申请、工厂回复和发货安排。已有可确认的配送方案可在记录详情里处理。"
+msgstr "開啟「歷史缺貨需求」查看之前提交的申請、工廠回覆和出貨安排。已有可確認的配送方案可在記錄詳情裡處理。"
+
+msgid "有额外采购需求时，可在「客服部」留言，说明商品、规格、所需数量和期望收货日。"
+msgstr "有額外採購需求時，可在「客服部」留言，說明商品、規格、所需數量和期望收貨日。"
+
+msgid "肉类分类"
+msgstr "肉類分類"
+
+msgid "选择该分类编辑商品时，可填写每箱标称重量和每磅售价。已保存商品以原设置继续销售，直到单独编辑。"
+msgstr "選擇該分類編輯商品時，可填寫每箱標稱重量和每磅售價。已儲存商品以原設定繼續銷售，直到單獨編輯。"
+
+msgid "分类设置已更新，请刷新页面后重试。"
+msgstr "分類設定已更新，請重新整理頁面後再試。"
+
+msgid "此 SKU 仍有按件库存或未完结订单。请先处理订单并核对旧库存，再切换为按箱计库存。"
+msgstr "此 SKU 仍有按件庫存或未完結訂單。請先處理訂單並核對舊庫存，再切換為按箱計庫存。"
+
+msgid "统一售价（每磅）"
+msgstr "統一售價（每磅）"
+
+msgid "每箱标称重量（磅）"
+msgstr "每箱標稱重量（磅）"
+
+msgid "只有待出库且按磅计价的订单可以录入实重。"
+msgstr "只有待出庫且按磅計價的訂單可以錄入實重。"
+
+msgid "请先在管理商品变体中填写肉类商品的每箱标称重量和每磅售价，再上架。"
+msgstr "請先在管理商品變體中填寫肉類商品的每箱標稱重量和每磅售價，再上架。"
+
+msgid "此分类的商品按箱管理库存，拣货时录入每箱实重，按磅结算。"
+msgstr "此分類的商品按箱管理庫存，揀貨時錄入每箱實重，按磅結算。"
+
+msgid "填写磅数"
+msgstr "填寫磅數"
+
+msgid "每磅售价"
+msgstr "每磅售價"
+
+msgid "每磅成本价"
+msgstr "每磅成本價"
+
+msgid "期初库存（箱）"
+msgstr "期初庫存（箱）"
+
+msgid "下单时按标称重量估算，拣货时逐箱称重后结算，库存按箱增减。"
+msgstr "下單時按標稱重量估算，揀貨時逐箱稱重後結算，庫存按箱增減。"
+
+msgid "商品页会显示能否下单。选好规格和数量后，可加入购物车核对。"
+msgstr "商品頁會顯示能否下單。選好規格和數量後，可加入購物車核對。"
+
+msgid "此 SKU 有按原单位设置的客户专属价格。请先清除专属价格，切换后再按磅设置。"
+msgstr "此 SKU 有按原單位設定的客戶專屬價格。請先清除專屬價格，切換後再按磅設定。"
+
+msgid "入库和出库填写本次箱数。盘点填写现场实际箱数。"
+msgstr "入庫和出庫填寫本次箱數。盤點填寫現場實際箱數。"
+
+#, python-format
+msgid "确认入库后，此规格的实物库存将增加 %(quantity)s 箱。"
+msgstr "確認入庫後，此規格的實物庫存將增加 %(quantity)s 箱。"
+
+msgid "搜索分类"
+msgstr "搜尋分類"
+
+msgid "全选筛选结果"
+msgstr "全選篩選結果"
+
+msgid "已选"
+msgstr "已選"
+
+msgid "没有匹配的分类"
+msgstr "沒有符合的分類"
+
+msgid "批量解锁分类"
+msgstr "批量解鎖分類"
+
+msgid "解锁勾选的分类"
+msgstr "解鎖勾選的分類"
+
+msgid "已锁定 %s 个分类。"
+msgstr "已鎖定 %s 個分類。"
+
+msgid "已解锁 %s 个分类，保留单独隐藏设置。"
+msgstr "已解鎖 %s 個分類，保留個別隱藏設定。"
+
+msgid "购物车已变更，请重新核对。"
+msgstr "購物車已變更，請重新核對。"
+
+msgid "请求已处理，请重新核对购物车。"
+msgstr "請求已處理，請重新核對購物車。"
+
+msgid "商品或请求已失效，请重新选择。"
+msgstr "商品或請求已失效，請重新選擇。"
+
+msgid "购物车数量超过上限。"
+msgstr "購物車數量超過上限。"
+
+msgid "继续选购"
+msgstr "繼續選購"
+
+msgid "查看购物车"
+msgstr "查看購物車"
+
+msgid "同款名称"
+msgstr "同款名稱"
+
+msgid "区分方式"
+msgstr "區分方式"
+
+msgid "请填写这款商品的规格值。"
+msgstr "請填寫這款商品的規格值。"
+
+msgid "例如：陶瓷餐盘"
+msgstr "例如：陶瓷餐盤"
+
+msgid "规格值重复，请为每款商品填写不同的值。"
+msgstr "規格值重複，請為每款商品填寫不同的值。"
+
+msgid "确认已失效，请重新勾选商品。"
+msgstr "確認已失效，請重新勾選商品。"
+
+msgid "请至少勾选两款商品再合并。"
+msgstr "請至少勾選兩款商品再合併。"
+
+msgid "商品或同款设置已变动，请重新勾选后核对。"
+msgstr "商品或同款設定已變動，請重新勾選後核對。"
+
+msgid "勾选的商品已单独展示，无需拆开。"
+msgstr "勾選的商品已單獨展示，無需拆開。"
+
+msgid "已将 %(count)d 款商品合并为「%(title)s」。"
+msgstr "已將 %(count)d 款商品合併為「%(title)s」。"
+
+msgid "已拆开 %(count)d 款商品，后续将单独展示。"
+msgstr "已拆開 %(count)d 款商品，後續將單獨展示。"
+
+msgid "型号"
+msgstr "型號"
+
+msgid "合并同款"
+msgstr "合併同款"
+
+msgid "拆开同款"
+msgstr "拆開同款"
+
+msgid "把勾选的商品放在同一张商品卡里，客户可选择规格。原有 SKU、库存和订单保持不变。"
+msgstr "把勾選的商品放在同一張商品卡裡，客戶可選擇規格。原有 SKU、庫存和訂單保持不變。"
+
+msgid "确认后，以下商品将单独展示，不再自动合并。原有 SKU、库存和订单保持不变。"
+msgstr "確認後，以下商品將單獨展示，不再自動合併。原有 SKU、庫存和訂單保持不變。"
+
+msgid "本次仅调整下方商品。原组剩余两款及以上时，仍合并展示。"
+msgstr "本次僅調整下方商品。原組剩餘兩款及以上時，仍合併展示。"
+
+msgid "当前同款"
+msgstr "目前同款"
+
+msgid "已单独展示，将跳过"
+msgstr "已單獨展示，將跳過"
+
+msgid "例如：20 cm"
+msgstr "例如：20 cm"
+
+msgid "例如：A-200"
+msgstr "例如：A-200"
+
+msgid "客户端预览"
+msgstr "客戶端預覽"
+
+msgid "确认合并"
+msgstr "確認合併"
+
+msgid "确认拆开"
+msgstr "確認拆開"
+
+msgid "手动同款"
+msgstr "手動同款"
+
+msgid "自动同款"
+msgstr "自動同款"
+
+msgid "单独展示"
+msgstr "單獨展示"
+
+msgid "编辑同款"
+msgstr "編輯同款"
+
+msgid "拆开整组"
+msgstr "拆開整組"
+
+msgid "原规格"
+msgstr "原規格"
+
+msgid "商品尺寸"
+msgstr "商品尺寸"
+
+msgid "商品型号"
+msgstr "商品型號"
+
+msgid "标准"
+msgstr "標準"
+
+msgid "共 %(count)s 个 SKU"
+msgstr "共 %(count)s 個 SKU"
+
+msgid "已选 %(count)s 款商品"
+msgstr "已選 %(count)s 款商品"
+
+msgid ""
+"在「商品与库存」勾选至少两款商品，点「合并同款」，填写同款名称，选尺寸或型号，给每款填写不同的规格值。核对预览后点「确认合并」。勾选错放的商品可点「拆开同款」，也可展开商品点「拆开整组」，核对后确认。原"
+" SKU、库存和订单保持不变。"
+msgstr ""
+"在「商品與庫存」勾選至少兩款商品，點「合併同款」，填寫同款名稱，選尺寸或型號，給每款填寫不同的規格值。核對預覽後點「確認合併」。勾選錯放的商品可點「拆開同款」，也可展開商品點「拆開整組」，核對後確認。原"
+" SKU、庫存和訂單保持不變。"
+
+msgid "登录账号"
+msgstr "登入帳號"
+
+msgid "登录账号 %(login)s · 客户名称 %(name)s"
+msgstr "登入帳號 %(login)s · 客戶名稱 %(name)s"
+
+msgid "核对客户账号"
+msgstr "核對客戶帳號"
+
+msgid "核对已过期或设置有变动，请重新核对。"
+msgstr "核對已過期或設定有變動，請重新核對。"
+
+msgid "区分大小写，请勿填写客户名称或密码。"
+msgstr "區分大小寫，請勿填寫客戶名稱或密碼。"
+
+msgid "客户名称可能重复。请对照登录账号确认本次设置的对象。"
+msgstr "客戶名稱可能重複。請對照登入帳號確認本次設定的對象。"
+
+msgid "客户单价（%(currency)s） %(old)s → %(new)s"
+msgstr "客戶單價（%(currency)s） %(old)s → %(new)s"
+
+msgid "输入登录账号以确认"
+msgstr "輸入登入帳號以確認"
+
+msgid "确认并保存"
+msgstr "確認並儲存"
+
+msgid "移除客户设置，恢复商品默认规则"
+msgstr "移除客戶設定，恢復商品預設規則"
+
+msgid "登录账号不匹配，未保存任何更改。"
+msgstr "登入帳號不匹配，未儲存任何變更。"
+
+msgid "请重新选择客户并核对登录账号。"
+msgstr "請重新選擇客戶並核對登入帳號。"
+
+msgid "搜索登录账号或客户名称"
+msgstr "搜尋登入帳號或客戶名稱"
+
+msgid "全部客户"
+msgstr "全部客戶"
+
+msgid "未填写"
+msgstr "未填寫"
+
+msgid "上一组"
+msgstr "上一組"
+
+msgid "下一组"
+msgstr "下一組"
+
+msgid "单位"
+msgstr "單位"
+
+msgid "已勾选订单"
+msgstr "已勾選訂單"
+
+msgid "订单已变更或不在本页，已取消勾选"
+msgstr "訂單已變更或不在本頁，已取消勾選"
+
+msgid "知道了"
+msgstr "知道了"
+
+msgid "按箱下单"
+msgstr "按箱下單"
+
+msgid "选择订单"
+msgstr "選擇訂單"
+
+msgid "导出失败，请检查筛选条件后重试。"
+msgstr "匯出失敗，請檢查篩選條件後重試。"
+
+msgid "已准备好文件，请查看浏览器下载记录。"
+msgstr "已準備好檔案，請查看瀏覽器下載紀錄。"
+
+msgid "按北京时间结单日汇总已完成订单的最终货值，计入实重和送达调整，按币种分列，货款线下结算。"
+msgstr "按北京時間結單日彙總已完成訂單的最終貨值，計入實重和送達調整，按幣種分列，貨款線下結算。"
+
+msgid "查询失败，请重试。"
+msgstr "查詢失敗，請重試。"
+
+msgid "正在下载…"
+msgstr "正在下載…"
+
+msgid "正在查询 SKU…"
+msgstr "正在查詢 SKU…"
+
+msgid "正在生成 Excel…"
+msgstr "正在產生 Excel…"
+
+msgid "该商品每单限购 %(limit)s，请调整数量。"
+msgstr "該商品每單限購 %(limit)s，請調整數量。"
+
+msgid "请选择有效的结单月份。"
+msgstr "請選擇有效的結單月份。"
+
+msgid "超过每单限购数量，请调低数量。"
+msgstr "超過每單限購數量，請調低數量。"
+
+msgid "第 %(number)s 行 · %(line)s"
+msgstr "第 %(number)s 行 · %(line)s"
+
+msgid "登录账号已更换，请刷新页面。"
+msgstr "登入帳號已更換，請重新整理頁面。"
+
+msgid "每行单独写明加减方向。商品全名可以含空格，例如「A01 青瓷浅碗 +2」「牛奶 -1」或「移除 牛奶」。同名规格请从候选中选择。"
+msgstr "每行單獨寫明加減方向。商品全名可以含空格，例如「A01 青瓷淺碗 +2」「牛奶 -1」或「移除 牛奶」。同名規格請從候選中選擇。"
+
+msgid "可保留表格首行的「SKU / 数量」或「ASIN / Qty」表头。"
+msgstr "可保留表格首行的「SKU / 數量」或「ASIN / Qty」表頭。"
+
+msgid ""
+"从商品页点「AI 批量添加商品」可粘贴含 SKU 和数量表头的清单。在 AI 助手点「批量加减购物车」，每行写明操作，例如「A01 青瓷浅碗 "
+"+2」「牛奶 -1」或「移除 牛奶」。有多个规格时请选择对应规格，核对数量后确认更新购物车。"
+msgstr ""
+"從商品頁點「AI 批量添加商品」可貼上含 SKU 和數量表頭的清單。在 AI 助手點「批量加減購物車」，每行寫明操作，例如「A01 青瓷淺碗 "
+"+2」「牛奶 -1」或「移除 牛奶」。有多個規格時請選擇對應規格，核對數量後確認更新購物車。"
+
+msgid ""
+"在「客户账号 → "
+"商品折扣与可见范围」查看已隐藏的分类，搜索并勾选多个分类，可批量锁定或解锁。核对分类并输入客户的登录账号确认。解锁整类后，单独隐藏的规格仍需在该分类内或勾选商品解除隐藏。整类规则适用于分类当前及后来加入的商品。"
+msgstr ""
+"在「客戶帳號 → 商品折扣與可見範圍」勾選分類，核對後輸入登入帳號，批量鎖定或解鎖。解鎖後仍需另行解除規格的隱藏。分類規則也適用於之後加入的商品。"
+
+msgid ""
+"按登录账号和客户名称找到客户，打开「商品折扣与可见范围」。保存前核对目标和商品，再输入登录账号确认。按规格先填加减价，再设置金额或百分比折扣，核对折后价与内部成本。低于已填写成本的报价无法保存为可见售价。同一"
+" SKU 的各客户共用库存。"
+msgstr ""
+"比對登入帳號及客戶名稱，進入「商品折扣與可見範圍」。儲存前核對客戶和商品，輸入登入帳號確認。先加減價再設折扣，核對折後價與成本。低於成本不能儲存為可見售價。同一"
+" SKU 共用庫存。"
+
+msgid "不限购"
+msgstr "不限購"
+
+msgid "设置限购"
+msgstr "設定限購"
+
+msgid "限购"
+msgstr "限購"
+
+msgid "留空表示不限购。按当前规格的件数或箱数填写。"
+msgstr "留空表示不限購。按目前規格的件數或箱數填寫。"
+
+msgid "留空不限购"
+msgstr "留空不限購"
+
+msgid "名称、规格或编码"
+msgstr "名稱、規格或編碼"
+
+msgid "名称、规格、SKU 或 ASIN"
+msgstr "名稱、規格、SKU 或 ASIN"
+
+msgid "空格组合多个词，双引号匹配连续短语"
+msgstr "空格組合多個詞，雙引號比對連續短語"
+
+msgid "订单号、账号、商品、SKU 或 ASIN"
+msgstr "訂單號、帳號、商品、SKU 或 ASIN"
+
+msgid "订单号、商品名或规格"
+msgstr "訂單號、商品名稱或規格"
+
+msgid "没有找到匹配的订单。"
+msgstr "沒有找到符合的訂單。"
+
+msgid "仅导出符合当前搜索条件的订单，含其他页。"
+msgstr "僅匯出符合目前搜尋條件的訂單，含其他頁。"
+
+msgid "商品和规格可用空格组合，SKU、ASIN 请填完整编码。"
+msgstr "商品和規格可用空格組合，SKU、ASIN 請填完整編碼。"
+
+msgid "营收趋势"
+msgstr "營收趨勢"
+
+msgid "自定义"
+msgstr "自訂"
+
+msgid "库存已变化。盘点前请重新核对，已填内容保留。"
+msgstr "庫存已變化。盤點前請重新核對，已填內容保留。"
+
+msgid "重新核对库存"
+msgstr "重新核對庫存"
+
+msgid "这张订单已更新，已保留你的输入。请核对最新状态后再操作。"
+msgstr "這張訂單已更新，已保留你的輸入。請核對最新狀態後再操作。"
+
+msgid "查看最新订单"
+msgstr "查看最新訂單"
+
+msgid "已有相同商品和数量的订单，请先核对。"
+msgstr "已有相同商品和數量的訂單，請先核對。"
+
+msgid "近 15 分钟内已有同款同数量订单"
+msgstr "近 15 分鐘內已有同款同數量訂單"
+
+msgid "我已核对原单，确实需要再下一单"
+msgstr "我已核對原單，確實需要再下一單"
+
+msgid "确认再下一单"
+msgstr "確認再下一單"
+
+msgid "请先勾选确认。若已勾选，请刷新页面后重新核对。"
+msgstr "請先勾選確認。若已勾選，請重新整理頁面再核對。"
+
+#, python-format
+msgid "%(zone)s 每日 %(start)s 至 %(end)s"
+msgstr "%(zone)s 每日 %(start)s 至 %(end)s"
+
+msgid "下单时段"
+msgstr "下單時段"
+
+#, python-format
+msgid "下单时段 · %(period)s"
+msgstr "下單時段 · %(period)s"
+
+msgid "下单时段已保存。"
+msgstr "下單時段已儲存。"
+
+msgid "东京时间"
+msgstr "東京時間"
+
+msgid "亚利桑那时间（凤凰城）"
+msgstr "亞利桑那時間（鳳凰城）"
+
+msgid "仅列出单位、每箱件数与计价方式一致的独立 SKU。最多显示 100 项，可用完整 SKU 搜索。"
+msgstr "僅列出單位、每箱件數與計價方式一致的獨立 SKU。最多顯示 100 項，可用完整 SKU 搜尋。"
+
+msgid "仅限未拆发的待出库订单。保留商品、称重与库存预留，按新客户价格重算，清除原折扣、收货信息和备注。原客户将无法再查看此单。"
+msgstr "僅限未拆分的待出庫訂單。保留商品、秤重與庫存預留，按新客戶價格重算，清除原折扣、收貨資訊和備註。原客戶將無法再查看此單。"
+
+msgid "使用本库存的销售 SKU"
+msgstr "使用此庫存的銷售 SKU"
+
+msgid "保存库存来源"
+msgstr "儲存庫存來源"
+
+msgid "保存设置"
+msgstr "儲存設定"
+
+msgid "共享库存"
+msgstr "共享庫存"
+
+#, python-format
+msgid "共享库存商品须在来源 SKU %(sku)s 上办理出入库或盘点。"
+msgstr "共享庫存商品須在來源 SKU %(sku)s 辦理出入庫或盤點。"
+
+msgid "删除商品前，请先解除共享库存。"
+msgstr "刪除商品前，請先解除共享庫存。"
+
+msgid "到达截止时间即停止提交新订单，仍可加购。已提交的订单不受影响。"
+msgstr "到達截止時間即停止提交新訂單，仍可加購。已提交的訂單不受影響。"
+
+msgid "原客户"
+msgstr "原客戶"
+
+msgid "只有实物库存和占用均为零的销售 SKU 才可设置来源。请保留原 SKU 作为库存来源，另建零库存销售 SKU。"
+msgstr "只有實物庫存和預留量均為零的銷售 SKU 才可設定來源。請保留原 SKU 作為庫存來源，另建零庫存銷售 SKU。"
+
+msgid "启用下单时段"
+msgstr "啟用下單時段"
+
+msgid "商品币种或每单限购数量不符合要求。"
+msgstr "商品幣別或每單限購數量不符。"
+
+msgid "夏威夷时间"
+msgstr "夏威夷時間"
+
+msgid "实收总额"
+msgstr "實收總額"
+
+msgid "实收税金"
+msgstr "實收稅金"
+
+msgid "工厂时区"
+msgstr "工廠時區"
+
+msgid "已更换客户，请核对收货信息。"
+msgstr "已更換客戶，請核對收貨資訊。"
+
+msgid "已核对两个 SKU 对应同一种实物，确认更改库存来源"
+msgstr "已核對兩個 SKU 對應同一種實物，確認變更庫存來源"
+
+msgid "库存来源"
+msgstr "庫存來源"
+
+msgid "库存来源已变化，请重新核对。"
+msgstr "庫存來源已變更，請重新核對。"
+
+msgid "库存来源已更新，原有价格、库存和流水均已保留。"
+msgstr "庫存來源已更新，原有價格、庫存和流水均已保留。"
+
+msgid "开始和截止不能相同。全天接单请取消启用。"
+msgstr "開始和截止時間不能相同。全天接單請取消啟用。"
+
+msgid "当前全天接单"
+msgstr "目前全天接單"
+
+#, python-format
+msgid "当前暂停接单。下单时段为 %(period)s，购物车已保留。"
+msgstr "目前暫停接單。下單時段為 %(period)s，購物車已保留。"
+
+msgid "按件"
+msgstr "按件"
+
+msgid "按北京时间的确认收款日期、客户和币种统计。结单总额已包含实收税金。"
+msgstr "按北京時間的確認收款日期、客戶和幣別統計。結單總額已包含實收稅金。"
+
+msgid "按北京时间统计。销售总额含税，按出货月统计。实收总额含税，按财务确认收款月统计，自动关单不计入收款。"
+msgstr "按北京時間統計。銷售總額含稅，按出貨月統計。實收總額含稅，按財務確認收款月統計，自動關單不計入收款。"
+
+msgid "按所选时区每天生效，自动适应夏令时。截止时间早于开始时间时，跨至次日。"
+msgstr "按所選時區每天生效，自動適應夏令時間。截止時間早於開始時間時，跨至次日。"
+
+msgid "按箱"
+msgstr "按箱"
+
+msgid "收款明细"
+msgstr "收款明細"
+
+msgid "新客户"
+msgstr "新客戶"
+
+msgid "新订单按折扣后金额逐行计税，四舍五入到分。未设置税率时不收税，已提交的商品行保留原税率。"
+msgstr "新訂單按折扣後金額逐行計稅，四捨五入到分。未設定稅率時不收稅，已提交的商品行保留原稅率。"
+
+msgid "更换客户"
+msgstr "更換客戶"
+
+msgid "更改库存单位、每箱件数或计价方式前，请先解除共享库存。"
+msgstr "變更庫存單位、每箱件數或計價方式前，請先解除共享庫存。"
+
+msgid "未找到符合条件的出货或收款记录。"
+msgstr "找不到符合條件的出貨或收款紀錄。"
+
+msgid "本 SKU 独立库存"
+msgstr "本 SKU 獨立庫存"
+
+msgid "来源"
+msgstr "來源"
+
+msgid "查找来源"
+msgstr "尋找來源"
+
+msgid "核对信息已变化、超时或账号不符，请重新预览。"
+msgstr "核對資訊已變更、逾時或帳號不符，請重新預覽。"
+
+msgid "次日"
+msgstr "次日"
+
+msgid "此 SKU 已是其他商品的库存来源，请先解除下方关联。"
+msgstr "此 SKU 已是其他商品的庫存來源，請先解除下方關聯。"
+
+msgid "此 SKU 有未入库的在途记录，请先核对。"
+msgstr "此 SKU 有未入庫的在途紀錄，請先核對。"
+
+msgid "此单已变更、拆发或出库，不能更换客户。"
+msgstr "此單已變更、拆分出貨或出庫，不能更換客戶。"
+
+msgid "此销售 SKU 仍有待出库、已出库或待结算订单，暂不能更改库存来源。"
+msgstr "此銷售 SKU 仍有待出庫、已出庫或待結算訂單，暫不能變更庫存來源。"
+
+msgid ""
+"每个销售 SKU 可单独定价、设置可见客户和限购数量。共享后按 1:1 占用同一份库存，出入库、盘点和新流水统一记在来源 SKU，历史流水保留。解除后本"
+" SKU 恢复独立零库存。"
+msgstr ""
+"每個銷售 SKU 可單獨定價、設定可見客戶和限購數量。共享後按 1:1 預留同一份庫存，出入庫、盤點和新流水統一記在來源 SKU，歷史流水保留。解除後本"
+" SKU 恢復獨立零庫存。"
+
+msgid "每日开始时间"
+msgstr "每日開始時間"
+
+msgid "每日截止时间"
+msgstr "每日截止時間"
+
+msgid "确认收款时间"
+msgstr "確認收款時間"
+
+msgid "确认更换客户"
+msgstr "確認更換客戶"
+
+msgid "统计月份"
+msgstr "統計月份"
+
+msgid "美国东部时间（纽约）"
+msgstr "美國東部時間（紐約）"
+
+msgid "美国中部时间（芝加哥）"
+msgstr "美國中部時間（芝加哥）"
+
+msgid "美国太平洋时间（洛杉矶）"
+msgstr "美國太平洋時間（洛杉磯）"
+
+msgid "美国山地时间（丹佛）"
+msgstr "美國山地時間（丹佛）"
+
+msgid "解除共享，恢复独立零库存"
+msgstr "解除共享，恢復獨立零庫存"
+
+msgid "订单中有新客户不可购买的商品，请先核对商品权限。"
+msgstr "訂單中有新客戶不可購買的商品，請先核對商品權限。"
+
+msgid "设置已被其他管理员修改，请重新打开后核对。"
+msgstr "設定已被其他管理員修改，請重新開啟後核對。"
+
+msgid "该订单已自动关单，请联系财务处理后续调整。"
+msgstr "該訂單已自動關單，請聯絡財務處理後續調整。"
+
+msgid "请在共享库存的来源 SKU 登记库存。"
+msgstr "請在共享庫存的來源 SKU 登記庫存。"
+
+msgid "请选择"
+msgstr "請選擇"
+
+msgid "请选择其他有效客户。"
+msgstr "請選擇其他有效客戶。"
+
+msgid "请选择同一库存单位、每箱件数和计价方式的独立 SKU，不能形成循环或多级共享。"
+msgstr "請選擇相同庫存單位、每箱件數和計價方式的獨立 SKU，不能形成循環或多層共享。"
+
+msgid "输入新客户登录账号确认"
+msgstr "輸入新客戶登入帳號確認"
+
+msgid "返回重选"
+msgstr "返回重選"
+
+msgid "选择库存来源"
+msgstr "選擇庫存來源"
+
+msgid "销售税已更新，请重新核对订单金额。"
+msgstr "銷售稅已更新，請重新核對訂單金額。"
+
+msgid "预览新价格"
+msgstr "預覽新價格"
+
+msgid ""
+"在工厂端打开「设置 → 销售税设置」，可填写默认税率，也可按 SKU 填写专属税率。已标记应税的 SKU "
+"有专属税率时优先采用专属设置。新订单按折扣后金额逐行计税，未配置税率不会收取，历史商品行保留原税率。"
+msgstr ""
+"在工廠端開啟「設定 → 銷售稅設定」，可填寫預設稅率，也可按 SKU 填寫專屬稅率。已標記應稅的 SKU "
+"有專屬稅率時優先採用專屬設定。新訂單按折扣後金額逐行計稅，未設定稅率時不收稅，歷史商品行保留原稅率。"
+
+msgid "打开「月结单」，选择结单月份和客户，可按币种查看商品小计、折扣、实收税金和结单总额，也可导出 Excel。"
+msgstr "開啟「月結單」，選擇結單月份和客戶，可按幣別查看商品小計、折扣、實收稅金和結單總額，也可匯出 Excel。"
+
+msgid ""
+"打开「销售报表」按出货月查看数据。可按客户和币种筛选，统计应税、非应税及税类待确认金额，再导出 "
+"Excel。销售税按出货月列示，实收税金按实际收款月另列。"
+msgstr ""
+"開啟「銷售報表」按出貨月查看資料。可按客戶及幣別篩選，統計應稅、非應稅及稅類待確認金額，再匯出 "
+"Excel。銷售稅按出貨月列示，實收稅金按實際收款月另列。"
+
+msgid ""
+"在出货未满 48 "
+"小时且尚未确认收款的订单中打开「核对送达数量」。填客户实收数量和实际退回仓库的数量。若整单无实收，可填写原因后取消订单。损耗不补回库存。送达核对时间按美国太平洋时间显示。"
+msgstr ""
+"在出貨未滿 48 "
+"小時且尚未確認收款的訂單中開啟「核對送達數量」。填寫客戶實收數量和實際退回倉庫的數量。若整單無實收，可填寫原因後取消訂單。損耗不補回庫存。送達核對時間按美國太平洋時間顯示。"
+
+msgid ""
+"在「商品与库存」展开商品，选择「共享库存」。选用同一单位的实物 SKU，核对后确认。销售 SKU 需零库存、零占用且无未结订单或在途记录，售价独立设置。"
+msgstr ""
+"在「商品與庫存」展開商品，選擇「共享庫存」。選用相同單位的實物 SKU，核對後確認。銷售 SKU 需零庫存、零預留且無未結訂單或在途紀錄，售價獨立設定。"
+
+msgid "在「系统管理」打开「下单时段」，设置工厂时区、每日开始与截止时间并保存。超过截止时间仍可加购，取消启用可恢复全天接单。"
+msgstr "在「系統管理」開啟「下單時段」，設定工廠時區、每日開始與截止時間並儲存。超過截止時間仍可加購，取消啟用可恢復全天接單。"
+
+msgid "在未拆发的待出库订单中点「更换客户」，预览价格，再输入新客户登录账号确认。原折扣、收货信息与备注会清除。"
+msgstr "在未拆分的待出庫訂單中點選「更換客戶」，預覽價格，再輸入新客戶登入帳號確認。原折扣、收貨資訊與備註會清除。"
+
+msgid "仅支持修改尚未出库的普通订单。"
+msgstr "僅可修改尚未出庫的一般訂單。"
+
+msgid "修改原因"
+msgstr "修改原因"
+
+msgid "修改商品、数量或每箱实重前，须确认本单商品已全部在仓。"
+msgstr "修改商品、數量或每箱實重前，請確認本單商品已全部在倉。"
+
+msgid "修改已发货订单"
+msgstr "修改已發貨訂單"
+
+msgid "修改收货资料、备注、单价或折扣后，订单仍为已发货，库存和关单时间不变。"
+msgstr "修改收貨資料、備註、單價或折扣後，訂單仍為已發貨，庫存和結單時間不變。"
+
+msgid "修改订单"
+msgstr "修改訂單"
+
+msgid "发货明细未变，请取消退仓勾选。如需退仓，请在订单详情选择取消发货。"
+msgstr "出貨明細未變，請取消勾選退倉。如需退倉，請在訂單詳情選擇「取消出貨」。"
+
+msgid "取消原因"
+msgstr "取消原因"
+
+msgid "取消已发货订单"
+msgstr "取消已發貨訂單"
+
+msgid "只有实际退仓的数量才加回库存。仍在途中、丢失或破损的部分请勿计入退仓。"
+msgstr "只有實際退倉的數量才加回庫存。仍在途中、遺失或破損的部分請勿計入退倉。"
+
+msgid "增删商品、调整数量或每箱实重，须先确认商品全部在仓。保存后订单退回待出库，需重新发货。"
+msgstr "增刪商品、調整數量或每箱實重前，請先確認商品已全部在倉。儲存後訂單退回待出庫，需重新出貨。"
+
+msgid "客户已签收部分商品？改用收货核对"
+msgstr "客戶已簽收部分商品？改用收貨核對"
+
+msgid "我已核对订单、金额和本次修改的库存影响。"
+msgstr "我已核對訂單、金額和本次修改對庫存的影響。"
+
+msgid "整单退回后还需重新发货，选「取消发货」。客户未签收且不再配送，选「取消订单」。部分签收请用「收货核对」。"
+msgstr "整單退回後還需重新出貨，選「取消出貨」。客戶未簽收且不再配送，選「取消訂單」。部分簽收請用「收貨核對」。"
+
+msgid "本单商品已全部在仓，确认退回待出库并按新明细重新预留库存。"
+msgstr "本單商品已全部在倉，確認退回待出庫並按新明細重新預留庫存。"
+
+msgid "没有退回请填 0。"
+msgstr "沒有退回請填 0。"
+
+msgid "确认保存修改"
+msgstr "確認儲存修改"
+
+msgid "确认发货后修改"
+msgstr "確認出貨後的修改"
+
+msgid "确认取消整单"
+msgstr "確認取消整單"
+
+msgid "确认后整单取消，应收归零，保留原订单和流水。"
+msgstr "確認後整單取消，應收歸零，保留原訂單和庫存異動紀錄。"
+
+msgid "确认客户未签收本单，已逐项核实退仓数量，并同意取消整单。"
+msgstr "確認客戶未簽收本單，已逐項核實退倉數量，並同意取消整單。"
+
+msgid "订单已修改并退回待出库。请按新明细重新发货。"
+msgstr "訂單已修改並退回待出庫。請按新明細重新出貨。"
+
+msgid "请填写修改原因并核对本次修改。"
+msgstr "請填寫修改原因並核對本次修改。"
+
+msgid "取消原因（客户可见）"
+msgstr "取消原因（客戶可見）"
+
+msgid "分批发货子单和补货订单可修改收货资料、备注、单价和折扣，不能改动发货明细。"
+msgstr "分批出貨子單和補貨訂單可修改收貨資料、備註、單價和折扣，不能改動出貨明細。"
+
+msgid "打开未核收、未关单的已发货订单，点「修改订单」可改收货资料、备注、单价或折扣。普通订单改商品、数量或实重须先整单退仓，再重新发货。客户整单未签收时，点「取消订单」，填写各项实际退仓数量和取消原因后确认。部分签收请用「收货核对」。"
+msgstr "開啟未核收、未關單的已出貨訂單，按「修改訂單」可改收貨資料、備註、單價或折扣。普通訂單改商品、數量或實重須先整單退倉，再重新出貨。客戶整單未簽收時，按「取消訂單」，填寫各項實際退倉數量和取消原因後確認。部分簽收請用「收貨核對」。"
+
+msgid "8.5 折按 85% 收款，10 折按原价。加减价和折数均留空时沿用默认价。"
+msgstr "8.5 折按 85% 收款，10 折按原價。加減價和折數均留空時沿用預設價。"
+
+msgid "8.5 折按原价的 85% 收费，10 折取消此优惠，0 折免费。专属价优先，其次为客户默认折扣，再次为单品折扣，优惠不叠加。"
+msgstr "8.5 折按原價的 85% 收費，10 折取消此優惠，0 折免費。專屬價優先，其次為客戶預設折扣，再次為單品折扣，優惠不疊加。"
+
+msgid "8.5 折收取原价的 85%，10 折为原价，0 折为全免。"
+msgstr "8.5 折收取原價的 85%，10 折為原價，0 折為全免。"
+
+msgid "A4 竖向"
+msgstr "A4 直向"
+
+msgid "SKU %(sku)s 折后低于成本价，请先调整专属价或提高折数。"
+msgstr "SKU %(sku)s 折後低於成本價，請先調整專屬價或提高折數。"
+
+msgid "SKU %(sku)s 没有足够的库存增加数量。"
+msgstr "SKU %(sku)s 庫存不足，無法增加數量。"
+
+msgid "VAR 商品请补每箱预估磅数，库存按箱计算，出货按实际磅数结算。"
+msgstr "VAR 商品請補每箱預估磅數，庫存按箱計算，出貨按實際磅數結算。"
+
+msgid "下列商品原实收为零，缺少历史库存或税率记录，保留原核对结果。"
+msgstr "下列商品原實收為零，缺少歷史庫存或稅率記錄，保留原核對結果。"
+
+msgid "下单截止"
+msgstr "下單截止"
+
+msgid "下单时段与账单邮箱"
+msgstr "下單時段與帳單信箱"
+
+msgid "下载商品模板"
+msgstr "下載商品範本"
+
+msgid "不选客户组"
+msgstr "不選客戶群組"
+
+msgid "中英文分类请按相同顺序用 | 分隔，每行最多 20 个。"
+msgstr "中英文分類請按相同順序用 | 分隔，每列最多 20 個。"
+
+msgid "仅供查看。加购不占库存。预估金额按客户当前可购商品计算，不含税。到期后保留商品，客户需重新核对。"
+msgstr "僅供查看。加購不佔庫存。預估金額按客戶目前可購商品計算，不含稅。到期後保留商品，客戶需重新核對。"
+
+msgid "仅后台可见"
+msgstr "僅後台可見"
+
+msgid "仅管理员可移除后台专属分类。"
+msgstr "僅管理員可移除後台專屬分類。"
+
+msgid "仅选择单独设定时段时使用下方时区和时间。截止早于开始表示跨日，截止后可加购，不能提交新单。"
+msgstr "僅選擇單獨設定時段時使用下方時區和時間。截止早於開始表示跨日，截止後可加購，不能提交新單。"
+
+msgid "价格或账号资料已改变，请核对后重新设置折扣。"
+msgstr "價格或帳號資料已改變，請核對後重新設定折扣。"
+
+msgid "保存单品折扣"
+msgstr "儲存單品折扣"
+
+msgid "保存后仍可修改。改价、改量或换客户后，请重新核对实收金额。"
+msgstr "儲存後仍可修改。改價、改量或更換客戶後，請重新核對實收金額。"
+
+msgid "保存客户折扣"
+msgstr "儲存客戶折扣"
+
+msgid "保存打折"
+msgstr "儲存折扣"
+
+msgid "保存时段和收件信息"
+msgstr "儲存時段和收件資訊"
+
+msgid "修改后请重新核对结算金额。"
+msgstr "修改後請重新核對結算金額。"
+
+msgid "修改收货资料、备注或单价后，订单仍为已发货，库存和关单时间不变。"
+msgstr "修改收貨資料、備註或單價後，訂單仍為已發貨，庫存和關單時間不變。"
+
+msgid "修正发货与收货"
+msgstr "修正發貨與收貨"
+
+msgid "全天接单"
+msgstr "全天接單"
+
+msgid "全部客户购物车"
+msgstr "全部客戶購物車"
+
+msgid "公司发件邮箱未配置，仅可预览。"
+msgstr "公司寄件信箱未設定，僅可預覽。"
+
+msgid "共享库存不足"
+msgstr "共用庫存不足"
+
+msgid "内容过长或存在没有表头的数据。"
+msgstr "內容過長或存在沒有表頭的資料。"
+
+msgid "分批发货子单和补货订单可修改收货资料、备注和单价，不能改动发货明细。"
+msgstr "分批發貨子單和補貨訂單可修改收貨資料、備註和單價，不能改動發貨明細。"
+
+msgid "分类「%(name)s」已停用，或与已有英文名、隐藏设置冲突。"
+msgstr "分類「%(name)s」已停用，或與已有英文名、隱藏設定衝突。"
+
+msgid "分类英文名"
+msgstr "分類英文名"
+
+msgid "到期时间（北京时间）"
+msgstr "到期時間（北京時間）"
+
+msgid "勾选后，所有关联商品在客户端隐藏，包括同时属于其他分类的商品。取消后恢复原权限。"
+msgstr "勾選後，所有關聯商品在客戶端隱藏，包括同時屬於其他分類的商品。取消後恢復原權限。"
+
+msgid "单品折扣"
+msgstr "單品折扣"
+
+msgid "单品折扣已保存。"
+msgstr "單品折扣已儲存。"
+
+msgid "单品折数"
+msgstr "單品折數"
+
+msgid "单独设定时段"
+msgstr "單獨設定時段"
+
+msgid "发件人"
+msgstr "寄件人"
+
+msgid "发件服务器已接受，实际送达待确认。"
+msgstr "寄件伺服器已接受，實際送達待確認。"
+
+msgid "发货前预览，金额以实际发货为准。"
+msgstr "出貨前預覽，金額以實際出貨為準。"
+
+msgid "发货后才可确认收款并结单。"
+msgstr "發貨後才可確認收款並結單。"
+
+msgid "发货数量填实际离仓总数。少发记为未出库，多发扣减可用库存，关单时间不变。"
+msgstr "發貨數量填實際離倉總數。少發記為未出庫，多發扣減可用庫存，關單時間不變。"
+
+msgid "发送失败，请检查发件配置和客户邮箱。"
+msgstr "發送失敗，請檢查寄件設定和客戶信箱。"
+
+msgid "发送客户账单"
+msgstr "發送客戶帳單"
+
+msgid "发送时间"
+msgstr "發送時間"
+
+msgid "发送结果未知，请先核对发件记录。"
+msgstr "發送結果未知，請先核對寄件紀錄。"
+
+msgid "只新增美元商品，初始库存为零且不上架。已有商品、币种、库存、订单和客户权限均不改变。"
+msgstr "只新增美元商品，初始庫存為零且不上架。已有商品、幣別、庫存、訂單和客戶權限均不改變。"
+
+msgid "可输入新组名或选择已有分组。分组仅用于发送账单。"
+msgstr "可輸入新組名或選擇已有群組。群組僅用於發送帳單。"
+
+msgid "合并打印"
+msgstr "合併列印"
+
+msgid "同一分类的英文名称或隐藏标记不一致。"
+msgstr "同一分類的英文名稱或隱藏標記不一致。"
+
+msgid "同名商品资料不一致，请核对后再导入。"
+msgstr "同名商品資料不一致，請核對後再匯入。"
+
+msgid "商品名、SKU 或 ASIN 已存在或重复。请移除重复行，已有商品请在商品详情中编辑。"
+msgstr "商品名、SKU 或 ASIN 已存在或重複。請移除重複列，已有商品請在商品詳情中編輯。"
+
+msgid "商品和分类已导入，请核对新商品后再上架。"
+msgstr "商品和分類已匯入，請核對新商品後再上架。"
+
+msgid "商品图片暂不可用"
+msgstr "商品圖片暫不可用"
+
+msgid "商品英文名"
+msgstr "商品英文名"
+
+msgid "商品表（.xlsx，最多 500 行、5 MB）"
+msgstr "商品表（.xlsx，最多 500 列、5 MB）"
+
+msgid "多个分类用 | 分隔，第一个为库存分类。分类名后加（隐藏）可仅供后台使用。同名分类沿用原设置，只补空缺的英文名。"
+msgstr "多個分類用 | 分隔，第一個為庫存分類。分類名後加（隱藏）可僅供後台使用。同名分類沿用原設定，只補空缺的英文名。"
+
+msgid "实收金额"
+msgstr "實收金額"
+
+msgid "实际发货数量"
+msgstr "實際發貨數量"
+
+msgid "实际收款"
+msgstr "實際收款"
+
+msgid "实际收款须在零与应付款之间。"
+msgstr "實際收款須在零與應付款之間。"
+
+msgid "客户签字"
+msgstr "客戶簽字"
+
+msgid "客户购物车"
+msgstr "客戶購物車"
+
+msgid "客户默认折扣"
+msgstr "客戶預設折扣"
+
+msgid "客户默认折扣已保存。"
+msgstr "客戶預設折扣已儲存。"
+
+msgid "客户默认折扣（减免 %）"
+msgstr "客戶預設折扣（減免 %）"
+
+msgid "客户默认折数"
+msgstr "客戶預設折數"
+
+msgid "对该客户不可售"
+msgstr "對該客戶不可售"
+
+msgid "导入商品"
+msgstr "匯入商品"
+
+msgid "尚未发送"
+msgstr "尚未發送"
+
+msgid "尚未签收。先核实发货明细，再到收货核对登记实收和退仓数量。"
+msgstr "尚未簽收。先核實發貨明細，再到收貨核對登記實收和退倉數量。"
+
+msgid "工厂默认时段"
+msgstr "工廠預設時段"
+
+msgid "已保存客户下单时段和账单收件信息。"
+msgstr "已儲存客戶下單時段和帳單收件資訊。"
+
+msgid "已保存打折金额，确认结单时按实收结清。"
+msgstr "已儲存折扣金額，確認結單時按實收結清。"
+
+msgid "已保存折扣，确认结单时按实收结清。"
+msgstr "已儲存折扣，確認結單時按實收結清。"
+
+msgid "已保留历史固定减免，填写折数并保存后才会替换。"
+msgstr "已保留歷史固定減免，填寫折數並儲存後才會替換。"
+
+msgid "已到期"
+msgstr "已到期"
+
+msgid "已按实收结清。"
+msgstr "已按實收結清。"
+
+msgid "已显示历史折后价。仅修改可见范围时，原定价保留。"
+msgstr "已顯示歷史折後價。僅修改可見範圍時，原定價保留。"
+
+msgid "已核对实收金额，结单时差额全部作为折扣，不再挂账。"
+msgstr "已核對實收金額，結單時差額全部作為折扣，不再掛帳。"
+
+msgid "已签收箱号"
+msgstr "已簽收箱號"
+
+msgid "已结清"
+msgstr "已結清"
+
+msgid "库存分类决定计量方式。附加分类共用同一商品和库存。任一所属分类被隐藏时，该商品对相应客户不可见。"
+msgstr "庫存分類決定計量方式。附加分類共用同一商品和庫存。任一所屬分類被隱藏時，該商品對相應客戶不可見。"
+
+msgid "应付款"
+msgstr "應付款"
+
+msgid "应付比例"
+msgstr "應付比例"
+
+msgid "应付金额"
+msgstr "應付金額"
+
+msgid "应收余额"
+msgstr "應收餘額"
+
+msgid "开始和截止不能相同。全天接单请选择全天接单。"
+msgstr "開始和截止不能相同。全天接單請選擇全天接單。"
+
+msgid "待确认结单"
+msgstr "待確認結單"
+
+msgid "我已核对实际发货、签收和退仓数量，并确认库存差额。"
+msgstr "我已核對實際發貨、簽收和退倉數量，並確認庫存差額。"
+
+msgid "打印内容"
+msgstr "列印內容"
+
+msgid "打印拣货单和账单"
+msgstr "列印揀貨單和帳單"
+
+msgid "打印账单"
+msgstr "列印帳單"
+
+msgid "打折"
+msgstr "打折"
+
+msgid "打折与收款"
+msgstr "打折與收款"
+
+msgid "折"
+msgstr "折"
+
+msgid "折后单价"
+msgstr "折後單價"
+
+msgid "折后单价低于成本价，请调整折扣。"
+msgstr "折後單價低於成本價，請調整折扣。"
+
+msgid "折后商品金额（不含税）"
+msgstr "折後商品金額（不含稅）"
+
+msgid "折后未税金额"
+msgstr "折後未稅金額"
+
+msgid "折后销售税"
+msgstr "折後銷售稅"
+
+msgid "折扣（折）"
+msgstr "折扣（折）"
+
+msgid "折数"
+msgstr "折數"
+
+msgid "折数和加减价随当前统一售价自动重算，固定专属价保持不变。"
+msgstr "折數和加減價隨目前統一售價自動重算，固定專屬價保持不變。"
+
+msgid "拣货单和账单"
+msgstr "揀貨單和帳單"
+
+msgid "按发货顺序从 1 开始编号，多个箱号用逗号分隔。全部签收或全部未签收可留空。"
+msgstr "按發貨順序從 1 開始編號，多個箱號用逗號分隔。全部簽收或全部未簽收可留空。"
+
+msgid "按发货顺序每箱填一个磅数，用空格或逗号分隔。"
+msgstr "按發貨順序每箱填一個磅數，用空格或逗號分隔。"
+
+msgid "按实收结清并关单"
+msgstr "按實收結清並關單"
+
+msgid "按最新金额重算，确认结单后入账。"
+msgstr "按最新金額重算，確認結單後入帳。"
+
+msgid "按模板前八列填写。SKU 和 ASIN 可选，留空时生成内部编号。税和按磅计价填 Y 或 N，浮动重量填 VAR。"
+msgstr "按範本前八欄填寫。SKU 和 ASIN 可選，留空時產生內部編號。稅和按磅計價填 Y 或 N，浮動重量填 VAR。"
+
+msgid "按规格设置客户价与可见范围。先加减价，再按折数计算。每行单独保存。"
+msgstr "按規格設定客戶價與可見範圍。先加減價，再按折數計算。每行單獨儲存。"
+
+msgid "数量合计"
+msgstr "數量合計"
+
+msgid "新增"
+msgstr "新增"
+
+msgid "无法读取商品表，请按模板另存为 .xlsx 后重试。"
+msgstr "無法讀取商品表，請按範本另存為 .xlsx 後重試。"
+
+msgid "无账目及欠款，已跳过。"
+msgstr "無帳目及欠款，已略過。"
+
+msgid "旧版折扣表单已失效，请刷新后填写折数。"
+msgstr "舊版折扣表單已失效，請重新整理後填寫折數。"
+
+msgid "时区"
+msgstr "時區"
+
+msgid "暂无发送记录"
+msgstr "暫無發送紀錄"
+
+msgid "暂无购物车商品"
+msgstr "暫無購物車商品"
+
+msgid "更改币种或计价单位前，请先移除单品折扣。"
+msgstr "更改幣別或計價單位前，請先移除單品折扣。"
+
+msgid "更新购物车信息"
+msgstr "更新購物車資訊"
+
+msgid "最早到期（北京时间）"
+msgstr "最早到期（北京時間）"
+
+msgid "最近发送记录"
+msgstr "最近發送紀錄"
+
+msgid "未填价格等资料，只导入分类，不创建商品。"
+msgstr "未填價格等資料，只匯入分類，不建立商品。"
+
+msgid "未找到商品"
+msgstr "未找到商品"
+
+msgid "未设置邮箱"
+msgstr "未設定信箱"
+
+msgid "本期已收"
+msgstr "本期已收"
+
+msgid "本期应收"
+msgstr "本期應收"
+
+msgid "本次发送已处理，请查看发送记录。"
+msgstr "本次發送已處理，請查看發送紀錄。"
+
+msgid "查看时间（北京时间）"
+msgstr "查看時間（北京時間）"
+
+msgid "查看该客户购物车"
+msgstr "查看該客戶購物車"
+
+msgid "核对收件人和账单"
+msgstr "核對收件人和帳單"
+
+msgid "正在发送"
+msgstr "發送中"
+
+msgid "此处设置工厂默认时段。需要为部分客户单独设定时，请进入客户账号管理。"
+msgstr "此處設定工廠預設時段。需要為部分客戶單獨設定時，請進入客戶帳號管理。"
+
+msgid "每次最多导入 500 行，请拆分表格。"
+msgstr "每次最多匯入 500 列，請拆分表格。"
+
+msgid "每磅单价"
+msgstr "每磅單價"
+
+msgid "添加附加分类前，请先选择库存分类。"
+msgstr "新增附加分類前，請先選擇庫存分類。"
+
+msgid "留空时沿用默认价。"
+msgstr "留空時沿用預設價。"
+
+msgid "确认导入"
+msgstr "確認匯入"
+
+msgid "确认逐人发送"
+msgstr "確認逐人發送"
+
+msgid "税和按磅计价两列都必须填写 Y 或 N。"
+msgstr "稅和按磅計價兩欄都必須填寫 Y 或 N。"
+
+msgid "第 %(row)s 行的主分类为肉类，请按磅计价。"
+msgstr "第 %(row)s 列的主分類為肉類，請按磅計價。"
+
+msgid "第 %(row)s 行：%(error)s"
+msgstr "第 %(row)s 列 · %(error)s"
+
+msgid "结算折扣"
+msgstr "結算折扣"
+
+msgid "表头与商品模板不一致，请核对前八列。仅可追加 SKU 和 ASIN 列。"
+msgstr "表頭與商品範本不一致，請核對前八欄。僅可追加 SKU 和 ASIN 欄。"
+
+msgid "表格仅含商品和销量。同款商品合并一行，累计所选日期内的成交数量。"
+msgstr "表格僅含商品和銷量。同款商品合併一行，累計所選日期內的成交數量。"
+
+msgid "计费单价"
+msgstr "計費單價"
+
+msgid "计费数量"
+msgstr "計費數量"
+
+msgid "订单已关闭或取消，不能修改折扣。"
+msgstr "訂單已關閉或取消，不能修改折扣。"
+
+msgid "订单已变更，请核对重算后的实收金额再结单。"
+msgstr "訂單已變更，請核對重算後的實收金額再結單。"
+
+msgid "详细账目见随信附上的 Excel 对账单。"
+msgstr "詳細帳目請見隨信附上的 Excel 對帳單。"
+
+msgid "请上传不超过 5 MB 的 Excel（.xlsx）商品表。"
+msgstr "請上傳不超過 5 MB 的 Excel（.xlsx）商品表。"
+
+msgid "请先修改发货、收货或价格再提交。"
+msgstr "請先修改發貨、收貨或價格再提交。"
+
+msgid "请先设置有效的账单邮箱。"
+msgstr "請先設定有效的帳單信箱。"
+
+msgid "请在订单详情的打折入口核对应付款和实际收款。"
+msgstr "請在訂單詳情的打折入口核對應付款和實際收款。"
+
+msgid "请填写分类名称，中文最多 60 字，英文最多 100 字。"
+msgstr "請填寫分類名稱，中文最多 60 字，英文最多 100 字。"
+
+msgid "请填写商品中文名，中英文商品名各限 160 字。"
+msgstr "請填寫商品中文名，中英文商品名各限 160 字。"
+
+msgid "请填写商品或分类。"
+msgstr "請填寫商品或分類。"
+
+msgid "请填写折数，范围为 0 到 10，最多三位小数。"
+msgstr "請填寫折數，範圍為 0 到 10，最多三位小數。"
+
+msgid "请填写有效的签收箱号，不可重复。"
+msgstr "請填寫有效的簽收箱號，不可重複。"
+
+msgid "请检查 SKU，最多 64 个字符。"
+msgstr "請檢查 SKU，最多 64 個字元。"
+
+msgid "请检查价格和重量。价格最多两位小数，重量为正数且最多三位小数。"
+msgstr "請檢查價格和重量。價格最多兩位小數，重量為正數且最多三位小數。"
+
+msgid "请补充第 %(row)s 行每箱预估磅数。"
+msgstr "請補充第 %(row)s 列每箱預估磅數。"
+
+msgid "请选择客户组或勾选客户。"
+msgstr "請選擇客戶群組或勾選客戶。"
+
+msgid "请重新打开分类后再取消仅后台可见。"
+msgstr "請重新開啟分類後再取消僅後台可見。"
+
+msgid "调整后有客户折后价低于成本，请先核对客户折扣。"
+msgstr "調整後有客戶折後價低於成本，請先核對客戶折扣。"
+
+msgid "调整后的客户价超出范围，请先检查该商品的客户加减价。"
+msgstr "調整後的客戶價超出範圍，請先檢查該商品的客戶加減價。"
+
+msgid "账单"
+msgstr "帳單"
+
+msgid "账单客户组"
+msgstr "帳單客戶群組"
+
+msgid "账单日期范围（北京时间）"
+msgstr "帳單日期範圍（北京時間）"
+
+msgid "账单邮箱"
+msgstr "帳單信箱"
+
+msgid "账号已停用"
+msgstr "帳號已停用"
+
+msgid "购物车已到期，商品已保留，请重新核对后再下单。"
+msgstr "購物車已到期，商品已保留，請重新核對後再下單。"
+
+msgid "超过每单限购"
+msgstr "超過每單限購"
+
+msgid "跟随工厂设置"
+msgstr "沿用工廠設定"
+
+msgid "返回选择"
+msgstr "返回選擇"
+
+msgid "退仓与发货分项调整"
+msgstr "退倉與發貨分項調整"
+
+msgid "退仓填累计已入仓总数。签收少于发货时，未退回部分不会补库存。"
+msgstr "退倉填累計已入倉總數。簽收少於發貨時，未退回部分不會補庫存。"
+
+msgid "选择客户组或勾选客户，同一客户只列一次。每位客户只会收到自己的 Excel 对账单。"
+msgstr "選擇客戶群組或勾選客戶，同一客戶只列一次。每位客戶只會收到自己的 Excel 對帳單。"
+
+msgid "重新上传"
+msgstr "重新上傳"
+
+msgid "重量为 VAR 时必须按磅计价。"
+msgstr "重量為 VAR 時必須按磅計價。"
+
+msgid "金额仅供预览，保存时重新核算。未录入实重时按标称磅数预估。"
+msgstr "金額僅供預覽，儲存時重新核算。未輸入實重時按標稱磅數預估。"
+
+msgid "销量"
+msgstr "銷量"
+
+msgid "附加分类"
+msgstr "附加分類"
+
+msgid "预估合计"
+msgstr "預估合計"
+
+msgid "预估实收"
+msgstr "預估實收"
+
+msgid "预估小计"
+msgstr "預估小計"
+
+msgid "预估应付"
+msgstr "預估應付"
+
+msgid "预估折后销售税"
+msgstr "預估折後銷售稅"
+
+msgid "预估金额"
+msgstr "預估金額"
+
+msgid "预估销售税"
+msgstr "預估銷售稅"
+
+msgid "预览对账单"
+msgstr "預覽對帳單"
+
+msgid "预览导入"
+msgstr "預覽匯入"
+
+msgid "预览已失效，请刷新并重新核对。"
+msgstr "預覽已失效，請重新整理並再次核對。"
+
+msgid "预览已过期或商品资料已改变，请重新上传。"
+msgstr "預覽已過期或商品資料已改變，請重新上傳。"
+
+msgid "预计折后应付"
+msgstr "預計折後應付"
+
+msgid "默认价"
+msgstr "預設價"
+
+msgid "下载邮件草稿"
+msgstr "下載郵件草稿"
+
+msgid "个人发件邮箱"
+msgstr "個人寄件信箱"
+
+msgid "出货未满 48 小时且尚未关单时，首次核收点「收货核对」，填客户实收数量和实际退仓数量。已核收后改数量点「修正发货与收货」，全退点「整单退货」。损耗不补回库存。"
+msgstr "出貨未滿 48 小時且尚未關單時，首次核收點「收貨核對」，填客戶實收數量和實際退倉數量。已核收後改數量點「修正發貨與收貨」，全退點「整單退貨」。損耗不補回庫存。"
+
+msgid "取消前商品明细"
+msgstr "取消前商品明細"
+
+msgid "取消前货值"
+msgstr "取消前貨值"
+
+msgid "只有工厂管理员可以设置客户默认折数或单品折数。单张订单可在关单前从订单详情点「打折」。"
+msgstr "只有工廠管理員可以設定客戶預設折數或單品折數。單張訂單可在關單前從訂單詳情點「打折」。"
+
+msgid "只附勾选的 PDF，不发送整期 Excel"
+msgstr "只附勾選的 PDF，不寄送整期 Excel"
+
+msgid "可使用个人 Gmail 或 QQ 邮箱的专用授权码发信，授权码仅本次使用，也可下载邮件草稿。"
+msgstr "可使用個人 Gmail 或 QQ 信箱的專用授權碼寄信，授權碼僅本次使用，也可下載郵件草稿。"
+
+msgid "含之前已退仓的数量。只回补新增退仓数量，未退回的差异不补库存。"
+msgstr "含之前已退倉的數量。只回補新增退倉數量，未退回的差異不補庫存。"
+
+msgid "在「客户账号」核对登录账号和客户名称，打开「商品折扣与可见范围」，填写「客户默认折数」并保存。8.5 折收取原价的 85%。单独定价或设置可见范围时，按规格核对加减价、折数和成本，输入登录账号确认。专属价优先，其次为客户默认折扣，再次为单品折扣，优惠不叠加。"
+msgstr "在「客戶帳號」核對登入帳號和客戶名稱，打開「商品折扣與可見範圍」，填寫「客戶預設折數」並儲存。8.5 折收取原價的 85%。單獨定價或設定可見範圍時，按規格核對加減價、折數和成本，輸入登入帳號確認。專屬價優先，其次為客戶預設折扣，再次為單品折扣，優惠不疊加。"
+
+msgid "在未关单的订单详情点「打折」，输入 0 至 10 的折数，8.5 折收取应付款的 85%。核对实际收款和税额后点「保存打折」。改价、改量或换客户后请重新核对。确认结单才入账，差额全部按折扣结清。"
+msgstr "在未關單的訂單詳情點「打折」，輸入 0 至 10 的折數，8.5 折收取應付款的 85%。核對實際收款和稅額後點「儲存打折」。改價、改量或換客戶後請重新核對。確認結單才入帳，差額全部按折扣結清。"
+
+msgid "实收为零时，请选择整单退货。"
+msgstr "實收為零時，請選擇整單退貨。"
+
+msgid "已发货但尚未签收的订单，客户端无法直接取消。请在「历史订单」找到订单号并联系工厂客服。"
+msgstr "已發貨但尚未簽收的訂單，客戶端無法直接取消。請在「歷史訂單」找到訂單號並聯繫工廠客服。"
+
+msgid "已核收部分或全部商品且尚未关单时，在订单详情点「整单退货」。逐行填写累计实际退仓数量，包含此前已退数量。填写客户可见的退货原因，勾选确认后点「确认整单退货」。只补回新增退仓数量，损耗不入库。订单取消，应收归零，账单同步更新。"
+msgstr "已核收部分或全部商品且尚未關單時，在訂單詳情點「整單退貨」。逐行填寫累計實際退倉數量，包含此前已退數量。填寫客戶可見的退貨原因，勾選確認後點「確認整單退貨」。只補回新增退倉數量，損耗不入庫。訂單取消，應收歸零，帳單同步更新。"
+
+msgid "已签收后如需退货，请在「历史订单」找到订单号，联系工厂客服说明要退的商品及数量。仓库办妥整单退货后，订单详情会显示已取消，应收归零。"
+msgstr "已簽收後如需退貨，請在「歷史訂單」找到訂單號，聯繫工廠客服說明要退的商品及數量。倉庫辦妥整單退貨後，訂單詳情會顯示已取消，應收歸零。"
+
+msgid "应用专用密码或 SMTP 授权码，请勿填写登录密码"
+msgstr "應用程式專用密碼或 SMTP 授權碼，請勿填寫登入密碼"
+
+msgid "总箱数"
+msgstr "總箱數"
+
+msgid "我已确认客户未保留任何商品，并核对了累计实际退仓数量。"
+msgstr "我已確認客戶未保留任何商品，並核對了累計實際退倉數量。"
+
+msgid "打开待出库订单，点「修改待出库订单」，可更改商品、价格、收货资料、仓库备注。"
+msgstr "打開待出庫訂單，點「修改待出庫訂單」，可更改商品、價格、收貨資料、倉庫備註。"
+
+msgid "散件数"
+msgstr "散件數"
+
+msgid "整单退货"
+msgstr "整單退貨"
+
+msgid "整单退货原因（客户可见）"
+msgstr "整單退貨原因（客戶可見）"
+
+msgid "未关单时，打开已发货订单。尚未核收可点「修改订单」改收货资料和备注。修改单价、实发或已核收数量请用「修正发货与收货」。客户未签收且不再配送时，点「取消订单」，填写实际退仓数量和原因。已核收后全退请用「整单退货」。"
+msgstr "未關單時，打開已發貨訂單。尚未核收可點「修改訂單」改收貨資料和備註。修改單價、實發或已核收數量請用「修正發貨與收貨」。客戶未簽收且不再配送時，點「取消訂單」，填寫實際退倉數量和原因。已核收後全退請用「整單退貨」。"
+
+msgid "未配置发信服务，仅可预览和下载邮件草稿。"
+msgstr "未設定寄信服務，僅可預覽和下載郵件草稿。"
+
+msgid "每封最多勾选 10 笔订单，只发 PDF 时至少勾选一笔。"
+msgstr "每封最多勾選 10 筆訂單，只寄 PDF 時至少勾選一筆。"
+
+msgid "生成附件失败，请减少订单或检查服务器字体。"
+msgstr "產生附件失敗，請減少訂單或檢查伺服器字型。"
+
+msgid "确认整单退货"
+msgstr "確認整單退貨"
+
+msgid "管理员在「商品与库存」展开商品，找到对应 SKU，点「单品折扣」。填写「单品折数」并保存，8.5 折收取原价的 85%，10 折取消优惠，0 折免费。专属价和客户默认折扣优先，优惠不叠加。"
+msgstr "管理員在「商品與庫存」展開商品，找到對應 SKU，點「單品折扣」。填寫「單品折數」並儲存，8.5 折收取原價的 85%，10 折取消優惠，0 折免費。專屬價和客戶預設折扣優先，優惠不疊加。"
+
+msgid "累计实际退仓数量"
+msgstr "累計實際退倉數量"
+
+msgid "订单账单"
+msgstr "訂單帳單"
+
+msgid "请配置发件邮箱，或下载邮件草稿。"
+msgstr "請設定寄件信箱，或下載郵件草稿。"
+
+msgid "退货后订单将取消，应收和销售税归零，已设置的收款折扣将撤销。"
+msgstr "退貨後訂單將取消，應收和銷售稅歸零，已設定的收款折扣將撤銷。"
+
+msgid "选附单笔 PDF 账单（最多 10 笔）"
+msgstr "選附單筆 PDF 帳單（最多 10 筆）"
+
+msgid "随附订单账单"
+msgstr "隨附訂單帳單"
+
+msgid "%(quantity)s 箱"
+msgstr "%(quantity)s 箱"
+
+msgid "ERP 金额统一使用美元（USD），数值不变，不做汇率换算。请按商品名或订单号查询。"
+msgstr "ERP 金額統一使用美元（USD），數值不變，不做匯率換算。請按商品名或訂單號查詢。"
+
+msgid "仅支持美元（USD）。"
+msgstr "僅支援美元（USD）。"
+
+msgid "可结算商品预估小计 %(amount)s，最终金额以订单为准。"
+msgstr "可結算商品預估小計 %(amount)s，最終金額以訂單為準。"
+
+msgid "商品金额按订单商品行统计，未扣整单折扣，不含税。"
+msgstr "商品金額按訂單商品行統計，未扣整單折扣，不含稅。"
+
+msgid "商品金额排行"
+msgstr "商品金額排行"
+
+msgid "币种已更新，请刷新页面后重试。"
+msgstr "幣別已更新，請重新整理頁面後重試。"
+
+msgid "我的购物车一共多少钱？"
+msgstr "我的購物車一共多少錢？"
+
+msgid "打开「客户对账单」，选择客户和月份。核对期初欠款、本月出货、已确认收款和期末欠款后，打印或导出。"
+msgstr "開啟「客戶對帳單」，選擇客戶和月份。核對期初欠款、本月出貨、已確認收款和期末欠款後，列印或匯出。"
+
+msgid "打开「月结单」选择月份，查看美元计价的期初欠款、出货、收款和期末欠款，也可以打印或导出 Excel。"
+msgstr "開啟「月結單」選擇月份，查看美元計價的期初欠款、出貨、收款和期末欠款，也可以列印或匯出 Excel。"
+
+msgid "打开「月结单」，选择结单月份和客户，查看商品小计、折扣、实收税金和结单总额，也可导出 Excel。"
+msgstr "開啟「月結單」，選擇結單月份和客戶，查看商品小計、折扣、實收稅金和結單總額，也可匯出 Excel。"
+
+msgid "打开「近期流水」，按北京时间结单日选起止日期。可选择账单汇总或订单商品明细，点「导出流水」，格式有 Excel 和 CSV。自选范围最多 365 天。"
+msgstr "開啟「近期流水」，按北京時間結單日選起止日期。可選擇帳單彙總或訂單商品明細，點「匯出流水」，格式有 Excel 和 CSV。自選範圍最多 365 天。"
+
+msgid "打开「销售报表」按出货月查看数据。可按客户筛选，统计应税、非应税及税类待确认金额，再导出 Excel。销售税按出货月列示，实收税金按实际收款月另列。"
+msgstr "開啟「銷售報表」按出貨月查看資料。可按客戶篩選，統計應稅、非應稅及稅類待確認金額，再匯出 Excel。銷售稅按出貨月列示，實收稅金按實際收款月另列。"
+
+msgid "打开右下角「购物车」，用加减按钮改数量，勾选要结算的商品。点「核对订单」，核对规格、数量、美元单价和合计金额，再点「确认下单」。"
+msgstr "開啟右下角「購物車」，用加減按鈕改數量，勾選要結算的商品。點「核對訂單」，核對規格、數量、美元單價和合計金額，再點「確認下單」。"
+
+msgid "按北京时间筛选已结账单，金额以美元显示。"
+msgstr "按北京時間篩選已結帳單，金額以美元顯示。"
+
+msgid "按北京时间结单日汇总已完成订单的最终货值，计入实重和送达调整，以美元显示，货款线下结算。"
+msgstr "按北京時間結單日彙總已完成訂單的最終貨值，計入實重和送達調整，以美元顯示，貨款線下結算。"
+
+msgid "按客户和确认收款日期（北京时间）统计，美元结单总额已含实收税金。"
+msgstr "按客戶和確認收款日期（北京時間）統計，美元結單總額已含實收稅金。"
+
+msgid "按结单日期筛选美元流水，查看订单明细并导出 Excel 或 CSV。"
+msgstr "按結單日期篩選美元流水，查看訂單明細並匯出 Excel 或 CSV。"
+
+msgid "按美元填写，计价单位与统一售价相同。可留空。"
+msgstr "按美元填寫，計價單位與統一售價相同。可留空。"
+
+msgid "更改计价单位前，请先移除单品折扣。"
+msgstr "更改計價單位前，請先移除單品折扣。"
+
+msgid "更改计价单位时，请重新填写成本价，或清空后保存。"
+msgstr "更改計價單位時，請重新填寫成本價，或清空後儲存。"
+
+msgid "点「新增商品」，填写名称和商品 ASIN，可上传主图。单规格直接填写 SKU、美元售价和库存。多规格先添加主题和规格值，生成组合，再逐个填写。修改后点「保存编辑」。"
+msgstr "點「新增商品」，填寫名稱和商品 ASIN，可上傳主圖。單規格直接填寫 SKU、美元售價和庫存。多規格先新增主題和規格值，產生組合，再逐個填寫。修改後點「儲存編輯」。"
+
+msgid "现在哪些货款已到期？按美元汇总。"
+msgstr "現在哪些貨款已到期？按美元彙總。"
+
+msgid "结算币种已统一为美元，请重新核对金额后提交。"
+msgstr "結算幣別已統一為美元，請重新核對金額後提交。"
+
+msgid "近 7 天和 30 天的销售额排行"
+msgstr "近 7 天和 30 天的銷售額排行"
+
+msgid "无结算折扣"
+msgstr "無結算折扣"
+
+msgid "未记录结算折数"
+msgstr "未記錄結算折數"
+
+msgid "税前订单折扣金额"
+msgstr "稅前訂單折扣金額"
+
+msgid "结算减免（含税）"
+msgstr "結算減免（含稅）"
+
+msgid "预计结算减免（含税）"
+msgstr "預計結算減免（含稅）"
+
+msgid "预计结算折扣"
+msgstr "預計結算折扣"

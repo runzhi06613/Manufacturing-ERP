@@ -1,0 +1,7853 @@
+# Factory ERP English translations.
+msgid ""
+msgstr ""
+"Project-Id-Version: Factory ERP 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 10:16+0800\n"
+"PO-Revision-Date: 2026-12-07 15:53+0800\n"
+"Last-Translator: Factory ERP\n"
+"Language-Team: English\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "DeepSeek 无法验证 API 凭据或账户余额，请联系管理员。"
+msgstr ""
+"DeepSeek could not verify the API credentials or account balance. Contact "
+"your administrator."
+
+msgid "DeepSeek 当前请求较多，请稍后重试。"
+msgstr "DeepSeek is handling too many requests. Try again later."
+
+msgid "DeepSeek 暂时无法回答，请稍后重试。"
+msgstr "DeepSeek is temporarily unavailable. Try again later."
+
+msgid "ERP 操作条规暂不可读取，请联系管理员。"
+msgstr "The ERP operating guide is unavailable. Contact your administrator."
+
+msgid "查询步骤过多，请缩小问题范围后再试。"
+msgstr ""
+"This question requires too many lookups. Narrow it down and try again."
+
+msgid "AI 助手尚未配置。"
+msgstr "The AI assistant has not been configured yet."
+
+msgid "请输入有效的问题。"
+msgstr "Enter a valid question."
+
+msgid "已完成订单"
+msgstr "Completed orders"
+
+msgid "销量统计"
+msgstr "Sales reports"
+
+msgid "入库在途"
+msgstr "Incoming shipments"
+
+msgid "销售曲线"
+msgstr "Sales trend"
+
+msgid "库存明细分布"
+msgstr "Inventory breakdown"
+
+msgid "出入库统计"
+msgstr "Stock movement statistics"
+
+msgid "订单详情"
+msgstr "Order details"
+
+msgid "订单与日志"
+msgstr "Orders and activity"
+
+msgid "历史订单"
+msgstr "Order history"
+
+msgid "商品"
+msgstr "Product"
+
+msgid "购物车"
+msgstr "Cart"
+
+msgid "消费合集"
+msgstr "Purchase summary"
+
+msgid "你的问题"
+msgstr "Your question"
+
+msgid "DeepSeek 会处理提交的问题及回答所需的 ERP 数据。"
+msgstr ""
+"DeepSeek processes your question and the ERP data needed to answer it."
+
+msgid "我的订单现在是什么状态？"
+msgstr "What is the status of my orders?"
+
+msgid "我一共买过哪些商品？"
+msgstr "Which products have I purchased?"
+
+msgid "如何在购物车里修改商品数量？"
+msgstr "How do I change quantities in my cart?"
+
+msgid "最近卖得最好的是哪个商品？"
+msgstr "What is our best-selling product recently?"
+
+msgid "今天一共出了多少货？"
+msgstr "How much stock went out today?"
+
+msgid "如何给同一商品的多个规格统一增减库存？"
+msgstr "How do I adjust stock for multiple variants of a product?"
+
+msgid "怎么开通客户账号？"
+msgstr "How do I create a customer account?"
+
+msgid "分类名称已存在。"
+msgstr "That category name is already in use."
+
+msgid "分类已更新。"
+msgstr "Category updated."
+
+msgid "分类已创建。"
+msgstr "Category created."
+
+msgid "编辑分类"
+msgstr "Edit category"
+
+msgid "新增分类"
+msgstr "Add category"
+
+msgid "分类已启用。"
+msgstr "Category enabled."
+
+msgid "分类已停用。"
+msgstr "Category disabled."
+
+#, python-format
+msgid "当前可下单数量为 %(available)s，请调整数量。"
+msgstr "%(available)s units are available. Adjust the quantity."
+
+msgid "请先选择规格。"
+msgstr "Select a variant first."
+
+msgid "所选商品已下架。"
+msgstr "The selected product is no longer listed."
+
+msgid "请填写有效的数量。"
+msgstr "Enter a valid quantity."
+
+msgid "订单确认已失效，请重新选择商品。"
+msgstr "This order confirmation has expired. Select the product again."
+
+msgid "订单已提交。"
+msgstr "Order submitted."
+
+msgid "发货"
+msgstr "Ship order"
+
+msgid "确认结单"
+msgstr "Close order"
+
+msgid "取消订单"
+msgstr "Cancel order"
+
+msgid "已上架商品"
+msgstr "Listed products"
+
+msgid "有至少一个规格已上架的商品，每款只计一次。点卡片打开商品与库存。"
+msgstr ""
+"Products with at least one listed variant, counted once per product. Select "
+"this card to open Products and Inventory."
+
+msgid "待出库订单"
+msgstr "Orders awaiting dispatch"
+
+msgid "客户已下单、等待仓库处理的订单。点卡片查看待出库清单。"
+msgstr ""
+"Orders customers have placed that are awaiting warehouse dispatch. Select "
+"this card to see the queue."
+
+msgid "最近一年内已确认结单的订单。点卡片查看清单，可按完成日期筛选。"
+msgstr ""
+"Orders completed in the past year. Select this card to see the list and "
+"filter by completion date."
+
+msgid "已发货订单"
+msgstr "Shipped orders"
+
+msgid "已标记发货并等待结单的客户订单。点卡片查看发货清单。"
+msgstr ""
+"Customer orders marked as shipped and awaiting completion. Select this card "
+"to see them."
+
+msgid "该分类已停用，请选择其他分类。"
+msgstr "This category is inactive. Choose another category."
+
+msgid "建立商品期初库存"
+msgstr "Opening stock for new product"
+
+msgid "SKU、ASIN 或规格组合已被使用。请检查变体后重试。"
+msgstr ""
+"This SKU, ASIN, or option combination is already in use. Check the variants "
+"and try again.This SKU, ASIN, or option combination is already in use. Check"
+" the variants and try again."
+
+msgid "商品与变体已保存。"
+msgstr "Product and variants saved."
+
+msgid "管理商品变体"
+msgstr "Manage variants"
+
+msgid "新增商品"
+msgstr "Add product"
+
+msgid "SKU 或 ASIN 已被使用，请核对后重试。"
+msgstr "This SKU or ASIN is already in use. Check it and try again."
+
+msgid "商品已保存。"
+msgstr "Product saved."
+
+msgid "编辑变体"
+msgstr "Edit variants"
+
+msgid "库存流水已登记。"
+msgstr "Stock movement recorded."
+
+msgid "已取消订单"
+msgstr "Cancelled orders"
+
+msgid "归档订单"
+msgstr "Archived orders"
+
+msgid "订单状态已更新。"
+msgstr "Order status updated."
+
+msgid "订单状态更新异常"
+msgstr "Order status update problem"
+
+msgid "订单状态暂时无法更新，系统会自动重试。"
+msgstr ""
+"Order status updates are temporarily unavailable. Retrying automatically."
+
+msgid "该账号已存在。"
+msgstr "This username already exists."
+
+msgid "客户账号已开通。"
+msgstr "Customer account created."
+
+msgid "开通客户账号"
+msgstr "Create customer account"
+
+msgid "客户账号已启用。"
+msgstr "Customer account activated."
+
+msgid "客户账号已停用。"
+msgstr "Customer account deactivated."
+
+msgid "客户密码已重设。"
+msgstr "Customer password reset."
+
+msgid "重设客户密码"
+msgstr "Reset customer password"
+
+msgid "ASIN 必须由 10 个字母或数字组成。"
+msgstr "Enter an ASIN with 10 letters or digits."
+
+msgid "ASIN"
+msgstr "ASIN"
+
+msgid "产品图片"
+msgstr "Product image"
+
+msgid "支持 JPG、PNG 或 WebP，文件大小最多 5 MB。"
+msgstr "Upload a JPG, PNG, or WebP file up to 5 MB."
+
+msgid "移除当前图片"
+msgstr "Remove current image"
+
+msgid "期初库存"
+msgstr "Opening stock"
+
+msgid "商品名称"
+msgstr "Product name"
+
+msgid "SKU"
+msgstr "SKU"
+
+msgid "统一售价（元）"
+msgstr "Unit price (CNY)"
+
+msgid "上架给客户"
+msgstr "List in the customer shop"
+
+msgid "该商品已有订单，编码已锁定。"
+msgstr "This product has orders. Its SKU and ASIN are locked."
+
+msgid "产品图片不能超过 5 MB。"
+msgstr "Product images must be 5 MB or smaller."
+
+msgid "请选择 JPG、PNG 或 WebP 图片。"
+msgstr "Choose a JPG, PNG, or WebP image."
+
+msgid "图片像素过多，请缩小图片后重试。"
+msgstr "This image has too many pixels. Resize it and try again."
+
+msgid "请选择静态产品图片。"
+msgstr "Choose a still image."
+
+msgid "无法读取产品图片，请重新上传。"
+msgstr "Couldn't read the image. Upload it again."
+
+msgid "库存调整凭据无效，请刷新后重试。"
+msgstr "This adjustment token is invalid. Refresh the page and try again."
+
+msgid "操作"
+msgstr "Actions"
+
+msgid "入库"
+msgstr "Stock receipt"
+
+msgid "出库"
+msgstr "Stock issue"
+
+msgid "盘点"
+msgstr "Stock count"
+
+msgid "数量"
+msgstr "Quantity"
+
+msgid "操作说明"
+msgstr "Reason"
+
+msgid "例如：补货、样品出库或盘点差异"
+msgstr "For example, restock, sample issue, or count discrepancy"
+
+msgid "账号"
+msgstr "Username"
+
+msgid "密码"
+msgstr "Password"
+
+msgid "使用至少 10 个字符的密码。"
+msgstr "Use at least 10 characters."
+
+msgid "新密码"
+msgstr "New password"
+
+msgid "查询天数"
+msgstr "Days to show"
+
+msgid "销量排序"
+msgstr "Sort by quantity sold"
+
+msgid "从高到低"
+msgstr "Highest to lowest"
+
+msgid "从低到高"
+msgstr "Lowest to highest"
+
+msgid "SKU 或 ASIN"
+msgstr "SKU or ASIN"
+
+msgid "库存分类"
+msgstr "Inventory category"
+
+msgid "未分类"
+msgstr "Uncategorized"
+
+msgid "商品主图"
+msgstr "Main product image"
+
+msgid "规格名称"
+msgstr "Option name"
+
+msgid "当前分类已停用，可保留或重新选择。"
+msgstr "The current category is inactive. You can keep it or choose another."
+
+msgid "口味"
+msgstr "Flavor"
+
+msgid "包装"
+msgstr "Pack size"
+
+msgid "规格"
+msgstr "Option"
+
+msgid "规格名称不能重复。"
+msgstr "Option names must be unique."
+
+msgid "规格值"
+msgstr "Option value"
+
+msgid "变体图片"
+msgstr "Variant image"
+
+msgid "变体列表已更新，请刷新页面。"
+msgstr "The list of variants has changed. Reload the page and try again."
+
+msgid "请为每种已配置规格填写一个值。"
+msgstr "Enter a value for each configured option."
+
+msgid "已有订单的变体不能更换规格组合。请添加新的 SKU。"
+msgstr ""
+"The option combination cannot be changed once the variant has an order. Add "
+"a new SKU."
+
+msgid "每个规格组合只能有一个变体。"
+msgstr "Each option combination can have only one variant."
+
+msgid "变体的 SKU 和 ASIN 都不能重复。"
+msgstr "Each variant must have a unique SKU and ASIN."
+
+msgid "该 SKU 已被使用。"
+msgstr "This SKU is already in use."
+
+msgid "该 ASIN 已被使用。"
+msgstr "This ASIN is already in use."
+
+msgid "搜索或输入名称"
+msgstr "Search or enter a name"
+
+msgid "生成的变体超出本商品可添加的数量。"
+msgstr "This exceeds the maximum number of variants for the product."
+
+msgid "已有同名商品，请按名称查找后选择。"
+msgstr ""
+"A product with this name already exists. Find it by name and select it."
+
+msgid "该商品不存在。"
+msgstr "This product doesn't exist."
+
+#, python-format
+msgid "搜索 %(query)s"
+msgstr "Search for %(query)s"
+
+msgid "已上架"
+msgstr "Listed"
+
+msgid "未上架"
+msgstr "Unlisted"
+
+msgid "全部库存"
+msgstr "All inventory"
+
+msgid "在库"
+msgstr "On hand"
+
+msgctxt "inventory report column"
+msgid "出库"
+msgstr "Dispatched"
+
+msgid "完成"
+msgstr "Completed"
+
+msgid "可下单"
+msgstr "Available to order"
+
+msgid "单规格"
+msgstr "Single variant"
+
+msgid "分类名称"
+msgstr "Category name"
+
+msgid "启用"
+msgstr "Enable"
+
+msgid "单价"
+msgstr "Unit price"
+
+msgid "商品图片"
+msgstr "Product image"
+
+msgid "实物库存"
+msgstr "Physical stock"
+
+msgid "已占用"
+msgstr "Reserved"
+
+msgid "待出库"
+msgstr "Awaiting dispatch"
+
+msgid "已出库"
+msgstr "Dispatched"
+
+msgid "已发货"
+msgstr "Shipped"
+
+msgid "已完成"
+msgstr "Completed"
+
+msgid "已取消"
+msgstr "Cancelled"
+
+msgid "订单货值"
+msgstr "Order value"
+
+msgid "商品规格"
+msgstr "Product options"
+
+msgid "下单单价"
+msgstr "Unit price at checkout"
+
+msgid "客户下单"
+msgstr "Order placed"
+
+msgid "确认出库"
+msgstr "Confirm dispatch"
+
+msgid "备注"
+msgstr "Notes"
+
+msgid "在途"
+msgstr "In transit"
+
+msgid "已入库"
+msgstr "Received"
+
+msgid "预计到仓时间"
+msgstr "Expected warehouse arrival"
+
+msgid "实际到仓时间"
+msgstr "Actual warehouse arrival"
+
+msgid "手工出库"
+msgstr "Manual stock issue"
+
+msgid "订单出库"
+msgstr "Order dispatch"
+
+msgid "变动数量"
+msgstr "Stock change"
+
+msgid "变动后库存"
+msgstr "Stock after movement"
+
+msgid "订单号"
+msgstr "Order number"
+
+msgid "客户账号"
+msgstr "Customer accounts"
+
+msgid "下单时间（北京时间）"
+msgstr "Order time (Beijing time)"
+
+msgid "订单状态"
+msgstr "Order status"
+
+msgid "完成时间（北京时间）"
+msgstr "Completion time (Beijing time)"
+
+msgid "取消时间（北京时间）"
+msgstr "Cancellation time (Beijing time)"
+
+msgid "下单单价（元）"
+msgstr "Unit price at checkout (CNY)"
+
+msgid "小计（元）"
+msgstr "Subtotal (CNY)"
+
+msgid "订单货值（元）"
+msgstr "Order value (CNY)"
+
+msgid "订单商品明细"
+msgstr "Order line items"
+
+msgid "订单汇总"
+msgstr "Order summary"
+
+msgid "北京时间"
+msgstr "Beijing time"
+
+msgid "是否新增 SKU"
+msgstr "Create a new SKU?"
+
+msgid "否，使用已有 SKU"
+msgstr "No, use an existing SKU"
+
+msgid "是，新增 SKU"
+msgstr "Yes, create a new SKU"
+
+msgid "请先创建并选择新的 SKU。"
+msgstr "Create and select the new SKU first."
+
+msgid "已到预计时间"
+msgstr "Expected time reached"
+
+msgid "已登记入库在途。"
+msgstr "Incoming shipment registered."
+
+#, python-format
+msgid "已登记 %(count)d 条在途明细。"
+msgstr "%(count)d inbound SKU lines registered."
+
+msgid "这次入库登记已提交，请刷新后重试。"
+msgstr ""
+"This incoming shipment registration has already been submitted. Refresh and "
+"try again."
+
+msgid "登记入库在途"
+msgstr "Register incoming shipment"
+
+msgid "已入库的记录无法修改预计到仓时间。"
+msgstr "The expected arrival cannot be changed after receipt."
+
+msgid "预计到仓时间已更新。"
+msgstr "Expected arrival updated."
+
+msgid "修改预计到仓时间"
+msgstr "Edit expected arrival"
+
+msgid "保存"
+msgstr "Save"
+
+msgid "已确认入库并更新实物库存。"
+msgstr "Receipt confirmed and on-hand stock updated."
+
+msgid "按 ASIN / SKU 入库"
+msgstr "Receive by ASIN / SKU"
+
+msgid "确认入库"
+msgstr "Confirm receipt"
+
+msgid "全部时间"
+msgstr "All time"
+
+msgid "今日"
+msgstr "Today"
+
+msgid "昨日"
+msgstr "Yesterday"
+
+msgid "近 7 天"
+msgstr "Last 7 days"
+
+msgid "近 30 天"
+msgstr "Last 30 days"
+
+msgid "备注最多填写 500 个字符。"
+msgstr "Notes can be up to 500 characters."
+
+msgid "请选择要结算的商品，每张订单最多 100 款。"
+msgstr ""
+"Select products to check out. Each order can contain up to 100 products."
+
+msgid "购物车数据有误，请刷新后重试。"
+msgstr "Your cart details are invalid. Refresh and try again."
+
+msgid "购物车价格有误，请刷新后重试。"
+msgstr "Your cart prices are invalid. Refresh and try again."
+
+msgid "订单提交凭据无效，请刷新后重试。"
+msgstr "Your checkout session is invalid. Refresh and try again."
+
+msgid "这次结算已处理，请刷新购物车后再提交。"
+msgstr ""
+"This checkout has already been processed. Refresh your cart before checking "
+"out again."
+
+msgid "这次下单已处理，请在历史订单中查看。"
+msgstr "This order has already been processed. Check your order history."
+
+msgid "购物车数量已变化，请核对后重新提交。"
+msgstr ""
+"Cart quantities have changed. Review your cart before submitting again."
+
+msgid "所选商品已下架，请核对购物车后重试。"
+msgstr ""
+"Some selected products have been delisted. Review your cart and try again."
+
+#, python-format
+msgid "商品「%(name)s」已下架。"
+msgstr "%(name)s has been delisted."
+
+msgid "商品规格已变更，请返回商品页重新核对。"
+msgstr ""
+"The product variant has changed. Return to the product page to review it."
+
+#, python-format
+msgid "商品「%(name)s」库存有变化，当前最多可买 %(quantity)s 件。"
+msgstr ""
+"Stock for %(name)s has changed. You can now order up to %(quantity)s units."
+
+#, python-format
+msgid "商品「%(name)s」价格已更新，请核对新金额后再提交。"
+msgstr ""
+"The price of %(name)s has changed. Review the new total before submitting "
+"again."
+
+msgid "可出库数量不足，待发订单占用的库存不能手工出库。"
+msgstr ""
+"Not enough stock is available. Units reserved for orders can't be issued "
+"manually."
+
+msgid "请选择有效的库存操作。"
+msgstr "Choose a valid stock action."
+
+msgid "统一增减库存"
+msgstr "Bulk stock adjustment"
+
+msgid "请至少选择一个有效规格。"
+msgstr "Select at least one valid variant."
+
+msgid "这次库存调整已处理，请刷新页面后再提交。"
+msgstr ""
+"This stock adjustment has already been processed. Refresh the page before "
+"submitting again.This checkout has already been processed. Refresh your cart"
+" before checking out again."
+
+msgid "所选规格已变更，请刷新页面后再试。"
+msgstr "The selected variants have changed. Refresh the page and try again."
+
+#, python-format
+msgid "SKU %(sku)s：%(detail)s"
+msgstr "SKU %(sku)s: %(detail)s"
+
+msgid "请填写实际到仓时间。"
+msgstr "Enter the actual warehouse arrival time."
+
+msgid "实际到仓时间不能晚于当前时间。"
+msgstr "Actual warehouse arrival cannot be in the future."
+
+msgid "请填写有效的 ASIN 和 SKU。"
+msgstr "Enter a valid ASIN and SKU."
+
+msgid "该进仓记录不存在。"
+msgstr "This incoming shipment does not exist."
+
+msgid "这批货已经入库，请刷新后查看实际到仓时间。"
+msgstr ""
+"This shipment is already received. Refresh to see its actual arrival "
+"time.This shipment is already received. Refresh to see its actual arrival "
+"time."
+
+msgid "ASIN 和 SKU 与原先关联的商品规格不符。"
+msgstr "The ASIN and SKU do not match the previously linked variant."
+
+msgid "ASIN 和 SKU 必须对应同一个已登记的商品规格。"
+msgstr "The ASIN and SKU must identify the same registered product variant."
+
+msgid "订单缺少商品，无法办理。"
+msgstr "This order has no items and can't be processed."
+
+msgid "订单占用库存有误，无法办理。"
+msgstr ""
+"The stock reservation for this order is invalid. The order can't be "
+"processed."
+
+#, python-format
+msgid "商品「%(name)s」实物库存低于订单占用，补货后可继续出库。"
+msgstr ""
+"Physical stock for %(name)s is below the reserved quantity. Restock before "
+"dispatching."
+
+msgid "历史出库流水与订单商品不符，请核对后再发货。"
+msgstr ""
+"Existing stock movements do not match this order. Check the records before "
+"shipping.Existing stock movements do not match this order. Check the records"
+" before shipping."
+
+msgid "请选择有效的订单操作。"
+msgstr "Choose a valid order action."
+
+msgid "该订单不存在。"
+msgstr "This order doesn't exist."
+
+msgid "订单状态已变化，请刷新后再办理。"
+msgstr "The order status has changed. Refresh and try again."
+
+msgid "订单已有出库流水，请核对后再办理。"
+msgstr ""
+"This order already has an outbound record. Check the ledger before "
+"proceeding.This order already has an outbound record. Check the ledger "
+"before proceeding."
+
+msgid "暂时缺货"
+msgstr "Out of stock"
+
+#, python-format
+msgid "可下单 %(available)s 件"
+msgstr "Available: %(available)s"
+
+msgid "该规格组合暂未上架，请选择其他规格。"
+msgstr "This combination is unavailable. Choose another variant."
+
+msgid "已下架"
+msgstr "Delisted"
+
+msgid "库存不足，请调低数量。"
+msgstr "Not enough stock. Reduce the quantity."
+
+msgid "该商品已下架，可以从购物车移除。"
+msgstr "This product has been delisted. You can remove it from your cart."
+
+msgid "购物车已满，请先结算或移除部分商品。"
+msgstr "Your cart is full. Check out or remove some items."
+
+msgid "已加入购物车。"
+msgstr "Added to cart."
+
+msgid "购物车数量已更新。"
+msgstr "Cart quantity updated."
+
+msgid "请选择要结算的有货商品。"
+msgstr "Select in-stock items to check out."
+
+msgid "仅待出库的订单可以取消。"
+msgstr "Only orders awaiting shipment can be cancelled."
+
+msgid "订单已取消。"
+msgstr "Order cancelled."
+
+msgid "增加库存"
+msgstr "Increase stock"
+
+msgid "减少库存"
+msgstr "Decrease stock"
+
+msgid "每个选中的规格各增减此数量。"
+msgstr "This quantity applies to each selected variant."
+
+msgid "请至少选择一个规格。"
+msgstr "Select at least one variant."
+
+#, python-format
+msgid "已登记 %(count)d 个规格的库存变动。"
+msgid_plural "已登记 %(count)d 个规格的库存变动。"
+msgstr[0] "Stock adjustment recorded for %(count)d variant."
+msgstr[1] "Stock adjustment recorded for %(count)d variants."
+
+msgid "访问受限"
+msgstr "Access denied"
+
+msgid "当前账号无权打开这个页面。"
+msgstr "Your account doesn't have access to this page."
+
+msgid "返回首页"
+msgstr "Back to home"
+
+msgid "未找到页面"
+msgstr "Page not found"
+
+msgid "这个页面可能已经移除或不可访问。"
+msgstr "This page may have been removed or may be unavailable."
+
+msgid "距预计到仓"
+msgstr "Time until expected arrival"
+
+msgid "已到预计时间，待确认入库"
+msgstr "Expected arrival time reached. Awaiting receipt."
+
+msgid "已确认入库"
+msgstr "Receipt confirmed"
+
+#, python-brace-format
+msgid "有 {count} 批货已到预计时间，待确认入库。"
+msgstr "Inbound batches awaiting receipt confirmation ({count})."
+
+msgid "工厂端导航"
+msgstr "Factory navigation"
+
+msgid "工作台"
+msgstr "Dashboard"
+
+msgid "商品与库存"
+msgstr "Products and inventory"
+
+msgid "AI 助手"
+msgstr "AI assistant"
+
+msgid "到仓提醒"
+msgstr "Arrival reminders"
+
+msgid "返回分类设置"
+msgstr "Back to category settings"
+
+msgid "保存分类"
+msgstr "Save category"
+
+msgid "取消"
+msgstr "Cancel"
+
+msgid "库存分类设置"
+msgstr "Inventory category settings"
+
+msgid "返回商品与库存"
+msgstr "Back to products and inventory"
+
+msgid "在商品的「管理变体」中指定分类。启用且有上架商品的分类会显示在客户端。"
+msgstr ""
+"Assign a category under Manage variants. Active categories with listed "
+"products appear in the shop."
+
+msgid "关联商品数"
+msgstr "Linked products"
+
+msgid "状态"
+msgstr "Status"
+
+msgid "已启用"
+msgstr "Active"
+
+msgid "已停用"
+msgstr "Inactive"
+
+msgid "编辑"
+msgstr "Edit"
+
+msgid "停用"
+msgstr "Disable"
+
+msgid "暂无库存分类"
+msgstr "No inventory categories yet."
+
+msgid "返回客户账号"
+msgstr "Back to customer accounts"
+
+msgid "开通时间"
+msgstr "Account created"
+
+msgid "最近登录"
+msgstr "Last sign-in"
+
+msgid "重设密码"
+msgstr "Reset password"
+
+msgid "停用账号"
+msgstr "Deactivate account"
+
+msgid "启用账号"
+msgstr "Activate account"
+
+msgid "返回"
+msgstr "Back"
+
+msgid "保存密码"
+msgstr "Save password"
+
+msgid "开通账号"
+msgstr "Create account"
+
+msgid "搜索账号"
+msgstr "Search accounts"
+
+msgid "搜索"
+msgstr "Search"
+
+msgid "管理"
+msgstr "Manage"
+
+msgid "暂无客户账号"
+msgstr "No customer accounts yet"
+
+msgid "工厂工作台"
+msgstr "Factory dashboard"
+
+msgid "查看发货安排和库存变动。"
+msgstr "Review orders awaiting dispatch and recent stock movements."
+
+msgid "在途商品"
+msgstr "Incoming shipments"
+
+msgid "批"
+msgid_plural "批"
+msgstr[0] "batch"
+msgstr[1] "batches"
+
+msgid "新增在途商品"
+msgstr "Add incoming shipment"
+
+msgid "已登记但还未确认入库的到仓批次。点数量看明细，也可直接新增在途商品。"
+msgstr ""
+"Inbound batches registered and awaiting receipt. Select the count to see "
+"details, or add a shipment from this card."
+
+msgid "开始营业"
+msgstr "Get started"
+
+msgid "先建立商品档案并登记库存，再由管理员开通客户账号。"
+msgstr ""
+"Create products and record stock first. An administrator can then open "
+"customer accounts."
+
+msgid "添加商品和库存，开通客户账号后即可接受订单。"
+msgstr ""
+"Add products and stock, then create customer accounts to start taking "
+"orders."
+
+msgid "最近订单"
+msgstr "Recent orders"
+
+msgid "按下单时间显示最近 5 笔订单。点订单号可看商品、当前状态和操作记录。"
+msgstr ""
+"The five latest orders by order time. Select an order number to see its "
+"items, status, and activity."
+
+msgid "查看订单"
+msgstr "View orders"
+
+msgid "最近库存流水"
+msgstr "Recent stock movements"
+
+msgid "显示最近 5 笔入库、出库或盘点调整。点商品可查看该规格的库存流水。"
+msgstr ""
+"The five latest receipts, dispatches, and stock adjustments. Select a "
+"product to see its variant's stock movements."
+
+msgid "查看商品库存"
+msgstr "View stock"
+
+msgid "选择规格"
+msgstr "Choose options"
+
+msgid "选择"
+msgstr "Select"
+
+msgid "全选"
+msgstr "Select all"
+
+msgid "SKU / ASIN"
+msgstr "SKU / ASIN"
+
+msgid "此商品暂无规格。"
+msgstr "This product has no variants."
+
+msgid "确认调整"
+msgstr "Apply adjustment"
+
+msgid "入库记录"
+msgstr "Receiving record"
+
+msgid "返回入库在途"
+msgstr "Back to incoming shipments"
+
+msgid "待填写 ASIN / SKU"
+msgstr "ASIN / SKU pending"
+
+msgid "查看库存流水"
+msgstr "View stock ledger"
+
+msgid "返回入库记录"
+msgstr "Back to receiving record"
+
+msgid "变体"
+msgstr "Variant"
+
+#, python-format
+msgid "确认入库后，此规格的实物库存将增加 %(quantity)s。"
+msgstr ""
+"Confirming receipt adds %(quantity)s to on-hand stock for this "
+"variant.Confirming receipt adds %(quantity)s to on-hand stock for this "
+"variant."
+
+msgid "商品资料"
+msgstr "Product information"
+
+msgid "可填写本次登记共用的商品名称和图片，也可沿用已选规格的商品档案。"
+msgstr ""
+"Enter a shared name and image for this receipt, or use the selected "
+"variants’ catalog details."
+
+msgid "规格与变体"
+msgstr "Options and variants"
+
+msgid "选好商品规格后填写本次在途数量。多个新规格可先配置并生成组合。"
+msgstr ""
+"Select each variant and enter its inbound quantity. Configure multiple "
+"options to generate new combinations."
+
+msgid "配置多规格"
+msgstr "Configure options"
+
+msgid "已达到在途明细上限。"
+msgstr "The inbound variant limit has been reached."
+
+msgid "已加入新变体，请分别填写数量。"
+msgstr "New variants added. Enter the quantity for each one."
+
+msgid "添加变体"
+msgstr "Add variant"
+
+msgid "到仓信息"
+msgstr "Arrival details"
+
+msgid "找不到对应规格时，请先登记商品，再返回确认入库。"
+msgstr ""
+"If the variant is missing, add it to the catalog before confirming receipt."
+
+msgid "到仓时间使用北京时间。确认入库后增加实物库存。"
+msgstr ""
+"Arrival times use Beijing time. Confirming receipt increases on-hand "
+"stock.Arrival times use Beijing time. Confirming receipt increases on-hand "
+"stock."
+
+msgid "搜索商品"
+msgstr "Search products"
+
+msgid "名称、SKU 或 ASIN"
+msgstr "Name, SKU, or ASIN"
+
+msgid "全部状态"
+msgstr "All statuses"
+
+msgid "筛选"
+msgstr "Filter"
+
+msgid "查看详情"
+msgstr "View details"
+
+msgid "没有符合条件的入库记录。"
+msgstr "No incoming shipments match these filters."
+
+msgid "移除变体"
+msgstr "Remove variant"
+
+msgid "新增规格"
+msgstr "Add variant"
+
+msgid "单独填写此变体的名称或图片"
+msgstr "Use a different name or image for this variant"
+
+msgid "关闭提醒"
+msgstr "Dismiss reminder"
+
+msgid "查看待确认入库"
+msgstr "View batches awaiting receipt"
+
+msgid "美东"
+msgstr "US Eastern"
+
+msgid "美西"
+msgstr "US Pacific"
+
+msgid "返回在途登记"
+msgstr "Back to inbound registration"
+
+msgid "关闭"
+msgstr "Close"
+
+msgid "规格表单加载失败。"
+msgstr "Could not load the variant form."
+
+msgid "规格已保存。"
+msgstr "Variant saved."
+
+msgid "可输入新商品名称，也可选择已有商品。"
+msgstr "Type a new product name or select an existing product."
+
+msgid "已有商品"
+msgstr "Existing products"
+
+msgid "没有匹配的商品。可以手动填写新名称后继续。"
+msgstr "No products match. Enter a new name to continue."
+
+msgid "填写规格"
+msgstr "Enter variant details"
+
+msgid "找到多个同名商品，请选择对应的商品。"
+msgstr "More than one product has this name. Select the correct product."
+
+msgid "选择商品"
+msgstr "Select product"
+
+#, python-format
+msgid "为「%(name)s」新增规格。"
+msgstr "Add a variant to %(name)s."
+
+#, python-format
+msgid "将新建商品「%(name)s」及其首个规格。"
+msgstr "This will create %(name)s and its first variant."
+
+msgid "新增规格初始库存为 0，状态为未上架。"
+msgstr "The new variant starts with zero stock and is unlisted."
+
+msgid "保存规格"
+msgstr "Save variant"
+
+msgid "请先在管理变体中为单规格商品设置规格名称。"
+msgstr "Set an option name for this product in Manage variants first."
+
+msgid "管理变体"
+msgstr "Manage variants"
+
+msgid "请先填写规格名称。"
+msgstr "Enter option names first."
+
+msgid "请为每种规格填写至少一个要生成的规格值。"
+msgstr "Enter at least one value for each option."
+
+msgid "规格组合已更新，请给每个变体填写 SKU、ASIN 和售价。"
+msgstr ""
+"Combinations updated. Enter the SKU, ASIN, and price for each variant."
+
+#, python-format
+msgid "将新建商品「%(name)s」及所填规格。"
+msgstr "This will create %(name)s and the variants you enter."
+
+msgid "要生成的规格值"
+msgstr "Option values to generate"
+
+msgid "多个值用逗号隔开"
+msgstr "Separate values with commas"
+
+msgid "生成规格组合"
+msgstr "Generate combinations"
+
+msgid "已达到可添加的变体上限。"
+msgstr "The variant limit has been reached."
+
+msgid "导出记录"
+msgstr "Export history"
+
+msgid "返回库存明细分布"
+msgstr "Back to inventory breakdown"
+
+msgid "导出时间"
+msgstr "Exported at"
+
+msgid "导出人"
+msgstr "Exported by"
+
+msgid "筛选范围"
+msgstr "Export scope"
+
+msgid "明细条数"
+msgstr "Rows"
+
+msgid "文件"
+msgstr "File"
+
+msgid "下载 CSV"
+msgstr "Download CSV"
+
+msgid "暂无导出记录"
+msgstr "No exports yet"
+
+#, python-format
+msgid "%(total)s 条明细"
+msgid_plural "%(total)s 条明细"
+msgstr[0] "%(total)s row"
+msgstr[1] "%(total)s rows"
+
+msgid "出库为已出库且尚未完成的订单件数（含在途），完成为累计已完成订单件数。"
+msgstr ""
+"Dispatched counts orders awaiting completion, including orders in transit. "
+"Completed is the total quantity on completed orders."
+
+msgid "分类设置"
+msgstr "Category settings"
+
+msgid "打印"
+msgstr "Print"
+
+msgid "全部分类"
+msgstr "All categories"
+
+msgid "上架状态"
+msgstr "Listing status"
+
+msgid "导出"
+msgstr "Export"
+
+msgid "更多"
+msgstr "More"
+
+msgid "清除筛选"
+msgstr "Clear filters"
+
+msgid "没有符合筛选条件的商品"
+msgstr "No products match your filters"
+
+msgid "时间"
+msgstr "Time"
+
+msgid "经办人"
+msgstr "Recorded by"
+
+msgid "关联记录 / 说明"
+msgstr "Linked record / note"
+
+msgid "暂无库存流水"
+msgstr "No stock movements yet"
+
+msgid "返回订单与日志"
+msgstr "Back to orders and activity"
+
+msgid "客户"
+msgstr "Customer"
+
+msgid "实物库存不足。请核对库存后再发货。"
+msgstr "Insufficient on-hand stock. Check inventory before shipping."
+
+msgid "订单商品"
+msgstr "Order items"
+
+msgid "小计"
+msgstr "Subtotal"
+
+msgid "订单操作"
+msgstr "Order actions"
+
+msgid "操作日志"
+msgstr "Activity log"
+
+msgid "订单记录"
+msgstr "Order records"
+
+msgid "取消时间"
+msgstr "Cancelled at"
+
+msgid "完成时间"
+msgstr "Completion time"
+
+msgid "下单时间"
+msgstr "Ordered at"
+
+msgid "货值"
+msgstr "Goods value"
+
+msgid "暂无订单"
+msgstr "No orders yet"
+
+msgid "这里可以查找和导出超过一年的已完成或已取消订单，用于核对历史记录。"
+msgstr ""
+"Find and export orders that were completed or cancelled over a year ago."
+
+msgid "日常列表显示未结订单和最近一年的已完成、已取消订单。可筛选、查看明细或导出。"
+msgstr ""
+"The list includes open orders and orders completed or cancelled in the past "
+"year. Filter, view details, or export the results."
+
+msgid "搜索订单"
+msgstr "Search orders"
+
+msgid "订单号或客户账号"
+msgstr "Order number or customer username"
+
+msgid "按取消时间筛选（北京时间）"
+msgstr "Filter by cancellation time (Beijing time)"
+
+msgid "按完成时间筛选（北京时间）"
+msgstr "Filter by completion time (Beijing time)"
+
+msgid "按下单时间筛选（北京时间）"
+msgstr "Filter by order time (Beijing time)"
+
+msgid "时间范围"
+msgstr "Date range"
+
+msgid "全部可见"
+msgstr "All visible"
+
+msgid "分页"
+msgstr "Pagination"
+
+msgid "上一页"
+msgstr "Previous"
+
+msgid "下一页"
+msgstr "Next"
+
+msgid "登记库存"
+msgstr "Record stock movement"
+
+msgid "统一售价"
+msgstr "Unit price"
+
+msgid "库存流水"
+msgstr "Stock ledger"
+
+msgid "保存商品"
+msgstr "Save product"
+
+msgid "规格组合已更新，请给每个变体填写编码、价格和库存。"
+msgstr ""
+"Combinations updated. Enter the codes, price, and stock for each variant."
+
+msgid "单规格商品可以直接填写第一个变体。多规格商品先填写规格名称，再添加或生成组合。"
+msgstr ""
+"For a single-variant product, fill in the first row. For products with "
+"options, enter the option names, then add or generate combinations."
+
+msgid "全部规格"
+msgstr "All variants"
+
+#, python-format
+msgid "近 %(count)s 天"
+msgstr "Last %(count)s days"
+
+msgid "近一年"
+msgstr "Last 365 days"
+
+msgid "查询"
+msgstr "Apply"
+
+msgid "每日销量"
+msgstr "Daily sales"
+
+msgid "正在加载销售曲线…"
+msgstr "Loading sales trend…"
+
+msgid "暂时无法加载销售曲线，请重试。"
+msgstr "The sales trend could not be loaded. Try again."
+
+msgid "请启用 JavaScript 查看销售曲线。"
+msgstr "Enable JavaScript to view the sales trend."
+
+msgid "重试"
+msgstr "Try again"
+
+msgid "按北京时间的结单日汇总成交件数。"
+msgstr ""
+"Closed units are counted by the date the order was closed in Beijing time."
+
+msgid "本期销量"
+msgstr "Units sold"
+
+msgid "日均销量"
+msgstr "Daily average"
+
+msgid "上期销量"
+msgstr "Previous period"
+
+msgid "所选期间暂无已完成订单。"
+msgstr "No completed orders in the selected period."
+
+msgid "选择日期"
+msgstr "Select a date"
+
+msgid "每日销量明细"
+msgstr "Daily sales details"
+
+msgid "日期"
+msgstr "Date"
+
+msgid "返回商品详情"
+msgstr "Back to product details"
+
+msgid "入库和出库填写本次数量。盘点填写现场实数。"
+msgstr ""
+"For a receipt or issue, enter the movement quantity. For a count, enter the "
+"physical quantity on hand."
+
+msgid "代表 ASIN"
+msgstr "Representative ASIN"
+
+msgid "记库存"
+msgstr "Adjust stock"
+
+msgid "暂无商品"
+msgstr "No products yet"
+
+msgid "快捷周期"
+msgstr "Quick date ranges"
+
+#, python-format
+msgid "%(rows)s 款商品 · 合计 %(units)s 件"
+msgstr "Products: %(rows)s · Units sold: %(units)s"
+
+msgid "销量列表"
+msgstr "Sales list"
+
+msgid "较上期增减"
+msgstr "Change from previous period"
+
+msgid "没有匹配的商品"
+msgstr "No matching products"
+
+msgid "商品名称、SKU 或 ASIN"
+msgstr "Product name, SKU, or ASIN"
+
+msgid "按库存流水登记时间筛选（北京时间）"
+msgstr "Filter by stock movement time (Beijing time)"
+
+msgid "入库数量"
+msgstr "Stock received"
+
+msgid "出库数量"
+msgstr "Stock issued"
+
+msgid "盘点净调整"
+msgstr "Net stocktake adjustment"
+
+msgid "按 SKU 汇总"
+msgstr "Totals by SKU"
+
+msgid "入库包含期初库存。出库包含订单出库和手工出库。盘点差异单独统计。"
+msgstr ""
+"Stock received includes opening balances. Stock issued includes order "
+"dispatches and manual issues. Stocktake adjustments are counted separately."
+
+msgid "所选范围内没有库存流水。"
+msgstr "No stock movements match the selected filters."
+
+msgid "客户端导航"
+msgstr "Shop navigation"
+
+#, python-format
+msgid "选择 %(name)s"
+msgstr "Select %(name)s"
+
+#, python-format
+msgid "%(name)s 的数量"
+msgstr "Quantity for %(name)s"
+
+msgid "更新数量"
+msgstr "Update quantity"
+
+#, python-format
+msgid "购物车内 %(quantity)s 件"
+msgstr "In cart: %(quantity)s"
+
+#, python-format
+msgid "移除 %(name)s"
+msgstr "Remove %(name)s"
+
+msgid "移除"
+msgstr "Remove"
+
+msgid "结算"
+msgstr "Checkout"
+
+msgid "所选商品金额"
+msgstr "Selected items total"
+
+msgid "货款线下结算。"
+msgstr "Payment is settled offline."
+
+msgid "提交订单"
+msgstr "Submit order"
+
+msgid "购物车是空的。"
+msgstr "Your cart is empty."
+
+msgid "查看商品"
+msgstr "Browse products"
+
+msgid "商品分类"
+msgstr "Product categories"
+
+msgid "全部商品"
+msgstr "All products"
+
+msgid "加入购物车"
+msgstr "Add to cart"
+
+#, python-format
+msgid "%(count)s 种规格"
+msgstr "%(count)s variants"
+
+msgid "没有找到匹配的商品。"
+msgstr "No matching products found."
+
+msgid "工厂暂未上架商品。"
+msgstr "The factory hasn't listed any products yet."
+
+msgid "查看全部商品"
+msgstr "View all products"
+
+msgid "确认订单"
+msgstr "Review order"
+
+msgid "返回商品"
+msgstr "Back to products"
+
+msgid "确认下单"
+msgstr "Confirm order"
+
+msgid "确认取消订单"
+msgstr "Confirm cancellation"
+
+msgid "取消后将释放该订单占用的库存。"
+msgstr "Cancelling releases the stock reserved for this order."
+
+msgid "保留订单"
+msgstr "Keep order"
+
+msgid "返回历史订单"
+msgstr "Back to order history"
+
+#, python-format
+msgid "下单时间 %(created)s"
+msgstr "Ordered at %(created)s"
+
+msgid "商品明细"
+msgstr "Line items"
+
+msgid "订单进度"
+msgstr "Order progress"
+
+msgid "查看本人未结订单和最近一年的已完成、已取消订单。点订单号看明细，也可导出订单。"
+msgstr ""
+"See your open orders and orders completed or cancelled in the past year. "
+"Select an order number for details, or export the list."
+
+msgid "还没有订单。"
+msgstr "No orders yet."
+
+#, python-format
+msgid "第 %(number)s / %(total)s 页"
+msgstr "Page %(number)s of %(total)s"
+
+msgid "确认规格"
+msgstr "Confirm options"
+
+msgid "直接下单"
+msgstr "Buy now"
+
+msgid "汇总所有已完成订单，金额按下单时的单价计算。"
+msgstr "All completed orders, calculated using the prices at checkout."
+
+msgid "累计购买数量"
+msgstr "Total quantity purchased"
+
+msgid "累计消费金额"
+msgstr "Total spent"
+
+msgid "按商品汇总"
+msgstr "By product"
+
+msgid "购买数量"
+msgstr "Quantity purchased"
+
+msgid "金额合计"
+msgstr "Total amount"
+
+msgid "规格明细"
+msgstr "Variant details"
+
+msgid "还没有已完成的订单。"
+msgstr "No completed orders yet."
+
+msgid "查看历史订单"
+msgstr "View order history"
+
+msgid "查询 ERP 数据和操作步骤。"
+msgstr "Look up ERP data and get help with tasks."
+
+msgid "回答"
+msgstr "Answer"
+
+msgid "ERP 来源"
+msgstr "ERP sources"
+
+msgid "提交问题"
+msgstr "Ask question"
+
+msgid "AI 助手待启用"
+msgstr "AI assistant setup required"
+
+msgid "在服务器配置 DeepSeek API Key 后即可启用。"
+msgstr "Configure a DeepSeek API key on the server to enable the assistant."
+
+msgid "请联系工厂管理员启用。"
+msgstr "Contact the factory administrator to enable the assistant."
+
+msgid "示例问题"
+msgstr "Example questions"
+
+msgid "工厂 ERP"
+msgstr "Factory ERP"
+
+msgid "跳到内容"
+msgstr "Skip to content"
+
+msgid "工厂端"
+msgstr "Factory"
+
+msgid "客户端"
+msgstr "Customer shop"
+
+msgid "界面语言"
+msgstr "Interface language"
+
+msgid "退出登录"
+msgstr "Sign out"
+
+#, python-format
+msgid "%(title)s的说明"
+msgstr "About %(title)s"
+
+msgid "选择入口 · 工厂 ERP"
+msgstr "Choose a workspace · Factory ERP"
+
+msgid "请选择要使用的入口。"
+msgstr "Choose a workspace to continue."
+
+msgid "管理商品、库存、客户和订单"
+msgstr "Manage products, inventory, customers, and orders"
+
+msgid "选购商品、下单并查看订单"
+msgstr "Browse products, place orders, and track progress"
+
+msgid "登录 · 工厂 ERP"
+msgstr "Sign in · Factory ERP"
+
+msgid "返回入口"
+msgstr "Back to workspaces"
+
+msgid "登录工厂端"
+msgstr "Sign in to Factory"
+
+msgid "登录客户端"
+msgstr "Sign in to the customer shop"
+
+msgid "请使用工厂为你开通的账号。"
+msgstr "Sign in with the account set up by your factory."
+
+msgid "登录工厂 ERP"
+msgstr "Sign in to Factory ERP"
+
+msgid "登录"
+msgstr "Sign in"
+
+msgid "导出订单"
+msgstr "Export orders"
+
+msgid "导出当前筛选结果，包含其他页的匹配订单。"
+msgstr ""
+"Export all orders matching the applied filters, including results on other "
+"pages."
+
+msgid "导出当前账号的可见订单，包含其他页。"
+msgstr ""
+"Export all orders visible to this account, including orders on other pages."
+
+msgid "导出内容"
+msgstr "Export contents"
+
+msgid "导出方式"
+msgstr "Export format"
+
+msgid "Excel 工作簿（.xlsx）"
+msgstr "Excel workbook (.xlsx)"
+
+msgid "CSV 表格（.csv）"
+msgstr "CSV spreadsheet (.csv)"
+
+msgid "打印或另存为 PDF"
+msgstr "Print or save as PDF"
+
+msgid "返回订单"
+msgstr "Back to orders"
+
+msgid "登录尝试次数过多，请稍后再试。"
+msgstr "Too many sign-in attempts. Try again later."
+
+msgid "问题反馈"
+msgstr "Feedback"
+
+msgid "写邮件"
+msgstr "Write an email"
+
+msgid "写留言"
+msgstr "New message"
+
+msgid "全部留言"
+msgstr "All messages"
+
+msgid "我的留言"
+msgstr "My messages"
+
+msgid "暂无留言。"
+msgstr "No messages yet."
+
+msgid "返回留言板"
+msgstr "Back to the message board"
+
+msgid "提交留言"
+msgstr "Post message"
+
+msgid "发送回复"
+msgstr "Send reply"
+
+msgid "工厂管理员"
+msgstr "Factory administrator"
+
+msgid "你"
+msgstr "You"
+
+#, python-format
+msgid "%(count)s 条回复"
+msgstr "Replies · %(count)s"
+
+msgid "主题"
+msgstr "Subject"
+
+msgid "留言内容"
+msgstr "Message"
+
+msgid "回复内容"
+msgstr "Reply"
+
+msgid "留言已提交。"
+msgstr "Your message was posted."
+
+msgid "回复已发送。"
+msgstr "Your reply was sent."
+
+msgid "前往相关页面"
+msgstr "Open related pages"
+
+msgid "在新标签页打开"
+msgstr "Opens in a new tab"
+
+msgid "请输入有效的截止日期。"
+msgstr "Enter a valid end date."
+
+msgid "查看最新销量"
+msgstr "View latest sales"
+
+msgid "排序"
+msgstr "Sort by"
+
+msgid "最多可下单"
+msgstr "Maximum orderable units"
+
+msgid "商品详情"
+msgstr "Product details"
+
+#, python-format
+msgid "可下单数量不超过 %(quantity)s"
+msgstr "Available to order: %(quantity)s or fewer"
+
+msgid "当前对话"
+msgstr "Current conversation"
+
+msgid "开始新对话"
+msgstr "Start a new conversation"
+
+msgid "继续追问"
+msgstr "Ask a follow-up"
+
+msgid "AI 助手会处理本次问题、相关对话上下文及回答所需的 ERP 数据。"
+msgstr ""
+"The AI assistant processes your question, relevant conversation history, and ERP data "
+"needed to answer."
+
+msgid "对话已在其他页面更新，请核对后重试。"
+msgstr ""
+"This conversation was updated in another tab. Review it and try again."
+
+msgid "无法重置对话，请刷新后重试。"
+msgstr "Could not reset the conversation. Refresh and try again."
+
+msgid "查询天数必须在 1 到 365 天之间。"
+msgstr "Choose a sales period of 1 to 365 days."
+
+msgid "营收表"
+msgstr "Revenue table"
+
+msgid "按北京时间结单日统计已完成订单货值。"
+msgstr "Totals completed order values by completion date, Beijing time."
+
+msgid "货值按下单时的金额计算，货款线下结算。"
+msgstr ""
+"Order values use the amounts recorded at checkout. Payment is settled "
+"offline."
+
+msgid "本期订单数"
+msgstr "Orders this period"
+
+msgid "查看已完成订单"
+msgstr "View completed orders"
+
+msgid "开始日期"
+msgstr "Start date"
+
+msgid "结束日期"
+msgstr "End date"
+
+msgid "请输入有效的日期。"
+msgstr "Enter a valid date."
+
+msgid "请选择开始日期和结束日期。"
+msgstr "Choose a start and end date."
+
+msgid "开始日期不能晚于结束日期。"
+msgstr "The start date must be on or before the end date."
+
+msgid "日期须在 1900-01-01 至今天之间。"
+msgstr "Choose a date between 1900-01-01 and today."
+
+msgid "查询时间范围最多 365 天。"
+msgstr "Choose a date range of up to 365 days."
+
+msgid "单次最多查询 365 天。"
+msgstr "Up to 365 days per query."
+
+msgid "按天数查询"
+msgstr "Search by day count"
+
+msgid "每日出入库记录"
+msgstr "Daily stock activity"
+
+msgid "点日期查看当天的发货和入库明细。"
+msgstr "Select a date to see its shipments and receipts."
+
+msgid "发货数量"
+msgstr "Shipped units"
+
+msgid "展开其余日期"
+msgstr "Show remaining dates"
+
+msgid "收起其余日期"
+msgstr "Hide remaining dates"
+
+msgid "加载当天明细中…"
+msgstr "Loading daily details…"
+
+msgid "当天明细加载失败，请重试。"
+msgstr "Daily details could not be loaded. Try again."
+
+msgid "单独打开明细"
+msgstr "Open details on a separate page"
+
+msgid "当天出入库明细"
+msgstr "Daily stock details"
+
+msgid "当天没有发货或入库记录。"
+msgstr "No shipments or receipts for this date."
+
+msgid "返回出入库统计"
+msgstr "Back to stock movement report"
+
+msgid "导出每日汇总 Excel"
+msgstr "Export daily summary to Excel"
+
+msgid "导出逐笔明细 Excel"
+msgstr "Export transaction details to Excel"
+
+msgid "时间（北京时间）"
+msgstr "Beijing time"
+
+msgid "入库记录编号"
+msgstr "Inbound record ID"
+
+msgid "展开其余订单"
+msgstr "Show remaining orders"
+
+msgid "收起其余订单"
+msgstr "Hide remaining orders"
+
+msgid "展开其余库存流水"
+msgstr "Show remaining stock movements"
+
+msgid "收起其余库存流水"
+msgstr "Hide remaining stock movements"
+
+msgid "按北京时间的订单完成日汇总，金额按下单时的单价计算。"
+msgstr ""
+"Totals use the order completion date in Beijing time and the unit price at "
+"checkout."
+
+msgid "所选日期内没有已完成的订单。"
+msgstr "No completed orders in the selected date range."
+
+msgid "导出 Excel"
+msgstr "Export to Excel"
+
+msgid "合计"
+msgstr "Total"
+
+msgid "金额合计（元）"
+msgstr "Total amount (CNY)"
+
+msgid "历史记录"
+msgstr "History"
+
+msgid "返回当前对话"
+msgstr "Back to current conversation"
+
+#, python-format
+msgid "保留最近 %(limit)s 条问答，时间为北京时间。"
+msgstr ""
+"Keeps the last %(limit)s questions and answers. Times are shown in Beijing "
+"time."
+
+msgid "时间未记录"
+msgstr "Time not recorded"
+
+msgid "暂无历史问答。"
+msgstr "No saved questions and answers yet."
+
+msgid "没有符合筛选条件的问答。"
+msgstr "No questions and answers match these filters."
+
+msgid "关键词"
+msgstr "Keyword"
+
+msgid "全部 SKU"
+msgstr "All SKUs"
+
+msgid "请选择本人订单中的 SKU。"
+msgstr "Select a SKU from your orders."
+
+msgid "导出筛选"
+msgstr "Export filters"
+
+msgid "下单日期按北京时间计算，单次最多 365 天。"
+msgstr "Order dates use Beijing time. Select up to 365 days per export."
+
+msgid "按 SKU 导出时，汇总显示整单金额，商品明细只列所选 SKU。"
+msgstr ""
+"When selecting a SKU, the summary shows full order totals and item details "
+"show the selected SKU."
+
+msgid "导出 SKU（可多选）"
+msgstr "SKUs to export (select multiple)"
+
+msgid "未勾选时，导出当前筛选下的全部 SKU。"
+msgstr "With no SKUs checked, the export includes all matching SKUs."
+
+msgid "请选择当前筛选结果中的 SKU。"
+msgstr "Choose a SKU from the current results."
+
+msgid "导出所选日期销量（Excel）"
+msgstr "Export sales for selected dates (Excel)"
+
+msgid "币种"
+msgstr "Currency"
+
+msgid "人民币"
+msgstr "Chinese yuan (CNY)"
+
+msgid "美元"
+msgstr "US dollar (USD)"
+
+msgid "请选择有效的币种。"
+msgstr "Select a valid currency."
+
+msgid "请勾选同一币种的商品提交订单。"
+msgstr "Select items in the same currency to place an order."
+
+msgid "客服处"
+msgstr "Customer Service"
+
+msgid "缺货需求"
+msgstr "Restock requests"
+
+msgid "提交缺货需求"
+msgstr "Request out-of-stock quantity"
+
+msgid "填写希望买到的总数量。客服会在缺货需求中回复发货安排。"
+msgstr ""
+"Enter the total quantity you need. Customer Service will reply with a "
+"shipping plan here."
+
+msgid "当前可下单 %(available)s 件"
+msgstr "%(available)s units currently available"
+
+msgid "提交需求"
+msgstr "Submit request"
+
+msgid "需求数量"
+msgstr "Requested quantity"
+
+msgid "期望收货日"
+msgstr "Desired delivery date"
+
+msgid "接受分批发货"
+msgstr "Accept split shipments"
+
+msgid "本批可安排数量"
+msgstr "Quantity for this shipment"
+
+msgid "本批预计发货日"
+msgstr "Estimated ship date"
+
+msgid "余量预计发货日"
+msgstr "Estimated ship date for remaining units"
+
+msgid "给客户的回复"
+msgstr "Reply to customer"
+
+msgid "期望收货日不能早于今天。"
+msgstr "The desired delivery date cannot be before today."
+
+msgid "交期未定时，可先只填写回复。"
+msgstr "If the timing is uncertain, send a reply without a shipment quantity."
+
+msgid "请填写给客户的回复。"
+msgstr "Enter a reply for the customer."
+
+msgid "填写发货日期时，请同时填写本批数量。"
+msgstr "Enter the shipment quantity when providing a ship date."
+
+msgid "本批数量不能超过剩余需求。"
+msgstr "The shipment quantity cannot exceed the remaining request."
+
+msgid "客户要求一次发齐时，本批数量须等于剩余需求。"
+msgstr ""
+"For a single shipment, the quantity must cover the entire remaining request."
+
+msgid "预计发货日不能早于今天。"
+msgstr "An estimated ship date cannot be before today."
+
+msgid "可用库存不足，请填写本批预计发货日。"
+msgstr ""
+"There is insufficient stock. Please enter the estimated ship date for this "
+"shipment."
+
+msgid "有余量时才填写，日期不能早于本批预计发货日。"
+msgstr ""
+"Enter a date only if units remain. The date must be on or after this "
+"shipment's estimated ship date."
+
+msgid "已转订单"
+msgstr "Converted to orders"
+
+msgid "待客户确认"
+msgstr "Awaiting customer confirmation"
+
+msgid "等待补货安排"
+msgstr "Awaiting restock plan"
+
+msgid "部分已转订单"
+msgstr "Partially ordered"
+
+msgid "待客服回复"
+msgstr "Awaiting Customer Service reply"
+
+msgid "当前库存已满足该数量，可返回商品页直接下单。"
+msgstr ""
+"That quantity is in stock. Return to the product page to place an order."
+
+msgid "缺货需求已提交，客服回复将在这里显示。"
+msgstr "Restock request submitted. Customer Service replies will appear here."
+
+msgid "此需求当前无法回复，请核对剩余数量及商品规格。"
+msgstr ""
+"This request cannot be answered now. Check the remaining quantity and the "
+"product variant."
+
+msgid "客服回复已更新，请重新核对。"
+msgstr "The Customer Service reply has changed. Please review it again."
+
+msgid "已回复客户。"
+msgstr "Reply sent to customer."
+
+msgid "方案已更新，请按最新回复确认。"
+msgstr "The plan has changed. Please review and confirm the latest reply."
+
+msgid "查看留言板"
+msgstr "View feedback board"
+
+msgid "共需 %(total)s 件，剩余 %(remaining)s 件"
+msgstr "%(total)s units requested, %(remaining)s remaining"
+
+msgid "暂无缺货需求。"
+msgstr "No restock requests."
+
+msgid "返回客服处"
+msgstr "Back to Customer Service"
+
+msgid "返回缺货需求"
+msgstr "Back to restock requests"
+
+msgid "需求详情"
+msgstr "Request details"
+
+msgid "已转订单数量"
+msgstr "Quantity ordered"
+
+msgid "剩余需求"
+msgstr "Remaining quantity"
+
+msgid "发货方式"
+msgstr "Shipment preference"
+
+msgid "一次发齐"
+msgstr "Ship everything together"
+
+msgid "商品规格已变更或已下架，请重新核对需求。"
+msgstr "This variant has changed or been unlisted. Please review the request."
+
+msgid "回复发货安排"
+msgstr "Reply with shipping plan"
+
+msgid "客户确认时按 SKU 的价格和可用库存下单。"
+msgstr "Price and available stock are checked when the customer confirms."
+
+msgid "回复客户"
+msgstr "Reply to customer"
+
+msgid "客服回复"
+msgstr "Customer Service replies"
+
+msgid "已更新"
+msgstr "Superseded"
+
+msgid "确认本批并下单"
+msgstr "Confirm shipment and order"
+
+msgid "等本批库存备齐后可确认下单。"
+msgstr "You can confirm this shipment once the stock is ready."
+
+msgid "请等待客服更新发货安排。"
+msgstr "Please wait for Customer Service to update the shipping plan."
+
+msgid "暂无客服回复。"
+msgstr "No Customer Service replies yet."
+
+msgid "等待到货"
+msgstr "Awaiting stock"
+
+msgid "客服部"
+msgstr "Support"
+
+msgid "添加图片"
+msgstr "Add images"
+
+msgid "可从手机相册或电脑选图。每条最多 4 张，单张最多 5 MB，支持 JPG、PNG、WebP。"
+msgstr ""
+"Choose images from your phone or computer. Attach up to 4 JPG, PNG or WebP "
+"images per message, up to 5 MB each."
+
+msgid "每条消息最多 4 张图片。"
+msgstr "You can attach up to 4 images per message."
+
+msgid "请填写文字或添加图片。"
+msgstr "Enter a message or attach an image."
+
+msgid "图片不能超过 %(limit)s MB。"
+msgstr "Images must be %(limit)s MB or smaller."
+
+msgid "请选择静态图片。"
+msgstr "Choose a still image."
+
+msgid "无法读取图片，请重新上传。"
+msgstr "The image could not be read. Please upload it again."
+
+msgid "全部会话"
+msgstr "All conversations"
+
+msgid "我的会话"
+msgstr "My conversations"
+
+msgid "已回复"
+msgstr "Replied"
+
+msgid "返回客服部"
+msgstr "Back to Support"
+
+msgid "工厂客服"
+msgstr "Factory Support"
+
+msgid "查看原图"
+msgstr "View full image"
+
+msgid "怎么把图片和文字一起发给客服？"
+msgstr "How do I send a message with images to Support?"
+
+msgid "在哪里给客户回复图片和文字？"
+msgstr "Where can I reply to a customer with images and text?"
+
+msgid "客户接待"
+msgstr "Customer inbox"
+
+msgid "客户会话"
+msgstr "Customer conversations"
+
+msgid "返回客户接待"
+msgstr "Back to customer inbox"
+
+msgid "返回问题反馈"
+msgstr "Back to issue reporting"
+
+msgid "筛选会话"
+msgstr "Filter conversations"
+
+msgid "待回复"
+msgstr "Awaiting reply"
+
+msgid "暂无客户会话。"
+msgstr "No customer conversations yet."
+
+msgid "暂无待回复的客户会话。"
+msgstr "No customer conversations awaiting a reply."
+
+msgid "AI 入库草稿"
+msgstr "AI receiving drafts"
+
+msgid "送货单文字"
+msgstr "Delivery note text"
+
+msgid "送货单照片"
+msgstr "Delivery note photo"
+
+msgid "例如 SKU ABC-001 2 箱，批号 A123，有效期 2027-06-30"
+msgstr "For example: SKU ABC-001, 2 cartons, lot A123, expires 2027-06-30"
+
+msgid "JPG、PNG 或 WebP，最大 10 MB。"
+msgstr "JPG, PNG or WebP, up to 10 MB."
+
+msgid "请选择一种来源：粘贴送货单文字或上传一张照片。"
+msgstr "Choose one source: paste delivery note text or upload one photo."
+
+msgid "实际入库数量"
+msgstr "Quantity received"
+
+msgid "批号"
+msgstr "Lot number"
+
+msgid "有效期"
+msgstr "Expiration date"
+
+msgid "没有读到清晰文字，请重拍送货单或直接粘贴文字。"
+msgstr ""
+"No clear text was read. Retake the photo or paste the delivery note text."
+
+msgid "送货单内容过长，请分段粘贴文字生成草稿。"
+msgstr ""
+"The delivery note is too long. Paste it in sections to generate drafts."
+
+msgid "已保留送货单文字和基础识别结果，请逐行补全。"
+msgstr ""
+"The delivery note text and basic extraction were saved. Complete each line "
+"before receiving."
+
+msgid "一份草稿最多 40 行，请核对送货单是否还有未列出的商品。"
+msgstr ""
+"A draft can contain up to 40 lines. Check the delivery note for omitted "
+"items."
+
+msgid "未找到该 SKU，请核对商品档案。"
+msgstr "SKU not found. Check the product record."
+
+msgid "请至少确认一条入库明细。"
+msgstr "Confirm at least one receipt line."
+
+msgid "有 SKU 无法匹配，请核对后重试。"
+msgstr "Some SKUs could not be matched. Check them and try again."
+
+msgid "送货单入库草稿 #%(number)s"
+msgstr "Delivery note receipt draft #%(number)s"
+
+msgid "批号 %(lot)s"
+msgstr "Lot %(lot)s"
+
+msgid "有效期 %(date)s"
+msgstr "Expires %(date)s"
+
+msgid "生成收货草稿"
+msgstr "Create a receiving draft"
+
+msgid "粘贴送货单文字或上传照片。识别后逐行核对，再确认入库。"
+msgstr ""
+"Paste the delivery note text or upload a photo. Review each extracted line "
+"before receiving."
+
+msgid "查看草稿与收货记录"
+msgstr "View drafts and receipts"
+
+msgid "照片在本机识别。送货单文字会交给 AI 整理。"
+msgstr "Photos are read locally. AI organizes the delivery note text."
+
+msgid "生成草稿"
+msgstr "Generate draft"
+
+msgid "草稿与收货记录"
+msgstr "Drafts and receipts"
+
+msgid "收货单"
+msgstr "Receipt"
+
+msgid "待核对"
+msgstr "Needs review"
+
+msgid "暂无草稿或收货记录。"
+msgstr "No drafts or receipts yet."
+
+msgid "移除此行"
+msgstr "Remove this line"
+
+msgid "查看送货单文字"
+msgstr "View delivery note text"
+
+msgid "逐行核对收货明细"
+msgstr "Review receipt lines"
+
+msgid "实际入库数量以 SKU 的库存单位为准。送货单上的箱、包等请先核对换算。"
+msgstr ""
+"Enter the received quantity in the SKU's stock unit. Verify carton and pack "
+"conversions first."
+
+msgid "已经登记过在途的货物，请到原批次确认入库，避免重复登记。"
+msgstr ""
+"For goods already registered as inbound, confirm receipt on the original "
+"shipment to avoid double-counting."
+
+msgid "添加一行"
+msgstr "Add a line"
+
+msgid "确认收货并入库"
+msgstr "Confirm receipt and add stock"
+
+msgid "已确认的收货明细"
+msgstr "Confirmed receipt lines"
+
+msgid "修改密码"
+msgstr "Change password"
+
+msgid "确认密码"
+msgstr "Confirm password"
+
+msgid "当前密码"
+msgstr "Current password"
+
+msgid "当前密码不正确。"
+msgstr "The current password is incorrect."
+
+msgid "新密码必须与当前密码不同。"
+msgstr "Choose a different password."
+
+msgid "两次输入的密码不一致。"
+msgstr "The two passwords do not match."
+
+msgid "密码过于常见，请选择更难猜的密码。"
+msgstr "This password is too common. Choose a stronger password."
+
+msgid "密码不能只包含数字。"
+msgstr "The password cannot contain only digits."
+
+msgid "密码与账号资料过于相似。"
+msgstr "The password is too similar to your account details."
+
+msgid "这是临时密码。请设置自己的密码后继续。"
+msgstr "Set your own password to replace the temporary password."
+
+msgid "密码已修改。"
+msgstr "Password changed."
+
+msgid "收货备注"
+msgstr "Delivery instructions"
+
+msgid "收货备注（选填）"
+msgstr "Delivery instructions (optional)"
+
+msgid "收货备注最多 500 字。"
+msgstr "Delivery instructions cannot exceed 500 characters."
+
+msgid "取消原因（选填）"
+msgstr "Cancellation reason (optional)"
+
+msgid "客户已撤回"
+msgstr "Withdrawn by customer"
+
+msgid "客服已关闭"
+msgstr "Closed by support"
+
+msgid "关闭缺货需求"
+msgstr "Close restock request"
+
+msgid "确认关闭"
+msgstr "Confirm closure"
+
+msgid "撤回缺货需求"
+msgstr "Withdraw restock request"
+
+msgid "确认撤回"
+msgstr "Confirm withdrawal"
+
+msgid "关闭原因（客户可见）"
+msgstr "Closure reason (visible to customer)"
+
+msgid "请填写关闭原因，最多 500 字。"
+msgstr "Enter a closure reason of up to 500 characters."
+
+msgid "需求已更新，当前无法关闭或撤回。"
+msgstr "The request has changed and cannot be closed or withdrawn."
+
+msgid "期望收货日已过"
+msgstr "Requested delivery date has passed"
+
+msgid "AI 查询已达到使用上限，请稍后重试。"
+msgstr "You have reached the AI usage limit. Try again later."
+
+msgid "北京时间 %(day)s，订单发货 %(units)s 件。"
+msgstr "On %(day)s (Beijing time), %(units)s order units were shipped."
+
+msgid "同意将送货单文字提交给 AI 整理"
+msgstr "Allow the AI service to process the delivery note text"
+
+msgid "照片在本机识别。只有勾选同意时，才会向 AI 服务提交送货单文字。"
+msgstr ""
+"Photos are processed locally. Delivery note text is sent to the AI service "
+"only if you opt in."
+
+msgid "每箱件数"
+msgstr "Units per case"
+
+msgid "送货单使用包装单位，请换算后填写实际件数。"
+msgstr ""
+"Convert the packaging unit on the delivery note to individual units before "
+"confirming."
+
+msgid "%(cases)s 箱 × %(size)s 件/箱 = %(total)s 件，请核对。"
+msgstr ""
+"Verify the conversion: %(cases)s cases × %(size)s units per case = %(total)s"
+" units."
+
+msgid "盘点与系统库存一致。"
+msgstr "The count matches the recorded stock."
+
+msgid "盘点确认"
+msgstr "Stock count confirmed"
+
+msgid "分批发货"
+msgstr "Ship in batches"
+
+msgid "分批发货记录"
+msgstr "Shipment batches"
+
+msgid "按下单顺序分配后，本单可发库存不足。可分批发货，或在补货后继续。"
+msgstr ""
+"Allocated stock cannot cover the order. Ship a partial batch or wait for "
+"replenishment."
+
+msgid "本批生成关联发货单，剩余商品继续留在原订单。"
+msgstr ""
+"This batch creates a linked shipment order. Remaining items stay on the "
+"original order."
+
+msgid "本批最多"
+msgstr "Maximum for this batch"
+
+msgid "确认本批发货"
+msgstr "Confirm this shipment"
+
+msgid "原订单"
+msgstr "Original order"
+
+msgid "本批已发货，剩余商品保留在原订单。"
+msgstr "The batch was shipped. Remaining items stay on the original order."
+
+msgid "请填写本批发货数量。"
+msgstr "Enter the shipment quantity."
+
+msgid "发货凭据无效，请刷新后重试。"
+msgstr "The shipment request expired. Reload and try again."
+
+msgid "这次发货已处理，请刷新后再操作。"
+msgstr "This shipment was already processed. Reload before continuing."
+
+msgid "请按缺货需求中已确认的批次发货。"
+msgstr "Ship the batch confirmed in the restock request."
+
+msgid "本批数量超过订单剩余数量，请刷新后核对。"
+msgstr "This batch exceeds the order balance. Reload and review quantities."
+
+msgid "本批包含全部剩余商品，请使用整单发货。"
+msgstr "Use full shipment when dispatching all remaining items."
+
+msgid "商品「%(name)s」实物库存按订单顺序分配后不足，请核对或分批发货。"
+msgstr ""
+"Allocated stock for %(name)s is insufficient. Review stock or ship a partial"
+" batch."
+
+msgid "业务操作日志"
+msgstr "Business audit log"
+
+msgid "SKU 规格"
+msgstr "SKU variant"
+
+msgid "查看变更前后"
+msgstr "View changes"
+
+msgid "变更前"
+msgstr "Before"
+
+msgid "变更后"
+msgstr "After"
+
+msgid "还没有业务操作记录。"
+msgstr "No business changes recorded yet."
+
+msgid "客户订单"
+msgstr "Customer orders"
+
+msgid "已完成订单金额"
+msgstr "Value of completed orders"
+
+msgid "查看该客户的订单"
+msgstr "View this customer's orders"
+
+msgid "共 %(count)s 款"
+msgstr "%(count)s SKU variants"
+
+msgid "消费金额"
+msgstr "Purchase amount"
+
+msgid "每日出入库"
+msgstr "Daily stock movements"
+
+msgid "订单明细"
+msgstr "Order lines"
+
+msgid "上方金额为所选期间合计。下方先显示 %(day)s。"
+msgstr ""
+"The amount above covers the full selected period. The first displayed date "
+"is %(day)s."
+
+msgid "结单收款"
+msgstr "Settlement"
+
+msgid "待结单收款"
+msgstr "Awaiting settlement"
+
+msgid "查看到期订单"
+msgstr "View due orders"
+
+msgid "请核对收款后确认结单。"
+msgstr "Confirm receipt of payment before closing the order."
+
+msgid "去结单"
+msgstr "Go to order closing"
+
+msgid "确认发货满 15 天后提醒结单收款。"
+msgstr "A settlement reminder appears 15 days after shipment is confirmed."
+
+msgid "查看发货倒计时"
+msgstr "View shipment countdowns"
+
+#, python-format
+msgid "%(days)s 天 %(clock)s"
+msgstr "%(days)s d %(clock)s"
+
+msgid "已到期，待结单收款"
+msgstr "Due for settlement"
+
+msgid "提醒时间（北京时间）"
+msgstr "Reminder time (Beijing time)"
+
+msgid "缺少发货时间，待核对"
+msgstr "Shipment time missing. Review required."
+
+msgid "所有已发货未结单"
+msgstr "All shipped, open orders"
+
+msgid "仅看已到期"
+msgstr "Due orders only"
+
+msgid "发货时间（北京时间）"
+msgstr "Shipment time (Beijing time)"
+
+msgid "暂无到期未结单的订单。"
+msgstr "No orders are due for settlement."
+
+msgid "暂无已发货未结单的订单。"
+msgstr "No shipped orders are open."
+
+msgid "财务端"
+msgstr "Finance portal"
+
+msgid "登录财务端"
+msgstr "Sign in to Finance"
+
+msgid "查看结单流水和货款截止日期"
+msgstr "Review closed orders and payment deadlines"
+
+msgid "财务工作台"
+msgstr "Finance dashboard"
+
+msgid "订单货款线下结算。以下时间均为北京时间。"
+msgstr "Order payments are settled offline. All times shown are Beijing time."
+
+msgid "待收货款"
+msgstr "Receivables"
+
+msgid "收款截止时间为实际发货后 15 天。"
+msgstr "Payment is due 15 days after shipment."
+
+msgid "全部待收"
+msgstr "All receivables"
+
+msgid "应收金额"
+msgstr "Amount due"
+
+msgid "收款截止时间"
+msgstr "Payment deadline"
+
+msgid "近期结单流水"
+msgstr "Recent closed orders"
+
+msgid "按结单时间和订单货值统计。"
+msgstr "Based on closing time and order value."
+
+msgid "财务账号"
+msgstr "Finance accounts"
+
+msgid "开通财务账号"
+msgstr "Create finance account"
+
+msgid "财务账号已开通。"
+msgstr "Finance account created."
+
+msgid "财务账号已启用。"
+msgstr "Finance account enabled."
+
+msgid "财务账号已停用。"
+msgstr "Finance account disabled."
+
+msgid "财务密码已重设。"
+msgstr "Finance password reset."
+
+msgid "重设财务密码"
+msgstr "Reset finance password"
+
+msgid "暂无财务账号"
+msgstr "No finance accounts"
+
+msgid "财务人员使用独立账号登录财务端，只读查看订单流水和收款截止时间。"
+msgstr ""
+"Finance staff use separate accounts with read-only access to order records "
+"and payment deadlines."
+
+msgid "结单时间"
+msgstr "Closing time"
+
+msgid "近 7 天已结单的订单金额是多少？"
+msgstr "What is the value of orders closed in the past 7 days?"
+
+msgid "现在哪些货款已到期？按币种汇总。"
+msgstr "Which payments are now due? Summarize by currency."
+
+msgid "在哪里查看待收货款和截止时间？"
+msgstr "Where can I find receivables and payment deadlines?"
+
+msgid "全部币种"
+msgstr "All currencies"
+
+msgid "返回财务工作台"
+msgstr "Back to Finance"
+
+msgid "库存分类按商品当前分类显示。"
+msgstr "Inventory categories reflect each product’s current category."
+
+msgid "暂无商品明细。"
+msgstr "No product lines."
+
+msgid "近期流水"
+msgstr "Recent ledger"
+
+msgid "账单笔数"
+msgstr "Bills"
+
+msgid "请选择有效的时间范围。"
+msgstr "Select a valid date range."
+
+msgid "打开流水工作台"
+msgstr "Open the ledger"
+
+msgid "返回流水工作台"
+msgstr "Back to the ledger"
+
+msgid "按北京时间查看历史结单账单，支持按日期和币种筛选。"
+msgstr ""
+"View closed-order bills by Beijing date and filter by date or currency."
+
+msgid "账单汇总"
+msgstr "Bill summary"
+
+msgid "导出流水"
+msgstr "Export ledger"
+
+msgid "导出所有符合筛选条件的账单，包含其他页。"
+msgstr "Export all bills that match the filters, including other pages."
+
+msgid "结单时间（北京时间）"
+msgstr "Closing time (Beijing time)"
+
+msgid "当前库存分类"
+msgstr "Current inventory category"
+
+msgid "送货单表格"
+msgstr "Delivery note spreadsheet"
+
+msgid "Excel（.xlsx）或 CSV，最大 5 MB，每份最多 40 行。"
+msgstr "Excel (.xlsx) or CSV, up to 5 MB and 40 rows per file."
+
+msgid "送货单号（选填）"
+msgstr "Delivery note number (optional)"
+
+msgid "有送货单号时请填写，换一张照片或换成表格时也能识别同一张送货单。"
+msgstr ""
+"Enter the delivery note number when available so the same note can be "
+"recognized from a different photo or spreadsheet."
+
+msgid "请选择一种来源：粘贴送货单文字、上传照片或上传表格。"
+msgstr ""
+"Use one source: paste delivery note text, upload a photo, or upload a "
+"spreadsheet."
+
+msgid "这张送货单已经确认入库，请勿重复入库。"
+msgstr ""
+"This delivery note has already been received. Avoid recording it twice."
+
+msgid "已读入表格，请核对明细后确认入库。"
+msgstr "Spreadsheet imported. Review the items before confirming receipt."
+
+msgid "入库模板"
+msgstr "Receiving Template"
+
+msgid "表格内容太大，请把入库明细复制到新的模板。"
+msgstr ""
+"This spreadsheet is too large. Copy the receiving lines into a new template."
+
+msgid "请在 Excel 中保留一张入库明细工作表后重新上传。"
+msgstr "Keep a single receiving worksheet in Excel and upload it again."
+
+#, python-format
+msgid "第 %(row)s 行含有公式或错误值，请粘贴为值。"
+msgstr "Row %(row)s contains a formula or an error. Paste the values only."
+
+msgid "表格包含重复列名，请使用入库模板。"
+msgstr ""
+"This spreadsheet repeats a column heading. Use the receiving template."
+
+msgid "第一行必须包含「SKU」和「实际入库数量」。请下载入库模板，填写本次实际收到的数量。"
+msgstr ""
+"The first row must contain SKU and Received Quantity. Use the receiving "
+"template and enter the quantities actually received."
+
+msgid "一份入库表格最多 40 行，请分开上传。"
+msgstr ""
+"Each receiving spreadsheet can contain up to 40 item rows. Split the file "
+"before uploading."
+
+msgid "表格里没有入库明细。"
+msgstr "This spreadsheet contains no receiving items."
+
+#, python-format
+msgid "第 %(row)s 行的 SKU 无效，请按商品档案填写。"
+msgstr ""
+"The SKU on row %(row)s is invalid. Enter the SKU from the product record."
+
+#, python-format
+msgid "第 %(row)s 行的实际入库数量必须是正整数。"
+msgstr "Received quantity on row %(row)s must be a positive whole number."
+
+#, python-format
+msgid "第 %(row)s 行的批号无效，最多 64 个字符。"
+msgstr "The lot number on row %(row)s is invalid. Use up to 64 characters."
+
+#, python-format
+msgid "第 %(row)s 行的有效期无效，请用 YYYY-MM-DD。"
+msgstr "The expiry date on row %(row)s is invalid. Use YYYY-MM-DD."
+
+msgid "请上传 Excel（.xlsx）或 CSV 文件。"
+msgstr "Upload an Excel (.xlsx) or CSV file."
+
+msgid "入库表格最大 5 MB。"
+msgstr "Receiving spreadsheets can be up to 5 MB."
+
+msgid "无法读取入库表格，请按模板保存为 Excel（.xlsx）或 CSV 后重新上传。"
+msgstr ""
+"The receiving spreadsheet could not be read. Save the completed template as "
+"Excel (.xlsx) or CSV and upload it again."
+
+#, python-format
+msgid "第 %(row)s 行未找到 SKU「%(sku)s」。含前导零的 SKU 请设为文本。"
+msgstr ""
+"SKU %(sku)s on row %(row)s was not found. Format SKUs with leading zeros as "
+"text."
+
+msgid "粘贴送货单文字，或上传照片、表格。生成草稿后逐行核对，再确认入库。"
+msgstr ""
+"Paste delivery note text or upload a photo or spreadsheet. Review each draft"
+" item before confirming receipt."
+
+msgid "下载 Excel 入库模板"
+msgstr "Download Excel receiving template"
+
+msgid "下载 CSV 入库模板"
+msgstr "Download CSV receiving template"
+
+msgid "送货单号"
+msgstr "Delivery note number"
+
+msgid ""
+"打开「AI 入库草稿」，粘贴送货单文字或上传照片（最多 10 MB），也可上传 Excel/CSV。生成草稿后逐行核对 "
+"SKU、实际数量、单位、批号和有效期，最后点「确认收货并入库」。"
+msgstr ""
+"Open AI Receiving Drafts. Paste the delivery note or upload a photo up to 10"
+" MB, or upload Excel or CSV. Review the SKU, quantity, unit, batch and "
+"expiry on each row, then choose Confirm Receipt and Add to Stock."
+
+msgid "实际发货后开始倒计时，满 15 天显示到期并提醒。在「结单收款」点「查看到期订单」，核对货款后点「确认结单」。"
+msgstr ""
+"The countdown starts at actual shipment. After 15 days the order is marked "
+"due and a reminder appears. Open Order Settlement and select View Due "
+"Orders. Verify the amount and select Confirm Order Closure."
+
+msgid ""
+"在工厂工作台的「在途商品」卡片点「新增在途商品」，也可从「入库在途」点「登记入库在途」。填写商品名称、图片、规格与变体、各行数量及预计到仓时间。已有规格用「添加变体」继续加行；新增规格时可手填商品名称，点「填写规格」，填写"
+" SKU、ASIN 和售价。多个新规格用「配置多规格」录入选项，点「生成规格组合」，再给每个 SKU "
+"填数量。详情显示倒计时及北京时间、美东、美西时间。到点从「到仓提醒」查看，实际收货时点「确认入库」，填写实际到仓时间并核对 ASIN 和 SKU。"
+msgstr ""
+"On the Factory Dashboard, select Add Incoming Stock on the Incoming Stock "
+"card, or open Incoming Stock and select Register Incoming Stock. Enter the "
+"product name, image, variants, quantities and expected arrival. Use Add "
+"Variant for existing SKUs. To create a SKU, enter the product name, select "
+"Fill in Variant and enter its SKU, ASIN and price. For several new variants,"
+" select Configure Multiple Options, enter the values and select Generate "
+"Combinations. Set the quantity for each SKU. Details show the countdown and "
+"Beijing, US Eastern and US Pacific times. Check Arrival Reminders when due. "
+"At receipt, choose Confirm Receipt, record the actual arrival time and check"
+" ASIN and SKU."
+
+msgid ""
+"在待出库订单里打开订单号，点「分批发货」，填各 SKU "
+"的本批数量并确认。系统生成本批发货单，只扣本批实物库存和占用，剩余商品留在原订单，可继续分批发货。"
+msgstr ""
+"Open a pending order by number and choose Ship in Batches. Enter the "
+"quantity of each SKU in this shipment and confirm. ERP creates a separate "
+"shipment order and deducts and releases inventory for this shipment. The "
+"remaining items stay on the original order."
+
+msgid ""
+"在「订单与日志」点订单号进入详情。客户提交后先占用库存；点「发货」扣减实物库存并释放相应占用。已出库的历史订单沿用原扣库记录。发货后核对货款，再点「确认结单」。"
+msgstr ""
+"Open the order number in Orders and Logs. Submitting the order reserves "
+"stock. Ship deducts physical stock and releases the reservation. Orders "
+"previously marked dispatched keep the existing stock deduction. After "
+"shipment, verify payment and choose Confirm Order Closure."
+
+msgid ""
+"打开「订单与日志 → 出入库统计」，选日期和商品后应用筛选。点「导出每日汇总 Excel」或「导出逐笔明细 "
+"Excel」分别下载。点列表中的日期可看当天明细，自选范围最多 365 天。"
+msgstr ""
+"Open Orders and Logs → Stock Movement Report, choose the dates and products,"
+" and apply the filters. Download the daily summary or transaction detail as "
+"separate Excel files. Select a date to see its detailed movements. A custom "
+"range can cover up to 365 days."
+
+msgid ""
+"在「商品与库存」展开商品，点「统一增减库存」，勾选要调整的 SKU，填共同增减数量并确认。单独调整一个 SKU 时，从对应规格进入「记库存」。"
+msgstr ""
+"Expand the product in Products and Inventory and select Adjust Inventory "
+"Together. Select the SKUs, enter the common adjustment and confirm. To "
+"adjust one SKU, open Record Stock on its variant."
+
+msgid "打开「库存明细分布」，设置筛选后点「导出」生成 CSV。之前生成的文件可在「导出记录」下载。"
+msgstr ""
+"Open Inventory Distribution, apply filters and click Export to generate a "
+"CSV. Find earlier files under Export History."
+
+msgid ""
+"打开「销量统计」，选日期和 SKU，对应行最右侧显示销售曲线，按北京时间结单日统计完成件数。导出时可勾选多个 "
+"SKU，再点「导出所选日期销量（Excel）」。"
+msgstr ""
+"Open Sales Statistics, choose dates and a SKU. The sales chart appears at "
+"the right of its row and uses completed units by Beijing closing date. To "
+"export, select one or more SKUs and click Export Sales for Selected Dates "
+"(Excel)."
+
+msgid ""
+"点「新增商品」，填写商品资料并上传主图。多规格商品先点「配置多规格」，再为每个变体填 SKU、ASIN、售价、币种及库存，勾选「上架给客户」后保存。"
+msgstr ""
+"Choose Add Product, complete the product details and upload the main image. "
+"For a product with several variants, choose Configure Multiple Options. For "
+"each variant, enter the SKU, ASIN, price, currency and inventory. Select "
+"List for Customers and save."
+
+msgid "在「工厂工作台」点「待出库订单」卡片查看对应订单，点订单号打开详情。"
+msgstr ""
+"Open the Pending Orders card on the Factory Dashboard, then select an order "
+"number to see its details."
+
+msgid "在「客户账号 → 财务账号」新增独立的只读账号。财务人员从财务端登录，可看近期流水和货款期限。"
+msgstr ""
+"In Customer Accounts → Finance Accounts, create a separate read-only "
+"account. Finance staff can sign in through the finance portal to view recent"
+" transactions and payment deadlines."
+
+msgid "在「商品与库存 → 分类设置」新增商品分类，再打开商品的「管理变体」，选该分类后保存。客户端会显示已上架商品所属的启用分类。"
+msgstr ""
+"In Products and Inventory → Category Settings, create a category. Open "
+"Manage Variants for the product, select the category and save. Customers can"
+" see active categories for listed products."
+
+msgid "在「客户账号」点「新增客户」开通。已有账户点进客户详情，再选重设密码。"
+msgstr ""
+"Open Customer Accounts and select Add Customer. For an existing account, "
+"open its details to reset the password."
+
+msgid "在「客服处」打开客户提交的缺货需求，填写本批可发数量、预计发货日及剩余数量的预计发货日，然后发送回复。"
+msgstr ""
+"Open the shortage request in the Support Desk. Enter the quantity and "
+"expected shipment date for this batch and the estimated shipment date for "
+"the remaining quantity, then send your reply."
+
+msgid "从右上角点「客户接待」，可先筛「待回复」。打开客户会话，输入文字、点「添加图片」选择手机相册或电脑中的图片，然后点「发送回复」。"
+msgstr ""
+"Select Customer Inbox at the top right. You can filter for conversations "
+"awaiting a reply. Open a thread, enter text or select Add Images on your "
+"phone or computer, then select Send Reply."
+
+msgid "在商品详情选定规格，点「提交缺货需求」，填写总数量、期望收货日和是否接受分批。打开「缺货需求」查看工厂答复，备齐后点「确认本批并下单」。"
+msgstr ""
+"Choose the variant on the product page and select Submit Shortage Request. "
+"Enter the total quantity, desired delivery date and whether partial "
+"shipments are acceptable. Review the factory's reply in Shortage Requests "
+"and use Confirm Batch and Order when stock is ready."
+
+msgid ""
+"在右上角语言选择旁点「客服部」，点「写留言」。填主题和文字，再点「添加图片」从手机相册或电脑选图，提交后可在原会话看回复。要发邮件，可在客服部点「写邮件」，由本机邮件应用打开。"
+msgstr ""
+"Choose Support next to the language picker and select Write a Message. Enter"
+" a subject and message, then choose Add Images to select a photo on your "
+"phone or computer. Find replies in the same thread. To use email, choose "
+"Write Email to open your email app."
+
+msgid ""
+"打开「消费合集」，按北京时间结单日选近 7 天、近 30 天或自选起止日期，再点「导出 "
+"Excel」。文件包含该期间本人已完成订单的商品汇总和规格明细，自选范围最多 365 天。"
+msgstr ""
+"Open Purchase Summary, use the last 7 days, last 30 days or choose dates in "
+"Beijing time, then select Export Excel. The workbook contains your completed"
+" purchases in the chosen period, with product totals and variant details. "
+"The maximum custom range is 365 days."
+
+msgid "从「历史订单」打开本人的待出库订单，点「取消订单」并确认。详情会显示「已取消」，并释放该订单的占用库存。"
+msgstr ""
+"Open your pending order from Order History. Choose Cancel Order and confirm."
+" The detail page will show Cancelled, and ERP will release its reserved "
+"stock."
+
+msgid "打开商品详情，选规格和数量，点「直接下单」。核对规格、购买数量、单价及合计金额，再点「确认下单」。"
+msgstr ""
+"On the product page, choose the variant and quantity and select Buy Now. "
+"Review the variant, quantity, unit price and total, then choose Confirm "
+"Order."
+
+msgid "打开「购物车」，在商品行改数量，选择可下单且币种相同的商品，再提交订单。其他币种的商品可另下单。"
+msgstr ""
+"Open the Cart and change the quantity on the product row. Select available "
+"items priced in the same currency and place the order. Items in another "
+"currency can be ordered separately."
+
+msgid ""
+"打开「近期流水」，按北京时间结单日选起止日期和币种。可选择账单汇总或订单商品明细，点「导出流水」，格式有 Excel 和 CSV。自选范围最多 365 "
+"天。"
+msgstr ""
+"Open Recent Ledger and choose Beijing closing dates and a currency. Select "
+"an order summary or line-item detail, then export as Excel or CSV. A custom "
+"range can cover up to 365 days."
+
+msgid ""
+"在「财务工作台」的待收货款点「查看到期订单」。截止日按实际发货时间加 15 天计算。点订单号可核对商品明细，由工厂端有权限的人员核对货款并结单。"
+msgstr ""
+"From Receivables on the Finance Dashboard, select View Due Orders. The "
+"deadline is 15 days after actual shipment. Choose an order number to see its"
+" items. Authorized factory staff verify payment and close orders."
+
+msgid "AI 助手只能查阅 ERP 和提供操作指引。请在有权限的页面核对并提交这项操作。"
+msgstr ""
+"The assistant can read ERP data and explain workflows. Review and submit "
+"this action on the appropriate ERP page."
+
+msgid "在右上角打开语言选择，点「简体中文」「繁體中文」或 English。"
+msgstr ""
+"Open the language picker at the top right and choose Simplified Chinese, "
+"Traditional Chinese or English."
+
+msgid "AI 助手只能查阅 ERP 和提供操作指引。请从反馈页面点「写邮件」，在邮件应用核对收件人和内容后发送。"
+msgstr ""
+"The assistant can read ERP data and explain workflows. On the feedback page,"
+" select Write Email. Review the recipient and content in your email app "
+"before sending."
+
+msgid "只有工厂管理员可以开通客户账号。"
+msgstr "Only a factory administrator can open customer accounts."
+
+msgid "在当前可查范围内未找到匹配记录。"
+msgstr "No matching record was found in your available data."
+
+msgid "北京时间 %(start)s 至 %(end)s"
+msgstr "Beijing time %(start)s to %(end)s"
+
+msgid "%(units)s 件"
+msgstr "%(units)s units"
+
+msgid "出库合计"
+msgstr "Total inventory issued"
+
+msgid "订单发货"
+msgstr "Order shipments"
+
+msgid "有货"
+msgstr "In stock"
+
+msgid "库存不足"
+msgstr "Insufficient stock"
+
+msgid "按结单日"
+msgstr "By closing date"
+
+msgid "按取消日期"
+msgstr "By cancellation date"
+
+msgid "按下单日"
+msgstr "By order date"
+
+msgid "货款截止时间（北京）：%(time)s"
+msgstr "Payment deadline (Beijing): %(time)s"
+
+msgid "本次查询未取得数据。请核对商品、订单号或日期范围。"
+msgstr "No data was returned. Check the product, order number or date range."
+
+msgid "请指定其中一个 SKU："
+msgstr "Choose one of these SKUs:"
+
+msgid "请指定其中一个商品："
+msgstr "Choose one of these products:"
+
+msgid "按结单日统计，已完成销量 %(quantity)s。"
+msgstr "Completed sales by closing date: %(quantity)s."
+
+msgid "没有已完成销量。"
+msgstr "There were no completed sales."
+
+msgid "本期合计 %(quantity)s"
+msgstr "Period total: %(quantity)s"
+
+msgid "购买数量 %(quantity)s，金额合计 %(amount)s。"
+msgstr "Purchased %(quantity)s. Total amount: %(amount)s."
+
+msgid "匹配规格 %(count)s 个，可下单 %(quantity)s。"
+msgstr "%(count)s matching variants, %(quantity)s available to order."
+
+msgid "购物车共 %(total)s 项，当前可结算 %(eligible)s 项。"
+msgstr "Cart: %(total)s items, %(eligible)s currently eligible for checkout."
+
+msgid "共 %(batches)s 批，在途 %(pending)s，已入库 %(received)s。"
+msgstr ""
+"%(batches)s batches, %(pending)s in transit and %(received)s received."
+
+msgid "共 %(orders)s 笔，%(quantity)s。"
+msgstr "%(orders)s orders, %(quantity)s."
+
+msgid "共 %(orders)s 笔。"
+msgstr "%(orders)s orders."
+
+msgid "已到期货款"
+msgstr "Overdue receivables"
+
+msgid "打开对应页面可查看其余记录。"
+msgstr "Open the linked page to view the remaining records."
+
+msgid "单日最高 %(quantity)s，日期：%(dates)s。"
+msgstr "Highest daily sales: %(quantity)s on %(dates)s."
+
+msgid "其余同销量日期及完整每日明细可在销售曲线查看。"
+msgstr ""
+"See the sales chart for other tied dates and the full daily breakdown."
+
+msgid "%(item)s：在库 %(stock)s，已占用 %(reserved)s，可下单 %(available)s。"
+msgstr ""
+"%(item)s: %(stock)s on hand, %(reserved)s reserved, %(available)s available "
+"to order."
+
+msgid "%(item)s：可下单 %(quantity)s，单价 %(price)s。"
+msgstr "%(item)s: %(quantity)s available to order, unit price %(price)s."
+
+msgid "订单货值 %(amount)s。"
+msgstr "ERP order value: %(amount)s."
+
+msgid "订单货值（按结单日）"
+msgstr "ERP order value by closing date"
+
+msgid "待核对实际发货时间"
+msgstr "Verify the actual shipment time"
+
+msgid "较上期 %(change)s"
+msgstr "Change from the previous period: %(change)s"
+
+msgid "%(orders)s 笔"
+msgstr "%(orders)s orders"
+
+msgid "已完成销量"
+msgstr "Completed sales"
+
+msgid "本人已完成订单"
+msgstr "Your completed orders"
+
+msgid "%(label)s：北京 %(beijing)s / 美东 %(east)s / 美西 %(west)s"
+msgstr ""
+"%(label)s: Beijing %(beijing)s / US Eastern %(east)s / US Pacific %(west)s"
+
+msgid "本人订单"
+msgstr "Your orders"
+
+msgid "工厂订单"
+msgstr "Factory orders"
+
+msgid "单价 %(currency)s %(price)s"
+msgstr "Unit price %(currency)s %(price)s"
+
+msgid "小计 %(currency)s %(amount)s"
+msgstr "Subtotal %(currency)s %(amount)s"
+
+msgid "请先说明要查的商品、订单或报表。"
+msgstr "Which product, order or report would you like to check?"
+
+msgid "已确认收货明细"
+msgstr "Confirmed receipt lines"
+
+msgid "待核对收货草稿"
+msgstr "Receipt draft to review"
+
+msgid "导出收货明细 Excel"
+msgstr "Export receipt lines (Excel)"
+
+msgid "导出收货明细 CSV"
+msgstr "Export receipt lines (CSV)"
+
+msgid "待核对的导出使用已保存的草稿。确认入库后可导出实际入库明细。"
+msgstr ""
+"Draft exports use the saved draft. Confirm the receipt to export the actual "
+"stock received."
+
+msgid "批量提交请使用下方模板。填 SKU 和实际入库数量，批号与有效期可选。"
+msgstr ""
+"Use the template below for bulk uploads. Fill in SKU and actual quantity "
+"received. Lot and expiration date are optional."
+
+msgid "未读消息"
+msgstr "Unread messages"
+
+msgid "选择 SKU（可多选）"
+msgstr "Select SKUs"
+
+msgid "可勾选多个 SKU 导出，或勾选 2 到 6 个 SKU 对比。未勾选时导出全部筛选结果。"
+msgstr ""
+"Select SKUs to export, or select two to six to compare. Clear the selection "
+"to export all filtered results."
+
+msgid "请从当前结果中选择 2 到 6 个 SKU 进行对比。"
+msgstr "Select two to six SKUs from the current results."
+
+msgid "对比所选 SKU 曲线"
+msgstr "Compare selected SKUs"
+
+msgid "SKU 销量曲线对比"
+msgstr "SKU sales comparison"
+
+msgid "同一纵轴，按北京时间结单日统计"
+msgstr "Shared scale by closing date in Beijing time"
+
+msgid "对比 SKU"
+msgstr "SKUs in comparison"
+
+msgid "下月销量与备货预测"
+msgstr "Next-month sales and stock forecast"
+
+msgid "按最近 30 个完整自然日（%(first)s 至 %(last)s）的已完成销量计算日均，乘以下月天数并向上取整。"
+msgstr ""
+"The forecast uses average daily completed sales for the last 30 full days "
+"(%(first)s to %(last)s), multiplied by the number of days in the next month "
+"and rounded up."
+
+msgid "建议备货量按月底前和下月的预计需求，扣除当前可下单库存及下月底前预计到仓的数量计算。已过预计到仓时间且未入库的批次不计入可用供给。"
+msgstr ""
+"Suggested stock covers expected demand through next month, minus orderable "
+"inventory and incoming stock expected by then. Overdue unreceived shipments "
+"are excluded."
+
+msgid "预测下月销量"
+msgstr "Next-month sales forecast"
+
+msgid "建议备货量"
+msgstr "Suggested restock"
+
+msgid "本月剩余预计需求"
+msgstr "Forecast for the rest of this month"
+
+msgid "可下单库存"
+msgstr "Orderable inventory"
+
+msgid "计入预测的在途量"
+msgstr "Incoming stock included"
+
+msgid "历史样本"
+msgstr "Recent sales history"
+
+msgid "近 30 个完整日无已完成销量"
+msgstr "No completed sales in the last 30 full days"
+
+msgid "搜索方式"
+msgstr "Search by"
+
+msgid "按 SKU"
+msgstr "By SKU"
+
+msgid "按 ASIN"
+msgstr "By ASIN"
+
+msgid "搜索 SKU 或 ASIN"
+msgstr "Search SKU or ASIN"
+
+msgid "输入编号"
+msgstr "Enter a code"
+
+msgid "未找到匹配的 SKU"
+msgstr "No matching SKUs"
+
+msgid "已选 {count} 个 SKU"
+msgstr "{count} SKUs selected"
+
+msgid "批量搜索"
+msgstr "Batch search"
+
+msgid "粘贴多个 SKU 或 ASIN"
+msgstr "Paste multiple SKUs or ASINs"
+
+msgid "在当前筛选结果中精确匹配，支持混贴 SKU 和 ASIN。用换行、逗号或空格分隔。"
+msgstr ""
+"Match exact codes in the current report. You can mix SKUs and ASINs, "
+"separated by new lines, commas or spaces."
+
+msgid "勾选匹配项"
+msgstr "Select matches"
+
+msgid "清空已选"
+msgstr "Clear selection"
+
+msgid "未匹配编号"
+msgstr "Unmatched codes"
+
+msgid "匹配 {count} 个 SKU"
+msgstr "{count} matching SKUs"
+
+msgid "调整对比商品"
+msgstr "Change products"
+
+msgid "销量口径"
+msgstr "Sales measure"
+
+msgid "累计销量"
+msgstr "Cumulative sales"
+
+msgid "缩小时间范围"
+msgstr "Zoom date range"
+
+msgid "恢复全区间"
+msgstr "Reset date range"
+
+msgid "日期须在报表范围内，开始日期不能晚于结束日期。"
+msgstr ""
+"Use dates inside the report range, with the start date on or before the end "
+"date."
+
+msgid "悬停或点按查看日期，点击商品旁的色标切换曲线。"
+msgstr ""
+"Hover or tap to inspect a date. Use the color marker next to each product to"
+" toggle its line."
+
+msgid "点选商品旁的开关来显示曲线。"
+msgstr "Use a product switch to show its curve."
+
+msgid "对比商品销量明细"
+msgstr "Sales details for compared products"
+
+msgid "销量明细"
+msgstr "Sales details"
+
+msgid "当日"
+msgstr "That day"
+
+msgid "截至当日"
+msgstr "Through that day"
+
+msgid "区间合计"
+msgstr "Range total"
+
+msgid "显示 %(sku)s 曲线"
+msgstr "Show %(sku)s trend"
+
+msgid "所选送货单照片"
+msgstr "Selected delivery note photo"
+
+msgid "查看大图"
+msgstr "View full image"
+
+msgid "已建档，未上架"
+msgstr "In inventory, unlisted"
+
+msgid "待关联商品"
+msgstr "Product match required"
+
+msgid "查看库存待关联"
+msgstr "View unmatched items in inventory"
+
+msgid "待关联明细"
+msgstr "Unmatched receipt lines"
+
+msgid "入库待关联"
+msgstr "Unmatched receipt items"
+
+msgid "按送货单核对编号，建档或回到草稿选择已有 SKU，再确认入库。"
+msgstr ""
+"Check the code on the delivery note. Create a product or return to the draft"
+" and select an existing SKU before receiving."
+
+msgid "识别到的商品"
+msgstr "Recognized item"
+
+msgid "送货单"
+msgstr "Delivery note"
+
+msgid "未识别编号"
+msgstr "Code not recognized"
+
+msgid "核对草稿"
+msgstr "Review draft"
+
+msgid "设置"
+msgstr "Settings"
+
+msgid "功能介绍"
+msgstr "Feature guide"
+
+msgid "返回设置"
+msgstr "Back to settings"
+
+msgid "查看各项功能的用途、操作提示和入口。"
+msgstr "Find what each feature does, how to use it, and where to open it."
+
+msgid "更新当前账号的登录密码。"
+msgstr "Change the password for your current account."
+
+msgid "库存分布"
+msgstr "Stock distribution"
+
+msgid "入库草稿"
+msgstr "Receipt drafts"
+
+msgid "查看待出库、在途和待结单情况，也可登记新批次或建立入库草稿。"
+msgstr ""
+"See pending shipments, incoming batches, and orders awaiting settlement. "
+"Register an incoming batch or start a receipt draft."
+
+msgid "维护商品、规格、价格与上架状态，并查看或调整库存。"
+msgstr ""
+"Manage products, variants, prices, and listing status. Review or adjust "
+"stock."
+
+msgid "按商品和规格查看库存、预留量与可售量，并导出筛选后的结果。"
+msgstr ""
+"Review stock, reservations, and available units by product and variant. "
+"Export the filtered results."
+
+msgid "登记预计到仓的批次，查看到仓提醒，收到货后核对数量并确认入库。"
+msgstr ""
+"Register expected arrivals, review arrival reminders, and check quantities "
+"before confirming receipt."
+
+msgid "从工作台导入送货单文字、照片或表格，在草稿中逐行核对 SKU 和数量后入库。"
+msgstr ""
+"Import delivery-note text, a photo, or a spreadsheet from the dashboard. "
+"Verify each SKU and quantity in the draft before receiving stock."
+
+msgid "查看订单、处理发货和取消记录，也可查找归档订单。"
+msgstr ""
+"Review orders, manage shipments, and find cancellation records or archived "
+"orders."
+
+msgid "查看已发货未结单的订单。核对实际收款，再完成结单。"
+msgstr ""
+"Find shipped orders awaiting settlement. Verify the payment received before "
+"settling an order."
+
+msgid "按日期和 SKU 核对实际入库、出库和库存调整记录，支持导出。"
+msgstr ""
+"Review and export receipts, shipments, and stock adjustments by date and "
+"SKU."
+
+msgid "按日期查看已完成订单的销量和金额，可按商品或规格查看趋势。"
+msgstr ""
+"See quantities and amounts from completed orders by date. Open trends for an"
+" individual product or variant."
+
+msgid "提交工厂端使用中遇到的问题，查看管理员的回复。"
+msgstr ""
+"Report issues in the factory workspace and read replies from an "
+"administrator."
+
+msgid "用自然语言询问操作步骤，或查询当前账号有权访问的 ERP 数据。"
+msgstr ""
+"Ask for instructions or query ERP data available to your account in plain "
+"language."
+
+msgid "浏览已上架的商品，用分类或 SKU 查找规格，查看价格并选购。"
+msgstr ""
+"Browse listed products. Find variants by category or SKU, compare prices, "
+"and shop."
+
+msgid "确认要购买的规格、数量和金额后提交订单。"
+msgstr ""
+"Check the selected variants, quantities, and total before placing your "
+"order."
+
+msgid "查看自己的订单状态与明细，也可导出记录或取消符合条件的订单。"
+msgstr ""
+"Check your order status and details. Export records or cancel eligible "
+"orders."
+
+msgid "查看已提交的缺货需求和工厂回复，并确认或撤回可处理的需求。"
+msgstr ""
+"Review your restock requests and factory replies. Confirm or withdraw "
+"requests when available."
+
+msgid "按日期汇总已完成的采购，核对商品和金额，也可导出。"
+msgstr ""
+"Summarize completed purchases by date, review products and amounts, and "
+"export the results."
+
+msgid "查看与工厂的沟通记录，并在会话中回复文字或图片。"
+msgstr ""
+"Open your conversations with the factory and reply with text or photos."
+
+msgid "向工厂提交新问题或建议，可添加图片说明。"
+msgstr ""
+"Send a new question or suggestion to the factory. Add pictures when helpful."
+
+msgid "查看待收款与近期结单情况，按订单核对发货和收款记录。"
+msgstr ""
+"Review receivables and recent settlements. Check shipment and payment "
+"records by order."
+
+msgid "按结单日期和币种筛选流水，查看订单明细并导出 Excel 或 CSV。"
+msgstr ""
+"Filter ledger entries by settlement date and currency. Open order details or"
+" export Excel or CSV."
+
+msgid "新建或修改库存分类，按需要启用或停用。"
+msgstr "Create or edit stock categories and enable or disable them as needed."
+
+msgid "按时间或操作查阅业务记录，核对操作者与变更内容。"
+msgstr ""
+"Filter activity by time or action to see who made a change and what changed."
+
+msgid "开通客户账号，按需要调整账号状态或重置密码。"
+msgstr ""
+"Create customer accounts, manage their status, or reset their passwords."
+
+msgid "开通财务端账号，管理账号状态和登录密码。"
+msgstr "Create finance accounts and manage their status and passwords."
+
+msgid "查看客户的缺货需求，回复可供应的数量与后续安排。"
+msgstr ""
+"Review customer restock requests and reply with quantities and next steps."
+
+msgid "收取客户反馈，并在会话中回复文字或图片。"
+msgstr "Read customer feedback and reply with text or pictures."
+
+msgid "新建分类"
+msgstr "Create category"
+
+msgid "无法保存分类，请重试。"
+msgstr "Could not save the category. Try again."
+
+msgid "销售信息"
+msgstr "Offer details"
+
+msgid "商品规格类型"
+msgstr "Product variation type"
+
+msgid "多规格"
+msgstr "Multiple variants"
+
+msgid "请至少填写一个规格主题。"
+msgstr "Enter at least one variation theme."
+
+msgid "请先生成规格组合，或添加一个组合。"
+msgstr "Generate combinations or add one combination first."
+
+msgid "请先保留一个组合，再切换为单规格。"
+msgstr "Keep one combination before switching to a single variant."
+
+msgid "这些组合已经在列表中。"
+msgstr "These combinations are already in the list."
+
+msgid "移除规格值"
+msgstr "Remove variation value"
+
+msgid "规格值太长，请缩短后重试。"
+msgstr "This value is too long. Shorten it and try again."
+
+msgid "组合已添加。原有变体已保留。"
+msgstr "Combinations added. Existing variant details were kept."
+
+msgid "规格主题"
+msgstr "Variation theme"
+
+msgid "输入后按回车，可粘贴多个值"
+msgstr "Press Enter to add a value, or paste several"
+
+msgid "添加规格主题"
+msgstr "Add variation theme"
+
+msgid "变体明细"
+msgstr "Variant details"
+
+msgid "变体数量"
+msgstr "Variants"
+
+msgid "添加单个组合"
+msgstr "Add one combination"
+
+msgid "变体图片与包装"
+msgstr "Variant images and packaging"
+
+msgid "尺寸"
+msgstr "Size"
+
+msgid "颜色"
+msgstr "Color"
+
+msgid "重量"
+msgstr "Weight"
+
+msgid "请补齐规格值两边的双引号。"
+msgstr "Close the double quotes around this value."
+
+msgid "这个规格值正由已保存的变体使用。"
+msgstr "A saved variant uses this value."
+
+msgid "移除此主题会让已保存的变体重复。"
+msgstr "Removing this theme would duplicate saved combinations."
+
+msgid "已有订单的变体正在使用这个规格主题。"
+msgstr "A variant with orders uses this theme."
+
+msgid "部分变体的组合相同。请从重复项中保留需要的变体。"
+msgstr ""
+"Some combinations now match. Keep the variant you want from each duplicate "
+"group."
+
+msgid "移除此规格值会同时移除含有已填资料的草稿变体。继续吗？"
+msgstr ""
+"Remove this value and the draft variants that already contain details?"
+
+msgid "这个草稿变体已填写资料。移除它吗？"
+msgstr "Remove this draft variant and the details entered for it?"
+
+msgid "移除主题"
+msgstr "Remove theme"
+
+msgid "空格或逗号分隔"
+msgstr "Separate with spaces or commas"
+
+msgid "按回车添加。带空格的值请加双引号，例如 “500 g”。"
+msgstr ""
+"Press Enter to add. Put a value with spaces in double quotes, such as “500 "
+"g”."
+
+msgid "商品 ASIN"
+msgstr "Product ASIN"
+
+msgid "同一商品的所有规格共用这个 ASIN。"
+msgstr "All variants of this product share this ASIN."
+
+msgid "请核对这款商品的 ASIN。历史记录中的编号为"
+msgstr "Check the ASIN for this product. Previous codes"
+
+msgid "待补商品 ASIN"
+msgstr "Product ASIN needed"
+
+msgid "该 ASIN 已被其他商品使用。"
+msgstr "Another product already uses this ASIN."
+
+msgid "变体的 SKU 不能重复。"
+msgstr "Each variant must have a unique SKU."
+
+msgid "用 ASIN 查整款商品，用 SKU 查单个规格。"
+msgstr "Search by ASIN for all variants or by SKU for one variant."
+
+#, python-format
+msgid "%(products)s 款商品 · %(skus)s 个 SKU · 合计 %(units)s 件"
+msgstr "%(products)s products · %(skus)s SKUs · %(units)s units total"
+
+msgid "规格组合已更新，请给每个变体填写 SKU 和售价。"
+msgstr "Combinations updated. Enter a SKU and price for each variant."
+
+msgid "保存编辑"
+msgstr "Save changes"
+
+msgid "保存修改？"
+msgstr "Save your changes?"
+
+msgid "你有尚未保存的修改。离开前可以保存，或继续编辑。"
+msgstr "You have unsaved changes. Save before leaving or continue editing."
+
+msgid "保存并离开"
+msgstr "Save and leave"
+
+msgid "放弃修改"
+msgstr "Discard changes"
+
+msgid "继续编辑"
+msgstr "Continue editing"
+
+msgid "收起提醒"
+msgstr "Dismiss reminder"
+
+msgid "整单发货"
+msgstr "Ship whole order"
+
+msgid "已删除"
+msgstr "Deleted"
+
+msgid "上架"
+msgstr "List"
+
+msgid "下架"
+msgstr "Unlist"
+
+msgid "删除"
+msgstr "Delete"
+
+msgid "恢复商品"
+msgstr "Restore product"
+
+msgid "确认下架商品"
+msgstr "Confirm unlisting"
+
+msgid "确认删除商品"
+msgstr "Confirm product deletion"
+
+msgid "确认下架"
+msgstr "Confirm unlisting"
+
+msgid "确认删除"
+msgstr "Confirm deletion"
+
+msgid "商品会移入「已删除」，所有规格同时下架。库存和订单记录会保留，可在「已删除」中恢复商品。"
+msgstr ""
+"The product will move to Deleted and all its variants will be unlisted. Its "
+"stock and order records are kept, and you can restore the product from "
+"Deleted."
+
+msgid "此商品的所有规格将从客户端下架，客户将无法新下单。已有订单可以继续处理。"
+msgstr ""
+"All variants will be removed from the customer catalog. Existing orders can "
+"still be fulfilled."
+
+msgid "商品已上架。"
+msgstr "Product listed."
+
+msgid "商品已下架。"
+msgstr "Product unlisted."
+
+msgid "商品已移至「已删除」。"
+msgstr "Product moved to Deleted."
+
+msgid "商品已恢复，可重新上架。"
+msgstr "Product restored. You can list it again."
+
+msgid "商品已删除，请先恢复。"
+msgstr "Restore this product before changing its listing status."
+
+msgid "请先确认此操作。"
+msgstr "Confirm this action first."
+
+msgid "勾选商品可批量上架、下架或删除。下架和删除需要确认，可在「已删除」中恢复商品。展开商品可管理规格、价格和库存。"
+msgstr ""
+"Select products to list, unlist or delete them in bulk. Unlisting and "
+"deletion require confirmation, and deleted products can be restored from the"
+" Deleted filter. Expand a product to manage variants, prices and stock."
+
+msgid "已批量上架 %(count)d 款商品。"
+msgstr "Products listed (%(count)d)."
+
+msgid "已批量下架 %(count)d 款商品。"
+msgstr "Products unlisted (%(count)d)."
+
+msgid "已将 %(count)d 款商品移至「已删除」。"
+msgstr "Products moved to Deleted (%(count)d)."
+
+msgid "请先勾选商品。"
+msgstr "Select at least one product."
+
+msgid "勾选的商品无效，请重新选择。"
+msgstr "The product selection is invalid. Select the products again."
+
+msgid "批量确认已失效，请重新勾选商品。"
+msgstr "This confirmation has expired. Select the products again."
+
+msgid "请选择批量操作。"
+msgstr "Choose a bulk action."
+
+msgid "有商品已删除或不可用，请重新勾选。"
+msgstr ""
+"Some products have been deleted or are unavailable. Update your selection."
+
+msgid "所选商品已变更，请重新勾选后再操作。"
+msgstr ""
+"The selected products have changed. Select them again before continuing."
+
+msgid "商品批量操作"
+msgstr "Bulk product actions"
+
+msgid "勾选"
+msgstr "Select"
+
+msgid "全选本页"
+msgstr "Select this page"
+
+msgid "已勾选"
+msgstr "Selected"
+
+msgid "其他页"
+msgstr "On other pages"
+
+msgid "清空选择"
+msgstr "Clear selection"
+
+msgid "批量上架"
+msgstr "List selected"
+
+msgid "批量下架"
+msgstr "Unlist selected"
+
+msgid "批量删除"
+msgstr "Delete selected"
+
+msgid "确认批量下架"
+msgstr "Confirm bulk unlisting"
+
+msgid "确认批量删除"
+msgstr "Confirm bulk deletion"
+
+msgid "本次操作只处理以下 %(count)s 款商品。"
+msgstr "This action applies to the %(count)s products below."
+
+msgid "勾选的商品会移入「已删除」，全部规格同时下架。订单、库存数量和库存流水会保留，可从「已删除」中恢复商品。"
+msgstr ""
+"Selected products will move to Deleted and all their variants will be "
+"unlisted. Orders, stock quantities and inventory movements are kept. "
+"Products can be restored from Deleted."
+
+msgid "勾选商品的全部规格将从客户端下架。已有订单可以继续处理，库存数量和库存流水会保留。"
+msgstr ""
+"All variants of the selected products will be unlisted. Existing orders can "
+"still be fulfilled. Stock quantities and inventory movements are kept."
+
+msgid "批量加减购物车"
+msgstr "Batch edit cart"
+
+msgid "AI 识别需要启用 DeepSeek，单次可处理最多 1600 个字符。"
+msgstr ""
+"AI recognition uses DeepSeek and accepts up to 1,600 characters at a time."
+
+msgid "购物车核对已失效，请重新生成清单。"
+msgstr "This cart review has expired. Create a new review."
+
+msgid "填写的 ASIN 和 SKU 不属于同一商品。"
+msgstr "The ASIN and SKU identify different products."
+
+msgid "找不到已上架的商品。"
+msgstr "No listed product matches this code."
+
+msgid "购物车里没有匹配的商品。"
+msgstr "No item in your cart matches this code."
+
+msgid "AI 无法整理出完整清单，请补充各行商品编码和件数。"
+msgstr ""
+"AI could not prepare a complete list. Enter a product code and quantity on "
+"each line."
+
+msgid "购物车内容已变化，请重新生成清单。"
+msgstr "Your cart has changed. Create a new review."
+
+msgid "商品资料或价格已更新，请重新生成清单。"
+msgstr "Product details or prices have changed. Create a new review."
+
+msgid "所选商品的可购状态或库存已变化，请重新生成清单。"
+msgstr "Availability or stock has changed. Create a new review."
+
+msgid "购物车已更新 %(count)s 个规格。请核对订单后下单。"
+msgstr ""
+"Updated %(count)s variants in your cart. Review your order before placing "
+"it."
+
+msgid "同一个 SKU 有不同的加减方向，请填写最终要增减的件数。"
+msgstr ""
+"A SKU appears with both add and subtract directions. Enter the final change "
+"in quantity."
+
+msgid "此编码匹配多个规格，请填写具体的 SKU。"
+msgstr "This code matches multiple variants. Enter the specific SKU."
+
+msgid "减量超过购物车现有的 %(quantity)s 件。"
+msgstr "You can subtract at most the %(quantity)s units already in your cart."
+
+msgid "库存不足，购物车最多可保留 %(quantity)s 件。"
+msgstr ""
+"Stock is limited. Your cart can hold up to %(quantity)s units of this item."
+
+msgid "请先生成购物车核对清单。"
+msgstr "Create a cart review first."
+
+msgid "部分所选商品已变更，请核对购物车中的数量和可购状态。"
+msgstr ""
+"Some selected items have changed. Check their quantities and availability in"
+" your cart."
+
+msgid "订单核对已失效，请从购物车重新核对。"
+msgstr "This order review has expired. Review the order again from your cart."
+
+msgid "单行内容过长，请将不同商品分行填写。"
+msgstr "This line is too long. Enter one product per line."
+
+msgid "无法识别这一行。请填写 SKU 或 ASIN 和件数。"
+msgstr "This line could not be read. Enter a SKU or ASIN and the quantity."
+
+msgid "请填写有效的商品编码。"
+msgstr "Enter a valid product code."
+
+msgid "同一行只填写一个件数。"
+msgstr "Enter one quantity per line."
+
+msgid "同一行只填写一个加减方向。"
+msgstr "Enter one operation per line."
+
+msgid "数量的正负号与加减方向不一致。"
+msgstr "The quantity sign conflicts with the stated operation."
+
+msgid "请用 +2、-2 或“移除”注明要怎样改数量。"
+msgstr "Use +2, -2, or remove to specify the change."
+
+msgid "请在 AI 助手的批量加减购物车中处理减量或移除。"
+msgstr ""
+"To subtract or remove items, open Batch edit cart in the AI Assistant."
+
+msgid "同一行可以填写一个 ASIN 和一个 SKU。"
+msgstr "A line can contain one ASIN and one SKU."
+
+msgid "请填写大于零的有效件数。"
+msgstr "Enter a valid quantity greater than zero."
+
+msgid "购物车清单过长，请分批处理。"
+msgstr "This list is too long. Split it into smaller batches."
+
+msgid "每次请填写 1 至 100 行商品清单。"
+msgstr "Enter 1 to 100 product lines per batch."
+
+msgid "请为这一行填写要加减的件数。"
+msgstr "Enter the number of units to add or subtract."
+
+msgid "商品资料已变更，请重新核对购物车。"
+msgstr "Product details have changed. Review your cart again."
+
+msgid "核对订单"
+msgstr "Review order"
+
+msgid "AI 批量添加商品"
+msgstr "AI bulk add to cart"
+
+msgid "返回 AI 助手"
+msgstr "Back to AI Assistant"
+
+msgid "AI 已整理清单。请对照原文核对编码、件数和加减方向。"
+msgstr ""
+"AI prepared a list. Check the product codes, quantities, and directions "
+"against your original text."
+
+msgid "查看原文"
+msgstr "View original text"
+
+msgid "请核对以下内容后重试"
+msgstr "Review these entries and try again"
+
+msgid "修改输入清单"
+msgstr "Edit product list"
+
+msgid "输入商品编码和数量"
+msgstr "Enter product codes and quantities"
+
+msgid "商品清单"
+msgstr "Product list"
+
+msgid "每行填写一个 SKU 或 ASIN。用 +2 加 2 件、-2 减 2 件，或输入「移除 SKU ABC-01」。"
+msgstr ""
+"Enter one SKU or ASIN per line. Use +2 to add two units, -2 to subtract two,"
+" or remove SKU ABC-01."
+
+msgid "每行填写一个 SKU 或 ASIN 和件数，可直接粘贴表格。未写件数时按 1 件处理。"
+msgstr ""
+"Enter one SKU or ASIN and quantity per line. You can paste from a "
+"spreadsheet. The default quantity is 1."
+
+msgid "如果一个 ASIN 对应多个规格，请填写具体 SKU。"
+msgstr "If an ASIN matches multiple variants, enter the specific SKU."
+
+msgid "核对购物车变更"
+msgstr "Review cart changes"
+
+msgid "用 AI 整理文本"
+msgstr "Format text with AI"
+
+msgid "选择 AI 整理时，本次输入会发送给 DeepSeek。"
+msgstr "AI formatting sends this text to DeepSeek."
+
+msgid "购物车变更清单"
+msgstr "Cart changes"
+
+msgid "确认更新购物车"
+msgstr "Confirm cart changes"
+
+msgid "待下单商品"
+msgstr "Items in this order"
+
+msgid "订单合计"
+msgstr "Order total"
+
+msgid "返回购物车"
+msgstr "Back to cart"
+
+msgid "可输入「SKU ABC-01 加 2 件」或「ASIN B012345678 减 1 件」，核对清单后再更新购物车。"
+msgstr ""
+"Try “add 2 units of SKU ABC-01” or “subtract 1 unit of ASIN B012345678”. "
+"Review the list before updating your cart."
+
+msgid "浏览已上架的商品，用分类、SKU 或 ASIN 查找商品，也可按编码批量加入购物车。"
+msgstr ""
+"Browse listed products by category, SKU, or ASIN. You can add products by "
+"code in batches."
+
+msgid "勾选要买的商品，进入核对页确认规格、数量和金额，再提交订单。"
+msgstr ""
+"Select the items to buy. Review variants, quantities, and amounts before "
+"placing the order."
+
+msgid "查询自己的购物车和订单，也可用 SKU 或 ASIN 生成购物车加减清单，核对后确认更新。"
+msgstr ""
+"Check your cart or orders. Use SKU or ASIN to prepare cart changes, then "
+"review and apply them."
+
+msgid ""
+"从商品页点「AI 批量添加商品」，或在 AI 助手点「批量加减购物车」。填写 SKU 或 ASIN 和件数，一个 ASIN 对应多个规格时填写具体 "
+"SKU。先核对变更前后的数量，再确认更新购物车。"
+msgstr ""
+"Open AI bulk add to cart from Products, or Batch edit cart from the AI "
+"Assistant. Enter a SKU or ASIN and quantity. Use the specific SKU when an "
+"ASIN has multiple variants. Review the before and after quantities, then "
+"confirm."
+
+msgid "打开「购物车」，在商品行改数量，选择可下单且币种相同的商品。点「核对订单」，核对规格、数量、单价和合计金额，再点「确认下单」。"
+msgstr ""
+"Open Cart to adjust quantities and select available items in the same "
+"currency. Select Review order to check variants, quantities, unit prices, "
+"and the total, then select Place order."
+
+msgid "请先点「更新数量」，再核对订单。"
+msgstr "Select Update quantity before reviewing the order."
+
+msgid "缺货与临近缺货"
+msgstr "Out of stock and low stock"
+
+msgid "返回缺货与临近缺货"
+msgstr "Back to stock alerts"
+
+msgid "缺货"
+msgstr "Out of stock"
+
+msgid "临近缺货"
+msgstr "Low stock"
+
+msgid "缺货标记"
+msgstr "Stock alert"
+
+msgid "自动判断"
+msgstr "Automatic"
+
+msgid "手动标记"
+msgstr "Mark manually"
+
+msgid "取消标记"
+msgstr "Remove alert"
+
+msgid "已取消标记"
+msgstr "Alerts removed"
+
+msgid "缺货标记已更新。"
+msgstr "Stock alert updated."
+
+msgid "请选择有效的缺货标记。"
+msgstr "Select a valid stock alert option."
+
+msgid "没有符合条件的 SKU。"
+msgstr "No matching SKUs."
+
+#, python-format
+msgid "可下单库存为 0 时归为缺货，1 至 %(limit)s 件时自动标记为临近缺货。"
+msgstr ""
+"Zero orderable units count as out of stock. One to %(limit)s units "
+"automatically count as low stock."
+
+#, python-format
+msgid "采购需求为 %(quantity)s %(unit)s。"
+msgstr "Requested quantity is %(quantity)s %(unit)s."
+
+#, python-format
+msgid "按每箱件数折算，最多可订 %(quantity)s 箱。"
+msgstr "The current stock covers up to %(quantity)s case(s)."
+
+msgid "部分商品未设置每箱件数，请按对应 SKU 核对箱规。"
+msgstr "Check case sizes by SKU where the case size is missing."
+
+msgid "箱"
+msgstr "case(s)"
+
+msgid "盒"
+msgstr "box(es)"
+
+msgid "包"
+msgstr "pack(s)"
+
+msgid "袋"
+msgstr "bag(s)"
+
+msgid "瓶"
+msgstr "bottle(s)"
+
+msgid "罐"
+msgstr "can(s)"
+
+msgid "件"
+msgstr "unit(s)"
+
+msgid ""
+"在「商品与库存」打开「缺货与临近缺货」。可下单库存为 0 的 SKU 归为缺货，1 至 100 "
+"件时自动标记为临近缺货。每行可直接点「记库存」，也可手动标记、取消标记或恢复自动判断。"
+msgstr ""
+"Open stock alerts from Products and inventory. Zero orderable units count as"
+" out of stock, and 1 to 100 units are automatically flagged as low stock. In"
+" each row you can record stock, mark or remove the alert, or restore "
+"automatic alerts."
+
+msgid "打开客户端的「历史订单」或订单详情，页面会每 5 秒检查状态。工厂发货后会自动显示「已发货」。状态暂时无法更新时，右上角会显示红点。"
+msgstr ""
+"Open Order history or an order detail page. The page checks the status every"
+" five seconds and shows Shipped after dispatch. A red dot appears in the top"
+" right when updates are temporarily unavailable."
+
+msgid "仓储工作台"
+msgstr "Warehouse workbench"
+
+msgid "返回仓储工作台"
+msgstr "Back to the warehouse workbench"
+
+msgid "批量盘点"
+msgstr "Batch stocktake"
+
+msgid "返回批量盘点"
+msgstr "Back to the batch stocktake"
+
+msgid "按 SKU 的库存单位汇总"
+msgstr "Total by SKU inventory unit"
+
+msgid "收货入库"
+msgstr "Receiving"
+
+msgid "待确认入库"
+msgstr "Awaiting receipt confirmation"
+
+msgid "在途批次"
+msgstr "Inbound shipments"
+
+msgid "暂无待入库批次。"
+msgstr "There are no pending receipts."
+
+msgid "库存与盘点"
+msgstr "Inventory and counting"
+
+msgid "缺货 SKU"
+msgstr "Out-of-stock SKUs"
+
+msgid "暂无缺货或临近缺货的 SKU。"
+msgstr "No SKUs are out of stock or low on stock."
+
+msgid "出库发货"
+msgstr "Outbound shipping"
+
+msgid "暂无待发货订单。"
+msgstr "There are no orders awaiting shipment."
+
+msgid "填写本页要盘点的 SKU。留空则跳过，填 0 表示实盘为零。"
+msgstr ""
+"Enter counts for SKUs on this page. Leave a field blank to skip it, or enter"
+" 0 for zero physical stock."
+
+msgid "账面库存"
+msgstr "Recorded stock"
+
+msgid "实盘数量"
+msgstr "Physical count"
+
+#, python-format
+msgid "实盘数量 · %(sku)s"
+msgstr "Physical count for %(sku)s"
+
+msgid "核对盘点差异"
+msgstr "Review stocktake differences"
+
+#, python-format
+msgid "共盘点 %(total)s 个 SKU，其中 %(changed)s 个有差异。"
+msgstr "Counted %(total)s SKUs. %(changed)s have discrepancies."
+
+msgid "盘点差异"
+msgstr "Stocktake difference"
+
+msgid "低于已占用"
+msgstr "Below reserved quantity"
+
+msgid "确认盘点入账"
+msgstr "Post stocktake"
+
+msgid "盘点列表已变化，请重新核对商品。"
+msgstr "The stocktake list changed. Check the products again."
+
+msgid "请填写至少一个 SKU 的实盘数量。"
+msgstr "Enter a physical count for at least one SKU."
+
+#, python-format
+msgid "SKU %(sku)s 的库存或规格已变化，请重新核对本批盘点。"
+msgstr ""
+"Stock or variant details changed for SKU %(sku)s. Review the batch stocktake"
+" again."
+
+msgid "盘点核对已失效，请重新核对。"
+msgstr "The stocktake review expired. Review the counts again."
+
+#, python-format
+msgid "已确认 %(count)s 个 SKU 的盘点，登记 %(moves)s 条库存变动。"
+msgstr ""
+"Posted counts for %(count)s SKUs and recorded %(moves)s stock movements."
+
+msgid "在「仓储工作台」打开「批量盘点」，按 SKU 填实盘数量。留空则跳过，填 0 代表实盘为零。先核对账面数量和盘点差异，再点「确认盘点入账」。"
+msgstr ""
+"Open Batch stocktake from Warehouse workbench. Enter physical counts by SKU."
+" Leave blank to skip a SKU or enter 0 for zero stock. Review the recorded "
+"quantities and discrepancies before posting the counts."
+
+msgid "打开「仓储工作台」，查看待确认入库、库存预警及待出库订单。点击对应记录进入收货、记库存或发货页面，也可以直接进入批量盘点。"
+msgstr ""
+"Open Warehouse workbench to view pending receipts, stock alerts, and orders "
+"awaiting dispatch. Open the corresponding record to receive, record stock, "
+"or ship, or open Batch stocktake directly."
+
+msgid "取消发货"
+msgstr "Undo shipment"
+
+msgid "发货撤回"
+msgstr "Shipment reversal"
+
+msgid "出库流水与订单商品不符，请核对后再操作。"
+msgstr ""
+"The shipment records do not match the order lines. Check them before "
+"continuing."
+
+msgid "发货记录已变化，请重新核对订单。"
+msgstr "The shipment has changed. Review the order again."
+
+msgid "仅已发货且未结单的订单可以取消发货。"
+msgstr "Only shipments for open orders can be reversed."
+
+msgid "如需取消，请电话联系工厂客服。"
+msgstr "To request cancellation, call factory support."
+
+msgid "订单缺少发货记录，请核对后再操作。"
+msgstr "The shipment record is missing. Check the order before continuing."
+
+msgid "发货已取消。订单已退回待出库，库存已恢复。"
+msgstr ""
+"Shipment reversed. The order is awaiting dispatch again and stock has been "
+"restored."
+
+msgid "取消发货未提交，请重新打开确认页后检查填写内容。"
+msgstr ""
+"Reopen the confirmation page and review your entries before submitting."
+
+msgid "收到 {count} 笔新订单。"
+msgstr "New orders received: {count}."
+
+msgid "工厂订单暂时无法自动更新，系统会自动重试。"
+msgstr ""
+"Order updates are temporarily unavailable. The system will retry "
+"automatically."
+
+msgid "新订单"
+msgstr "New orders"
+
+msgid "请确认本单货物仍在仓库或已经退回。取消后，订单将回到待出库，库存会恢复并重新预留给本单。"
+msgstr ""
+"Confirm the goods are still in the warehouse or have been returned. The "
+"order will await dispatch again and the returned stock will be reserved for "
+"it."
+
+msgid "确认取消发货"
+msgstr "Confirm shipment reversal"
+
+msgid "取消发货退回的数量计入撤回当天，冲减当日出库数量。"
+msgstr ""
+"Returned quantities reduce the outbound total on the date the shipment was "
+"reversed."
+
+msgid "发货提醒"
+msgstr "Shipment alerts"
+
+msgid "查看全部订单"
+msgstr "View all orders"
+
+msgid "发货已撤回"
+msgstr "Shipment reversed"
+
+msgid "本次发货已撤回，订单仍保留，等待工厂重新发货。"
+msgstr ""
+"This shipment was reversed. Your order is still open and awaiting shipment."
+
+msgid "目前没有待重新发货的订单。"
+msgstr "No orders are awaiting a replacement shipment."
+
+msgid "按实际磅数计价"
+msgstr "Price by actual weight"
+
+msgid "按箱下单和计算库存"
+msgstr "Order and stock by case"
+
+msgid "库存与下单数量直接按箱计。启用前请核对当前库存单位。"
+msgstr ""
+"Inventory and order quantities are counted in cases. Verify the current unit"
+" before enabling."
+
+msgid "标称重量（磅）"
+msgstr "Nominal weight (lb)"
+
+msgid "启用后售价为每磅价格，按标称重量估算，揀货按每箱实际重量结算。"
+msgstr ""
+"The price is per pound. The order is estimated using nominal weight and "
+"finalized using each case’s actual weight."
+
+msgid "按磅计价需要同时启用按箱下单并填写每箱标称重量。"
+msgstr ""
+"To price by weight, enable ordering by case and enter the nominal weight per"
+" case."
+
+msgid "数量按箱，金额为估算，拣货称重后结算。"
+msgstr ""
+"Quantity is in cases. The total is estimated until the cases are weighed."
+
+msgid "金额为估算，拣货称重后结算。"
+msgstr "Estimated amount. The final amount is set after weighing."
+
+msgid "每磅"
+msgstr "Per lb"
+
+msgid "磅"
+msgstr "lb"
+
+msgid "有待出库订单占用库存时，须先处理这些订单才能变更库存单位。"
+msgstr "Process orders with reservations before changing the inventory unit."
+
+msgid "待逐箱称重"
+msgstr "Awaiting case weights"
+
+msgid "每箱实际磅数"
+msgstr "Actual weight of each case (lb)"
+
+msgid "按拣货顺序填写，每箱一个数，用换行、空格或逗号隔开。按固定价格销售的商品留空。"
+msgstr ""
+"Enter one weight per case in picking order, separated by a line break, "
+"space, or comma. Leave fixed-price items blank."
+
+msgid "SKU %(sku)s 须完成逐箱称重后才能发货。"
+msgstr "Enter a weight for each case of SKU %(sku)s before shipping."
+
+msgid "SKU %(sku)s 的实际磅数必须与箱数逐一对应。"
+msgstr "SKU %(sku)s requires one weight per case."
+
+msgid "应计销售税"
+msgstr "Subject to sales tax"
+
+msgid "仅标记应税商品。"
+msgstr "Marks the item as taxable."
+
+msgid "每单限购数量"
+msgstr "Quantity limit per order"
+
+msgid "仅指定客户可见"
+msgstr "Visible to selected customers only"
+
+msgid "客户可见性与专属价格"
+msgstr "Customer access and pricing"
+
+msgid "客户专属价格"
+msgstr "Customer-specific price"
+
+msgid "留空时使用商品的统一售价。"
+msgstr "Leave blank to use the standard price."
+
+msgid "客户显示名称"
+msgstr "Customer display name"
+
+msgid "保存显示名称"
+msgstr "Save display name"
+
+msgid "客户显示名称已保存。"
+msgstr "Customer display name saved."
+
+msgid "拣货分区"
+msgstr "Picking zone"
+
+msgid "冻货"
+msgstr "Frozen"
+
+msgid "干货"
+msgstr "Dry goods"
+
+msgid "拣货单"
+msgstr "Pick list"
+
+msgid "打印所选订单拣货单"
+msgstr "Print pick lists for selected orders"
+
+msgid "导出所选订单拣货单"
+msgstr "Export pick lists for selected orders"
+
+msgid "下单数量"
+msgstr "Order quantity"
+
+msgid "整箱数量"
+msgstr "Full cases"
+
+msgid "未折算件数"
+msgstr "Units outside full cases"
+
+msgid "批次总计"
+msgstr "Batch total"
+
+msgid "订单整箱数 %(boxes)s · 未折算件数 %(loose)s"
+msgstr "Order has %(boxes)s full cases and %(loose)s units"
+
+msgid "批次整箱数 %(total_cases)s · 未折算件数 %(total_loose)s"
+msgstr "Batch has %(total_cases)s full cases and %(total_loose)s units"
+
+msgid "请选择 1 至 100 张订单。"
+msgstr "Select 1 to 100 orders."
+
+msgid "部分订单已取消或找不到，请重新选择。"
+msgstr "Some orders were canceled or could not be found. Select orders again."
+
+msgid "修改待出库订单"
+msgstr "Edit order before shipping"
+
+msgid "收货联系人"
+msgstr "Delivery contact"
+
+msgid "收货联系电话"
+msgstr "Delivery phone"
+
+msgid "收货地址"
+msgstr "Delivery address"
+
+msgid "仓库备注"
+msgstr "Warehouse note"
+
+msgid "商品备注"
+msgstr "Item note"
+
+msgid "添加商品"
+msgstr "Add item"
+
+msgid "保存订单"
+msgstr "Save order"
+
+msgid "订单已更新。"
+msgstr "Order updated."
+
+msgid "订单折扣金额"
+msgstr "Order discount"
+
+msgid "订单折扣金额不能超过商品小计。"
+msgstr "The discount cannot exceed the merchandise subtotal."
+
+msgid "商品小计"
+msgstr "Merchandise subtotal"
+
+msgid "新增商品时填写 SKU。单价留空会使用客户对应的售价，现有商品保留原下单单价。"
+msgstr ""
+"Enter the SKU to add an item. A blank price uses the customer’s current "
+"price for new items or keeps the original price for existing items."
+
+msgid "订单状态或内容已经变化，请刷新后再修改。"
+msgstr "The order has changed. Refresh before editing."
+
+msgid "已关单 · 待收款"
+msgstr "Closed · Payment pending"
+
+msgid "预计自动关单"
+msgstr "Automatic closure scheduled for"
+
+msgid "出货满 48 小时已自动关单。"
+msgstr "The order closed automatically 48 hours after shipment."
+
+msgid "出货满 48 小时已自动关单，货款待人工核对。"
+msgstr ""
+"The order closed automatically 48 hours after shipment. Payment still needs "
+"confirmation."
+
+msgid "月结单"
+msgstr "Monthly statement"
+
+msgid "结单月份"
+msgstr "Settlement month"
+
+msgid "结单数"
+msgstr "Settled orders"
+
+msgid "结单总额"
+msgstr "Settled total"
+
+msgid "查看月结单"
+msgstr "View statement"
+
+msgid "月结汇总"
+msgstr "Monthly summary"
+
+msgid "结单明细"
+msgstr "Settled order details"
+
+msgid "按北京时间的结单日期、客户和币种统计。销售税目前仅标记应税商品。"
+msgstr ""
+"Grouped by settlement date in Beijing time, customer and currency. Sales tax"
+" is currently an item flag."
+
+msgid "未找到符合条件的结单记录。"
+msgstr "No matching settled orders."
+
+msgid "历史缺货需求"
+msgstr "Past restock requests"
+
+msgid "商品已不可购买，请从购物车移除。"
+msgstr "The item is unavailable. Remove it from the cart."
+
+msgid "当前无法按所选数量下单，请调低数量。"
+msgstr "This quantity cannot be ordered. Reduce the quantity."
+
+msgid "暂不可下单"
+msgstr "Unavailable"
+
+msgid "账单地址"
+msgstr "Billing address"
+
+msgid "保存客户账单资料"
+msgstr "Save billing details"
+
+msgid "客户账单资料已保存。"
+msgstr "Customer billing details saved."
+
+msgid "请选择客户"
+msgstr "Select a customer"
+
+msgid "对账月份"
+msgstr "Statement month"
+
+msgid "客户对账单"
+msgstr "Account Statement"
+
+msgid "查看对账单"
+msgstr "View statement"
+
+msgid "账单客户"
+msgstr "Billing customer"
+
+msgid "收款方"
+msgstr "Payee"
+
+msgid "期初欠款"
+msgstr "Beginning balance"
+
+msgid "本月应收"
+msgstr "Invoiced this month"
+
+msgid "本月已收"
+msgstr "Payments this month"
+
+msgid "期末欠款"
+msgstr "Ending balance"
+
+msgid "明细"
+msgstr "Activity"
+
+msgid "订单号 / 明细"
+msgstr "Order / Activity"
+
+msgid "收款金额"
+msgstr "Payment amount"
+
+msgid "累计欠款"
+msgstr "Running balance"
+
+msgid "订单出货"
+msgstr "Shipment"
+
+msgid "已确认收款"
+msgstr "Payment confirmed"
+
+msgid "账目明细"
+msgstr "Account activity"
+
+msgid "按北京时间的出货和确认收款日期统计。"
+msgstr "Shipping and confirmed payment dates use Beijing time."
+
+msgid "销售报表"
+msgstr "Sales Report"
+
+msgid "出货月份"
+msgstr "Shipping month"
+
+msgid "按北京时间实际出货月份和客户统计。销售税尚未计算，历史税类缺失单独列出。"
+msgstr ""
+"Sales are grouped by actual shipping month in Beijing time and customer. "
+"Sales tax is not calculated; orders without a saved classification appear "
+"separately."
+
+msgid "查看报表"
+msgstr "View report"
+
+msgid "非应税金额"
+msgstr "Nontaxable amount"
+
+msgid "应税金额"
+msgstr "Taxable amount"
+
+msgid "税类待确认金额"
+msgstr "Unclassified amount"
+
+msgid "销售税"
+msgstr "Sales tax"
+
+msgid "销售总额"
+msgstr "Total sales"
+
+msgid "客户销售汇总"
+msgstr "Sales by customer"
+
+msgid "出货单明细"
+msgstr "Shipment detail"
+
+msgid "未找到符合条件的出货记录。"
+msgstr "No matching shipments."
+
+msgid "Invoice 单张账单"
+msgstr "Invoice"
+
+msgid "账单操作"
+msgstr "Invoice actions"
+
+msgid "打印或另存 PDF"
+msgstr "Print or save as PDF"
+
+msgid "送货地址"
+msgstr "Shipping address"
+
+msgid "实际发货日期"
+msgstr "Actual shipment date"
+
+msgid "付款到期日"
+msgstr "Payment due date"
+
+msgid "付款状态"
+msgstr "Payment status"
+
+msgid "待收款"
+msgstr "Payment pending"
+
+msgid "商品与规格"
+msgstr "Item and variant"
+
+msgid "出货数量"
+msgstr "Shipped quantity"
+
+msgid "实际磅数"
+msgstr "Actual weight"
+
+msgid "账单金额"
+msgstr "Invoice total"
+
+msgid "实际称重合计"
+msgstr "Total actual weight"
+
+msgid "收货核对"
+msgstr "Delivery reconciliation"
+
+msgid "收货结果"
+msgstr "Delivery outcome"
+
+msgid "确认实收数量"
+msgstr "Confirm quantities received"
+
+msgid "核对送达"
+msgstr "Reconcile delivery"
+
+msgid "整单未交付，取消订单"
+msgstr "Cancel order: nothing delivered"
+
+msgid "差异或取消原因"
+msgstr "Reason for discrepancy or cancellation"
+
+msgid "我已核对实收、退回仓库的数量及本次处理结果。"
+msgstr ""
+"I have verified what was received, what returned to the warehouse, and the "
+"outcome."
+
+msgid "未签收箱号"
+msgstr "Case numbers not received"
+
+msgid "留空表示全部签收。输入未签收的箱号，可用逗号分隔，也可填范围，如 2-4。"
+msgstr ""
+"Leave blank if all cases were received. Enter missing case numbers separated"
+" by commas or use ranges such as 2-4."
+
+msgid "勾选客户实收的箱子"
+msgstr "Select the cases the customer received"
+
+msgid "第 %(number)s 箱 · %(weight)s 磅"
+msgstr "Case %(number)s · %(weight)s lb"
+
+msgid "客户实收数量"
+msgstr "Quantity received by customer"
+
+msgid "实际退回仓库数量"
+msgstr "Quantity physically returned to warehouse"
+
+msgid "请填写有效的未签收箱号。"
+msgstr "Enter valid case numbers."
+
+msgid "请输入实收数量。没有收到时填 0。"
+msgstr "Enter the quantity received, or enter 0 if none were received."
+
+msgid "只有已实际发货且未确认收款的订单可核对收货。"
+msgstr ""
+"Delivery reconciliation is available for dispatched orders that have not "
+"been marked paid."
+
+msgid "实收数量和实际应收金额已确认。"
+msgstr "Received quantities and the amount due were confirmed."
+
+msgid "订单已取消并保存收货核对记录。"
+msgstr "The order was cancelled and delivery reconciliation was saved."
+
+msgid "实际发货时间"
+msgstr "Actual dispatch time"
+
+msgid "已发货数量"
+msgstr "Quantity dispatched"
+
+msgid "原订单货值"
+msgstr "Original order value"
+
+msgid "美国太平洋时间"
+msgstr "US Pacific Time"
+
+msgid "收货确认时间（美国太平洋时间）"
+msgstr "Delivery confirmation time (US Pacific Time)"
+
+msgid "记录时间（美国太平洋时间）"
+msgstr "Recorded at (US Pacific Time)"
+
+msgid "选择整单取消时，所有商品实收记为 0。只有实际退回仓库的商品才会加回库存，撒漏、破损或尚未退回的商品留作差异记录。"
+msgstr ""
+"Cancelling the order records zero units received on every line. Only goods "
+"physically returned to the warehouse are restocked. Spilled, damaged, or "
+"outstanding goods are recorded as discrepancies."
+
+msgid "查看已发货箱号及重量"
+msgstr "View dispatched case numbers and weights"
+
+msgid "确认并保存收货结果"
+msgstr "Confirm and save delivery outcome"
+
+msgid "原发货商品"
+msgstr "Originally dispatched items"
+
+msgid "可先核对客户实际收到的商品，再确认收款。"
+msgstr "Verify what the customer received before marking the order paid."
+
+msgid "查看收货核对"
+msgstr "View delivery reconciliation"
+
+msgid "核对前货值"
+msgstr "Value before reconciliation"
+
+msgid "实际应收金额"
+msgstr "Actual amount due"
+
+msgid "整单已取消"
+msgstr "Order cancelled"
+
+msgid "未退回差异"
+msgstr "Discrepancy not returned"
+
+msgid "调整后折扣"
+msgstr "Adjusted discount"
+
+msgid "实收数量"
+msgstr "Quantity received"
+
+msgid "已确认收货"
+msgstr "Receipt confirmed"
+
+msgid "已确认实收"
+msgstr "Received quantities confirmed"
+
+msgid "送达取消"
+msgstr "Cancelled on delivery"
+
+msgid "送达取消，无需付款"
+msgstr "Cancelled on delivery. No payment due."
+
+msgid "送达处理说明"
+msgstr "Delivery outcome notes"
+
+msgid "原出货商品明细"
+msgstr "Original dispatch items"
+
+msgid "原出货货值"
+msgstr "Original dispatch value"
+
+msgid "实收商品明细"
+msgstr "Items received"
+
+msgid "实收商品货值"
+msgstr "Value of goods received"
+
+msgid "确认实收前，账单暂按出货数量列示。"
+msgstr "Until delivery is confirmed, the invoice shows dispatched quantities."
+
+msgid "核对后应收金额"
+msgstr "Amount due after reconciliation"
+
+msgid "收货结果已确认，请查看订单的收货核对记录。"
+msgstr ""
+"The delivery outcome is confirmed. See the delivery reconciliation on the "
+"order."
+
+msgid "该订单已核对送达，不能撤回发货。"
+msgstr "Delivery was reconciled. Dispatch cannot be reversed."
+
+msgid "收货商品资料无效，请重新打开订单。"
+msgstr "Invalid delivery items. Reopen the order."
+
+msgid "逐箱收货资料无效，请重新选择。"
+msgstr "Invalid case selection. Select the cases again."
+
+msgid "只有按磅计价的商品需要逐箱选择。"
+msgstr "Select individual cases only for items priced by the pound."
+
+msgid "原始发货的实重记录缺失，请核对订单。"
+msgstr "The original dispatch weights are missing. Verify the order."
+
+msgid "按磅商品「%(name)s」须选择实际签收的箱，箱数应与签收数量一致。"
+msgstr ""
+"For %(name)s, select the specific cases received. Their count must match the"
+" received quantity."
+
+msgid "商品「%(name)s」的实收和退回数量合计不能超过发货数量。"
+msgstr ""
+"The received and returned quantities for %(name)s cannot exceed the "
+"dispatched quantity."
+
+msgid "商品「%(name)s」的库存单位已变化，请核对箱数与件数后办理退回。"
+msgstr ""
+"The inventory unit for %(name)s has changed. Verify the case and unit counts"
+" before processing the return."
+
+msgid "收货凭据无效，请刷新订单。"
+msgstr "Invalid delivery reference. Refresh the order."
+
+msgid "请选择有效的收货处理方式。"
+msgstr "Select a valid delivery outcome."
+
+msgid "此订单已经核对送达，请查看原处理记录。"
+msgstr "This delivery is already reconciled. View the original record."
+
+msgid "订单已变化，或货款已确认，请刷新并核对订单。"
+msgstr "The order changed or is marked paid. Refresh and verify the order."
+
+msgid "收货商品与本次发货单不符，请刷新订单。"
+msgstr "The delivery items do not match this dispatch. Refresh the order."
+
+msgid "原发货金额与商品明细不符，请核对后再办理。"
+msgstr ""
+"The original dispatch amount does not match the items. Verify the order "
+"before continuing."
+
+msgid "请填写每项商品的实收数量。"
+msgstr "Enter the received quantity for every item."
+
+msgid "若客户仍有实收商品，请确认实收数量。整单取消须将实收数量填为零。"
+msgstr ""
+"Confirm the quantities if the customer received any goods. Full cancellation"
+" requires zero units received."
+
+msgid "实收为零时，请明确选择整单取消。"
+msgstr "Choose full cancellation if the customer received nothing."
+
+msgid "有配送差异或取消整单时，请填写原因。"
+msgstr "Enter a reason for the delivery discrepancy or full cancellation."
+
+msgid "提醒时间（美国太平洋时间）"
+msgstr "Reminder time (US Pacific Time)"
+
+msgid "请选择本人订单中的商品。"
+msgstr "Select a product from your own orders."
+
+msgid "按商品筛选时，汇总显示整单金额，明细只显示所选商品。"
+msgstr ""
+"When filtering by product, totals cover each full order and details show "
+"only the selected product."
+
+msgid "打开「客服部」点「写留言」，把商品名称、规格、所需数量和期望收货日期发给工厂。"
+msgstr ""
+"Open Customer Service and select Write a Message. Send the factory the "
+"product name, variant, quantity, and preferred delivery date."
+
+msgid ""
+"从商品页点「AI 批量添加商品」，或在 AI "
+"助手点「批量加减购物车」。粘贴清单并填写件数，遇到多个匹配规格时请选择对应规格。先核对变更前后的数量，再确认更新购物车。"
+msgstr ""
+"From Products select AI Bulk Add, or select Bulk Cart Changes in the AI "
+"assistant. Paste your list with quantities and choose the applicable variant"
+" if more than one matches. Review the quantities before confirming the cart "
+"update."
+
+msgid "专属折扣"
+msgstr "Your discount"
+
+msgid "原价"
+msgstr "Original price"
+
+#, python-format
+msgid "每单限购 %(quantity)s 箱"
+msgstr "Limit %(quantity)s cases per order"
+
+#, python-format
+msgid "每单限购 %(quantity)s 件"
+msgstr "Limit %(quantity)s units per order"
+
+msgid "依规格限购"
+msgstr "Limit varies by variant"
+
+msgid "成本价"
+msgstr "Cost price"
+
+msgid "商品可见性"
+msgstr "Product visibility"
+
+msgid "跟随商品设置"
+msgstr "Follow product settings"
+
+msgid "对此客户可见"
+msgstr "Visible to this customer"
+
+msgid "对此客户隐藏"
+msgstr "Hidden from this customer"
+
+msgid "成本价（仅工厂可见）"
+msgstr "Cost price (factory only)"
+
+msgid "与统一售价使用相同币种和计价单位，留空表示未填写。"
+msgstr ""
+"Use the same currency and pricing unit as the standard price. Leave blank if"
+" unknown."
+
+msgid "更改币种或计价单位时，请重新填写成本价，或清空后保存。"
+msgstr ""
+"When changing the currency or pricing unit, enter the new cost or clear it "
+"before saving."
+
+msgid "销售税设置"
+msgstr "Sales tax settings"
+
+msgid "按商品规格查看及调整应税标记。"
+msgstr "Review and update taxable flags by product variant."
+
+msgid "按规格标记应税商品"
+msgstr "Mark taxable variants"
+
+msgid "同一商品的每个 SKU 可单独标记。核对商品和规格后，选择「设为应税」或「取消应税标记」。"
+msgstr ""
+"Each SKU can be marked independently. Check the product and variant, then "
+"choose Mark taxable or Clear taxable flag."
+
+msgid "应税标记仅用于内部识别。税率和实收税额待定，修改标记不会调整售价、订单应收或库存。"
+msgstr ""
+"The taxable flag is for internal reference. Rates and tax collection are "
+"pending. Changing the flag leaves prices, amounts due, and stock unchanged."
+
+msgid "应税状态"
+msgstr "Taxable status"
+
+msgid "应税"
+msgstr "Taxable"
+
+msgid "未标记应税"
+msgstr "Not marked taxable"
+
+msgid "取消应税标记"
+msgstr "Clear taxable flag"
+
+msgid "设为应税"
+msgstr "Mark taxable"
+
+msgid "应税标记已保存。"
+msgstr "Taxable flag saved."
+
+msgid "未找到符合条件的商品。"
+msgstr "No matching products."
+
+msgid "请选择有效的商品可见范围。"
+msgstr "Choose a valid product visibility setting."
+
+msgid "商品币种已变更，请刷新后重新设置专属价格。"
+msgstr ""
+"The product currency changed. Refresh the page and set the customer price "
+"again."
+
+msgid "默认仅指定客户可见。"
+msgstr "By default, only approved customers can see this product."
+
+msgid "默认对所有客户可见。"
+msgstr "By default, all customers can see this product."
+
+msgid "商品规格或可购状态已变更，请重新核对需求。"
+msgstr ""
+"The product variant or purchase availability changed. Review the request "
+"again."
+
+msgid "客户确认时会核对当前客户价格、可见范围和可用库存。"
+msgstr ""
+"Confirmation checks the customer's current price, visibility, and available "
+"stock."
+
+msgid "保存此商品设置"
+msgstr "Save product settings"
+
+msgid "允许此客户查看"
+msgstr "Allow this customer to see it"
+
+msgid "商品折扣与可见范围"
+msgstr "Product pricing and visibility"
+
+msgid "商品设置未保存，请检查该行输入后重试。"
+msgstr ""
+"Product settings were not saved. Check the values in that row and try again."
+
+msgid "已设专属价或权限"
+msgstr "Has an individual price or visibility setting"
+
+msgid "当前客户不可见"
+msgstr "Hidden from this customer"
+
+msgid "当前客户价"
+msgstr "Current customer price"
+
+msgid "当前客户可见"
+msgstr "Visible to this customer"
+
+msgid "按商品默认规则"
+msgstr "Use product defaults"
+
+msgid "按规格为此客户设置专属售价及可见范围。专属售价留空时使用统一售价。每行单独保存。"
+msgstr ""
+"Set an individual price and visibility for each variant. Leave the price "
+"blank to use the standard price. Save each row individually."
+
+msgid "按规格编辑这位客户的商品权限和专属价格，并参考内部成本价。"
+msgstr ""
+"Edit this customer's access and price by variant, with internal cost as a "
+"reference."
+
+msgid "此客户价低于成本价，请核对。"
+msgstr "This customer price is below cost. Verify the amount."
+
+msgid "此客户的可见范围"
+msgstr "Visibility for this customer"
+
+msgid "此客户的商品价格和可见范围已保存。"
+msgstr "This customer's product price and visibility were saved."
+
+msgid "每件"
+msgstr "Per unit"
+
+msgid "每箱"
+msgstr "Per case"
+
+msgid "没有匹配的商品。"
+msgstr "No matching products."
+
+msgid "编辑商品折扣与可见范围"
+msgstr "Edit product pricing and visibility"
+
+msgid "返回客户账号资料"
+msgstr "Back to customer account"
+
+msgid "默认仅指定客户可见"
+msgstr "Visible only to approved customers by default"
+
+msgid "默认所有客户可见"
+msgstr "Visible to all customers by default"
+
+msgid "订单数"
+msgstr "Order count"
+
+msgid ""
+"在工厂端右上角打开「设置 → 销售税设置」，按商品名称或 SKU 搜索，再设为应税或取消应税标记。标记用于内部识别，操作不调整售价、应收金额或库存。"
+msgstr ""
+"In the factory workspace, open Settings, then Sales tax settings. Search by "
+"product name or SKU and mark or clear the taxable flag. This flag is for "
+"internal reference and leaves prices, amounts due, and stock unchanged."
+
+msgid ""
+"在「客户账号」找到对应客户，打开「商品折扣与可见范围」，按规格修改专属价格和可见范围。可以参考统一售价和工厂内部成本。专属价留空时使用统一售价，同一 "
+"SKU 的各客户共用库存。"
+msgstr ""
+"Find the customer under Customer Accounts and open Product pricing and "
+"visibility. Set the price and visibility for each variant using the standard"
+" price and internal cost as a reference. Leave the individual price blank to"
+" use the standard price. All customers share the same stock for a SKU."
+
+msgid "保存客户和价格"
+msgstr "Save customer and price"
+
+msgid "客户可见范围和专属价格"
+msgstr "Customer visibility and individual prices"
+
+msgid "客户可见范围和专属价格已更新。"
+msgstr "Customer visibility and prices were updated."
+
+msgid "更改可见范围"
+msgstr "Change visibility"
+
+msgid "全部"
+msgstr "All"
+
+msgid "无折扣"
+msgstr "No discount"
+
+msgid "固定金额折扣"
+msgstr "Fixed amount discount"
+
+msgid "百分比折扣"
+msgstr "Percentage discount"
+
+msgid "计价基准"
+msgstr "Pricing base"
+
+msgid "价格增减"
+msgstr "Price adjustment"
+
+msgid "折扣方式"
+msgstr "Discount type"
+
+msgid "折扣数值"
+msgstr "Discount value"
+
+msgid "请选择有效的折扣方式。"
+msgstr "Choose a valid discount type."
+
+msgid "折扣不能小于零。"
+msgstr "The discount cannot be negative."
+
+msgid "百分比折扣不能超过 100%。"
+msgstr "The percentage discount cannot exceed 100%."
+
+msgid "计算专属价需要统一售价。"
+msgstr "A standard price is required to calculate the customer price."
+
+msgid "加减价后的价格不能小于零。"
+msgstr "The adjusted price cannot be negative."
+
+msgid "折扣金额不能超过加减价后的价格。"
+msgstr "The discount cannot exceed the adjusted price."
+
+msgid "统一售价已变更，请刷新后重新核对折扣。"
+msgstr "The standard price has changed. Refresh and review the discount."
+
+msgid "折后客户价低于成本价，无法保存。请调整加减价或折扣。"
+msgstr ""
+"The customer price is below cost. Adjust the price change or discount before"
+" saving."
+
+msgid "请选择有效的客户定价方式。"
+msgstr "Choose a valid customer pricing method."
+
+msgid "客户价格核查"
+msgstr "Customer price review"
+
+msgid "从工厂端商品详情查看各客户的最终售价、加减价、折扣和成本差额。打开「客户价格核查」，按商品、账号或成本风险筛选后导出 Excel。"
+msgstr ""
+"Product details show each customer's final price, adjustment, discount, and "
+"margin over cost. Open Customer price review and filter by product, account,"
+" or cost status to export Excel."
+
+msgid ""
+"在「客户账号」找到对应客户，打开「商品折扣与可见范围」。按规格先填加减价，再设置金额或百分比折扣，核对折后价与内部成本。低于已填写成本的报价无法保存为可见售价。同一"
+" SKU 的各客户共用库存。"
+msgstr ""
+"Find the customer under Customer Accounts and open Product pricing and "
+"visibility. Enter an adjustment and then an amount or percentage discount "
+"for each variant. Check the final price against internal cost. A visible "
+"price below the recorded cost cannot be saved. All customers share stock for"
+" each SKU."
+
+msgid "不低于成本"
+msgstr "At or above cost"
+
+msgid "不可见"
+msgstr "Hidden"
+
+msgid "与成本差额"
+msgstr "Price minus cost"
+
+msgid "与统一售价差额"
+msgstr "Difference from standard price"
+
+msgid "仅启用账号"
+msgstr "Active accounts only"
+
+msgid "低于已填成本。请调整价格或折扣后保存。"
+msgstr ""
+"The price is below the recorded cost. Adjust the price or discount before "
+"saving."
+
+msgid "低于成本"
+msgstr "Below cost"
+
+msgid "全部核价结果"
+msgstr "All price check results"
+
+msgid "减免"
+msgstr "Less"
+
+msgid "减固定金额"
+msgstr "Fixed amount off"
+
+msgid "减百分比"
+msgstr "Percentage off"
+
+msgid "加减价"
+msgstr "Price adjustment"
+
+msgid "加减价与折扣"
+msgstr "Price adjustment and discount"
+
+msgid "加减价金额"
+msgstr "Price adjustment amount"
+
+msgid "单价减成本"
+msgstr "Unit price minus cost"
+
+msgid "可见"
+msgstr "Visible"
+
+msgid "可见性"
+msgstr "Visibility"
+
+msgid "各客户价格与折扣"
+msgstr "Prices and discounts by customer"
+
+msgid "否"
+msgstr "No"
+
+msgid "商品范围"
+msgstr "Product scope"
+
+msgid "固定专属价"
+msgstr "Fixed customer price"
+
+msgid "定价方式"
+msgstr "Pricing method"
+
+msgid "客户价"
+msgstr "Customer price"
+
+msgid "客户名称"
+msgstr "Customer name"
+
+msgid "导出当前商品 Excel"
+msgstr "Export this product to Excel"
+
+msgid "尚未填写成本，无法核对是否亏本。"
+msgstr "Enter a cost to check whether the price is below cost."
+
+msgid "待保存的客户价"
+msgstr "Customer price preview"
+
+msgid "成本与核价"
+msgstr "Cost and price check"
+
+msgid "所有客户账号"
+msgstr "All customer accounts"
+
+msgid "所有账号（含停用）"
+msgstr "All accounts including inactive"
+
+msgid "批量导出 Excel"
+msgstr "Bulk export to Excel"
+
+msgid "折扣值"
+msgstr "Discount value"
+
+msgid "按加减价与折扣计算"
+msgstr "Calculate from adjustment and discount"
+
+msgid "按规格设置客户价与可见范围。先加减价，再减折扣。每行单独保存。"
+msgstr ""
+"Set pricing and visibility for each variant. The adjustment is applied "
+"first, then the discount. Save each row separately."
+
+msgid "是"
+msgstr "Yes"
+
+msgid "查看全部客户价格"
+msgstr "View all customer prices"
+
+msgid "核价结果"
+msgstr "Price check result"
+
+msgid "核对客户专属价、折扣和成本。Excel 会包含所有符合筛选条件的记录。"
+msgstr ""
+"Review customer prices, discounts, and costs. The Excel file includes all "
+"matching records."
+
+msgid "正数加价，负数减价。"
+msgstr ""
+"Enter a positive number to increase the price or a negative number to "
+"decrease it."
+
+msgid "此处仅预览前 8 条。完整记录可查看或导出。"
+msgstr "The first 8 records are shown here. View or export the full results."
+
+msgid "没有符合条件的客户价格记录。"
+msgstr "No customer prices match these filters."
+
+msgid "浏览所有商品"
+msgstr "Browse all products"
+
+msgid "现行客户价的计算基准"
+msgstr "Basis for the saved customer price"
+
+msgid "用当前统一售价重新计算"
+msgstr "Recalculate using the current standard price"
+
+msgid "留空时使用统一售价。"
+msgstr "Leave blank to use the standard price."
+
+msgid "直接填专属价"
+msgstr "Enter a fixed customer price"
+
+msgid "统一售价已变"
+msgstr "Standard price changed"
+
+msgid "缺少成本价"
+msgstr "Missing cost"
+
+msgid "计价单位"
+msgstr "Pricing unit"
+
+msgid "计算时统一售价"
+msgstr "Standard price used for calculation"
+
+msgid "请单独选择一个规格或一个商品范围。"
+msgstr "Select either a variant or a product scope."
+
+msgid "账号状态"
+msgstr "Account status"
+
+msgid "账号范围"
+msgstr "Account scope"
+
+msgid "选百分比时，填 10 表示减 10%。"
+msgstr "For a percentage discount, enter 10 for 10% off."
+
+msgid "对此客户批量隐藏商品"
+msgstr "Bulk hide products for this customer"
+
+msgid "按分类隐藏"
+msgstr "Hide by category"
+
+msgid "隐藏所选分类中的现有商品及其全部规格，包括当前筛选结果之外的商品。"
+msgstr ""
+"Hide the current products and all their variants in the selected category, "
+"including products outside the current filters."
+
+msgid "要隐藏的分类"
+msgstr "Category to hide"
+
+msgid "选择分类"
+msgstr "Choose a category"
+
+msgid "隐藏此分类的商品"
+msgstr "Hide products in this category"
+
+msgid "勾选商品隐藏"
+msgstr "Hide selected products"
+
+msgid "勾选下方商品。所勾选商品的全部规格都会向此客户隐藏。"
+msgstr "Select products below to hide all their variants for this customer."
+
+msgid "勾选本页商品"
+msgstr "Select products on this page"
+
+msgid "清空勾选"
+msgstr "Clear selection"
+
+msgid "已勾选商品数"
+msgstr "Selected products"
+
+msgid "其中不在本页"
+msgstr "On other pages or outside these filters"
+
+msgid "隐藏已勾选商品"
+msgstr "Hide selected products"
+
+msgid "勾选商品"
+msgstr "Select product"
+
+msgid "部分所选商品已不存在，请刷新后重新选择。"
+msgstr ""
+"Some selected products no longer exist. Refresh and select the products "
+"again."
+
+msgid "所选范围内没有可隐藏的商品。"
+msgstr "There are no products to hide in the selected scope."
+
+msgid "请选择要隐藏的分类。"
+msgstr "Choose a category to hide."
+
+msgid "商品选择无效，请刷新后重新选择。"
+msgstr "Invalid product selection. Refresh and select the products again."
+
+msgid "请至少勾选一件要隐藏的商品。"
+msgstr "Select at least one product to hide."
+
+msgid "请选择有效的批量操作。"
+msgstr "Choose a valid bulk action."
+
+msgid "已为此客户隐藏 %(count)d 个商品规格。"
+msgstr "Product variants hidden for this customer: %(count)d."
+
+msgid "所选商品已对此客户隐藏。"
+msgstr "The selected products are already hidden for this customer."
+
+msgid "已隐藏的分类"
+msgstr "Hidden categories"
+
+msgid "解锁分类后，商品按原有权限显示，单独隐藏仍然有效。"
+msgstr ""
+"Unlocking a category restores its normal product access rules and keeps "
+"individual exclusions."
+
+msgid "分类已锁定"
+msgstr "Category locked"
+
+msgid "所有规格均被单独隐藏"
+msgstr "All variants individually hidden"
+
+msgid "部分规格被单独隐藏"
+msgstr "Some variants individually hidden"
+
+msgid "单独隐藏 %(hidden)s / %(total)s 个规格"
+msgstr "%(hidden)s of %(total)s variants individually hidden"
+
+msgid "解锁分类"
+msgstr "Unlock category"
+
+msgid "查看单独隐藏"
+msgstr "View individually hidden items"
+
+msgid "确定批量解除该分类内各规格的单独隐藏设置？"
+msgstr ""
+"Remove individual hiding rules from all affected variants in this category?"
+
+msgid "批量解除单独隐藏"
+msgstr "Remove individual hiding rules"
+
+msgid "此客户暂无隐藏分类或单独隐藏的商品。"
+msgstr ""
+"This customer has no hidden categories or individually hidden products."
+
+msgid "锁定后，此客户无法查看该分类中的商品，之后加入该分类的商品也会隐藏。"
+msgstr ""
+"Lock the category to hide its current products and any products added to it "
+"later from this customer."
+
+msgid "锁定分类并隐藏商品"
+msgstr "Lock category and hide products"
+
+msgid "暂无可锁定的分类。"
+msgstr "No categories are available to lock."
+
+msgid "勾选商品批量设置"
+msgstr "Manage selected products"
+
+msgid "勾选下方商品后，可以批量隐藏其规格，或解除单独隐藏。分类锁定仍然有效。"
+msgstr ""
+"Select products below to hide their variants or remove individual hiding "
+"rules. Category locks still apply."
+
+msgid "解除单独隐藏时，优先恢复有记录的原权限，其余按商品默认权限处理。"
+msgstr ""
+"Removing an individual exclusion restores the recorded previous access rule "
+"when available, or uses the product default."
+
+msgid "解除已勾选商品的单独隐藏"
+msgstr "Remove individual hiding rules for selected products"
+
+msgid "单独隐藏"
+msgstr "Individually hidden"
+
+msgid "此设置会保留，分类解锁后生效。"
+msgstr "This setting is saved and takes effect once the category is unlocked."
+
+msgid "仅看单独隐藏的商品"
+msgstr "Only individually hidden products"
+
+msgid "请选择有效的分类。"
+msgstr "Choose a valid category."
+
+msgid "已对此客户隐藏此分类。"
+msgstr "This category is now hidden for this customer."
+
+msgid "此分类已对此客户隐藏。"
+msgstr "This category is already hidden for this customer."
+
+msgid "已解锁此分类。单独隐藏的商品保持原有设置。"
+msgstr "Category unlocked. Individually hidden products keep their settings."
+
+msgid "此分类已经解锁。"
+msgstr "This category is already unlocked."
+
+msgid "请至少勾选一件商品。"
+msgstr "Select at least one product."
+
+msgid "已解除 %(count)d 个商品规格的单独隐藏。"
+msgstr "Individual restrictions lifted for %(count)d variants."
+
+msgid "所选范围没有需要解除的单独隐藏。"
+msgstr "The selected products have no individual restrictions to lift."
+
+msgid "所选分类已不存在，请刷新后重新选择。"
+msgstr "The selected category no longer exists. Refresh and choose again."
+
+msgid "该分类仍有售价低于成本的商品，请先调整对应售价，再解锁。"
+msgstr ""
+"Some products in this category would sell below cost. Update those prices "
+"before unlocking."
+
+msgid "整类已隐藏"
+msgstr "Category hidden"
+
+msgid "分类可见规则"
+msgstr "Category visibility rule"
+
+msgid ""
+"在「客户账号 → "
+"商品折扣与可见范围」查看已隐藏的分类。解锁整类后，单独隐藏的规格仍需在该分类内或勾选商品解除隐藏。整类规则适用于分类当前及后来加入的商品。"
+msgstr ""
+"Open Customer Accounts, then Product pricing and visibility, to see hidden "
+"categories. Unlocking a category leaves individual restrictions in place. "
+"Lift them in that category or by selecting products. A category lock applies"
+" to current and future products."
+
+msgid "默认税率"
+msgstr "Default tax rate"
+
+msgid "标记应税的 SKU 未设置专属税率时，使用此默认税率。"
+msgstr "Taxable SKUs without a custom rate use this default rate."
+
+msgid "应税标记和税率目前用于内部配置，订单仍按现行规则结算。"
+msgstr ""
+"Tax status and rates are currently used for internal configuration. Orders "
+"follow the current billing rules."
+
+msgid "默认税率（百分比）"
+msgstr "Default tax rate (percent)"
+
+msgid "保存默认税率"
+msgstr "Save default rate"
+
+msgid "输入 0 至 100，最多三位小数。留空并保存可清除默认税率。"
+msgstr ""
+"Enter 0 to 100 with up to three decimal places. Leave blank and save to "
+"clear the default rate."
+
+msgid "按 SKU 设置应税状态和税率"
+msgstr "Tax status and rates by SKU"
+
+msgid "每个 SKU 可设置专属税率。留空并保存可改用默认税率，填 0 则明确设为 0%。"
+msgstr ""
+"Each SKU can have a custom rate. Leave blank and save to use the default "
+"rate. Enter 0 to explicitly set a rate of 0%."
+
+msgid "取消应税标记会保留已保存的专属税率。"
+msgstr "Clearing the taxable status keeps the saved custom rate."
+
+msgid "SKU 税率未保存。"
+msgstr "The SKU tax rate could not be saved."
+
+msgid "税率设置"
+msgstr "Tax rate settings"
+
+msgid "SKU 专属税率"
+msgstr "Custom SKU tax rate"
+
+msgid "使用默认税率"
+msgstr "Uses the default rate"
+
+msgid "未配置税率"
+msgstr "No tax rate configured"
+
+msgid "已保存专属税率"
+msgstr "Saved custom tax rate"
+
+msgid "SKU 专属税率（百分比）"
+msgstr "Custom SKU tax rate (percent)"
+
+msgid "保存 SKU 税率"
+msgstr "Save SKU rate"
+
+msgid ""
+"在工厂端打开「设置 → 销售税设置」，可填写默认税率，也可按 SKU 填写专属税率。已标记应税的 SKU "
+"有专属税率时优先采用专属设置。税率当前仅保存为配置，订单计税规则待定。"
+msgstr ""
+"In the factory workspace, open Settings → Sales tax settings to set a "
+"default rate or an override by SKU. For a taxable SKU, the override takes "
+"precedence. Rates are saved as settings while order tax rules are pending."
+
+msgid "SKU 自定义税率（%）"
+msgstr "Custom SKU tax rate (%)"
+
+msgid "默认税率（%）"
+msgstr "Default tax rate (%)"
+
+msgid "默认税率已保存。"
+msgstr "Default tax rate saved."
+
+msgid "SKU 自定义税率已保存。"
+msgstr "Custom SKU tax rate saved."
+
+msgid "选择规格后查看可购买数量"
+msgstr "Select an option to see how many you can buy"
+
+msgid "所填数量超过当前可购买数量。请调低数量，或提交申请让工厂审核。"
+msgstr ""
+"This quantity exceeds what you can buy now. Enter a smaller quantity or "
+"submit a request for factory review."
+
+msgid "申请补货或分批配送"
+msgstr "Request restock or split delivery"
+
+msgid "申请分批配送"
+msgstr "Request split delivery"
+
+msgid "配送方式"
+msgstr "Delivery option"
+
+msgid "等补齐一次送"
+msgstr "Wait and ship together"
+
+msgid "本批数量不能超过该商品的每单限购数量。"
+msgstr "This batch cannot exceed the product’s per-order limit."
+
+msgid "待工厂更新方案"
+msgstr "Waiting for an updated proposal"
+
+msgid "待工厂审核"
+msgstr "Waiting for factory review"
+
+msgid "提交凭据已用于其他商品，请重新打开此页面。"
+msgstr ""
+"This submission was already used for another product. Please reopen this "
+"page."
+
+msgid "当前库存充足，请按每单限购数量下单。"
+msgstr ""
+"There is enough stock. Please place orders within the per-order limit."
+
+msgid "需求总量超过每单限购数量，请选择分批配送或调低需求数量。"
+msgstr ""
+"The total exceeds the per-order limit. Choose split delivery or lower the "
+"requested quantity."
+
+msgid "申请已提交，工厂审核结果将在这里显示。"
+msgstr "Request submitted. The factory’s reply will appear here."
+
+msgid "已发送配送方案。"
+msgstr "Delivery proposal sent."
+
+msgid "补货与分批配送"
+msgstr "Restock and split delivery"
+
+msgid "返回申请列表"
+msgstr "Back to requests"
+
+msgid "当前可购买"
+msgstr "Available to purchase"
+
+msgid "日期使用美国太平洋时间。"
+msgstr "Dates are shown in U.S. Pacific Time."
+
+msgid "审核申请并回复"
+msgstr "Review and reply"
+
+msgid "可填写本批可安排的数量与预计发货日。有剩余时，可填写余量的预计发货日。"
+msgstr ""
+"Enter the quantity and estimated ship date for this batch. If a balance "
+"remains, you can enter its estimated ship date too."
+
+msgid "提交审核回复"
+msgstr "Send review reply"
+
+msgid "无法安排，关闭申请"
+msgstr "Decline and close request"
+
+msgid "撤回申请"
+msgstr "Withdraw request"
+
+msgid "工厂审核回复"
+msgstr "Factory replies"
+
+msgid "预计本批金额"
+msgstr "Estimated batch amount"
+
+msgid "本批以外的剩余数量"
+msgstr "Quantity remaining after this batch"
+
+msgid "等待工厂审核。"
+msgstr "Waiting for factory review."
+
+msgid "补货与分批配送审核"
+msgstr "Restock and split delivery review"
+
+#, python-format
+msgid "共需 %(total)s 箱，剩余 %(remaining)s 箱"
+msgstr "%(total)s cases requested, %(remaining)s remaining"
+
+msgid "暂无补货或分批配送申请。"
+msgstr "No restock or split delivery requests yet."
+
+msgid "填写整单所需的总数量，工厂审核后会回复可安排的批次和预计发货日。"
+msgstr ""
+"Enter the total quantity you need. The factory will review the request and "
+"reply with the proposed batches and estimated ship dates."
+
+#, python-format
+msgid "当前可购买 %(available)s 箱"
+msgstr "%(available)s cases available to purchase"
+
+#, python-format
+msgid "当前可购买 %(available)s 件"
+msgstr "%(available)s units available to purchase"
+
+msgid "数量按箱填写。"
+msgstr "Enter the quantity in cases."
+
+msgid "选分批配送时，可请求先送现有数量，余量到货后再安排。"
+msgstr ""
+"Choose split delivery to request available quantities first and the "
+"remainder when it is restocked."
+
+msgid "确认工厂方案后才生成订单并预留库存。"
+msgstr ""
+"Orders are created and stock is reserved after you confirm the factory’s "
+"proposal."
+
+msgid "提交工厂审核"
+msgstr "Send to factory for review"
+
+#, python-format
+msgid "可购买 %(quantity)s 箱"
+msgstr "Cases available: %(quantity)s"
+
+#, python-format
+msgid "可购买 %(quantity)s 件"
+msgstr "Units available: %(quantity)s"
+
+#, python-format
+msgid "库存不足，当前还可加购 %(quantity)s 箱。"
+msgstr "Insufficient stock. Additional cases you can add: %(quantity)s."
+
+#, python-format
+msgid "库存不足，当前还可加购 %(quantity)s 件。"
+msgstr "Insufficient stock. Additional units you can add: %(quantity)s."
+
+#, python-format
+msgid "库存不足，%(available)s。"
+msgstr "Insufficient stock. %(available)s."
+
+msgid "所填数量超过每单限购，请调整数量。"
+msgstr "The quantity exceeds the per-order limit. Please adjust it."
+
+msgid "申请补货"
+msgstr "Request restock"
+
+msgid "待办事项"
+msgstr "To do"
+
+msgid "已出库待发货"
+msgstr "Ready to ship"
+
+msgid "待跟进补货"
+msgstr "Restock requests to follow up"
+
+msgid "申请筛选"
+msgstr "Request filters"
+
+msgid "全部申请"
+msgstr "All requests"
+
+msgid "暂无待跟进的补货申请。"
+msgstr "No restock requests to follow up."
+
+msgid "操作者"
+msgstr "Operator"
+
+msgid "操作类型"
+msgstr "Action type"
+
+msgid "对象类型"
+msgstr "Target type"
+
+msgid "对象编号"
+msgstr "Target ID"
+
+msgid "请修正筛选条件后再查询。"
+msgstr "Correct the filters and try again."
+
+msgid "没有符合筛选条件的业务操作记录。"
+msgstr "No operation logs match these filters."
+
+msgid "录入实际磅数"
+msgstr "Record actual weights"
+
+#, python-format
+msgid "本批 %(quantity)s 箱。按拣货顺序每箱填写一个磅数，用换行、空格或逗号分隔。"
+msgstr ""
+"%(quantity)s cases in this batch. Enter one weight in pounds per case in "
+"picking order, separated by newlines, spaces, or commas."
+
+msgid "实际磅数必须与本批箱数逐一对应。"
+msgstr "Enter one actual weight per case in this batch."
+
+msgid "只有待出库且按磅计价的补货订单可以录入实重。"
+msgstr ""
+"Actual weights can be entered for per-pound restock orders awaiting "
+"shipment."
+
+msgid "已保存实际磅数并更新订单金额。"
+msgstr "Actual weights were saved and the order amount was updated."
+
+msgid "按客户已确认的箱数称重。保存后按原下单单价和实际磅数重算货值。"
+msgstr ""
+"Weigh the number of cases the customer confirmed. Saving recalculates the "
+"order value using the original unit price and actual weights."
+
+msgid "保存实际磅数"
+msgstr "Save actual weights"
+
+msgid "业务导航"
+msgstr "Workspace navigation"
+
+msgid "有待处理提醒"
+msgstr "There are pending alerts"
+
+msgid "运营概览"
+msgstr "Overview"
+
+msgid "库存管理"
+msgstr "Inventory management"
+
+msgid "订单作业"
+msgstr "Order operations"
+
+msgid "业务报表"
+msgstr "Reports"
+
+msgid "客户与服务"
+msgstr "Customers and support"
+
+msgid "系统管理"
+msgstr "System administration"
+
+msgid "出货满 48 小时自动关单。发货满 15 天后，对尚未结清的订单提醒核对货款。"
+msgstr ""
+"Fulfillment closes automatically 48 hours after shipment. After 15 days, a "
+"reminder prompts you to review unpaid orders."
+
+msgid "查看待结单订单"
+msgstr "View unsettled orders"
+
+msgid ""
+"在「订单与日志」勾选订单查看或导出拣货单。按冻货和干货分区拣货。按磅计价的普通订单在「修改待出库订单」逐箱填实际磅数。补货转成的待出库订单，从订单详情点「录入实际磅数」。保存后再确认发货。"
+msgstr ""
+"Select orders in Orders and logs to view or export picking lists. Pick "
+"frozen and dry goods in separate zones. For standard orders priced by "
+"weight, enter each case weight in Edit pending order. For restock orders, "
+"open the order details and choose Enter actual weights. Save before "
+"shipping."
+
+msgid "在「工厂工作台」的「待办事项」查看待出库、已出库待发货和待确认入库。管理员还可以打开待跟进补货。点待办可进入已筛选的处理清单。"
+msgstr ""
+"Open To do on the factory dashboard to see orders awaiting dispatch, orders "
+"ready to ship and arrivals awaiting receipt. Administrators can also open "
+"restock follow-ups. Choose a task to open its filtered list."
+
+msgid ""
+"从业务导航的「系统管理」打开「操作日志」。可组合筛选操作者、操作类型、对象类型、对象编号和日期。日期使用美国太平洋时间。展开一条记录可查看变更前后。"
+msgstr ""
+"Open Audit log under System management in the navigation. Combine filters "
+"for operator, action, record type, record ID and date. Dates use U.S. "
+"Pacific Time. Expand an entry to compare values before and after."
+
+msgid "财务跟进备注"
+msgstr "Finance follow-up note"
+
+msgid "暂无财务跟进备注。"
+msgstr "No finance follow-up note yet."
+
+msgid "找不到可调整的商品，请核对 SKU。"
+msgstr "No adjustable product was found. Check the SKU."
+
+msgid "请输入要调整的完整 SKU。"
+msgstr "Enter the full SKU to adjust."
+
+msgid "此 SKU 有多个匹配项，请核对后再试。"
+msgstr "This SKU matches multiple products. Check it and try again."
+
+msgid "请选择增加或减少库存。"
+msgstr "Choose whether to add or remove stock."
+
+msgid "请输入有效的库存数量。"
+msgstr "Enter a valid stock quantity."
+
+msgid "库存调整备注最多 500 字。"
+msgstr "The stock adjustment note may contain up to 500 characters."
+
+msgid "调整后的库存超出系统上限。"
+msgstr "The resulting quantity exceeds the stock limit."
+
+msgid "找不到指定的客户会话，请核对会话编号。"
+msgstr ""
+"The customer conversation was not found. Check the conversation number."
+
+msgid "请填写 1 到 4000 字的回复。"
+msgstr "Enter a reply of 1 to 4,000 characters."
+
+#, python-format
+msgid "客服会话 #%(number)s · %(title)s"
+msgstr "Support conversation #%(number)s · %(title)s"
+
+msgid "发送客服回复"
+msgstr "Send support reply"
+
+msgid "找不到可备注的财务订单，请核对已发货或已完成的订单号。"
+msgstr ""
+"Check the number of a shipped or completed order before adding a finance "
+"note."
+
+msgid "请填写 1 到 500 字的财务跟进备注。"
+msgstr "Enter a finance follow-up note of 1 to 500 characters."
+
+msgid "财务跟进备注没有变化。"
+msgstr "The finance follow-up note is unchanged."
+
+msgid "修改内容格式不正确。"
+msgstr "The change is not in the expected format."
+
+msgid "数量单位与该 SKU 的库存单位不符，请按商品库存单位填写。"
+msgstr ""
+"The quantity unit does not match this SKU. Use the product's stock unit."
+
+msgid "助手板块"
+msgstr "Assistant sections"
+
+msgid "待确认更改"
+msgstr "Review pending change"
+
+msgid "请核对对象与更改内容，确认后才会写入。"
+msgstr "Review what will change and confirm to apply it."
+
+msgid "确认并执行"
+msgstr "Confirm and apply"
+
+msgid "取消更改"
+msgstr "Cancel change"
+
+msgid "工厂作业"
+msgstr "Warehouse operations"
+
+msgid "查商品库存、出入库和发货，核对后调整库存。"
+msgstr ""
+"Check stock, stock movements, and shipments, then review stock adjustments "
+"before applying them."
+
+msgid "查看待回复会话，核对后发送客户回复。"
+msgstr ""
+"See conversations awaiting a reply, then review customer replies before "
+"sending."
+
+msgid "财务对账"
+msgstr "Finance reconciliation"
+
+msgid "查流水、到期货款和订单商品，核对后记录对账备注。"
+msgstr ""
+"Look up ledger entries, due payments, and order items, then review "
+"reconciliation notes before saving."
+
+msgid "商品与订单"
+msgstr "Products and orders"
+
+msgid "搜商品、查自己的订单，核对后调整购物车。"
+msgstr ""
+"Search products and your own orders, then review shopping cart changes "
+"before applying them."
+
+#, python-format
+msgid "有 %(count)s 条客户会话待回复。"
+msgstr "Customer conversations awaiting a reply: %(count)s."
+
+msgid "查看待回复会话"
+msgstr "View conversations awaiting a reply"
+
+msgid "请先切换到与这项操作对应的 AI 助手板块。"
+msgstr "Switch to the AI assistant section for this action first."
+
+msgid "这项操作已失效，请重新发起。"
+msgstr "This action expired. Start a new review."
+
+msgid "数据已变化。请重新发起操作，并核对最新内容。"
+msgstr "The data changed. Start a new review and check the latest values."
+
+#, python-format
+msgid "已确认并完成 %(target)s 的操作。"
+msgstr "The confirmed action for %(target)s is complete."
+
+msgid "查看操作结果"
+msgstr "View result"
+
+msgid "这项操作已取消。"
+msgstr "This action was canceled."
+
+msgid "搜索 牛肉"
+msgstr "Search for beef"
+
+msgid "把牛奶 2 盒加入购物车"
+msgstr "Add 2 cartons of milk to my cart"
+
+msgid "给订单 SO-000012 记录对账备注：已联系客户核对"
+msgstr ""
+"Add a reconciliation note to SO-000012: contacted the customer to confirm"
+
+msgid "哪些客户会话待回复？"
+msgstr "Which customer conversations still need a reply?"
+
+msgid "回复客服会话 #12：预计周五发货"
+msgstr "Reply to support conversation #12: expected to ship Friday"
+
+msgid "给 SKU ABC-001 增加库存 10"
+msgstr "Add 10 to stock for SKU ABC-001"
+
+msgid "已完成经确认的操作。"
+msgstr "The confirmed action is complete."
+
+msgid "已生成待确认操作，请核对后提交。"
+msgstr "Review the proposed action before confirming it."
+
+msgid "牛奶 +2"
+msgstr "Milk +2"
+
+msgid "牛肉酱 -1"
+msgstr "Beef sauce -1"
+
+msgid "每行填写一个完整商品名称。用 +2 增加、-2 减少，或输入「移除 牛奶」。同名规格请从候选中选择。"
+msgstr ""
+"Enter a full product name on each line. Use +2 to add, -2 to subtract, or "
+"type “remove Milk”. Choose a variant when there are multiple matches."
+
+msgid "有多个匹配规格，请选择要操作的规格。"
+msgstr "Several variants match. Select the variant to change."
+
+msgid "这个商品按件下单，请填写件数。"
+msgstr "This product is sold by the item. Enter the number of items."
+
+msgid "这个商品按箱下单，请填写箱数。"
+msgstr "This product is sold by the case. Enter the number of cases."
+
+msgid "正在读取二维码…"
+msgstr "Reading the QR code…"
+
+msgid "请将二维码放入取景框。"
+msgstr "Center the QR code in the frame."
+
+msgid "无法打开摄像头。请检查浏览器权限，或选择二维码图片。"
+msgstr ""
+"Could not open the camera. Check your browser permissions or choose a QR "
+"code image."
+
+msgid "未能识别二维码，请换一张清晰的图片。"
+msgstr "No QR code could be read. Try a clearer image."
+
+msgid "请选择 8 MB 以内的二维码图片。"
+msgstr "Choose a QR code image up to 8 MB."
+
+msgid "二维码内容为空、过长或无法填入此字段。"
+msgstr ""
+"The QR code is empty, too long, or contains text this field cannot accept."
+
+msgid "扫码组件加载失败，请重试。"
+msgstr "Could not load the QR scanner. Try again."
+
+msgid "二维码已识别，请核对内容。"
+msgstr "QR code read. Review the result."
+
+msgid "扫码"
+msgstr "Scan QR"
+
+msgid "扫描二维码"
+msgstr "Scan QR code"
+
+msgid "用摄像头或选择图片识别二维码，核对后填入当前字段。"
+msgstr ""
+"Use your camera or choose an image. Review the decoded text before filling "
+"the field."
+
+msgid "打开摄像头"
+msgstr "Open camera"
+
+msgid "选择二维码图片"
+msgstr "Choose QR code image"
+
+msgid "填入识别结果"
+msgstr "Use scanned text"
+
+msgid "请按当前板块的示例填写操作对象和内容。"
+msgstr ""
+"Follow this section's example to enter the record and the proposed change."
+
+msgid "订单号、客户账号或 SKU"
+msgstr "Order no., customer account, or SKU"
+
+msgid "扫描 ASIN 二维码"
+msgstr "Scan ASIN QR code"
+
+msgid "扫描 SKU 二维码"
+msgstr "Scan SKU QR code"
+
+msgid "请在服务器配置中启用 ERP AI 助手。"
+msgstr "Enable the ERP AI assistant in the server configuration."
+
+msgid "核对出库 SKU"
+msgstr "Check outbound SKU"
+
+msgid "定位商品"
+msgstr "Find item"
+
+msgid "已定位订单商品。"
+msgstr "Order item found."
+
+msgid "此订单中没有这个 SKU。"
+msgstr "This order does not contain this SKU."
+
+msgid "打开「历史缺货需求」查看之前提交的申请、工厂回复和发货安排。已有可确认的配送方案可在记录详情里处理。"
+msgstr ""
+"Open Past Stock Requests to see your previous requests, the factory's "
+"replies, and shipment plans. Open a request to review and confirm an "
+"existing plan."
+
+msgid "有额外采购需求时，可在「客服部」留言，说明商品、规格、所需数量和期望收货日。"
+msgstr ""
+"For additional purchasing needs, leave a message with Customer Service and "
+"include the product name, variant, quantity, and preferred delivery date."
+
+msgid "肉类分类"
+msgstr "Meat category"
+
+msgid "选择该分类编辑商品时，可填写每箱标称重量和每磅售价。已保存商品以原设置继续销售，直到单独编辑。"
+msgstr ""
+"When editing a product in this category, enter the nominal weight per case "
+"and the price per pound. Existing products keep their current selling terms "
+"until edited."
+
+msgid "分类设置已更新，请刷新页面后重试。"
+msgstr "The category settings changed. Refresh the page and try again."
+
+msgid "此 SKU 仍有按件库存或未完结订单。请先处理订单并核对旧库存，再切换为按箱计库存。"
+msgstr ""
+"This SKU still has piece-based stock or open orders. Resolve them and "
+"reconcile the old inventory before switching to cases."
+
+msgid "统一售价（每磅）"
+msgstr "Standard price per pound"
+
+msgid "每箱标称重量（磅）"
+msgstr "Nominal weight per case (lb)"
+
+msgid "只有待出库且按磅计价的订单可以录入实重。"
+msgstr ""
+"Actual weights can be entered for pending orders with per-pound pricing."
+
+msgid "请先在管理商品变体中填写肉类商品的每箱标称重量和每磅售价，再上架。"
+msgstr ""
+"Enter the nominal weight per case and the price per pound in Manage Variants"
+" before listing a meat product."
+
+msgid "此分类的商品按箱管理库存，拣货时录入每箱实重，按磅结算。"
+msgstr ""
+"Stock is counted in cases. Record each case's actual weight when picking to "
+"calculate the final price."
+
+msgid "填写磅数"
+msgstr "Enter weight in pounds"
+
+msgid "每磅售价"
+msgstr "Price per pound"
+
+msgid "每磅成本价"
+msgstr "Cost per pound"
+
+msgid "期初库存（箱）"
+msgstr "Opening stock (cases)"
+
+msgid "下单时按标称重量估算，拣货时逐箱称重后结算，库存按箱增减。"
+msgstr ""
+"Estimates use nominal weight. At picking, weigh each case for the final "
+"price. Inventory is counted in cases."
+
+msgid "商品页会显示能否下单。选好规格和数量后，可加入购物车核对。"
+msgstr ""
+"The product page shows whether an item can be ordered. Select a variant and "
+"quantity, then add it to your cart to review."
+
+msgid "此 SKU 有按原单位设置的客户专属价格。请先清除专属价格，切换后再按磅设置。"
+msgstr ""
+"This SKU has customer-specific prices in its current unit. Clear those "
+"prices before switching, then set the new prices per pound."
+
+msgid "入库和出库填写本次箱数。盘点填写现场实际箱数。"
+msgstr ""
+"For receipts and issues, enter the number of cases moved. For a count, enter"
+" the actual number of cases on hand."
+
+#, python-format
+msgid "确认入库后，此规格的实物库存将增加 %(quantity)s 箱。"
+msgstr ""
+"Confirming the receipt increases physical stock for this variant by "
+"%(quantity)s cases."
+
+msgid "搜索分类"
+msgstr "Search categories"
+
+msgid "全选筛选结果"
+msgstr "Select all results"
+
+msgid "已选"
+msgstr "Selected"
+
+msgid "没有匹配的分类"
+msgstr "No categories found"
+
+msgid "批量解锁分类"
+msgstr "Unlock multiple categories"
+
+msgid "解锁勾选的分类"
+msgstr "Unlock selected categories"
+
+msgid "已锁定 %s 个分类。"
+msgstr "Categories locked: %s."
+
+msgid "已解锁 %s 个分类，保留单独隐藏设置。"
+msgstr "Unlocked %s categories. Individually hidden items are unchanged."
+
+msgid "购物车已变更，请重新核对。"
+msgstr "Your cart has changed. Review it again."
+
+msgid "请求已处理，请重新核对购物车。"
+msgstr "Already processed. Check your cart."
+
+msgid "商品或请求已失效，请重新选择。"
+msgstr "This item or request is no longer valid. Choose again."
+
+msgid "购物车数量超过上限。"
+msgstr "Cart quantity out of range."
+
+msgid "继续选购"
+msgstr "Continue shopping"
+
+msgid "查看购物车"
+msgstr "View cart"
+
+msgid "同款名称"
+msgstr "Product family name"
+
+msgid "区分方式"
+msgstr "Option type"
+
+msgid "请填写这款商品的规格值。"
+msgstr "Enter an option value for this product."
+
+msgid "例如：陶瓷餐盘"
+msgstr "e.g. Ceramic plate"
+
+msgid "规格值重复，请为每款商品填写不同的值。"
+msgstr "Use a different option value for each product."
+
+msgid "确认已失效，请重新勾选商品。"
+msgstr "This preview expired. Select the products again."
+
+msgid "请至少勾选两款商品再合并。"
+msgstr "Select at least two products to group."
+
+msgid "商品或同款设置已变动，请重新勾选后核对。"
+msgstr "Products or their grouping changed. Select and review them again."
+
+msgid "勾选的商品已单独展示，无需拆开。"
+msgstr "The selected products are already displayed separately."
+
+msgid "已将 %(count)d 款商品合并为「%(title)s」。"
+msgstr "Grouped %(count)d products under “%(title)s”."
+
+msgid "已拆开 %(count)d 款商品，后续将单独展示。"
+msgstr "Ungrouped %(count)d products. They will be displayed separately."
+
+msgid "型号"
+msgstr "Model"
+
+msgid "合并同款"
+msgstr "Group products"
+
+msgid "拆开同款"
+msgstr "Ungroup products"
+
+msgid "把勾选的商品放在同一张商品卡里，客户可选择规格。原有 SKU、库存和订单保持不变。"
+msgstr ""
+"Customers will choose options on a single product card. SKUs, stock and "
+"orders stay unchanged."
+
+msgid "确认后，以下商品将单独展示，不再自动合并。原有 SKU、库存和订单保持不变。"
+msgstr ""
+"These products will remain separate, including during automatic grouping. "
+"SKUs, stock and orders stay unchanged."
+
+msgid "本次仅调整下方商品。原组剩余两款及以上时，仍合并展示。"
+msgstr ""
+"Only the products below will change. Two or more remaining products stay "
+"grouped."
+
+msgid "当前同款"
+msgstr "Current product family"
+
+msgid "已单独展示，将跳过"
+msgstr "Already separate, will skip"
+
+msgid "例如：20 cm"
+msgstr "e.g. 20 cm"
+
+msgid "例如：A-200"
+msgstr "e.g. A-200"
+
+msgid "客户端预览"
+msgstr "Customer preview"
+
+msgid "确认合并"
+msgstr "Confirm grouping"
+
+msgid "确认拆开"
+msgstr "Confirm ungrouping"
+
+msgid "手动同款"
+msgstr "Grouped manually"
+
+msgid "自动同款"
+msgstr "Grouped automatically"
+
+msgid "单独展示"
+msgstr "Shown separately"
+
+msgid "编辑同款"
+msgstr "Edit group"
+
+msgid "拆开整组"
+msgstr "Ungroup all"
+
+msgid "原规格"
+msgstr "Original options"
+
+msgid "商品尺寸"
+msgstr "Product size"
+
+msgid "商品型号"
+msgstr "Product model"
+
+msgid "标准"
+msgstr "Standard"
+
+msgid "共 %(count)s 个 SKU"
+msgstr "%(count)s SKUs"
+
+msgid "已选 %(count)s 款商品"
+msgstr "%(count)s products selected"
+
+msgid ""
+"在「商品与库存」勾选至少两款商品，点「合并同款」，填写同款名称，选尺寸或型号，给每款填写不同的规格值。核对预览后点「确认合并」。勾选错放的商品可点「拆开同款」，也可展开商品点「拆开整组」，核对后确认。原"
+" SKU、库存和订单保持不变。"
+msgstr ""
+"In Products & Inventory, select at least two products and choose Group "
+"products. Name the family, choose size or model, and enter a distinct value "
+"for each product. Review the preview and confirm. To undo, select products "
+"and choose Ungroup products, or expand a product and choose Ungroup all. "
+"SKUs, stock and orders stay unchanged."
+
+msgid "登录账号"
+msgstr "Login username"
+
+msgid "登录账号 %(login)s · 客户名称 %(name)s"
+msgstr "Login username %(login)s · Customer name %(name)s"
+
+msgid "核对客户账号"
+msgstr "Verify customer account"
+
+msgid "核对已过期或设置有变动，请重新核对。"
+msgstr "The review expired or the settings changed. Review the details again."
+
+msgid "区分大小写，请勿填写客户名称或密码。"
+msgstr "Case-sensitive. Do not enter a customer name or password."
+
+msgid "客户名称可能重复。请对照登录账号确认本次设置的对象。"
+msgstr ""
+"Names can be shared. Check the login username to confirm which customer "
+"these changes apply to."
+
+msgid "客户单价（%(currency)s） %(old)s → %(new)s"
+msgstr "Customer price (%(currency)s) %(old)s → %(new)s"
+
+msgid "输入登录账号以确认"
+msgstr "Enter the login username to confirm"
+
+msgid "确认并保存"
+msgstr "Confirm and save"
+
+msgid "移除客户设置，恢复商品默认规则"
+msgstr "Remove this customer's settings and apply product defaults"
+
+msgid "登录账号不匹配，未保存任何更改。"
+msgstr "The login username does not match. No changes were saved."
+
+msgid "请重新选择客户并核对登录账号。"
+msgstr "Select the customer again and verify the login username."
+
+msgid "搜索登录账号或客户名称"
+msgstr "Search by login username or customer name"
+
+msgid "全部客户"
+msgstr "All customers"
+
+msgid "未填写"
+msgstr "Not provided"
+
+msgid "上一组"
+msgstr "Previous group"
+
+msgid "下一组"
+msgstr "Next group"
+
+msgid "单位"
+msgstr "Unit"
+
+msgid "已勾选订单"
+msgstr "Selected orders"
+
+msgid "订单已变更或不在本页，已取消勾选"
+msgstr "Selection cleared for changed orders or orders no longer on this page"
+
+msgid "知道了"
+msgstr "Got it"
+
+msgid "按箱下单"
+msgstr "Order by case"
+
+msgid "选择订单"
+msgstr "Select order"
+
+msgid "导出失败，请检查筛选条件后重试。"
+msgstr "Export failed. Check your filters and try again."
+
+msgid "已准备好文件，请查看浏览器下载记录。"
+msgstr "File ready. Check your browser downloads."
+
+msgid "按北京时间结单日汇总已完成订单的最终货值，计入实重和送达调整，按币种分列，货款线下结算。"
+msgstr ""
+"Completed orders are grouped by Beijing closing date and currency. Final "
+"merchandise totals include weight and delivery adjustments. Payments are "
+"settled offline."
+
+msgid "查询失败，请重试。"
+msgstr "Search failed. Try again."
+
+msgid "正在下载…"
+msgstr "Downloading…"
+
+msgid "正在查询 SKU…"
+msgstr "Looking up SKUs…"
+
+msgid "正在生成 Excel…"
+msgstr "Preparing Excel file…"
+
+msgid "该商品每单限购 %(limit)s，请调整数量。"
+msgstr "The per-order limit is %(limit)s. Adjust the quantity."
+
+msgid "请选择有效的结单月份。"
+msgstr "Choose a valid month of closing."
+
+msgid "超过每单限购数量，请调低数量。"
+msgstr "The per-order limit was exceeded. Reduce the quantity."
+
+msgid "第 %(number)s 行 · %(line)s"
+msgstr "Line %(number)s · %(line)s"
+
+msgid "登录账号已更换，请刷新页面。"
+msgstr "Your account changed. Refresh this page."
+
+msgid "每行单独写明加减方向。商品全名可以含空格，例如「A01 青瓷浅碗 +2」「牛奶 -1」或「移除 牛奶」。同名规格请从候选中选择。"
+msgstr ""
+"Specify an action on each line. Full product names can include spaces, e.g. "
+"“A01 Blue bowl +2”, “Milk -1” or “Remove Milk”. Pick a variant when names "
+"match."
+
+msgid "可保留表格首行的「SKU / 数量」或「ASIN / Qty」表头。"
+msgstr ""
+"You can keep a first row of column headings such as “SKU / Quantity” or "
+"“ASIN / Qty”."
+
+msgid ""
+"从商品页点「AI 批量添加商品」可粘贴含 SKU 和数量表头的清单。在 AI 助手点「批量加减购物车」，每行写明操作，例如「A01 青瓷浅碗 "
+"+2」「牛奶 -1」或「移除 牛奶」。有多个规格时请选择对应规格，核对数量后确认更新购物车。"
+msgstr ""
+"Use AI bulk add on the products page to paste a list with SKU and quantity "
+"headers. In the AI assistant, open bulk cart changes and specify each action"
+" on its own line, e.g. “A01 Blue bowl +2”, “Milk -1” or “Remove Milk”. "
+"Select a variant if needed, check the quantities, then confirm the changes."
+
+msgid ""
+"在「客户账号 → "
+"商品折扣与可见范围」查看已隐藏的分类，搜索并勾选多个分类，可批量锁定或解锁。核对分类并输入客户的登录账号确认。解锁整类后，单独隐藏的规格仍需在该分类内或勾选商品解除隐藏。整类规则适用于分类当前及后来加入的商品。"
+msgstr ""
+"Select categories in Customer accounts → Product discounts and visibility. "
+"Verify the selection and enter the login username to lock or unlock. "
+"Individual restrictions remain when unlocking. Category rules also cover "
+"future products."
+
+msgid ""
+"按登录账号和客户名称找到客户，打开「商品折扣与可见范围」。保存前核对目标和商品，再输入登录账号确认。按规格先填加减价，再设置金额或百分比折扣，核对折后价与内部成本。低于已填写成本的报价无法保存为可见售价。同一"
+" SKU 的各客户共用库存。"
+msgstr ""
+"Find the customer by login username and name, then open Product discounts "
+"and visibility. Check the account and products and type the login username "
+"to confirm. Adjust prices before applying discounts and check costs. Visible"
+" prices must cover the recorded cost. Stock is shared per SKU."
+
+msgid "不限购"
+msgstr "No order limit"
+
+msgid "设置限购"
+msgstr "Set limit"
+
+msgid "限购"
+msgstr "Limit"
+
+msgid "留空表示不限购。按当前规格的件数或箱数填写。"
+msgstr ""
+"Enter the number of units or cases for this variant. Leave blank for no "
+"order limit."
+
+msgid "留空不限购"
+msgstr "Leave blank for no limit"
+
+msgid "名称、规格或编码"
+msgstr "Name, variant or code"
+
+msgid "名称、规格、SKU 或 ASIN"
+msgstr "Name, variant, SKU or ASIN"
+
+msgid "空格组合多个词，双引号匹配连续短语"
+msgstr "Separate terms with spaces. Use double quotes for a phrase."
+
+msgid "订单号、账号、商品、SKU 或 ASIN"
+msgstr "Order number, account, product, SKU or ASIN"
+
+msgid "订单号、商品名或规格"
+msgstr "Order number, product name or variant"
+
+msgid "没有找到匹配的订单。"
+msgstr "No matching orders found."
+
+msgid "仅导出符合当前搜索条件的订单，含其他页。"
+msgstr "Export matching orders across all pages."
+
+msgid "商品和规格可用空格组合，SKU、ASIN 请填完整编码。"
+msgstr ""
+"Separate product and variant with a space. Enter the full SKU or ASIN."
+
+msgid "营收趋势"
+msgstr "Revenue trend"
+
+msgid "自定义"
+msgstr "Custom"
+
+msgid "库存已变化。盘点前请重新核对，已填内容保留。"
+msgstr ""
+"Inventory changed. Check the balance again before counting. Your entries are"
+" preserved."
+
+msgid "重新核对库存"
+msgstr "Check inventory again"
+
+msgid "这张订单已更新，已保留你的输入。请核对最新状态后再操作。"
+msgstr ""
+"Order updated. Your entries are preserved. Check its latest status before "
+"continuing."
+
+msgid "查看最新订单"
+msgstr "View updated order"
+
+msgid "已有相同商品和数量的订单，请先核对。"
+msgstr "An order with these items and quantities already exists. Check it first."
+
+msgid "近 15 分钟内已有同款同数量订单"
+msgstr "Matching order in the last 15 minutes"
+
+msgid "我已核对原单，确实需要再下一单"
+msgstr "I checked the previous order and want another one."
+
+msgid "确认再下一单"
+msgstr "Place another order"
+
+msgid "请先勾选确认。若已勾选，请刷新页面后重新核对。"
+msgstr "Check the box to confirm. If already checked, refresh the page and review your cart again."
+
+#, python-format
+msgid "%(zone)s 每日 %(start)s 至 %(end)s"
+msgstr "%(zone)s, daily from %(start)s to %(end)s"
+
+msgid "下单时段"
+msgstr "Ordering hours"
+
+#, python-format
+msgid "下单时段 · %(period)s"
+msgstr "Ordering hours · %(period)s"
+
+msgid "下单时段已保存。"
+msgstr "Ordering hours saved."
+
+msgid "东京时间"
+msgstr "Tokyo time"
+
+msgid "亚利桑那时间（凤凰城）"
+msgstr "Arizona time (Phoenix)"
+
+msgid "仅列出单位、每箱件数与计价方式一致的独立 SKU。最多显示 100 项，可用完整 SKU 搜索。"
+msgstr ""
+"Only independent SKUs with matching stock units, units per case and pricing "
+"methods are shown. Up to 100 results are displayed. Search by full SKU to "
+"narrow the list."
+
+msgid "仅限未拆发的待出库订单。保留商品、称重与库存预留，按新客户价格重算，清除原折扣、收货信息和备注。原客户将无法再查看此单。"
+msgstr ""
+"Only unsplit orders awaiting shipment can be reassigned. Items, weights and "
+"stock reservations stay the same. Prices are recalculated for the new "
+"customer. The original discount, delivery details and notes are cleared. The"
+" previous customer will lose access to this order."
+
+msgid "使用本库存的销售 SKU"
+msgstr "Sales SKUs using this stock"
+
+msgid "保存库存来源"
+msgstr "Save stock source"
+
+msgid "保存设置"
+msgstr "Save settings"
+
+msgid "共享库存"
+msgstr "Shared stock"
+
+#, python-format
+msgid "共享库存商品须在来源 SKU %(sku)s 上办理出入库或盘点。"
+msgstr ""
+"Record receipts, dispatches and stock counts for this item under source SKU "
+"%(sku)s."
+
+msgid "删除商品前，请先解除共享库存。"
+msgstr "Unlink shared stock before deleting the product."
+
+msgid "到达截止时间即停止提交新订单，仍可加购。已提交的订单不受影响。"
+msgstr ""
+"At the cutoff, customers can still add items to their carts but cannot "
+"submit new orders. Existing orders are unaffected."
+
+msgid "原客户"
+msgstr "Previous customer"
+
+msgid "只有实物库存和占用均为零的销售 SKU 才可设置来源。请保留原 SKU 作为库存来源，另建零库存销售 SKU。"
+msgstr ""
+"A sales SKU can only be linked if both on-hand and reserved stock are zero. "
+"Keep the original SKU as the source and create a separate sales SKU with "
+"zero stock."
+
+msgid "启用下单时段"
+msgstr "Limit ordering hours"
+
+msgid "商品币种或每单限购数量不符合要求。"
+msgstr ""
+"The item currency or per-order quantity limit does not match the order."
+
+msgid "夏威夷时间"
+msgstr "Hawaii time"
+
+msgid "实收总额"
+msgstr "Total collected"
+
+msgid "实收税金"
+msgstr "Tax collected"
+
+msgid "工厂时区"
+msgstr "Factory time zone"
+
+msgid "已更换客户，请核对收货信息。"
+msgstr "Customer changed. Please check the delivery details."
+
+msgid "已核对两个 SKU 对应同一种实物，确认更改库存来源"
+msgstr ""
+"I verified that both SKUs refer to the same physical item and confirm the "
+"change of stock source."
+
+msgid "库存来源"
+msgstr "Stock source"
+
+msgid "库存来源已变化，请重新核对。"
+msgstr "The stock source has changed. Please review it again."
+
+msgid "库存来源已更新，原有价格、库存和流水均已保留。"
+msgstr ""
+"Stock source updated. Existing prices, quantities and stock history are "
+"unchanged."
+
+msgid "开始和截止不能相同。全天接单请取消启用。"
+msgstr ""
+"Opening and cutoff times must differ. Disable ordering hours to accept "
+"orders all day."
+
+msgid "当前全天接单"
+msgstr "Currently accepting orders all day"
+
+#, python-format
+msgid "当前暂停接单。下单时段为 %(period)s，购物车已保留。"
+msgstr ""
+"Ordering is paused. Orders are accepted %(period)s. Your cart has been "
+"saved."
+
+msgid "按件"
+msgstr "Per item"
+
+msgid "按北京时间的确认收款日期、客户和币种统计。结单总额已包含实收税金。"
+msgstr ""
+"Grouped by payment confirmation date in Beijing time, customer and currency."
+" Totals include tax collected."
+
+msgid "按北京时间统计。销售总额含税，按出货月统计。实收总额含税，按财务确认收款月统计，自动关单不计入收款。"
+msgstr ""
+"Sales are grouped by shipment month and payments by the month finance "
+"confirmed receipt, both in Beijing time. Both totals include tax. Automatic "
+"order closure does not count as payment."
+
+msgid "按所选时区每天生效，自动适应夏令时。截止时间早于开始时间时，跨至次日。"
+msgstr ""
+"Applies daily in the selected time zone and adjusts for daylight saving "
+"time. An earlier cutoff than the opening time falls on the next day."
+
+msgid "按箱"
+msgstr "Per case"
+
+msgid "收款明细"
+msgstr "Payment details"
+
+msgid "新客户"
+msgstr "New customer"
+
+msgid "新订单按折扣后金额逐行计税，四舍五入到分。未设置税率时不收税，已提交的商品行保留原税率。"
+msgstr ""
+"New orders calculate tax on each discounted line, rounded to the nearest "
+"cent. No tax is charged without a rate. Existing order lines keep their "
+"original rates."
+
+msgid "更换客户"
+msgstr "Change customer"
+
+msgid "更改库存单位、每箱件数或计价方式前，请先解除共享库存。"
+msgstr ""
+"Unlink shared stock before changing the stock unit, units per case or "
+"pricing method."
+
+msgid "未找到符合条件的出货或收款记录。"
+msgstr "No matching shipments or payments found."
+
+msgid "本 SKU 独立库存"
+msgstr "Independent stock for this SKU"
+
+msgid "来源"
+msgstr "Source"
+
+msgid "查找来源"
+msgstr "Find source"
+
+msgid "核对信息已变化、超时或账号不符，请重新预览。"
+msgstr ""
+"The preview has changed or expired, or the login name does not match. "
+"Preview the order again."
+
+msgid "次日"
+msgstr "next day"
+
+msgid "此 SKU 已是其他商品的库存来源，请先解除下方关联。"
+msgstr ""
+"Other products use this SKU as their stock source. Remove the links below "
+"first."
+
+msgid "此 SKU 有未入库的在途记录，请先核对。"
+msgstr ""
+"Inbound stock for this SKU is still in transit. Please review it first."
+
+msgid "此单已变更、拆发或出库，不能更换客户。"
+msgstr ""
+"The order has changed, been split or shipped. The customer can no longer be "
+"changed."
+
+msgid "此销售 SKU 仍有待出库、已出库或待结算订单，暂不能更改库存来源。"
+msgstr ""
+"Orders for this sales SKU are pending shipment, shipped or awaiting "
+"settlement. The stock source cannot be changed yet."
+
+msgid ""
+"每个销售 SKU 可单独定价、设置可见客户和限购数量。共享后按 1:1 占用同一份库存，出入库、盘点和新流水统一记在来源 SKU，历史流水保留。解除后本"
+" SKU 恢复独立零库存。"
+msgstr ""
+"Each sales SKU can have its own price, customer visibility and quantity "
+"limit. Linked SKUs reserve the same stock one for one. Receipts, dispatches,"
+" counts and new stock movements are recorded under the source SKU. Existing "
+"records are kept. Unlinking restores independent stock with a zero balance."
+
+msgid "每日开始时间"
+msgstr "Daily opening time"
+
+msgid "每日截止时间"
+msgstr "Daily cutoff time"
+
+msgid "确认收款时间"
+msgstr "Payment confirmed at"
+
+msgid "确认更换客户"
+msgstr "Confirm customer change"
+
+msgid "统计月份"
+msgstr "Report month"
+
+msgid "美国东部时间（纽约）"
+msgstr "US Eastern time (New York)"
+
+msgid "美国中部时间（芝加哥）"
+msgstr "US Central time (Chicago)"
+
+msgid "美国太平洋时间（洛杉矶）"
+msgstr "US Pacific time (Los Angeles)"
+
+msgid "美国山地时间（丹佛）"
+msgstr "US Mountain time (Denver)"
+
+msgid "解除共享，恢复独立零库存"
+msgstr "Unlink and restore independent stock with a zero balance"
+
+msgid "订单中有新客户不可购买的商品，请先核对商品权限。"
+msgstr ""
+"The new customer cannot purchase some items in this order. Review product "
+"permissions first."
+
+msgid "设置已被其他管理员修改，请重新打开后核对。"
+msgstr ""
+"Another administrator changed these settings. Reopen the page to review "
+"them."
+
+msgid "该订单已自动关单，请联系财务处理后续调整。"
+msgstr ""
+"This order was closed automatically. Contact finance for further "
+"adjustments."
+
+msgid "请在共享库存的来源 SKU 登记库存。"
+msgstr "Record stock under the source SKU for this shared inventory."
+
+msgid "请选择"
+msgstr "Select an option"
+
+msgid "请选择其他有效客户。"
+msgstr "Select a different active customer."
+
+msgid "请选择同一库存单位、每箱件数和计价方式的独立 SKU，不能形成循环或多级共享。"
+msgstr ""
+"Choose an independent SKU with the same stock unit, units per case and "
+"pricing method. Circular and multi-level links are not allowed."
+
+msgid "输入新客户登录账号确认"
+msgstr "Enter the new customer’s login name to confirm"
+
+msgid "返回重选"
+msgstr "Back to selection"
+
+msgid "选择库存来源"
+msgstr "Select stock source"
+
+msgid "销售税已更新，请重新核对订单金额。"
+msgstr "Sales tax has changed. Check the order total again."
+
+msgid "预览新价格"
+msgstr "Preview new prices"
+
+msgid ""
+"在工厂端打开「设置 → 销售税设置」，可填写默认税率，也可按 SKU 填写专属税率。已标记应税的 SKU "
+"有专属税率时优先采用专属设置。新订单按折扣后金额逐行计税，未配置税率不会收取，历史商品行保留原税率。"
+msgstr ""
+"In the factory portal, open Settings → Sales tax settings to set a default "
+"rate or a rate for each SKU. The SKU rate takes precedence for taxable "
+"items. Tax on new orders is calculated per line after discounts. Items "
+"without a rate are not taxed. Existing lines retain their original rates."
+
+msgid "打开「月结单」，选择结单月份和客户，可按币种查看商品小计、折扣、实收税金和结单总额，也可导出 Excel。"
+msgstr ""
+"Open Monthly statements and select the month and customer. Review "
+"merchandise subtotals, discounts, tax collected and totals by currency, or "
+"export them to Excel."
+
+msgid ""
+"打开「销售报表」按出货月查看数据。可按客户和币种筛选，统计应税、非应税及税类待确认金额，再导出 "
+"Excel。销售税按出货月列示，实收税金按实际收款月另列。"
+msgstr ""
+"Open Sales report to review sales by shipment month. Filter by customer and "
+"currency and export taxable, nontaxable and unclassified amounts to Excel. "
+"Sales tax is listed by shipment month, while tax collected is listed "
+"separately by payment month."
+
+msgid ""
+"在出货未满 48 "
+"小时且尚未确认收款的订单中打开「核对送达数量」。填客户实收数量和实际退回仓库的数量。若整单无实收，可填写原因后取消订单。损耗不补回库存。送达核对时间按美国太平洋时间显示。"
+msgstr ""
+"For orders shipped less than 48 hours ago with no confirmed payment, open "
+"Verify delivered quantities. Enter the quantities the customer received and "
+"the quantities physically returned to the warehouse. If the customer "
+"received nothing, enter a reason and cancel the order. Losses do not return "
+"to stock. Delivery verification times are shown in US Pacific time."
+
+msgid ""
+"在「商品与库存」展开商品，选择「共享库存」。选用同一单位的实物 SKU，核对后确认。销售 SKU 需零库存、零占用且无未结订单或在途记录，售价独立设置。"
+msgstr ""
+"In Products and inventory, expand a product and select Shared stock. Select "
+"the physical SKU with the same stock unit, review it and confirm. The sales "
+"SKU must have no on-hand or reserved stock, open orders or inbound "
+"shipments. Set its selling price separately."
+
+msgid "在「系统管理」打开「下单时段」，设置工厂时区、每日开始与截止时间并保存。超过截止时间仍可加购，取消启用可恢复全天接单。"
+msgstr ""
+"Under System management, open Ordering hours. Set the factory time zone, "
+"daily opening time and cutoff, then save. Customers can still add items to "
+"their carts after the cutoff. Disable the restriction to accept orders all "
+"day."
+
+msgid "在未拆发的待出库订单中点「更换客户」，预览价格，再输入新客户登录账号确认。原折扣、收货信息与备注会清除。"
+msgstr ""
+"For an unsplit order awaiting shipment, select Change customer, preview the "
+"prices and enter the new customer’s login name to confirm. This clears the "
+"previous discount, delivery details and notes."
+
+msgid "仅支持修改尚未出库的普通订单。"
+msgstr "Only standard orders awaiting dispatch can be edited."
+
+msgid "修改原因"
+msgstr "Reason for change"
+
+msgid "修改商品、数量或每箱实重前，须确认本单商品已全部在仓。"
+msgstr "Before changing products, quantities or individual case weights, confirm that all items in this order are in the warehouse."
+
+msgid "修改已发货订单"
+msgstr "Edit shipped order"
+
+msgid "修改收货资料、备注、单价或折扣后，订单仍为已发货，库存和关单时间不变。"
+msgstr "Changing delivery details, notes, unit prices or discounts keeps the order marked as shipped. Stock and the closing time stay the same."
+
+msgid "修改订单"
+msgstr "Edit order"
+
+msgid "发货明细未变，请取消退仓勾选。如需退仓，请在订单详情选择取消发货。"
+msgstr "The shipment details have not changed. Clear the return checkbox. To return the goods, select Undo shipment on the order details page."
+
+msgid "取消原因"
+msgstr "Reason for cancellation"
+
+msgid "取消已发货订单"
+msgstr "Cancel shipped order"
+
+msgid "只有实际退仓的数量才加回库存。仍在途中、丢失或破损的部分请勿计入退仓。"
+msgstr "Only quantities physically returned to the warehouse go back into stock. Exclude goods in transit, lost goods and damaged goods."
+
+msgid "增删商品、调整数量或每箱实重，须先确认商品全部在仓。保存后订单退回待出库，需重新发货。"
+msgstr "Before adding or removing items or changing quantities or individual case weights, confirm all goods are in the warehouse. Saving returns the order to Awaiting dispatch. You will need to ship it again."
+
+msgid "客户已签收部分商品？改用收货核对"
+msgstr "Did the customer receive part of the order? Use Delivery reconciliation."
+
+msgid "我已核对订单、金额和本次修改的库存影响。"
+msgstr "I have checked the order, the amount and how these changes affect inventory."
+
+msgid "整单退回后还需重新发货，选「取消发货」。客户未签收且不再配送，选「取消订单」。部分签收请用「收货核对」。"
+msgstr "Select Undo shipment to reship a fully returned order. Select Cancel order if the customer received nothing and no further delivery is planned. For partial deliveries, use Delivery reconciliation."
+
+msgid "本单商品已全部在仓，确认退回待出库并按新明细重新预留库存。"
+msgstr "All goods in this order are in the warehouse. Return the order to Awaiting dispatch and reserve stock for the revised items."
+
+msgid "没有退回请填 0。"
+msgstr "Enter 0 if none were returned."
+
+msgid "确认保存修改"
+msgstr "Confirm and save changes"
+
+msgid "确认发货后修改"
+msgstr "Confirm changes after shipment"
+
+msgid "确认取消整单"
+msgstr "Confirm cancellation of entire order"
+
+msgid "确认后整单取消，应收归零，保留原订单和流水。"
+msgstr "Confirming cancels the entire order and sets the amount due to zero. The original order and inventory records are retained."
+
+msgid "确认客户未签收本单，已逐项核实退仓数量，并同意取消整单。"
+msgstr "I confirm the customer received no items. I have verified the returned quantity for each item and agree to cancel the entire order."
+
+msgid "订单已修改并退回待出库。请按新明细重新发货。"
+msgstr "The updated order is awaiting dispatch again. Ship it using the revised details."
+
+msgid "请填写修改原因并核对本次修改。"
+msgstr "Enter the reason for the change and review your edits."
+
+msgid "取消原因（客户可见）"
+msgstr "Cancellation reason (visible to the customer)"
+
+msgid "分批发货子单和补货订单可修改收货资料、备注、单价和折扣，不能改动发货明细。"
+msgstr "For split shipments and replenishment orders, you can change delivery details, notes, unit prices and discounts. The items, quantities and case weights are fixed."
+
+msgid "打开未核收、未关单的已发货订单，点「修改订单」可改收货资料、备注、单价或折扣。普通订单改商品、数量或实重须先整单退仓，再重新发货。客户整单未签收时，点「取消订单」，填写各项实际退仓数量和取消原因后确认。部分签收请用「收货核对」。"
+msgstr "Open the shipped order before delivery confirmation or closure. Select Edit order to change delivery details, notes, unit prices or discounts. To change items, quantities or weights on a regular order, first return all goods to the warehouse, then ship again. If the customer accepted nothing, select Cancel order and enter the actual returns per item and the reason. For partial deliveries use the delivery check."
+
+msgid "8.5 折按 85% 收款，10 折按原价。加减价和折数均留空时沿用默认价。"
+msgstr "Enter 8.5 to charge 85% or 10 for full price. Leave both fields blank to use the default price."
+
+msgid "8.5 折按原价的 85% 收费，10 折取消此优惠，0 折免费。专属价优先，其次为客户默认折扣，再次为单品折扣，优惠不叠加。"
+msgstr "A rate of 8.5 charges 85% of the list price. Enter 10 to remove this discount or 0 for free. Customer-specific SKU prices take priority, then customer discounts, then item discounts. Only one applies."
+
+msgid "8.5 折收取原价的 85%，10 折为原价，0 折为全免。"
+msgstr "8.5 charges 85% of the price. 10 is full price and 0 is free."
+
+msgid "A4 竖向"
+msgstr "A4 portrait"
+
+msgid "SKU %(sku)s 折后低于成本价，请先调整专属价或提高折数。"
+msgstr "SKU %(sku)s would sell below cost. Set a customer price or raise the rate."
+
+msgid "SKU %(sku)s 没有足够的库存增加数量。"
+msgstr "Insufficient stock for SKU %(sku)s."
+
+msgid "VAR 商品请补每箱预估磅数，库存按箱计算，出货按实际磅数结算。"
+msgstr "For VAR items, enter estimated pounds per case. Stock is counted by case and the final charge uses actual weight."
+
+msgid "下列商品原实收为零，缺少历史库存或税率记录，保留原核对结果。"
+msgstr "These items had zero received. Original results are kept because historical inventory or tax data is missing."
+
+msgid "下单截止"
+msgstr "Order deadline"
+
+msgid "下单时段与账单邮箱"
+msgstr "Ordering hours and billing email"
+
+msgid "下载商品模板"
+msgstr "Download product template"
+
+msgid "不选客户组"
+msgstr "No billing group"
+
+msgid "中英文分类请按相同顺序用 | 分隔，每行最多 20 个。"
+msgstr "Separate categories with | in matching order in both languages. Use up to 20 per row."
+
+msgid "仅供查看。加购不占库存。预估金额按客户当前可购商品计算，不含税。到期后保留商品，客户需重新核对。"
+msgstr "Read only. Carts do not reserve stock. Estimates include available items at current customer prices, before tax. Customers must review expired items again."
+
+msgid "仅后台可见"
+msgstr "Staff only"
+
+msgid "仅管理员可移除后台专属分类。"
+msgstr "Only administrators can remove a staff-only category."
+
+msgid "仅选择单独设定时段时使用下方时区和时间。截止早于开始表示跨日，截止后可加购，不能提交新单。"
+msgstr "Custom hours use the time zone below. A cutoff earlier than the start falls on the next day. Customers can still add items to their cart outside ordering hours."
+
+msgid "价格或账号资料已改变，请核对后重新设置折扣。"
+msgstr "Check the updated price or account details before setting this discount again."
+
+msgid "保存单品折扣"
+msgstr "Save item discount"
+
+msgid "保存后仍可修改。改价、改量或换客户后，请重新核对实收金额。"
+msgstr "You can edit this until closing. Review the amount again after changing prices, quantities or the customer."
+
+msgid "保存客户折扣"
+msgstr "Save customer discount"
+
+msgid "保存打折"
+msgstr "Save discount"
+
+msgid "保存时段和收件信息"
+msgstr "Save hours and billing contact"
+
+msgid "修改后请重新核对结算金额。"
+msgstr "Review the settlement amount again after making changes."
+
+msgid "修改收货资料、备注或单价后，订单仍为已发货，库存和关单时间不变。"
+msgstr "Editing delivery details, notes or unit prices keeps the order shipped. Stock and the closing deadline stay unchanged."
+
+msgid "修正发货与收货"
+msgstr "Correct shipment and receipt"
+
+msgid "全天接单"
+msgstr "Accept orders all day"
+
+msgid "全部客户购物车"
+msgstr "All customer carts"
+
+msgid "公司发件邮箱未配置，仅可预览。"
+msgstr "Company email is not configured. Preview only."
+
+msgid "共享库存不足"
+msgstr "Insufficient shared stock"
+
+msgid "内容过长或存在没有表头的数据。"
+msgstr "A cell is too long or has no column heading."
+
+msgid "分批发货子单和补货订单可修改收货资料、备注和单价，不能改动发货明细。"
+msgstr "For split shipments and replenishment orders you can edit delivery details, notes and prices only."
+
+msgid "分类「%(name)s」已停用，或与已有英文名、隐藏设置冲突。"
+msgstr "Category “%(name)s” is inactive or conflicts with its existing English name or visibility."
+
+msgid "分类英文名"
+msgstr "English category name"
+
+msgid "到期时间（北京时间）"
+msgstr "Expiry (Beijing time)"
+
+msgid "勾选后，所有关联商品在客户端隐藏，包括同时属于其他分类的商品。取消后恢复原权限。"
+msgstr "Hide all linked products from customers, including those in other categories. Uncheck to restore prior access."
+
+msgid "单品折扣"
+msgstr "Item discount"
+
+msgid "单品折扣已保存。"
+msgstr "Item discount saved."
+
+msgid "单品折数"
+msgstr "Item rate (0–10)"
+
+msgid "单独设定时段"
+msgstr "Set custom hours"
+
+msgid "发件人"
+msgstr "Sender"
+
+msgid "发件服务器已接受，实际送达待确认。"
+msgstr "Accepted by the outgoing mail server. Delivery unconfirmed."
+
+msgid "发货前预览，金额以实际发货为准。"
+msgstr "Preview only. Final charges depend on the goods shipped."
+
+msgid "发货后才可确认收款并结单。"
+msgstr "Confirm payment and close the order after shipping."
+
+msgid "发货数量填实际离仓总数。少发记为未出库，多发扣减可用库存，关单时间不变。"
+msgstr "Enter the total that actually left the warehouse. A decrease restores stock and an increase uses available stock. The closing time stays the same."
+
+msgid "发送失败，请检查发件配置和客户邮箱。"
+msgstr "Send failed. Check the mail settings and billing email."
+
+msgid "发送客户账单"
+msgstr "Email customer statements"
+
+msgid "发送时间"
+msgstr "Sent at"
+
+msgid "发送结果未知，请先核对发件记录。"
+msgstr "Send status unknown. Check outgoing mail records before retrying."
+
+msgid "只新增美元商品，初始库存为零且不上架。已有商品、币种、库存、订单和客户权限均不改变。"
+msgstr "New USD items start unlisted with zero stock. Existing products, currencies, stock, orders and customer access stay unchanged."
+
+msgid "可输入新组名或选择已有分组。分组仅用于发送账单。"
+msgstr "Enter a new group or select an existing one. Groups are only used for statement delivery."
+
+msgid "合并打印"
+msgstr "Print both"
+
+msgid "同一分类的英文名称或隐藏标记不一致。"
+msgstr "The English name or visibility flag differs between rows for the same category."
+
+msgid "同名商品资料不一致，请核对后再导入。"
+msgstr "Rows with the same product name have different details. Check them before importing."
+
+msgid "商品名、SKU 或 ASIN 已存在或重复。请移除重复行，已有商品请在商品详情中编辑。"
+msgstr "Duplicate product name, SKU or ASIN. Remove duplicate rows and edit existing products on their details pages."
+
+msgid "商品和分类已导入，请核对新商品后再上架。"
+msgstr "Products and categories imported. Review new products before listing them."
+
+msgid "商品图片暂不可用"
+msgstr "Product image unavailable"
+
+msgid "商品英文名"
+msgstr "English product name"
+
+msgid "商品表（.xlsx，最多 500 行、5 MB）"
+msgstr "Product list (.xlsx, up to 500 rows and 5 MB)"
+
+msgid "多个分类用 | 分隔，第一个为库存分类。分类名后加（隐藏）可仅供后台使用。同名分类沿用原设置，只补空缺的英文名。"
+msgstr "Separate categories with | and put the inventory category first. Append (hidden) to make a category staff only. Existing categories retain their settings and only missing English names are filled."
+
+msgid "实收金额"
+msgstr "Amount received"
+
+msgid "实际发货数量"
+msgstr "Quantity shipped"
+
+msgid "实际收款"
+msgstr "Amount received"
+
+msgid "实际收款须在零与应付款之间。"
+msgstr "Enter an amount between zero and the amount due."
+
+msgid "客户签字"
+msgstr "Customer signature"
+
+msgid "客户购物车"
+msgstr "Customer carts"
+
+msgid "客户默认折扣"
+msgstr "Default customer discount"
+
+msgid "客户默认折扣已保存。"
+msgstr "Customer discount saved."
+
+msgid "客户默认折扣（减免 %）"
+msgstr "Default customer discount (% off)"
+
+msgid "客户默认折数"
+msgstr "Default customer rate (0–10)"
+
+msgid "对该客户不可售"
+msgstr "Unavailable to this customer"
+
+msgid "导入商品"
+msgstr "Import products"
+
+msgid "尚未发送"
+msgstr "Not yet sent"
+
+msgid "尚未签收。先核实发货明细，再到收货核对登记实收和退仓数量。"
+msgstr "Receipt is pending. Check the shipment here, then record quantities received and returned in the delivery review."
+
+msgid "工厂默认时段"
+msgstr "Factory default hours"
+
+msgid "已保存客户下单时段和账单收件信息。"
+msgstr "Customer ordering hours and billing contact saved."
+
+msgid "已保存打折金额，确认结单时按实收结清。"
+msgstr "Discount saved. Confirm closing to settle for the amount received."
+
+msgid "已保存折扣，确认结单时按实收结清。"
+msgstr "Discount saved. Confirm closing to settle for the amount received."
+
+msgid "已保留历史固定减免，填写折数并保存后才会替换。"
+msgstr "The previous fixed discount remains in effect until you save a new rate."
+
+msgid "已到期"
+msgstr "Expired"
+
+msgid "已按实收结清。"
+msgstr "Settled for the amount received."
+
+msgid "已显示历史折后价。仅修改可见范围时，原定价保留。"
+msgstr "The previous agreed price is shown. Changing visibility alone preserves the original pricing."
+
+msgid "已核对实收金额，结单时差额全部作为折扣，不再挂账。"
+msgstr "I have verified the payment. On closing, the entire difference becomes a discount and no balance remains."
+
+msgid "已签收箱号"
+msgstr "Case numbers received"
+
+msgid "已结清"
+msgstr "Paid in full"
+
+msgid "库存分类决定计量方式。附加分类共用同一商品和库存。任一所属分类被隐藏时，该商品对相应客户不可见。"
+msgstr "The inventory category sets the unit of measure. All categories share one item and stock balance. Hiding any linked category also hides this item from the affected customer."
+
+msgid "应付款"
+msgstr "Amount due"
+
+msgid "应付比例"
+msgstr "Payable share"
+
+msgid "应付金额"
+msgstr "Amount payable"
+
+msgid "应收余额"
+msgstr "Balance due"
+
+msgid "开始和截止不能相同。全天接单请选择全天接单。"
+msgstr "The start and cutoff must differ. To accept orders at any time, choose all-day ordering."
+
+msgid "待确认结单"
+msgstr "Pending confirmation"
+
+msgid "我已核对实际发货、签收和退仓数量，并确认库存差额。"
+msgstr "I have checked the quantities shipped, received and returned, and confirm the stock adjustment."
+
+msgid "打印内容"
+msgstr "Print options"
+
+msgid "打印拣货单和账单"
+msgstr "Print pick lists and invoices"
+
+msgid "打印账单"
+msgstr "Print invoice"
+
+msgid "打折"
+msgstr "Discount"
+
+msgid "打折与收款"
+msgstr "Discount and payment"
+
+msgid "折"
+msgstr "/ 10"
+
+msgid "折后单价"
+msgstr "Discounted unit price"
+
+msgid "折后单价低于成本价，请调整折扣。"
+msgstr "The discounted price is below cost. Adjust the discount."
+
+msgid "折后商品金额（不含税）"
+msgstr "Discounted subtotal before tax"
+
+msgid "折后未税金额"
+msgstr "Net before tax"
+
+msgid "折后销售税"
+msgstr "Sales tax after discount"
+
+msgid "折扣（折）"
+msgstr "Discount factor (0–10)"
+
+msgid "折数"
+msgstr "Rate (0–10)"
+
+msgid "折数和加减价随当前统一售价自动重算，固定专属价保持不变。"
+msgstr "Discounts and price adjustments follow the current list price. Fixed customer prices remain unchanged."
+
+msgid "拣货单和账单"
+msgstr "Pick lists and invoices"
+
+msgid "按发货顺序从 1 开始编号，多个箱号用逗号分隔。全部签收或全部未签收可留空。"
+msgstr "Number cases in shipping order starting at 1. Separate numbers with commas. Leave blank if all or none were received."
+
+msgid "按发货顺序每箱填一个磅数，用空格或逗号分隔。"
+msgstr "Enter one weight in pounds per case in shipping order, separated by spaces or commas."
+
+msgid "按实收结清并关单"
+msgstr "Settle and close"
+
+msgid "按最新金额重算，确认结单后入账。"
+msgstr "Recalculated from the current amount. Posted when payment is confirmed."
+
+msgid "按模板前八列填写。SKU 和 ASIN 可选，留空时生成内部编号。税和按磅计价填 Y 或 N，浮动重量填 VAR。"
+msgstr "Fill in the first eight columns. Blank SKU and ASIN fields receive internal codes. Enter Y or N for tax and pricing by the pound. Use VAR for variable weights."
+
+msgid "按规格设置客户价与可见范围。先加减价，再按折数计算。每行单独保存。"
+msgstr "Set price and visibility per variant. The rate applies after the price adjustment. Save each item separately."
+
+msgid "数量合计"
+msgstr "Total item count"
+
+msgid "新增"
+msgstr "New"
+
+msgid "无法读取商品表，请按模板另存为 .xlsx 后重试。"
+msgstr "Unable to read this file. Use the template and save as .xlsx."
+
+msgid "无账目及欠款，已跳过。"
+msgstr "Skipped. No activity or outstanding balance."
+
+msgid "旧版折扣表单已失效，请刷新后填写折数。"
+msgstr "The old discount form has expired. Refresh and enter the new rate."
+
+msgid "时区"
+msgstr "Time zone"
+
+msgid "暂无发送记录"
+msgstr "No send history yet"
+
+msgid "暂无购物车商品"
+msgstr "No cart items found"
+
+msgid "更改币种或计价单位前，请先移除单品折扣。"
+msgstr "Remove the item discount before changing the currency or pricing unit."
+
+msgid "更新购物车信息"
+msgstr "Refresh cart details"
+
+msgid "最早到期（北京时间）"
+msgstr "First expiry (Beijing time)"
+
+msgid "最近发送记录"
+msgstr "Recent send history"
+
+msgid "未填价格等资料，只导入分类，不创建商品。"
+msgstr "Pricing is missing. Only the category will be imported."
+
+msgid "未找到商品"
+msgstr "Product not found"
+
+msgid "未设置邮箱"
+msgstr "No email set"
+
+msgid "本期已收"
+msgstr "Received this period"
+
+msgid "本期应收"
+msgstr "Invoiced this period"
+
+msgid "本次发送已处理，请查看发送记录。"
+msgstr "This request has already been processed. Check the send history."
+
+msgid "查看时间（北京时间）"
+msgstr "Viewed at (Beijing time)"
+
+msgid "查看该客户购物车"
+msgstr "View customer cart"
+
+msgid "核对收件人和账单"
+msgstr "Review recipients and statements"
+
+msgid "正在发送"
+msgstr "Sending"
+
+msgid "此处设置工厂默认时段。需要为部分客户单独设定时，请进入客户账号管理。"
+msgstr "Set default ordering hours here. To set hours for specific customers, go to Customer accounts."
+
+msgid "每次最多导入 500 行，请拆分表格。"
+msgstr "Split the file into batches of up to 500 rows."
+
+msgid "每磅单价"
+msgstr "Price per pound"
+
+msgid "添加附加分类前，请先选择库存分类。"
+msgstr "Choose an inventory category before adding more categories."
+
+msgid "留空时沿用默认价。"
+msgstr "Leave blank to use the default price."
+
+msgid "确认导入"
+msgstr "Confirm import"
+
+msgid "确认逐人发送"
+msgstr "Confirm and send individually"
+
+msgid "税和按磅计价两列都必须填写 Y 或 N。"
+msgstr "Enter Y or N for tax and pricing by weight."
+
+msgid "第 %(row)s 行的主分类为肉类，请按磅计价。"
+msgstr "The primary category on row %(row)s is meat. Use pricing by the pound."
+
+msgid "第 %(row)s 行：%(error)s"
+msgstr "Row %(row)s · %(error)s"
+
+msgid "结算折扣"
+msgstr "Settlement discount"
+
+msgid "表头与商品模板不一致，请核对前八列。仅可追加 SKU 和 ASIN 列。"
+msgstr "Check the first eight column headings against the template. Only SKU and ASIN can be added."
+
+msgid "表格仅含商品和销量。同款商品合并一行，累计所选日期内的成交数量。"
+msgstr "The file shows one row per product with the total units sold in the selected period."
+
+msgid "计费单价"
+msgstr "Billing rate"
+
+msgid "计费数量"
+msgstr "Billable quantity"
+
+msgid "订单已关闭或取消，不能修改折扣。"
+msgstr "Discounts are locked on closed and cancelled orders."
+
+msgid "订单已变更，请核对重算后的实收金额再结单。"
+msgstr "The order changed. Check the updated payment before closing."
+
+msgid "详细账目见随信附上的 Excel 对账单。"
+msgstr "See the attached Excel statement for details."
+
+msgid "请上传不超过 5 MB 的 Excel（.xlsx）商品表。"
+msgstr "Upload an Excel product list (.xlsx) up to 5 MB."
+
+msgid "请先修改发货、收货或价格再提交。"
+msgstr "Change a shipment, receipt or price before saving."
+
+msgid "请先设置有效的账单邮箱。"
+msgstr "Set a valid billing email first."
+
+msgid "请在订单详情的打折入口核对应付款和实际收款。"
+msgstr "Use Discount on the order to review the amount due and payment."
+
+msgid "请填写分类名称，中文最多 60 字，英文最多 100 字。"
+msgstr "Enter a category name of up to 60 characters in Chinese and 100 in English."
+
+msgid "请填写商品中文名，中英文商品名各限 160 字。"
+msgstr "Enter the Chinese product name. Each name may contain up to 160 characters."
+
+msgid "请填写商品或分类。"
+msgstr "Enter a product or category."
+
+msgid "请填写折数，范围为 0 到 10，最多三位小数。"
+msgstr "Enter a rate from 0 to 10 with up to three decimal places."
+
+msgid "请填写有效的签收箱号，不可重复。"
+msgstr "Enter valid case numbers without duplicates."
+
+msgid "请检查 SKU，最多 64 个字符。"
+msgstr "Check the SKU. Use up to 64 characters."
+
+msgid "请检查价格和重量。价格最多两位小数，重量为正数且最多三位小数。"
+msgstr "Use up to two decimal places for price and up to three for weight. Weight must be positive."
+
+msgid "请补充第 %(row)s 行每箱预估磅数。"
+msgstr "Enter the estimated pounds per case on row %(row)s."
+
+msgid "请选择客户组或勾选客户。"
+msgstr "Select a billing group or individual customers."
+
+msgid "请重新打开分类后再取消仅后台可见。"
+msgstr "Reopen the category before turning off staff-only visibility."
+
+msgid "调整后有客户折后价低于成本，请先核对客户折扣。"
+msgstr "The new price would put a customer’s discounted price below cost. Review their discounts first."
+
+msgid "调整后的客户价超出范围，请先检查该商品的客户加减价。"
+msgstr "The adjusted price is out of range. Check customer price adjustments for this product."
+
+msgid "账单"
+msgstr "Invoice"
+
+msgid "账单客户组"
+msgstr "Billing group"
+
+msgid "账单日期范围（北京时间）"
+msgstr "Statement period (Beijing time)"
+
+msgid "账单邮箱"
+msgstr "Billing email"
+
+msgid "账号已停用"
+msgstr "Account disabled"
+
+msgid "购物车已到期，商品已保留，请重新核对后再下单。"
+msgstr "Your cart expired. Items are saved. Review the order again to continue."
+
+msgid "超过每单限购"
+msgstr "Above order limit"
+
+msgid "跟随工厂设置"
+msgstr "Use factory hours"
+
+msgid "返回选择"
+msgstr "Back to selection"
+
+msgid "退仓与发货分项调整"
+msgstr "Separate adjustment for returns and dispatch"
+
+msgid "退仓填累计已入仓总数。签收少于发货时，未退回部分不会补库存。"
+msgstr "Enter cumulative returns physically back in stock. A delivery shortage by itself does not restore stock."
+
+msgid "选择客户组或勾选客户，同一客户只列一次。每位客户只会收到自己的 Excel 对账单。"
+msgstr "Select a group or individual customers. Each account appears once and receives only its own Excel statement."
+
+msgid "重新上传"
+msgstr "Upload again"
+
+msgid "重量为 VAR 时必须按磅计价。"
+msgstr "VAR requires pricing by the pound."
+
+msgid "金额仅供预览，保存时重新核算。未录入实重时按标称磅数预估。"
+msgstr "Preview only. Charges are recalculated when saved. Nominal weights are used until actual weights are entered."
+
+msgid "销量"
+msgstr "Units sold"
+
+msgid "附加分类"
+msgstr "Additional categories"
+
+msgid "预估合计"
+msgstr "Estimated total"
+
+msgid "预估实收"
+msgstr "Estimated payment"
+
+msgid "预估小计"
+msgstr "Estimated subtotal"
+
+msgid "预估应付"
+msgstr "Estimated amount due"
+
+msgid "预估折后销售税"
+msgstr "Estimated tax after discount"
+
+msgid "预估金额"
+msgstr "Estimated amount"
+
+msgid "预估销售税"
+msgstr "Estimated sales tax"
+
+msgid "预览对账单"
+msgstr "Preview statements"
+
+msgid "预览导入"
+msgstr "Preview import"
+
+msgid "预览已失效，请刷新并重新核对。"
+msgstr "Preview expired. Please create a new preview and review it."
+
+msgid "预览已过期或商品资料已改变，请重新上传。"
+msgstr "The preview expired or product details changed. Upload the file again."
+
+msgid "预计折后应付"
+msgstr "Estimated amount after discount"
+
+msgid "默认价"
+msgstr "Default price"
+
+msgid "下载邮件草稿"
+msgstr "Download email draft"
+
+msgid "个人发件邮箱"
+msgstr "Personal sender email"
+
+msgid "出货未满 48 小时且尚未关单时，首次核收点「收货核对」，填客户实收数量和实际退仓数量。已核收后改数量点「修正发货与收货」，全退点「整单退货」。损耗不补回库存。"
+msgstr "Within 48 hours of shipment and before closure, use Delivery receipt to record accepted quantities and physical returns. After receipt use Correct shipment and receipt to amend quantities or Full order return to return everything. Losses do not replenish stock."
+
+msgid "取消前商品明细"
+msgstr "Items before cancellation"
+
+msgid "取消前货值"
+msgstr "Value before cancellation"
+
+msgid "只有工厂管理员可以设置客户默认折数或单品折数。单张订单可在关单前从订单详情点「打折」。"
+msgstr "Only factory administrators can set customer or item rates. To discount one order, open Discount on its details page before closure."
+
+msgid "只附勾选的 PDF，不发送整期 Excel"
+msgstr "Send selected PDFs only, without the full Excel statement"
+
+msgid "可使用个人 Gmail 或 QQ 邮箱的专用授权码发信，授权码仅本次使用，也可下载邮件草稿。"
+msgstr "Use an app password for Gmail or QQ Mail for this batch only, or download an email draft."
+
+msgid "含之前已退仓的数量。只回补新增退仓数量，未退回的差异不补库存。"
+msgstr "Include previous returns. Only newly returned goods will increase stock."
+
+msgid "在「客户账号」核对登录账号和客户名称，打开「商品折扣与可见范围」，填写「客户默认折数」并保存。8.5 折收取原价的 85%。单独定价或设置可见范围时，按规格核对加减价、折数和成本，输入登录账号确认。专属价优先，其次为客户默认折扣，再次为单品折扣，优惠不叠加。"
+msgstr "In Customer accounts verify the login and customer name. Open Product discounts and visibility, enter the customer default rate and save. A rate of 8.5 charges 85% of list price. For individual prices or visibility, check the variant adjustment, rate and cost, then confirm the login. Special prices take priority over customer rates, then item rates. Discounts do not stack."
+
+msgid "在未关单的订单详情点「打折」，输入 0 至 10 的折数，8.5 折收取应付款的 85%。核对实际收款和税额后点「保存打折」。改价、改量或换客户后请重新核对。确认结单才入账，差额全部按折扣结清。"
+msgstr "Open Discount on an open order. Enter a rate from 0 to 10. A rate of 8.5 charges 85% of the amount due. Check the payment and tax, then save. Recheck after changing prices, quantities or the customer. Payment is booked on settlement and any difference is discounted in full."
+
+msgid "实收为零时，请选择整单退货。"
+msgstr "When no goods are accepted, select Return entire order."
+
+msgid "已发货但尚未签收的订单，客户端无法直接取消。请在「历史订单」找到订单号并联系工厂客服。"
+msgstr "You cannot cancel a shipped order directly before delivery. Find the order number in Order history and contact factory support."
+
+msgid "已核收部分或全部商品且尚未关单时，在订单详情点「整单退货」。逐行填写累计实际退仓数量，包含此前已退数量。填写客户可见的退货原因，勾选确认后点「确认整单退货」。只补回新增退仓数量，损耗不入库。订单取消，应收归零，账单同步更新。"
+msgstr "After partial or full receipt and before closure, open Full order return. For each line enter the cumulative quantity physically returned, including previous returns. Enter a customer-visible reason, acknowledge and confirm. Only newly returned stock is put back. Losses are excluded. The order is cancelled, the receivable cleared and billing updated."
+
+msgid "已签收后如需退货，请在「历史订单」找到订单号，联系工厂客服说明要退的商品及数量。仓库办妥整单退货后，订单详情会显示已取消，应收归零。"
+msgstr "To return goods after delivery, find the order number in Order history. Contact factory support with the products and quantities to return. Once the warehouse confirms a full return, the order shows as cancelled and the amount due is zero."
+
+msgid "应用专用密码或 SMTP 授权码，请勿填写登录密码"
+msgstr "App password or SMTP authorization code. Do not use your sign-in password."
+
+msgid "总箱数"
+msgstr "Total cases"
+
+msgid "我已确认客户未保留任何商品，并核对了累计实际退仓数量。"
+msgstr "I confirmed the customer kept no goods and checked the total returned to the warehouse."
+
+msgid "打开待出库订单，点「修改待出库订单」，可更改商品、价格、收货资料、仓库备注。"
+msgstr "Open the pending order and select Edit order before shipping to change products, prices, delivery details and warehouse notes."
+
+msgid "散件数"
+msgstr "Loose units"
+
+msgid "整单退货"
+msgstr "Return entire order"
+
+msgid "整单退货原因（客户可见）"
+msgstr "Reason for full return (visible to customer)"
+
+msgid "未关单时，打开已发货订单。尚未核收可点「修改订单」改收货资料和备注。修改单价、实发或已核收数量请用「修正发货与收货」。客户未签收且不再配送时，点「取消订单」，填写实际退仓数量和原因。已核收后全退请用「整单退货」。"
+msgstr "Open the shipped order before closure. Before receipt, use Edit order to change delivery details and notes. Use Correct shipment and receipt for prices and actual quantities. If nothing was accepted and delivery stops, cancel the order with actual warehouse returns and a reason. After receipt, use Full order return to return everything."
+
+msgid "未配置发信服务，仅可预览和下载邮件草稿。"
+msgstr "Mail service is not configured. You can preview and download email drafts."
+
+msgid "每封最多勾选 10 笔订单，只发 PDF 时至少勾选一笔。"
+msgstr "Select up to 10 orders per email. Select at least one for PDF-only delivery."
+
+msgid "生成附件失败，请减少订单或检查服务器字体。"
+msgstr "Could not generate attachments. Select fewer orders or check the server fonts."
+
+msgid "确认整单退货"
+msgstr "Confirm full return"
+
+msgid "管理员在「商品与库存」展开商品，找到对应 SKU，点「单品折扣」。填写「单品折数」并保存，8.5 折收取原价的 85%，10 折取消优惠，0 折免费。专属价和客户默认折扣优先，优惠不叠加。"
+msgstr "An administrator can expand a product in Products and inventory, find the SKU and open Item discount. Enter the rate and save. 8.5 charges 85% of list price, 10 removes the discount and 0 is free. Special prices and customer rates take priority. Discounts do not stack."
+
+msgid "累计实际退仓数量"
+msgstr "Total quantity returned to warehouse"
+
+msgid "订单账单"
+msgstr "Order invoices"
+
+msgid "请配置发件邮箱，或下载邮件草稿。"
+msgstr "Set up the sender email or download a draft."
+
+msgid "退货后订单将取消，应收和销售税归零，已设置的收款折扣将撤销。"
+msgstr "The return cancels this order, clears receivables and sales tax, and removes any payment discount."
+
+msgid "选附单笔 PDF 账单（最多 10 笔）"
+msgstr "Attach individual PDF invoices (up to 10)"
+
+msgid "随附订单账单"
+msgstr "Attached invoices"
+
+msgid "%(quantity)s 箱"
+msgstr "%(quantity)s case(s)"
+
+msgid "ERP 金额统一使用美元（USD），数值不变，不做汇率换算。请按商品名或订单号查询。"
+msgstr "All ERP amounts use US dollars (USD). Figures stay unchanged with no currency conversion. Search by product name or order number."
+
+msgid "仅支持美元（USD）。"
+msgstr "Only US dollars (USD) are supported."
+
+msgid "可结算商品预估小计 %(amount)s，最终金额以订单为准。"
+msgstr "Estimated subtotal for eligible items is %(amount)s. Check the order for the final amount."
+
+msgid "商品金额按订单商品行统计，未扣整单折扣，不含税。"
+msgstr "Merchandise totals use order line amounts before order-level discounts and tax."
+
+msgid "商品金额排行"
+msgstr "Merchandise sales ranking"
+
+msgid "币种已更新，请刷新页面后重试。"
+msgstr "Currency updated. Refresh the page and try again."
+
+msgid "我的购物车一共多少钱？"
+msgstr "What is my cart total?"
+
+msgid "打开「客户对账单」，选择客户和月份。核对期初欠款、本月出货、已确认收款和期末欠款后，打印或导出。"
+msgstr "Choose a customer and month in Customer statements. Verify the opening balance, shipments, confirmed payments and closing balance, then print or export."
+
+msgid "打开「月结单」选择月份，查看美元计价的期初欠款、出货、收款和期末欠款，也可以打印或导出 Excel。"
+msgstr "Choose a month in Monthly statements to review opening balance, shipments, payments and closing balance in USD. Print or export to Excel as needed."
+
+msgid "打开「月结单」，选择结单月份和客户，查看商品小计、折扣、实收税金和结单总额，也可导出 Excel。"
+msgstr "Choose the closing month and customer in Monthly statements to view the merchandise subtotal, discounts, tax collected and closing total. Export to Excel as needed."
+
+msgid "打开「近期流水」，按北京时间结单日选起止日期。可选择账单汇总或订单商品明细，点「导出流水」，格式有 Excel 和 CSV。自选范围最多 365 天。"
+msgstr "In Recent activity, choose closing dates in Beijing time. Select bill summaries or order line items, then export as Excel or CSV. A custom range can cover up to 365 days."
+
+msgid "打开「销售报表」按出货月查看数据。可按客户筛选，统计应税、非应税及税类待确认金额，再导出 Excel。销售税按出货月列示，实收税金按实际收款月另列。"
+msgstr "Open Sales report by shipment month. Filter by customer to review taxable, non-taxable and unclassified amounts, then export to Excel. Sales tax is shown by shipment month and collected tax by payment month."
+
+msgid "打开右下角「购物车」，用加减按钮改数量，勾选要结算的商品。点「核对订单」，核对规格、数量、美元单价和合计金额，再点「确认下单」。"
+msgstr "Open Cart in the lower right. Adjust quantities and select items. Choose Review order to verify options, quantities, unit prices in USD and the total, then confirm your order."
+
+msgid "按北京时间筛选已结账单，金额以美元显示。"
+msgstr "Filter closed orders by date (Beijing time). Amounts are in USD."
+
+msgid "按北京时间结单日汇总已完成订单的最终货值，计入实重和送达调整，以美元显示，货款线下结算。"
+msgstr "Final order totals in USD by closing date (Beijing time), including actual weights and delivery adjustments. Payments are settled offline."
+
+msgid "按客户和确认收款日期（北京时间）统计，美元结单总额已含实收税金。"
+msgstr "Grouped by customer and payment date (Beijing time). The total in USD includes tax collected."
+
+msgid "按结单日期筛选美元流水，查看订单明细并导出 Excel 或 CSV。"
+msgstr "Filter USD transactions by closing date, view order details and export to Excel or CSV."
+
+msgid "按美元填写，计价单位与统一售价相同。可留空。"
+msgstr "Enter the cost in USD using the same unit as the list price. Optional."
+
+msgid "更改计价单位前，请先移除单品折扣。"
+msgstr "Remove the product discount before changing the pricing unit."
+
+msgid "更改计价单位时，请重新填写成本价，或清空后保存。"
+msgstr "When changing the pricing unit, update or clear the cost before saving."
+
+msgid "点「新增商品」，填写名称和商品 ASIN，可上传主图。单规格直接填写 SKU、美元售价和库存。多规格先添加主题和规格值，生成组合，再逐个填写。修改后点「保存编辑」。"
+msgstr "Go to Add product. Enter the name and ASIN, then upload a main image if needed. Enter the SKU, USD price and stock for each variant. For multiple variants, create combinations from the options first. Save your edits."
+
+msgid "现在哪些货款已到期？按美元汇总。"
+msgstr "Which payments are due? Total in USD."
+
+msgid "结算币种已统一为美元，请重新核对金额后提交。"
+msgstr "All prices are now in USD. Review the amount before submitting your order."
+
+msgid "近 7 天和 30 天的销售额排行"
+msgstr "Sales rankings for the last 7 and 30 days"
+
+msgid "无结算折扣"
+msgstr "No settlement discount"
+
+msgid "未记录结算折数"
+msgstr "Settlement rate not recorded"
+
+msgid "税前订单折扣金额"
+msgstr "Order discount before tax"
+
+msgid "结算减免（含税）"
+msgstr "Settlement savings incl. tax"
+
+msgid "预计结算减免（含税）"
+msgstr "Estimated settlement savings incl. tax"
+
+msgid "预计结算折扣"
+msgstr "Estimated settlement discount"

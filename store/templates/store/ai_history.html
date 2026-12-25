@@ -1,0 +1,105 @@
+{% load i18n tz %}
+
+<section class="panel panel-pad assistant-history" id="assistant-history" tabindex="-1" aria-labelledby="assistant-history-title">
+  <header class="assistant-history-head">
+    <div>
+      <h2 id="assistant-history-title">{% translate "历史记录" %}</h2>
+      <p class="muted small">
+        {% blocktranslate with limit=assistant_history_limit %}保留最近 {{ limit }} 条问答，时间为北京时间。{% endblocktranslate %}
+      </p>
+    </div>
+    <a href="{{ request.path }}{% if assistant_focus %}?focus={{ assistant_focus|urlencode }}{% endif %}#assistant-composer" class="button button-secondary">
+      {% translate "返回当前对话" %}
+    </a>
+  </header>
+
+  <form class="assistant-history-filter" method="get" action="{{ request.path }}#assistant-history">
+    <input type="hidden" name="history" value="1">
+    {% if assistant_focus %}<input type="hidden" name="focus" value="{{ assistant_focus }}">{% endif %}
+    {% if assistant_history_form.non_field_errors %}
+    <div class="assistant-error" role="alert">{{ assistant_history_form.non_field_errors }}</div>
+    {% endif %}
+    <div class="assistant-history-fields">
+      {% for field in assistant_history_form.visible_fields %}
+      <div class="field{% if field.name == 'q' %} assistant-history-keyword{% endif %}">
+        {{ field.label_tag }}
+        {{ field }}
+        {{ field.errors }}
+      </div>
+      {% endfor %}
+    </div>
+    <div class="action-row">
+      <button class="button button-primary" type="submit">{% translate "筛选" %}</button>
+      {% if assistant_history_form.has_changed %}
+      <a class="button button-secondary" href="{{ request.path }}?history=1{% if assistant_focus %}&amp;focus={{ assistant_focus|urlencode }}{% endif %}#assistant-history">{% translate "清除筛选" %}</a>
+      {% endif %}
+      <p class="muted small">{% translate "单次最多查询 365 天。" %}</p>
+    </div>
+  </form>
+
+  {% if not assistant_history_form.errors %}
+    {% if assistant_history_page.object_list %}
+    <ul class="assistant-history-list" role="list">
+      {% for record in assistant_history_page %}
+      <li>
+        <details class="assistant-history-item">
+          <summary class="assistant-history-summary">
+            <span class="assistant-history-question">{{ record.question|truncatechars:140 }}</span>
+            {% if record.answered_at %}
+              {% with answered_at=record.answered_at|timezone:"Asia/Shanghai" %}
+              <time class="muted small assistant-history-time" datetime="{{ answered_at|date:'c' }}">{{ answered_at|date:"Y-m-d H:i" }}</time>
+              {% endwith %}
+            {% else %}
+              <span class="muted small assistant-history-time">{% translate "时间未记录" %}</span>
+            {% endif %}
+          </summary>
+          <div class="assistant-history-content">
+            <p class="assistant-message-label">{% translate "你的问题" %}</p>
+            <p class="assistant-question-text">{{ record.question }}</p>
+            <p class="assistant-message-label assistant-history-answer-label">{% translate "回答" %}</p>
+            <div class="assistant-answer">{{ record.answer }}</div>
+            {% if record.sources %}
+            <nav class="assistant-destinations" aria-label="{% translate '前往相关页面' %}">
+              <h3>{% translate "前往相关页面" %}</h3>
+              <p class="muted small">{% translate "在新标签页打开" %}</p>
+              <ul role="list">
+                {% for source in record.sources %}
+                <li>
+                  <a class="button button-secondary assistant-destination" href="{{ source.url }}" target="_blank" rel="noopener">
+                    <span>{{ source.label }}</span>
+                    <span class="assistant-destination-arrow" aria-hidden="true">↗</span>
+                  </a>
+                </li>
+                {% endfor %}
+              </ul>
+            </nav>
+            {% endif %}
+          </div>
+        </details>
+      </li>
+      {% endfor %}
+    </ul>
+    {% with page=assistant_history_page %}
+      {% if page.has_other_pages %}
+      <nav class="assistant-history-pagination action-row" aria-label="{% translate '分页' %}">
+        {% if page.has_previous %}
+        <a class="button button-secondary" href="{% querystring page=page.previous_page_number %}#assistant-history">{% translate "上一页" %}</a>
+        {% endif %}
+        <span>{% blocktranslate with number=page.number total=page.paginator.num_pages %}第 {{ number }} / {{ total }} 页{% endblocktranslate %}</span>
+        {% if page.has_next %}
+        <a class="button button-secondary" href="{% querystring page=page.next_page_number %}#assistant-history">{% translate "下一页" %}</a>
+        {% endif %}
+      </nav>
+      {% endif %}
+    {% endwith %}
+    {% else %}
+    <p class="muted">
+      {% if assistant_history_form.has_changed %}
+        {% translate "没有符合筛选条件的问答。" %}
+      {% else %}
+        {% translate "暂无历史问答。" %}
+      {% endif %}
+    </p>
+    {% endif %}
+  {% endif %}
+</section>

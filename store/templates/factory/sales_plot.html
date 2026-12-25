@@ -1,0 +1,9 @@
+{% load i18n %}
+<div class="product-trend-plot" data-sales-plot{% if compact %} data-compact{% endif %}{% if comparison_plot %} data-comparison-plot{% endif %} data-units-label="{% translate '每日销量' %}" hidden>
+    <canvas aria-hidden="true" height="238"></canvas>
+    <div class="product-trend-controls">
+        <label for="{{ plot_key }}-day">{% translate "选择日期" %}</label>
+        <input id="{{ plot_key }}-day" type="range" min="0" step="1" aria-describedby="{{ plot_key }}-value">
+        <output id="{{ plot_key }}-value" for="{{ plot_key }}-day" aria-live="polite"></output>
+    </div>
+</div>

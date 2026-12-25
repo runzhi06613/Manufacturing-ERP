@@ -1,0 +1,53 @@
+{% extends "factory/warehouse_base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "核对盘点差异" %}{% endblock %}
+{% block content %}
+<a class="factory-back" href="{{ back_url }}">{% translate "返回批量盘点" %}</a>
+<header class="page-head factory-page-head">
+    <div>
+        <h1>{% translate "核对盘点差异" %}</h1>
+        <p class="muted">{% blocktranslate with total=rows|length %}共盘点 {{ total }} 个 SKU，其中 {{ changed }} 个有差异。{% endblocktranslate %}</p>
+    </div>
+</header>
+{% if error %}<p class="factory-notice" role="alert">{{ error }}</p>{% endif %}
+<section class="panel factory-table-panel warehouse-count-sheet">
+    <div class="table-wrap">
+        <table class="factory-table factory-variant-table" role="table">
+            <thead role="rowgroup"><tr role="row">
+                <th scope="col">{% translate "商品" %}</th>
+                <th scope="col">SKU</th>
+                <th scope="col" class="numeric">{% translate "账面库存" %}</th>
+                <th scope="col" class="numeric">{% translate "实盘数量" %}</th>
+                <th scope="col" class="numeric">{% translate "盘点差异" %}</th>
+            </tr></thead>
+            <tbody role="rowgroup">
+            {% for row in rows %}
+                <tr role="row">
+                    <th scope="row" role="rowheader">{{ row.name }}{% if row.variant %}<p class="muted small">{{ row.variant }}</p>{% endif %}</th>
+                    <td role="cell" data-label="SKU"><span class="factory-code">{{ row.sku }}</span></td>
+                    <td role="cell" class="numeric" data-label="{% translate '账面库存' %}">{{ row.stock }}</td>
+                    <td role="cell" class="numeric" data-label="{% translate '实盘数量' %}">
+                        <strong>{{ row.actual }}</strong>
+                        {% if row.actual < row.reserved %}<span class="badge warn">{% translate "低于已占用" %}</span>{% endif %}
+                    </td>
+                    <td role="cell" class="numeric" data-label="{% translate '盘点差异' %}">
+                        <span class="badge {% if row.delta < 0 %}danger{% elif row.delta > 0 %}good{% else %}neutral{% endif %}">
+                            {% if row.delta %}{{ row.delta|stringformat:"+d" }}{% else %}0{% endif %}
+                        </span>
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% if note %}<p class="panel-pad small"><strong>{% translate "操作说明" %}</strong> · {{ note }}</p>{% endif %}
+    {% if quote %}
+    <form class="warehouse-count-actions" method="post" action="{% url 'factory:warehouse_stocktake_confirm' %}">
+        {% csrf_token %}
+        <input type="hidden" name="quote" value="{{ quote }}">
+        <button class="button button-primary" type="submit">{% translate "确认盘点入账" %}</button>
+    </form>
+    {% endif %}
+</section>
+{% endblock %}

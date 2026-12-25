@@ -1,0 +1,79 @@
+{% extends "factory/base.html" %}
+{% load i18n money %}
+
+{% block title %}{{ customer.username }}{% endblock %}
+{% load static l10n %}
+{% block content %}
+<script defer src="{% static 'store/customer-partials.js' %}"></script>
+<script defer src="{% static 'store/catalog-discount.js' %}"></script>
+<div data-customer-edit="{{ customer.pk|unlocalize }}" hidden></div>
+<a class="factory-back" href="{% url 'factory:customers' %}">{% translate "返回客户账号" %}</a>
+<header class="page-head factory-page-head">
+    <div><h1>{% translate "登录账号" %} <bdi>{{ customer.username }}</bdi></h1><p class="muted">{% translate "客户名称" %} <bdi>{{ customer.first_name|default:_("未填写") }}</bdi></p></div>
+    {% if customer.is_active %}<span class="badge factory-status-closed">{% translate "已启用" %}</span>{% else %}<span class="badge">{% translate "已停用" %}</span>{% endif %}
+</header>
+<section class="panel panel-pad stack" aria-labelledby="customer-product-terms">
+    <h2 id="customer-product-terms">{% translate "商品折扣与可见范围" %}</h2>
+    <form method="post" class="action-row" data-preview-cents="10000" action="{% url 'factory:customer_discount' customer.pk %}">
+        {% csrf_token %}<input type="hidden" name="ticket" value="{{ discount_ticket }}">
+        <label class="field">{% translate "客户默认折数" %}
+            <input name="rate" type="number" step="0.001" min="0" max="10" inputmode="decimal" value="{{ discount_rate }}" required>
+        </label>
+        <output aria-live="polite">{% translate "应付比例" %} <strong data-rate-output>—</strong>%</output>
+        <button type="submit" class="button button-secondary">{% translate "保存客户折扣" %}</button>
+    </form>
+    <p class="muted">{% translate "8.5 折按原价的 85% 收费，10 折取消此优惠，0 折免费。专属价优先，其次为客户默认折扣，再次为单品折扣，优惠不叠加。" %}</p>
+    <p class="muted">{% translate "按规格编辑这位客户的商品权限和专属价格，并参考内部成本价。" %}</p>
+    <div><a class="button button-primary" href="{% url 'factory:customer_terms' customer.pk %}">{% translate "编辑商品折扣与可见范围" %}</a></div>
+</section>
+<section class="panel factory-edit-form factory-narrow-form">
+    <dl class="factory-detail-grid">
+        <div><dt>{% translate "开通时间" %}</dt><dd>{{ customer.date_joined|date:"Y-m-d H:i" }}</dd></div>
+        <div><dt>{% translate "最近登录" %}</dt><dd>{{ customer.last_login|date:"Y-m-d H:i"|default:"—" }}</dd></div>
+    </dl>
+    <div class="action-row factory-form-actions">
+        <a class="button button-secondary" href="{% url 'factory:customer_password' customer.pk %}">{% translate "重设密码" %}</a>
+        <form data-customer-status method="post" action="{% url 'factory:customer_status' customer.pk %}">
+            {% csrf_token %}
+            {% if customer.is_active %}
+                <button class="button button-secondary" type="submit" name="active" value="0">{% translate "停用账号" %}</button>
+            {% else %}
+                <button class="button button-primary" type="submit" name="active" value="1">{% translate "启用账号" %}</button>
+            {% endif %}
+        </form>
+    </div>
+    <form data-customer-billing method="post" action="{% url 'factory:customer_name' customer.pk %}" class="stack">
+        {% csrf_token %}
+        {% include "factory/form_fields.html" with form=name_form %}
+        <div><button class="button button-secondary" type="submit">{% translate "保存客户账单资料" %}</button></div>
+    </form>
+</section>
+<section class="panel panel-pad stack">
+    <h2 id="account-ordering">{% translate "下单时段与账单邮箱" %}</h2>
+    <p role="status"><strong>{{ individual_status|default:_("当前全天接单") }}</strong></p>
+    <p class="muted">{% translate "仅选择单独设定时段时使用下方时区和时间。截止早于开始表示跨日，截止后可加购，不能提交新单。" %}</p>
+    <datalist id="billing-groups">{% for group in billing_groups %}<option value="{{ group }}"></option>{% endfor %}</datalist>
+    <div id="account-schedule" class="factory-edit-form">
+        <form class="stack" method="post" action="{% url 'factory:customer_ordering' customer.pk %}">
+            {% csrf_token %}
+            <div class="factory-form-grid">{% include "factory/form_fields.html" with form=personal_window %}</div>
+            <div class="action-row">
+                <button class="button button-primary" type="submit">{% translate "保存时段和收件信息" %}</button>
+                <a href="{% url 'factory:order_window' %}">{% translate "工厂默认时段" %}</a>
+            </div>
+        </form>
+    </div>
+</section>
+<section class="panel panel-pad stack">
+    <div><a class="button button-secondary" href="{% url 'factory:customer_cart' customer.pk %}">{% translate "查看该客户购物车" %}</a></div>
+    <h2>{% translate "客户订单" %}</h2>
+    <dl class="factory-detail-grid">
+        <div><dt>{% translate "订单数" %}</dt><dd>{{ order_count }}</dd></div>
+        <div><dt>{% translate "已完成订单金额" %}</dt>{% for row in completed_totals %}<dd>{{ row.amount|money:row.currency }}</dd>{% empty %}<dd>—</dd>{% endfor %}</div>
+    </dl>
+    {% for order in recent_orders %}
+    <p><a href="{% url 'factory:order_detail' order.pk %}">{{ order.number }}</a> · {{ order.created_at|date:"Y-m-d H:i" }} · {{ order.status_label }} · {% include "store/delivery_order_total.html" with order=order only %}</p>
+    {% endfor %}
+    <div><a href="{{ customer_orders_url }}">{% translate "查看该客户的订单" %}</a></div>
+</section>
+{% endblock %}

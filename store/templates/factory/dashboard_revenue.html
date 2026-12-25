@@ -1,0 +1,92 @@
+{% load i18n money %}
+<section class="panel factory-table-panel dashboard-revenue" id="dashboard-revenue" aria-labelledby="dashboard-revenue-title">
+    {% translate "营收表" as revenue_title %}
+    {% translate "按北京时间结单日汇总已完成订单的最终货值，计入实重和送达调整，以美元显示，货款线下结算。" as revenue_help %}
+    <header class="dashboard-revenue-head">
+        <div class="dashboard-panel-title">
+            <h2 id="dashboard-revenue-title">{% translate "营收趋势" %}</h2>
+            {% include "store/dashboard_help.html" with title=revenue_title description=revenue_help only %}
+        </div>
+        <nav class="dashboard-revenue-periods" aria-label="{% translate '时间范围' %}">
+            {% for period, label in revenue_periods %}
+            <a data-revenue-period="{{ period }}" href="{% querystring revenue_period=period start_date=None end_date=None %}#dashboard-revenue"{% if period == revenue_period and not revenue_is_custom %} aria-current="true"{% endif %}>{{ label }}</a>
+            {% endfor %}
+            <label class="revenue-custom-label"{% if revenue_is_custom %} aria-current="true"{% endif %}>
+                <input type="checkbox" class="language-sr-only" aria-controls="revenue-dates"{% if revenue_date_form.errors %} checked{% endif %}>
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <rect x="2" y="4" width="16" height="14" rx="2"/><path d="M6 1v6m8-6v6M2 9h16M5 12h3m2 0h3m-8 3h3"/>
+                </svg>
+                {% translate "自定义" %}
+            </label>
+        </nav>
+    </header>
+    <form class="dashboard-revenue-custom" id="revenue-dates" method="get" action="#dashboard-revenue">
+        <input type="hidden" name="revenue_period" value="{{ revenue_period }}">
+        {% include "factory/report_date_fields.html" with date_form=revenue_date_form only %}
+        <button class="button button-secondary" type="submit">{% translate "查询" %}</button>
+    </form>
+    {% for report in revenue_views %}
+    {% if forloop.first %}<div data-revenue-view="{{ report.revenue_key }}">{% else %}<template data-revenue-view="{{ report.revenue_key }}">{% endif %}
+        <div class="revenue-charts">
+            {% for chart in report.revenue_charts %}
+            <div class="revenue-chart" data-currency="{{ chart.currency }}">
+                <div class="dashboard-revenue-summary">
+                    <strong class="revenue-total">{{ chart.total|money:chart.currency }}</strong>
+                    <span>{% translate "已完成订单" %} <strong>{{ chart.order_count }}</strong></span>
+                </div>
+                {% if not chart.order_count %}<p class="revenue-empty">{% translate "所选期间暂无已完成订单。" %}</p>{% endif %}
+                <div class="revenue-plot" aria-hidden="true">
+                    <div class="revenue-scale">
+                        {% for tick in chart.scale %}<div><span>{{ tick|floatformat:"-2g" }}</span></div>{% endfor %}
+                    </div>
+                    <svg class="revenue-lines" width="100%" height="100%">
+                        <defs>
+                            <linearGradient id="revenue-fill-{{ report.revenue_key }}-{{ chart.currency }}" x1="0" y1="0" x2="0" y2="100" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="currentColor" stop-opacity=".20"/>
+                                <stop offset="100%" stop-color="currentColor" stop-opacity=".01"/>
+                            </linearGradient>
+                        </defs>
+                        <svg viewBox="0 0 100 100" preserveAspectRatio="none" overflow="visible">
+                            <path d="M0 0H100 M0 25H100 M0 50H100 M0 75H100" class="revenue-grid" vector-effect="non-scaling-stroke"/>
+                            <path d="M0 100H100" stroke="var(--line)" vector-effect="non-scaling-stroke"/>
+                            {% if chart.coordinates %}
+                            <polygon points="0,100 {{ chart.coordinates }} 100,100" fill="url(#revenue-fill-{{ report.revenue_key }}-{{ chart.currency }})"/>
+                            <polyline points="{{ chart.coordinates }}" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+                            {% endif %}
+                        </svg>
+                        {% for point in chart.markers %}
+                        <circle cx="{{ point.x }}%" cy="{{ point.y }}%" r="4" fill="white" stroke="currentColor" stroke-width="2">
+                            <title>{{ point.date|date:"Y-m-d" }} · {{ point.amount|money:chart.currency }}</title>
+                        </circle>
+                        {% endfor %}
+                    </svg>
+                    <svg class="revenue-days" width="100%" height="24" text-anchor="middle">
+                        {% for tick in chart.dates %}
+                        <text x="{{ tick.x }}%" y="17"{% if not tick.compact %} class="wide-only"{% elif not tick.wide %} class="compact-only"{% endif %}>{{ tick.date|date:"m/d" }}</text>
+                        {% endfor %}
+                    </svg>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <details class="dashboard-revenue-detail">
+            <summary>
+                <span>{{ report.revenue_start|date:"Y.m.d" }}{% if report.revenue_end != report.revenue_start %} – {{ report.revenue_end|date:"Y.m.d" }}{% endif %} · {% translate "北京时间" %}</span>
+                <strong>{{ revenue_title }}</strong>
+                {% if report.revenue_rows|length > 1 %}<span class="language-sr-only dashboard-disclosure-expand">{% translate "展开其余日期" %}</span><span class="language-sr-only dashboard-disclosure-collapse">{% translate "收起其余日期" %}</span>{% endif %}
+            </summary>
+            <div class="dashboard-revenue-actions">
+                <span class="muted small">{% translate "本期订单数" %} {{ report.revenue_total_orders }}</span>
+                {% if report.revenue_orders_url %}<a href="{{ report.revenue_orders_url }}">{% translate "查看已完成订单" %}</a>{% endif %}
+                {% if report.revenue_archive_url %}<a href="{{ report.revenue_archive_url }}">{% translate "归档订单" %}</a>{% endif %}
+            </div>
+            <div class="table-wrap dashboard-revenue-scroll" role="region" aria-label="{{ revenue_title }}" tabindex="0">
+                <table class="dashboard-revenue-table" aria-label="{{ revenue_title }}">
+                    {% include "factory/dashboard_revenue_header.html" only %}
+                    <tbody>{% include "factory/dashboard_revenue_rows.html" with rows=report.revenue_rows archive_cutoff=revenue_archive_cutoff only %}</tbody>
+                </table>
+            </div>
+        </details>
+    {% if forloop.first %}</div>{% else %}</template>{% endif %}
+    {% endfor %}
+</section>

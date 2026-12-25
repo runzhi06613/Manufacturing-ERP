@@ -1,0 +1,66 @@
+{% load i18n l10n %}
+{% if created_variant %}
+<p>{% translate "规格已保存。" %} <strong>{{ created_variant.sku }}</strong></p>
+<a href="{% url 'factory:incoming_new' %}">{% translate "返回在途登记" %}</a>
+{% else %}
+<form class="incoming-variant-picker" method="get" action="{% url 'factory:incoming_variant_new' %}"
+      data-incoming-variant-picker{% if group or picker %} data-incoming-variant-resolved{% endif %}>
+    <div class="field incoming-variant-search">
+        {{ name_form.product_name.label_tag }} {{ name_form.product_name }} {{ name_form.product_name.errors }}
+        <span class="muted">{% translate "可输入新商品名称，也可选择已有商品。" %}</span>
+    </div>
+    <section class="incoming-variant-choices" data-incoming-variant-choices aria-labelledby="incoming-variant-choices-title"
+             {% if group or picker %}hidden{% endif %}>
+        <h3 id="incoming-variant-choices-title">{% translate "已有商品" %}</h3>
+        <ul class="incoming-variant-results" data-incoming-variant-results{% if not product_names %} hidden{% endif %}>
+            {% url 'factory:incoming_variant_new' as variant_url %}
+            {% for name in product_names %}
+            <li>
+                <a class="incoming-variant-choice" data-incoming-variant-choice href="{{ variant_url }}?product_name={{ name|urlencode:'' }}">
+                    <span>{{ name }}</span>
+                </a>
+            </li>
+            {% endfor %}
+        </ul>
+        <p class="muted" data-incoming-variant-empty aria-live="polite"{% if product_names %} hidden{% endif %}>
+            {% translate "没有匹配的商品。可以手动填写新名称后继续。" %}
+        </p>
+    </section>
+    {% if not group and not picker %}
+    <div class="incoming-variant-actions"><button class="button button-primary" type="submit">{% translate "填写规格" %}</button></div>
+    {% else %}
+    <div class="incoming-variant-actions" data-incoming-variant-continue>
+        <button class="button button-secondary" type="submit">{% translate "填写规格" %}</button>
+    </div>
+    {% endif %}
+</form>
+{% if picker %}
+<form class="incoming-variant-editor" method="get" data-incoming-variant-next-step action="{% url 'factory:incoming_variant_new' %}">
+    <p class="muted">{% translate "找到多个同名商品，请选择对应的商品。" %}</p>
+    <div class="field">{{ picker.group.label_tag }} {{ picker.group }} {{ picker.group.errors }}</div>
+    <div class="incoming-variant-actions"><button class="button button-primary" type="submit">{% translate "选择商品" %}</button></div>
+</form>
+{% endif %}
+{% if form %}
+    {% if group.option_names or not group.variants.exists %}
+    <form class="incoming-variant-editor" method="post" data-incoming-variant-next-step action="{% url 'factory:incoming_variant_new' %}">
+        {% csrf_token %}
+        {% if group.pk %}
+            <input type="hidden" name="group" value="{{ group.pk|unlocalize }}">
+            <p>{% blocktranslate with name=group.name %}为「{{ name }}」新增规格。{% endblocktranslate %}</p>
+        {% else %}
+            <input type="hidden" name="product_name" value="{{ group.name }}">
+            <p>{% blocktranslate with name=group.name %}将新建商品「{{ name }}」及其首个规格。{% endblocktranslate %}</p>
+        {% endif %}
+        <p class="muted">{% translate "新增规格初始库存为 0，状态为未上架。" %}</p>
+        <div class="incoming-variant-fields">{% include "factory/form_fields.html" %}</div>
+        <div class="incoming-variant-actions"><button class="button button-primary" type="submit">{% translate "保存规格" %}</button></div>
+    </form>
+    {% else %}
+    <div class="incoming-variant-editor" data-incoming-variant-next-step>
+        <p class="muted">{% translate "请先在管理变体中为单规格商品设置规格名称。" %}</p>
+        <a href="{% url 'factory:product_group_edit' group.pk %}" target="_blank" rel="noopener">{% translate "管理变体" %}</a>
+    </div>
+    {% endif %}
+{% endif %}
+{% endif %}

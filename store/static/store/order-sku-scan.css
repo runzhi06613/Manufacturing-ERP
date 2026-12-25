@@ -1,0 +1,22 @@
+.factory-order-sku-scan {
+    padding: 0 1rem .85rem;
+}
+
+.factory-order-sku-scan input[type="search"] {
+    flex: 1 1 10rem;
+    max-width: 25rem;
+    min-width: 0;
+}
+
+.factory-order-sku-scan [role="status"]:empty {
+    display: none;
+}
+
+.factory-order-line-table [data-sku-match] > :is(th, td) {
+    background: var(--blue-surface);
+}
+
+.factory-order-line-table [data-sku-match]:focus {
+    outline: 2px solid var(--brand);
+    outline-offset: -2px;
+}

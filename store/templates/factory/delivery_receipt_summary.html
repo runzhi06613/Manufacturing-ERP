@@ -1,0 +1,44 @@
+{% load i18n money tz %}
+{% if delivery_receipt %}
+<section class="panel factory-table-panel" id="delivery-receipt" aria-labelledby="delivery-receipt-title">
+    <div class="factory-panel-head">
+        <div>
+            <h2 id="delivery-receipt-title">{% translate "收货核对" %}</h2>
+            <p class="muted">
+                {% timezone "America/Los_Angeles" %}
+                <time datetime="{{ delivery_receipt.created_at|date:'c' }}">{{ delivery_receipt.created_at|date:"Y-m-d H:i T" }}</time>
+                {% endtimezone %}
+                · {% translate "美国太平洋时间" %} · {{ delivery_receipt.actor.username }}
+            </p>
+        </div>
+        <div>
+            <span class="badge">{% if delivery_receipt.outcome == "cancelled" %}{% translate "整单已取消" %}{% else %}{% translate "已确认实收" %}{% endif %}</span>
+            <p>{% if order.status == "closed" and order.settlement_rate != None %}{% translate "应付款" %} {{ order.settlement_payable|money:order.currency }} · {{ order.settlement_rate|stringformat:"g" }}{% translate "折" %} · {% translate "实际收款" %} {{ order.total|money:order.currency }}{% else %}{% translate "实际应收金额" %} <strong>{{ delivery_receipt.final_total|money:order.currency }}</strong>{% endif %}</p>
+        </div>
+    </div>
+    <div class="factory-panel-head">
+        <p class="muted">{% translate "核对前货值" %} {{ delivery_receipt.original_total|money:order.currency }}
+            {% if delivery_receipt.final_discount %} · {% translate "调整后折扣" %} {{ delivery_receipt.final_discount|money:order.currency }}{% endif %}</p>
+        {% if delivery_receipt.reason %}<p>{{ delivery_receipt.reason|linebreaksbr }}</p>{% endif %}
+    </div>
+    <div class="table-wrap factory-order-line-table">
+        <table class="factory-table" role="table">
+            <thead role="rowgroup"><tr role="row"><th scope="col">{% translate "商品" %}</th><th scope="col">{% translate "已发货数量" %}</th><th scope="col">{% translate "客户实收数量" %}</th><th scope="col">{% translate "实际退回仓库数量" %}</th><th scope="col">{% translate "未退回差异" %}</th></tr></thead>
+            <tbody role="rowgroup">
+                {% for row in delivery_receipt.lines %}
+                {% if row.sold_by_case %}{% translate "箱" as stock_unit %}{% else %}{% translate "件" as stock_unit %}{% endif %}
+                <tr role="row">
+                    <th scope="row">{{ row.name }}<span class="muted factory-variant-label">{{ row.sku }}{% if row.variant_label %} · {{ row.variant_label }}{% endif %}</span></th>
+                    <td data-label="{% translate '已发货数量' %}">{{ row.shipped_quantity }} {{ stock_unit }}</td>
+                    <td data-label="{% translate '客户实收数量' %}">{{ row.received_quantity }} {{ stock_unit }}
+                        {% if row.received_case_weights %}<span class="muted factory-variant-label">{{ row.received_case_weights|join:", " }} {% translate "磅" %}</span>{% endif %}
+                    </td>
+                    <td data-label="{% translate '实际退回仓库数量' %}">{{ row.returned_quantity }} {{ stock_unit }}</td>
+                    <td data-label="{% translate '未退回差异' %}">{{ row.lost_quantity }} {{ stock_unit }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endif %}

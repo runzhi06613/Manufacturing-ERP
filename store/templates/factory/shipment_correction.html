@@ -1,0 +1,50 @@
+{% extends "factory/base.html" %}
+{% load i18n static money %}
+{% block title %}{% translate "修正发货与收货" %} · {{ order.number }}{% endblock %}
+{% block content %}
+<a class="factory-back" href="{% url 'factory:order_detail' order.pk %}">{% translate "返回订单" %} · {{ order.number }}</a>
+<header class="page-head factory-page-head">
+  <div>
+    <h1>{% translate "修正发货与收货" %} · {{ order.number }}</h1>
+    <p>{{ order.customer.first_name|default:order.customer.username }} · {{ order.customer.username }} · {% translate "原订单货值" %} {{ order.total|money:order.currency }}</p>
+  </div>
+</header>
+<form method="post" class="stack">
+  {% csrf_token %}
+  <section class="panel panel-pad stack">
+    <p>{% translate "发货数量填实际离仓总数。少发记为未出库，多发扣减可用库存，关单时间不变。" %}</p>
+    {% if receipt %}
+      <p>{% translate "退仓填累计已入仓总数。签收少于发货时，未退回部分不会补库存。" %}</p>
+      <div><a class="button button-danger" href="{% url 'factory:return_delivery' order.pk %}">{% translate "整单退货" %}</a></div>
+    {% else %}
+      <p>{% translate "尚未签收。先核实发货明细，再到收货核对登记实收和退仓数量。" %}</p>
+    {% endif %}
+    {% if order.active_settlement %}<p class="factory-notice">{% translate "修改后请重新核对结算金额。" %}</p>{% endif %}
+    {{ form.non_field_errors }}
+  </section>
+  {% for row in rows %}
+    <fieldset class="panel panel-pad factory-form-grid">
+      <legend>{{ row.line.name }} · {{ row.line.sku }}{% if row.line.variant_label %} · {{ row.line.variant_label }}{% endif %} · {% if row.line.sold_by_case %}{% translate "箱" %}{% else %}{% translate "件" %}{% endif %}</legend>
+      {% include "factory/form_fields.html" with form=row only %}
+      {% include "factory/order_line_preview.html" with line=row.line original=row.initial only %}
+    </fieldset>
+  {% endfor %}
+  {% if historical %}
+    <section class="panel panel-pad">
+      <p>{% translate "下列商品原实收为零，缺少历史库存或税率记录，保留原核对结果。" %}</p>
+      {% for row in historical %}<p>{{ row.name }} · {{ row.sku }}</p>{% endfor %}
+    </section>
+  {% endif %}
+  <section class="panel panel-pad stack">
+    {% include "factory/order_preview.html" %}
+    {% for hidden in form.hidden_fields %}{{ hidden }}{{ hidden.errors }}{% endfor %}
+    <div class="field">{{ form.reason.label_tag }}{{ form.reason }}{{ form.reason.errors }}</div>
+    <div class="field factory-check">{{ form.acknowledged }}{{ form.acknowledged.label_tag }}{{ form.acknowledged.errors }}</div>
+    <div class="action-row">
+      <button type="submit" class="button button-primary">{% translate "确认保存修改" %}</button>
+      <a class="button button-secondary" href="{% url 'factory:order_detail' order.pk %}">{% translate "取消" %}</a>
+    </div>
+  </section>
+</form>
+{% endblock %}
+{% block scripts %}<script defer src="{% static 'store/order-preview.js' %}"></script>{% endblock %}

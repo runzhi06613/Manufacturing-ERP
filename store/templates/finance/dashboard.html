@@ -1,0 +1,51 @@
+{% extends "finance/base.html" %}
+{% load i18n money tz %}
+
+{% block title %}{% translate "财务工作台" %}{% endblock %}
+{% block content %}
+<header class="page-head">
+    <div>
+        <h1>{% translate "财务工作台" %}</h1>
+        <p class="muted">{% translate "订单货款线下结算。以下时间均为北京时间。" %}</p>
+    </div>
+</header>
+<section class="panel finance-panel" id="receivables" aria-labelledby="finance-receivables-title">
+    <header class="finance-panel-head">
+        <div>
+            <h2 id="finance-receivables-title">{% translate "待收货款" %}</h2>
+            <p class="muted small">{% translate "收款截止时间为实际发货后 15 天。" %}</p>
+        </div>
+        <div class="action-row">
+            <a class="button {% if due_only %}button-secondary{% else %}button-primary{% endif %}" href="{% querystring due=None due_page=None %}#receivables"{% if not due_only %} aria-current="true"{% endif %}>{% translate "全部待收" %}</a>
+            <a class="button {% if due_only %}button-primary{% else %}button-secondary{% endif %}" href="{% querystring due=1 due_page=None %}#receivables"{% if due_only %} aria-current="true"{% endif %}>{% translate "仅看已到期" %}</a>
+        </div>
+    </header>
+    <div class="table-wrap" tabindex="0" role="region" aria-labelledby="finance-receivables-title">
+        <table class="factory-table finance-table" role="table">
+            <thead role="rowgroup"><tr role="row"><th scope="col">{% translate "订单号" %}</th><th scope="col">{% translate "客户" %}</th><th scope="col" class="numeric">{% translate "应收金额" %}</th><th scope="col">{% translate "收款截止时间" %}</th><th scope="col">{% translate "状态" %}</th></tr></thead>
+            <tbody role="rowgroup">
+                {% for order in receivable_page %}
+                <tr role="row">
+                    <th scope="row" role="rowheader"><a class="finance-order-link" href="{% url 'finance:order_detail' order.pk %}{% querystring %}">{{ order.number }}</a></th>
+                    <td role="cell" data-label="{% translate '客户' %}">{{ order.customer.username }}</td>
+                    <td role="cell" data-label="{% translate '应收金额' %}" class="numeric">{{ order.total|money:order.currency }}</td>
+                    <td role="cell" data-label="{% translate '收款截止时间' %}">{% if order.settlement.deadline %}<time datetime="{{ order.settlement.deadline|date:'c' }}">{{ order.settlement.deadline|timezone:"Asia/Shanghai"|date:"Y-m-d H:i:s" }}</time>{% else %}—{% endif %}</td>
+                    <td role="cell" data-label="{% translate '状态' %}">{% if order.settlement.state == "due" %}<span class="badge warn">{% translate "已到期，待结单收款" %}</span>{% elif order.settlement.deadline %}<span class="badge">{% translate "待结单收款" %}</span>{% else %}<span class="badge warn">{% translate "缺少发货时间，待核对" %}</span>{% endif %}</td>
+                </tr>
+                {% empty %}
+                <tr role="row"><td role="cell" class="factory-table-empty" colspan="5">{% if due_only %}{% translate "暂无到期未结单的订单。" %}{% else %}{% translate "暂无已发货未结单的订单。" %}{% endif %}</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% if receivable_page.has_other_pages %}
+    <nav class="factory-pagination" aria-label="{% translate '待收货款' %}">
+        {% if receivable_page.has_previous %}<a class="button button-secondary" href="{% querystring due_page=receivable_page.previous_page_number %}#receivables">{% translate "上一页" %}</a>{% endif %}
+        <span class="muted">{{ receivable_page.number }} / {{ receivable_page.paginator.num_pages }}</span>
+        {% if receivable_page.has_next %}<a class="button button-secondary" href="{% querystring due_page=receivable_page.next_page_number %}#receivables">{% translate "下一页" %}</a>{% endif %}
+    </nav>
+    {% endif %}
+</section>
+
+{% include "finance/ledger_panel.html" %}
+{% endblock %}

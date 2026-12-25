@@ -1,0 +1,71 @@
+{% load i18n workspace %}
+<section class="panel panel-pad sales-comparison" id="sales-comparison" data-sales-comparison aria-labelledby="sales-comparison-title">
+    <header class="sales-comparison-head">
+        <div>
+            <h2 id="sales-comparison-title">{% translate "SKU 销量曲线对比" %}</h2>
+            <p class="muted small">{{ start_date }} – {{ end_date }} · {% translate "同一纵轴，按北京时间结单日统计" %}</p>
+        </div>
+        <a href="#sales-sku-picker">{% translate "调整对比商品" %}</a>
+    </header>
+    <div class="sales-comparison-tools" data-comparison-tools hidden>
+        <div class="sales-comparison-modes" role="group" aria-label="{% translate '销量口径' %}">
+            <button type="button" class="button button-secondary" data-comparison-mode="daily" aria-pressed="true">{% translate "每日销量" %}</button>
+            <button type="button" class="button button-secondary" data-comparison-mode="cumulative" aria-pressed="false">{% translate "累计销量" %}</button>
+        </div>
+        <div class="sales-comparison-zoom" role="group" aria-label="{% translate '缩小时间范围' %}">
+            <label for="comparison-start">{% translate "开始日期" %}</label>
+            <input type="date" id="comparison-start" data-comparison-start value="{{ comparison_start }}" min="{{ comparison_start }}" max="{{ comparison_end }}">
+            <label for="comparison-end">{% translate "结束日期" %}</label>
+            <input type="date" id="comparison-end" data-comparison-end value="{{ comparison_end }}" min="{{ comparison_start }}" max="{{ comparison_end }}">
+            <button type="button" class="text-button" data-comparison-reset>{% translate "恢复全区间" %}</button>
+        </div>
+        <p class="form-error small" data-comparison-range-error hidden role="status">{% translate "日期须在报表范围内，开始日期不能晚于结束日期。" %}</p>
+    </div>
+    <div class="sales-comparison-body">
+        <div class="sales-comparison-chart">
+            {% include "factory/sales_plot.html" with plot_key="sku-comparison" comparison_plot=True %}
+            <p class="muted small sales-comparison-help">{% translate "悬停或点按查看日期，点击商品旁的色标切换曲线。" %}</p>
+            <noscript><p class="muted small">{% translate "请启用 JavaScript 查看销售曲线。" %}</p></noscript>
+            <p class="muted small" data-comparison-empty hidden>{% translate "点选商品旁的开关来显示曲线。" %}</p>
+        </div>
+        <aside class="sales-comparison-values" aria-label="{% translate '对比商品销量明细' %}">
+            <h3>{% translate "销量明细" %} <time data-comparison-day hidden></time></h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th scope="col">{% translate "商品" %}</th>
+                        <th scope="col" data-comparison-point-heading data-daily="{% translate '当日' %}" data-cumulative="{% translate '截至当日' %}">{% translate "当日" %}</th>
+                        <th scope="col">{% translate "区间合计" %}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for product in comparison_products %}
+                    <tr data-comparison-row>
+                        <th scope="row">
+                            <div class="sales-comparison-product">
+                                <button type="button" class="sales-comparison-toggle" data-comparison-toggle aria-pressed="true"
+                                        aria-label="{% blocktranslate with sku=product.sku %}显示 {{ sku }} 曲线{% endblocktranslate %}" hidden></button>
+                                {% if product.variant_image_id or product.group_image_id %}
+                                    {% if product.variant_image_id %}
+                                        {% portal_url 'product_image' product.variant_image_id prefix="factory" as source %}
+                                    {% else %}
+                                        {% portal_url 'product_group_image' product.group_image_id prefix="factory" as source %}
+                                    {% endif %}
+                                    <img class="sales-sku-thumbnail" src="{{ source }}" width="32" height="32" alt="" loading="lazy" decoding="async">
+                                {% endif %}
+                                <div>
+                                    <strong>{{ product.name }}</strong>
+                                    <span>{% if product.variant_label %}{{ product.variant_label }} · {% endif %}{{ product.sku }}</span>
+                                </div>
+                            </div>
+                        </th>
+                        <td data-comparison-point>—</td>
+                        <td data-comparison-total>{{ product.total_units }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </aside>
+    </div>
+    {{ comparison|json_script:"sales-comparison-data" }}
+</section>

@@ -1,0 +1,4 @@
+{% load i18n l10n %}
+<span class="support-badge" data-support-channel="{{ channel }}"{% if not count %} hidden{% endif %}>
+  <span class="language-sr-only">{% translate "未读消息" %} </span><span data-support-count>{{ count|default:0|unlocalize }}</span>
+</span>

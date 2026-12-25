@@ -1,0 +1,63 @@
+{% extends "factory/base.html" %}
+{% load i18n static %}
+
+{% block title %}{% translate "库存分类设置" %}{% endblock %}
+{% block extra_head %}
+    {{ block.super }}
+    <link rel="stylesheet" href="{% static 'store/category-settings.css' %}">
+{% endblock %}
+{% block content %}
+<a class="factory-back" href="{% url 'factory:products' %}">{% translate "返回商品与库存" %}</a>
+<header class="page-head factory-page-head">
+    <div>
+        <h1>{% translate "库存分类设置" %}</h1>
+        <p>{% translate "在商品的「管理变体」中指定分类。启用且有上架商品的分类会显示在客户端。" %}</p>
+    </div>
+    <a class="button button-primary" href="{% url 'factory:category_new' %}">{% translate "新增分类" %}</a>
+</header>
+<section class="panel factory-table-panel">
+    <div class="table-wrap">
+        <table class="factory-table category-settings-table">
+            <thead>
+                <tr>
+                    <th scope="col">{% translate "分类名称" %}</th>
+                    <th scope="col">{% translate "关联商品数" %}</th>
+                    <th scope="col">{% translate "状态" %}</th>
+                    <th scope="col">{% translate "操作" %}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for category in page %}
+                <tr>
+                    <th scope="row">
+                        {{ category.name }}
+                        {% if category.english_name %}<span class="muted">{{ category.english_name }}</span>{% endif %}
+                        {% if category.is_internal %}<span class="badge">{% translate "仅后台可见" %}</span>{% endif %}
+                        {% if category.is_meat %}<span class="badge">{% translate "肉类分类" %}</span>{% endif %}
+                    </th>
+                    <td>{{ category.product_group_count }}</td>
+                    <td>
+                        {% if category.is_active %}<span class="badge factory-status-closed">{% translate "已启用" %}</span>
+                        {% else %}<span class="badge">{% translate "已停用" %}</span>{% endif %}
+                    </td>
+                    <td>
+                        <div class="action-row category-settings-actions">
+                            <a class="button button-secondary" href="{% url 'factory:category_edit' category.pk %}">{% translate "编辑" %}</a>
+                            <form method="post" action="{% url 'factory:category_status' category.pk %}">
+                                {% csrf_token %}
+                                <button class="button button-secondary" type="submit" name="active" value="{% if category.is_active %}0{% else %}1{% endif %}">
+                                    {% if category.is_active %}{% translate "停用" %}{% else %}{% translate "启用" %}{% endif %}
+                                </button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td class="factory-table-empty" colspan="4">{% translate "暂无库存分类" %}</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% include "factory/pagination.html" %}
+</section>
+{% endblock %}

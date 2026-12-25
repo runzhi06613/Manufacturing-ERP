@@ -1,0 +1,37 @@
+{% load i18n static %}
+{% with scan_id=scanner_id|default:"assistant" input_id=target_id|default:"id_question" %}
+<div class="erp-qr" data-erp-qr data-target="{{ input_id }}" data-scan-type="{{ scan_type|default:'text' }}"
+     data-decoder="{% static 'store/vendor/html5-qrcode/html5-qrcode-2.3.9.min.js' %}"
+     data-loading="{% translate '正在读取二维码…' %}"
+     data-camera-active="{% translate '请将二维码放入取景框。' %}"
+     data-no-camera="{% translate '无法打开摄像头。请检查浏览器权限，或选择二维码图片。' %}"
+     data-no-code="{% translate '未能识别二维码，请换一张清晰的图片。' %}"
+     data-invalid-file="{% translate '请选择 8 MB 以内的二维码图片。' %}"
+     data-invalid-result="{% translate '二维码内容为空、过长或无法填入此字段。' %}"
+     data-decoder-error="{% translate '扫码组件加载失败，请重试。' %}"
+     data-result-ready="{% translate '二维码已识别，请核对内容。' %}">
+  <button class="button button-secondary erp-qr-trigger" type="button" data-qr-open
+          aria-haspopup="dialog" aria-controls="erp-qr-dialog-{{ scan_id }}"{% if trigger_label %} aria-label="{{ trigger_label }}"{% endif %} hidden>{% translate "扫码" %}</button>
+  <dialog class="erp-qr-dialog" id="erp-qr-dialog-{{ scan_id }}" aria-labelledby="erp-qr-title-{{ scan_id }}">
+    <div class="erp-qr-dialog-content stack">
+      <header class="erp-qr-heading">
+        <h2 id="erp-qr-title-{{ scan_id }}">{% translate "扫描二维码" %}</h2>
+        <button class="text-button" type="button" data-qr-close autofocus>{% translate "关闭" %}</button>
+      </header>
+      <p class="muted">{% translate "用摄像头或选择图片识别二维码，核对后填入当前字段。" %}</p>
+      <div class="erp-qr-actions">
+        <button class="button button-primary" type="button" data-qr-camera>{% translate "打开摄像头" %}</button>
+        <button class="button button-secondary" type="button" data-qr-image>{% translate "选择二维码图片" %}</button>
+        <input type="file" accept="image/*" data-qr-file aria-label="{% translate '选择二维码图片' %}" hidden>
+      </div>
+      <div class="erp-qr-reader" id="erp-qr-reader-{{ scan_id }}" data-qr-reader></div>
+      <div id="erp-qr-image-{{ scan_id }}" data-qr-image-reader hidden></div>
+      <p class="erp-qr-status muted" role="status" data-qr-status></p>
+      <div class="erp-qr-result" data-qr-result hidden>
+        <p class="erp-qr-result-value" dir="auto" data-qr-value></p>
+        <button class="button button-primary" type="button" data-qr-use>{% translate "填入识别结果" %}</button>
+      </div>
+    </div>
+  </dialog>
+</div>
+{% endwith %}

@@ -1,0 +1,97 @@
+{% load i18n static workspace %}
+{% get_current_language as ui_language %}
+{% get_available_languages as ui_languages %}
+{% get_language_info_list for ui_languages as ui_language_options %}
+<!doctype html>
+<html lang="{{ ui_language }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f5f8fe">
+  <title>{% block title %}{% translate "工厂 ERP" %}{% endblock %}</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="{% static 'store/site-icon.png' %}">
+  <link rel="apple-touch-icon" sizes="180x180" href="{% static 'store/touch-icon.png' %}">
+  <link rel="stylesheet" href="{% static 'store/base.css' %}">
+  {% if support_counts %}<script defer src="{% static 'store/support-inbox.js' %}"></script>{% endif %}
+  {% block extra_head %}{% endblock %}
+</head>
+<body class="workspace-{{ workspace_kind|default:'public' }}"{% if support_counts %} data-support-endpoint="{% if workspace_kind == 'factory' %}{% url 'factory:message_counts' %}{% else %}{% url 'shop:message_counts' %}{% endif %}"{% endif %}>
+  <a class="skip-link" href="#main-content">{% translate "跳到内容" %}</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="{% url workspace_home|default:'home' %}">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="brand-label">
+          <strong>{% translate "工厂 ERP" %}</strong>
+          {% if workspace_kind == "factory" %}<small>{% translate "工厂端" %}</small>
+          {% elif workspace_kind == "customer" %}<small>{% translate "客户端" %}</small>
+          {% elif workspace_kind == "finance" %}<small>{% translate "财务端" %}</small>{% endif %}
+        </span>
+      </a>
+      <div class="header-actions">
+        <details class="language-picker">
+          <summary class="text-button language-button">
+            <span class="language-sr-only">{% translate "界面语言" %} </span>
+            {% for language in ui_language_options %}
+              {% if language.code == ui_language %}<span lang="{{ language.code }}">{{ language.name_local }}</span>{% endif %}
+            {% endfor %}
+          </summary>
+          <form class="language-options" method="post" action="{% portal_url 'set_language' %}" aria-label="{% translate '界面语言' %}">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ request.get_full_path }}">
+            {% for language in ui_language_options %}
+            <button class="language-option" type="submit" name="language" value="{{ language.code }}" lang="{{ language.code }}"{% if language.code == ui_language %} aria-current="true"{% endif %}>{{ language.name_local }}</button>
+            {% endfor %}
+          </form>
+        </details>
+        {% if request.user.is_authenticated %}
+        {% if workspace_kind == "factory" or workspace_kind == "customer" %}
+        {% if workspace_kind == "customer" or factory_admin %}
+        <a class="text-button header-support"
+           href="{% if workspace_kind == 'factory' %}{% url 'factory:feedback' %}{% else %}{% url 'shop:feedback' %}{% endif %}"
+           {% if feedback_reception or workspace_kind == 'customer' and 'feedback' in request.resolver_match.url_name and request.resolver_match.url_name != 'feedback_new' %}aria-current="page"{% endif %}>
+          {% if workspace_kind == 'factory' %}
+            {% translate "客户接待" %}
+            {% include "store/support_badge.html" with channel="factory_reception" count=support_counts.factory_reception only %}
+          {% else %}
+            {% translate "客服部" %}
+            {% include "store/support_badge.html" with channel="customer_support" count=support_counts.customer_support only %}
+          {% endif %}
+        </a>
+        {% endif %}
+        <a class="text-button header-feedback"
+           href="{% if workspace_kind == 'factory' %}{% url 'factory:feedback_internal' %}{% else %}{% url 'shop:feedback_new' %}{% endif %}"
+           {% if feedback_internal or request.resolver_match.url_name == 'feedback_new' %}aria-current="page"{% endif %}>
+          <span>{% translate "问题反馈" %}</span>
+          {% if workspace_kind == 'factory' %}{% include "store/support_badge.html" with channel="factory_internal" count=support_counts.factory_internal only %}{% endif %}
+        </a>
+        {% endif %}
+        <span class="account-name">{{ request.user.username }}</span>
+        {% if workspace_settings_route %}
+        <a class="text-button header-settings" href="{% url workspace_settings_route %}"{% if settings_active %} aria-current="page"{% endif %}>{% translate "设置" %}</a>
+        {% endif %}
+        {% if not settings_active %}<a class="text-button" href="{% portal_url 'change_password' %}">{% translate "修改密码" %}</a>{% endif %}
+        <form class="inline-form" method="post" action="{% portal_url 'logout' %}">
+          {% csrf_token %}
+          <button class="text-button" type="submit">{% translate "退出登录" %}</button>
+        </form>
+        {% endif %}
+        {% block header_status %}{% endblock %}
+      </div>
+    </div>
+    {% block navigation %}{% endblock %}
+  </header>
+  {% block workspace_layout %}
+  <main class="shell site-main" id="main-content"{% if request.factory_version %} data-live-version="{{ request.factory_version }}"{% endif %}>
+    {% if messages %}
+    <ul class="messages" aria-live="polite">
+      {% for message in messages %}<li class="{{ message.tags }}">{{ message }}</li>{% endfor %}
+    </ul>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+  {% endblock %}
+  {% block scripts %}{% endblock %}
+</body>
+</html>

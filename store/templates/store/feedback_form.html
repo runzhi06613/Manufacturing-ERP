@@ -1,0 +1,18 @@
+{% extends "store/feedback_base.html" %}
+{% load i18n %}
+{% block title %}{% translate "写留言" %}{% endblock %}
+{% block content %}
+<a class="back-link" href="{% url feedback_list_route %}">‹ {{ feedback_back_label }}</a>
+<header class="page-head">
+  <h1>{% translate "写留言" %}</h1>
+  <a class="button button-secondary" href="mailto:support@example.com">{% translate "写邮件" %}</a>
+</header>
+<form class="panel panel-pad feedback-form stack" method="post" enctype="multipart/form-data">
+  {% csrf_token %}
+  {% include "factory/form_fields.html" %}
+  <div class="action-row">
+    <button class="button button-primary" type="submit">{% translate "提交留言" %}</button>
+    <a class="button button-secondary" href="{% url feedback_list_route %}">{% translate "取消" %}</a>
+  </div>
+</form>
+{% endblock %}

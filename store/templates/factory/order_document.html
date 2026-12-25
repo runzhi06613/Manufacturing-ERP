@@ -1,0 +1,107 @@
+{% load i18n l10n money tz %}
+<article class="print-order{% if invoice %} print-invoice{% else %} print-pick{% endif %}">
+  <header class="print-addressee">
+    <h2>{% if invoice %}{% translate "账单" %}{% else %}{% translate "拣货单" %}{% endif %}</h2>
+    {% if invoice and remit_to %}<p class="print-remit">{{ remit_to|linebreaksbr }}</p>{% endif %}
+    <h3>{% if invoice %}BILL TO{% else %}PACKING LIST FOR{% endif %}</h3>
+    <strong>{{ order.customer.first_name|default:order.customer.username }}</strong>
+    {% if not invoice and order.customer.first_name %} · {{ order.customer.username }}{% endif %}
+    {% if invoice and order.customer.customerbillingprofile.address %}
+      <p>{{ order.customer.customerbillingprofile.address|linebreaksbr }}</p>
+    {% else %}
+      {% if order.delivery_contact or order.delivery_phone %}<p>{{ order.delivery_contact }} {{ order.delivery_phone }}</p>{% endif %}
+      {% if order.delivery_address %}<p>{{ order.delivery_address|linebreaksbr }}</p>{% endif %}
+    {% endif %}
+    {% if invoice %}
+      {% if sheet.provisional %}
+        <p class="print-status">{% translate "发货前预览，金额以实际发货为准。" %}</p>
+      {% elif order.closed_at %}
+        <p class="print-status">{% translate "已确认收款" %}</p>
+      {% elif not order.received %}
+        <p class="print-status">{% translate "确认实收前，账单暂按出货数量列示。" %}</p>
+      {% endif %}
+    {% else %}
+      {% if order.delivery_note %}<p>{% translate "收货备注" %} · {{ order.delivery_note|linebreaksbr }}</p>{% endif %}
+      {% if order.warehouse_note %}<p>{% translate "仓库备注" %} · {{ order.warehouse_note|linebreaksbr }}</p>{% endif %}
+    {% endif %}
+  </header>
+  <table class="print-items">
+    <colgroup><col><col class="print-qty">{% if invoice %}<col class="print-amount">{% endif %}</colgroup>
+    <thead>
+      <tr>
+        <th colspan="{% if invoice %}3{% else %}2{% endif %}" class="print-order-ref">
+          <span>{{ order.created_at|timezone:"America/Los_Angeles"|date:"Y/m/d H:i T" }} · {% if invoice %}INVOICE{% else %}PACKING LIST{% endif %}</span>
+          <span>{{ order.number }}</span>
+        </th>
+      </tr>
+      <tr>
+        <th scope="col">{% translate "商品" %}</th>
+        <th scope="col">{% if invoice and order.received %}{% translate "实收数量" %}{% else %}{% translate "数量" %}{% endif %}</th>
+        {% if invoice %}<th scope="col">{% translate "小计" %}</th>{% endif %}
+      </tr>
+    </thead>
+    {% for zone, rows in sheet.groups %}
+      <tbody>
+        {% if not invoice and zone %}<tr class="print-zone"><th colspan="2" scope="rowgroup">{{ zone }}</th></tr>{% endif %}
+        {% for row in rows %}
+          {% with item=row.line %}
+          <tr class="print-item {% cycle 'print-light' 'print-stripe' %}">
+            <td>
+              {{ row.name }}{% if item.variant_label %} · {{ item.variant_label }}{% endif %}
+              {% if invoice %}
+                {% if item.price_per_pound %}
+                  <small>{% if row.pounds != None %}{{ row.pounds|floatformat:"-3" }} lb × {% endif %}{{ item.unit_price|money:order.currency }} / lb</small>
+                {% endif %}
+              {% else %}
+                <small>{{ item.sku }}</small>
+                {% if item.warehouse_note %}<p>{{ item.warehouse_note|linebreaksbr }}</p>{% endif %}
+              {% endif %}
+            </td>
+            <td>{{ item.quantity|unlocalize }}</td>
+            {% if invoice %}<td>{{ item.subtotal|money:order.currency }}</td>{% endif %}
+          </tr>
+          {% endwith %}
+        {% endfor %}
+      </tbody>
+    {% endfor %}
+  </table>
+  <footer class="print-totals">
+    {% if invoice %}
+      <p><span>{% translate "商品小计" %}</span><span>{{ order.merchandise_total|money:order.currency }}</span></p>
+      {% if order.status == 'closed' and order.settlement_paid != None %}
+        <p><span>{% translate "应付金额" %}</span><span>{{ order.settlement_payable|money:order.currency }}</span></p>
+        {% if order.settlement_rate != None %}
+          <p><span>{% translate "结算折扣" %}</span><span>{{ order.settlement_rate|stringformat:"g" }}{% translate "折" %}</span></p>
+        {% elif order.settlement_discount %}
+          <p><span>{% translate "结算折扣" %}</span><span>−{{ order.settlement_discount|money:order.currency }}</span></p>
+        {% endif %}
+        {% if order.tax_amount %}
+          <p><span>{% translate "折后商品金额（不含税）" %}</span><span>{{ order.net_merchandise_total|money:order.currency }}</span></p>
+        {% endif %}
+        <p><span>{% translate "折后销售税" %}</span><span>{{ order.tax_amount|money:order.currency }}</span></p>
+        <p><strong>{% translate "实收金额" %}</strong><strong>{{ order.settlement_paid|money:order.currency }}</strong></p>
+      {% else %}
+        {% if order.discount_amount %}<p><span>{% translate "订单折扣金额" %}</span><span>−{{ order.discount_amount|money:order.currency }}</span></p>{% endif %}
+        <p><span>{% translate "销售税" %}</span><span>{{ order.tax_amount|money:order.currency }}</span></p>
+        <p><strong>{% translate "账单金额" %}</strong><strong>{{ order.total|money:order.currency }}</strong></p>
+      {% endif %}
+      {% if order.proposed_rate != None %}
+        <p><strong>{{ order.proposed_rate|stringformat:"g" }}{% translate "折" %} · {% translate "预计折后应付" %}</strong><strong>{{ order.settlement_paid|money:order.currency }}</strong></p>
+      {% elif not sheet.provisional %}
+        <p class="print-balance"><strong>{% translate "应收余额" %}</strong><strong>{{ sheet.balance|money:order.currency }}</strong></p>
+      {% endif %}
+    {% else %}
+      <p class="print-count">
+        <strong>{% translate "订单合计" %}</strong>
+        <span>{% translate "总箱数" %} <b>{{ sheet.cases|unlocalize }}</b> · {% translate "散件数" %} <b>{{ sheet.loose|unlocalize }}</b></span>
+      </p>
+      {% if forloop.last and sheets|length > 1 %}
+        <p class="print-count">
+          <strong>{% translate "批次总计" %}</strong>
+          <span>{% translate "总箱数" %} <b>{{ batch.cases|unlocalize }}</b> · {% translate "散件数" %} <b>{{ batch.loose|unlocalize }}</b></span>
+        </p>
+      {% endif %}
+      <p class="print-signature">{% translate "客户签字" %}</p>
+    {% endif %}
+  </footer>
+</article>

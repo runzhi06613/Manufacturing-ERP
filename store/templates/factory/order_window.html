@@ -1,0 +1,16 @@
+{% extends 'factory/base.html' %}
+{% load i18n %}
+{% block title %}{% translate "下单时段" %}{% endblock %}
+{% block content %}
+<header class="page-head"><h1>{% translate "下单时段" %}</h1></header>
+<section class="panel panel-pad stack">
+  <p>{% translate "此处设置工厂默认时段。需要为部分客户单独设定时，请进入客户账号管理。" %} <a href="{% url 'factory:customers' %}">{% translate "客户账号" %}</a></p>
+  <strong role="status">{{ status|default_if_none:"" }}{% if not status %}{% translate "当前全天接单" %}{% endif %}</strong>
+  <p class="muted">{% translate "按所选时区每天生效，自动适应夏令时。截止时间早于开始时间时，跨至次日。" %}</p>
+  <p>{% translate "到达截止时间即停止提交新订单，仍可加购。已提交的订单不受影响。" %}</p>
+  <form method="post" class="stack">{% csrf_token %}
+    <div class="factory-form-grid">{% include 'factory/form_fields.html' %}</div>
+    <div class="action-row"><button class="button button-primary" type="submit">{% translate "保存设置" %}</button></div>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,59 @@
+{% extends "store/feedback_base.html" %}
+{% load i18n %}
+{% block title %}{{ feedback_title }}{% endblock %}
+{% block content %}
+<header class="page-head">
+  <div>
+    <h1>{{ feedback_title }}</h1>
+    {% if not feedback_reception %}<p><a class="feedback-email" href="mailto:support@example.com">support@example.com</a></p>{% endif %}
+  </div>
+  {% if not feedback_reception %}
+  <div class="action-row">
+    <a class="button button-secondary" href="mailto:support@example.com">{% translate "写邮件" %}</a>
+    <a class="button button-primary" href="{% url feedback_new_route %}">{% translate "写留言" %}</a>
+  </div>
+  {% endif %}
+</header>
+<section class="panel feedback-board" aria-labelledby="feedback-list-title">
+  <div class="feedback-board-heading">
+    <h2 id="feedback-list-title">{% if feedback_reception %}{% translate "客户会话" %}{% elif can_manage_feedback %}{% translate "全部会话" %}{% else %}{% translate "我的会话" %}{% endif %}</h2>
+    {% if feedback_reception %}
+    {% url feedback_list_route as board_url %}
+    <nav class="action-row" aria-label="{% translate '筛选会话' %}">
+      <a href="{{ board_url }}" class="button {% if pending_only %}button-secondary{% else %}button-primary{% endif %}"{% if not pending_only %} aria-current="page"{% endif %}>{% translate "全部会话" %}</a>
+      <a href="{{ board_url }}?status=pending" class="button {% if pending_only %}button-primary{% else %}button-secondary{% endif %}"{% if pending_only %} aria-current="page"{% endif %}>{% translate "待回复" %}</a>
+    </nav>
+    {% endif %}
+  </div>
+  {% if page_obj.object_list %}
+  <ul class="feedback-thread-list" role="list">
+    {% for thread in page_obj %}
+    <li>
+      <a class="feedback-thread-link" href="{% url feedback_detail_route thread.pk %}">
+        <div>
+          <h3>{{ thread.subject }}{% if thread.unread_count %}<span class="support-badge" title="{% translate '未读消息' %}">{{ thread.unread_count }}</span>{% endif %}</h3>
+          {% if can_manage_feedback %}<p class="muted small">{{ thread.author.username }}</p>{% endif %}
+        </div>
+        <div class="feedback-thread-meta muted small">
+          <time datetime="{{ thread.last_activity_at|date:'c' }}">{{ thread.last_activity_at|date:"Y-m-d H:i" }}</time>
+          {% if not thread.latest_reply_by or thread.latest_reply_by == thread.author_id %}
+            <span class="badge warn">{% translate "待客服回复" %}</span>
+          {% else %}
+            <span class="badge good">{% translate "已回复" %}</span>
+          {% endif %}
+          {% if thread.reply_count %}<span>{% blocktranslate with count=thread.reply_count %}{{ count }} 条回复{% endblocktranslate %}</span>{% endif %}
+        </div>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+  {% if workspace_kind == "factory" %}
+    {% include "factory/pagination.html" %}
+  {% else %}
+    {% include "shop/pagination.html" %}
+  {% endif %}
+  {% else %}
+  <p class="empty-state">{% if pending_only %}{% translate "暂无待回复的客户会话。" %}{% elif feedback_reception %}{% translate "暂无客户会话。" %}{% else %}{% translate "暂无留言。" %}{% endif %}</p>
+  {% endif %}
+</section>
+{% endblock %}

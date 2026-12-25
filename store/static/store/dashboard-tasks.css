@@ -1,0 +1,43 @@
+.dashboard-tasks {
+  padding: 1rem 1.2rem;
+  margin-bottom: 1rem;
+}
+
+.dashboard-tasks h2 {
+  font-size: 1rem;
+  margin-bottom: .7rem;
+}
+
+.dashboard-tasks ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  gap: .6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dashboard-tasks a {
+  display: flex;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: .4rem .7rem;
+  padding: .55rem .75rem;
+  border: 1px solid var(--line);
+  border-radius: .55rem;
+  color: var(--ink);
+  font-size: .9rem;
+  text-decoration: none;
+}
+
+.dashboard-tasks a:hover {
+  background: var(--blue-surface);
+  border-color: var(--blue-border);
+}
+
+.dashboard-tasks strong {
+  color: var(--brand);
+  font-size: 1.13rem;
+  font-variant-numeric: tabular-nums;
+}

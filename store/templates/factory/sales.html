@@ -1,0 +1,182 @@
+{% extends "factory/base.html" %}
+{% load i18n static workspace %}
+
+{% block title %}{% translate "销量统计" %}{% endblock %}
+{% block extra_head %}
+    {{ block.super }}
+    <link rel="stylesheet" href="{% static 'store/sales-list.css' %}">
+    <link rel="stylesheet" href="{% static 'store/product-sales-trend.css' %}">
+    <script defer src="{% static 'store/product-sales-trend.js' %}"></script>
+    <script defer src="{% static 'store/sales-sku-picker.js' %}"></script>
+{% endblock %}
+{% block content %}
+<header class="page-head factory-page-head">
+    <div><h1>{% translate "销量统计" %}</h1><p class="muted">{% translate "按北京时间的结单日汇总成交件数。" %}</p></div>
+    {% if form.end.value or custom_range %}<a class="button button-secondary" href="{% querystring start_date=None end_date=None end=None page=None preset_days=None days=days %}">{% translate "查看最新销量" %}</a>{% endif %}
+</header>
+<form class="panel sales-controls" method="get" data-sales-filters>
+    {{ form.end.errors }}
+    {{ form.identifier.errors }}
+    <div class="sales-filter-fields">
+        {% include "factory/form_fields.html" %}
+    </div>
+    <div class="sales-date-row">
+        {% include "factory/report_date_fields.html" with date_form=date_form only %}
+        <button class="button button-primary" type="submit">{% translate "查询" %}</button>
+    </div>
+    <div class="sales-periods" role="group" aria-label="{% translate '快捷周期' %}">
+        {% for preset in presets %}
+        <button class="button {% if days == preset and not custom_range and not form.end.value %}button-primary{% else %}button-secondary{% endif %}" type="submit" name="preset_days" value="{{ preset }}" formnovalidate aria-pressed="{% if days == preset and not custom_range and not form.end.value %}true{% else %}false{% endif %}">
+            {% if preset == 365 %}{% translate "近一年" %}{% else %}{% blocktranslate with count=preset %}近 {{ count }} 天{% endblocktranslate %}{% endif %}
+        </button>
+        {% endfor %}
+    </div>
+    {% if results_available %}
+    <div class="sales-export">
+        <input type="hidden" name="summary" value="1">
+        {% if sku_options %}
+        <fieldset class="sales-export-skus" id="sales-sku-picker" data-sku-picker data-account="{{ request.user.pk }}" data-pages="{{ picker_pages }}" data-count="{{ sku_count }}" aria-describedby="sales-export-sku-help{% if export_sku_error %} sales-export-sku-error{% endif %}">
+            <legend>{% translate "选择 SKU（可多选）" %}</legend>
+            <p class="muted small" id="sales-export-sku-help">{% translate "可勾选多个 SKU 导出，或勾选 2 到 6 个 SKU 对比。未勾选时导出全部筛选结果。" %}</p>
+            <div class="sales-sku-search" data-sku-search hidden>
+                <select aria-label="{% translate '搜索方式' %}" data-sku-search-mode>
+                    <option value="sku">{% translate "按 SKU" %}</option>
+                    <option value="asin">{% translate "按 ASIN" %}</option>
+                </select>
+                <input type="search" data-sku-query aria-label="{% translate '搜索 SKU 或 ASIN' %}"
+                       placeholder="{% translate '输入编号' %}" aria-controls="sales-sku-options"
+                       autocomplete="off" autocapitalize="none" spellcheck="false">
+            </div>
+            <details class="sales-sku-batch" data-sku-batch hidden>
+                <summary>{% translate "批量搜索" %}</summary>
+                <textarea rows="3" data-sku-batch-input
+                          aria-label="{% translate '粘贴多个 SKU 或 ASIN' %}"
+                          placeholder="{% translate '粘贴多个 SKU 或 ASIN' %}"
+                          aria-describedby="sales-sku-batch-help" spellcheck="false" autocapitalize="none"></textarea>
+                <p class="muted small" id="sales-sku-batch-help">{% translate "在当前筛选结果中精确匹配，支持混贴 SKU 和 ASIN。用换行、逗号或空格分隔。" %}</p>
+                <div class="sales-sku-batch-actions">
+                    <button class="button button-secondary" type="button" data-sku-select-matches disabled>{% translate "勾选匹配项" %}</button>
+                </div>
+                <p class="muted small sales-sku-batch-missing" hidden data-sku-batch-missing
+                   data-label="{% translate '未匹配编号' %}"></p>
+            </details>
+            <p class="muted small sales-sku-status" role="status" hidden data-sku-status
+               data-pending="{% translate '正在查询 SKU…' %}"
+               data-error="{% translate '查询失败，请重试。' %}"
+               data-no-matches="{% translate '未找到匹配的 SKU' %}"
+               data-matches="{% translate '匹配 {count} 个 SKU' %}"
+               data-selection="{% translate '已选 {count} 个 SKU' %}"></p>
+            {{ picker_selected|json_script:"sales-picker-selected" }}
+            <div class="sales-export-options" id="sales-sku-options">
+                {% for sku, asins, variant_image_id, group_image_id in sku_options %}
+                <label data-sku="{{ sku }}" data-asin="{{ asins|join:' ' }}">
+                    <input type="checkbox" name="export_sku" value="{{ sku }}"{% if sku in selected_export_skus %} checked{% endif %}>
+                    {% if variant_image_id or group_image_id %}
+                        {% if variant_image_id %}
+                            {% portal_url 'product_image' variant_image_id prefix="factory" as sku_image %}
+                        {% else %}
+                            {% portal_url 'product_group_image' group_image_id prefix="factory" as sku_image %}
+                        {% endif %}
+                        <img class="sales-sku-thumbnail" src="{{ sku_image }}" width="38" height="38" alt="" loading="lazy" decoding="async">
+                    {% else %}
+                        <span class="sales-sku-thumbnail" aria-hidden="true"></span>
+                    {% endif %}
+                    <span class="sales-sku-identifiers">
+                        <span><span class="sales-sku-code-label">SKU</span> {{ sku }}</span>
+                        <span class="sales-sku-asin"><span class="sales-sku-code-label">ASIN</span> {% for asin in asins %}<span class="sales-sku-code">{{ asin }}</span>{% if not forloop.last %} / {% endif %}{% empty %}—{% endfor %}</span>
+                    </span>
+                </label>
+                {% endfor %}
+            </div>
+            <div class="sales-picker-footer" data-picker-footer hidden>
+                <button class="button button-secondary" type="button" data-picker-prev hidden>{% translate "上一组" %}</button>
+                <span class="muted small" data-picker-page hidden></span>
+                <button class="button button-secondary" type="button" data-picker-next hidden>{% translate "下一组" %}</button>
+                <button class="text-button" type="button" data-picker-retry hidden>{% translate "重试" %}</button>
+                <button class="text-button" type="button" data-sku-clear-selection hidden>{% translate "清空已选" %}</button>
+            </div>
+        </fieldset>
+        {% endif %}
+        {% if export_sku_error %}
+        <p class="form-error sales-export-error" id="sales-export-sku-error" role="alert">{% translate "请选择当前筛选结果中的 SKU。" %}</p>
+        {% endif %}
+        {% if compare_error %}<p class="form-error" role="alert">{% translate "请从当前结果中选择 2 到 6 个 SKU 进行对比。" %}</p>{% endif %}
+        <div class="action-row">
+            <button class="button button-secondary" type="submit" name="export" value="xlsx" data-sku-export data-factory-native>{% translate "导出所选日期销量（Excel）" %}</button>
+            {% if sku_options %}<button class="button button-secondary" type="submit" name="compare" value="1" formaction="#sales-comparison"
+                data-compare-limit="{{ max_compare_skus }}" data-error="{% translate '请从当前结果中选择 2 到 6 个 SKU 进行对比。' %}">{% translate "对比所选 SKU 曲线" %}</button>{% endif %}
+        </div>
+        <p class="muted small">{% translate "表格仅含商品和销量。同款商品合并一行，累计所选日期内的成交数量。" %}</p>
+        <div data-download-status hidden class="sales-download-status" role="status"
+             data-start="{% translate '正在生成 Excel…' %}" data-transfer="{% translate '正在下载…' %}"
+             data-complete="{% translate '已准备好文件，请查看浏览器下载记录。' %}"
+             data-failed="{% translate '导出失败，请检查筛选条件后重试。' %}">
+            <progress aria-label="{% translate '正在下载…' %}"></progress>
+            <span></span>
+        </div>
+    </div>
+    {% endif %}
+</form>
+{% if sku_options %}<form method="post" action="{% url 'factory:sales' %}" id="sales-export-download" data-factory-native hidden>{% csrf_token %}</form>{% endif %}
+{% if results_available %}
+{% if comparison %}{% include "factory/sales_comparison.html" %}{% endif %}
+{% if page.object_list %}
+<details class="panel panel-pad sales-forecast-method">
+    <summary>{% translate "下月销量与备货预测" %} · {{ forecasts.month_start|date:"Y-m-d" }} – {{ forecasts.month_end|date:"Y-m-d" }}</summary>
+    <p class="muted">{% blocktranslate with first=forecasts.history_start|date:"Y-m-d" last=forecasts.history_end|date:"Y-m-d" %}按最近 30 个完整自然日（{{ first }} 至 {{ last }}）的已完成销量计算日均，乘以下月天数并向上取整。{% endblocktranslate %}</p>
+    <p class="muted">{% translate "建议备货量按月底前和下月的预计需求，扣除当前可下单库存及下月底前预计到仓的数量计算。已过预计到仓时间且未入库的批次不计入可用供给。" %}</p>
+</details>
+{% endif %}
+<section class="panel sales-results" aria-labelledby="sales-results-title">
+    <header class="sales-results-head">
+        <h2 id="sales-results-title">{{ start_date }}{% if start_date != end_date %} – {{ end_date }}{% endif %}</h2>
+        <p class="muted">{% blocktranslate with products=result_count skus=sku_count units=total_units %}{{ products }} 款商品 · {{ skus }} 个 SKU · 合计 {{ units }} 件{% endblocktranslate %}</p>
+    </header>
+    {% if page.object_list %}
+    <ol class="sales-list" start="{{ page.start_index }}" aria-label="{% translate '销量列表' %}" role="list">
+        {% for row in page %}
+        <li class="sales-row">
+            <div class="sales-overview">
+                <div class="sales-product">
+                    <span class="sales-position tabular" aria-hidden="true">{{ page.start_index|add:forloop.counter0 }}</span>
+                    <div class="sales-product-copy">
+                        <h3>{{ row.name }}</h3>
+                        {% if row.variant_label %}<p>{{ row.variant_label }}</p>{% endif %}
+                        <p class="sales-codes muted"><span>SKU {{ row.sku }}</span><span>ASIN {{ row.asin }}</span></p>
+                    </div>
+                </div>
+                <dl class="sales-metrics tabular">
+                    <div class="sales-current"><dt>{% translate "本期销量" %}</dt><dd>{{ row.units }}</dd></div>
+                    <div><dt>{% translate "日均销量" %}</dt><dd>{{ row.average|floatformat:2 }}</dd></div>
+                    <div><dt>{% translate "上期销量" %}</dt><dd>{{ row.prior }}</dd></div>
+                    <div><dt>{% translate "较上期增减" %}</dt><dd class="{% if row.delta_direction %}factory-trend-{{ row.delta_direction }}{% endif %}">{{ row.delta }}</dd></div>
+                </dl>
+                <figure class="sales-row-trend" aria-label="{% translate '销售曲线' %} · SKU {{ row.sku }} · ASIN {{ row.asin }}">
+                    <figcaption>{% translate "销售曲线" %}</figcaption>
+                    {% with row_index=forloop.counter0|stringformat:"d" %}
+                        {% include "factory/sales_plot.html" with plot_key="sku-sales-"|add:row_index compact=True %}
+                    {% endwith %}
+                    <noscript><p class="muted small">{% translate "请启用 JavaScript 查看销售曲线。" %}</p></noscript>
+                </figure>
+            </div>
+            {% if row.forecast %}
+            <dl class="sales-forecast tabular" data-forecast-sku="{{ row.sku }}">
+                <div><dt>{% translate "预测下月销量" %}</dt><dd data-forecast="expected">{{ row.forecast.expected_units }}</dd></div>
+                <div><dt>{% translate "建议备货量" %}</dt><dd data-forecast="restock">{{ row.forecast.restock_units }}</dd></div>
+                <div><dt>{% translate "本月剩余预计需求" %}</dt><dd data-forecast="remaining">{{ row.forecast.remaining_units }}</dd></div>
+                <div><dt>{% translate "可下单库存" %}</dt><dd data-forecast="available">{{ row.forecast.available_units }}</dd></div>
+                <div><dt>{% translate "计入预测的在途量" %}</dt><dd data-forecast="inbound">{{ row.forecast.inbound_units }}</dd></div>
+                {% if not row.forecast.baseline_units %}<div class="sales-forecast-no-history"><dt>{% translate "历史样本" %}</dt><dd>{% translate "近 30 个完整日无已完成销量" %}</dd></div>{% endif %}
+            </dl>
+            {% endif %}
+        </li>
+        {% endfor %}
+    </ol>
+    {{ sales_series|json_script:"sales-row-trend-data" }}
+    {% else %}
+    <p class="empty-state">{% translate "没有匹配的商品" %}</p>
+    {% endif %}
+    {% include "factory/pagination.html" %}
+</section>
+{% endif %}
+{% endblock %}

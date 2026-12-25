@@ -1,0 +1,105 @@
+{% extends "factory/base.html" %}
+{% load i18n static money %}
+{% block title %}{% translate "发送客户账单" %}{% endblock %}
+{% block content %}
+<script defer src="{% static 'store/statement-mail.js' %}"></script>
+<a class="factory-back" href="{% url 'factory:customers' %}">{% translate "返回客户账号" %}</a>
+<header class="page-head"><div><h1>{% translate "发送客户账单" %}</h1>
+<p class="muted">{% translate "按北京时间的出货和确认收款日期统计。" %} {% translate "选择客户组或勾选客户，同一客户只列一次。每位客户只会收到自己的 Excel 对账单。" %}</p>
+</div></header>
+{% if not sender %}<p class="panel panel-pad" role="status">{% if personal %}{% translate "可使用个人 Gmail 或 QQ 邮箱的专用授权码发信，授权码仅本次使用，也可下载邮件草稿。" %}{% else %}{% translate "未配置发信服务，仅可预览和下载邮件草稿。" %}{% endif %}</p>{% endif %}
+{% if previews %}
+<section class="panel panel-pad stack">
+  <h2>{% translate "核对收件人和账单" %}</h2>
+  <p><strong>{{ form.cleaned_data.start_date|date:"Y-m-d" }} – {{ form.cleaned_data.end_date|date:"Y-m-d" }} · {{ form.cleaned_data.currency }}</strong>
+    {% if sender %} · {% translate "发件人" %} <bdi>{{ sender }}</bdi>{% endif %}</p>
+  {% if personal and send_count %}
+  <div class="factory-form-grid">
+    <div class="field"><label for="personal-sender">{% translate "个人发件邮箱" %}</label>
+      <input id="personal-sender" type="email" autocomplete="off" maxlength="254" placeholder="Gmail / QQ"></div>
+    <div class="field"><label for="personal-auth">{% translate "应用专用密码或 SMTP 授权码，请勿填写登录密码" %}</label>
+      <input id="personal-auth" type="password" maxlength="128" autocomplete="new-password"></div>
+  </div>
+  {% endif %}
+  <form data-mail-batch data-factory-native method="post" action="{% url 'factory:customer_statement_send' %}" class="stack"
+    data-unknown="{% translate '发送结果未知，请先核对发件记录。' %}" data-progress="{% translate '正在发送' %}">
+    {% csrf_token %}
+    {% for preview in previews %}{% with item=preview.statement %}
+    <article class="panel panel-pad stack" data-recipient style="overflow-wrap:anywhere">
+      <div class="action-row">
+        <a href="{% url 'factory:customer_detail' item.customer.pk %}#account-ordering"><bdi>{{ item.customer.username }}</bdi> · <bdi>{{ item.customer.first_name|default:_("未填写") }}</bdi></a>
+        <bdi>{{ item.customer.email|default:_("未设置邮箱") }}</bdi>
+      </div>
+      <dl class="factory-detail-grid">
+        <div><dt>{% translate "期初欠款" %}</dt><dd>{{ item.opening|money:item.currency }}</dd></div>
+        <div><dt>{% translate "本期应收" %}</dt><dd>{{ item.sales|money:item.currency }}</dd></div>
+        <div><dt>{% translate "本期已收" %}</dt><dd>{{ item.payments|money:item.currency }}</dd></div>
+        <div><dt>{% translate "期末欠款" %}</dt><dd><strong>{{ item.closing|money:item.currency }}</strong></dd></div>
+      </dl>
+      {% if item.rows %}
+      <details><summary>{% translate "账目明细" %} ({{ item.rows|length }})</summary>
+        <div class="table-wrap"><table class="factory-table customer-list" role="table">
+          <thead><tr><th>{% translate "日期" %}</th><th>{% translate "订单号" %}</th><th>{% translate "应收金额" %}</th><th>{% translate "收款金额" %}</th></tr></thead>
+          <tbody>{% for entry in item.rows %}<tr><td>{{ entry.day|date:"Y-m-d" }}</td><td>{{ entry.number }}</td>
+            <td data-label="{% translate '应收金额' %}">{% if entry.invoice != None %}{{ entry.invoice|money:item.currency }}{% else %}—{% endif %}</td><td data-label="{% translate '收款金额' %}">{% if entry.payment != None %}{{ entry.payment|money:item.currency }}{% else %}—{% endif %}</td></tr>{% endfor %}</tbody>
+        </table></div>
+      </details>
+      {% endif %}
+      {% if preview.ticket %}
+      <input type="hidden" data-mail-ticket {% if sender or personal %}name="ticket"{% endif %} value="{{ preview.ticket }}">
+      {% if preview.orders %}
+      <details>
+        <summary>{% translate "选附单笔 PDF 账单（最多 10 笔）" %}</summary>
+        <div class="action-row">
+        {% for pk,number in preview.orders.items %}<label><input type="checkbox" data-invoice value="{{ pk }}"> <bdi>{{ number }}</bdi></label>{% endfor %}
+        </div>
+        <label><input type="checkbox" data-pdf-only> {% translate "只附勾选的 PDF，不发送整期 Excel" %}</label>
+      </details>
+      {% endif %}
+      <div><button type="button" data-draft class="button button-secondary" disabled>{% translate "下载邮件草稿" %} (.eml)</button></div>
+      {% endif %}
+      <output role="status">{{ preview.issue|default:_("尚未发送") }}</output>
+    </article>
+    {% endwith %}{% endfor %}
+    <div class="action-row">
+      {% if send_count and sender or send_count and personal %}
+      <button type="button" data-send-statements class="button button-primary" disabled>{% translate "确认逐人发送" %} ({{ send_count }})</button>
+      {% endif %}
+      <a class="button button-secondary" href="{% url 'factory:customer_statements' %}">{% translate "返回选择" %}</a>
+    </div>
+  </form>
+</section>
+{% else %}
+<form class="panel panel-pad stack" method="post">
+  {% csrf_token %}
+  {{ form.non_field_errors }}
+  <div class="factory-form-grid">
+    {% for field in form %}{% if field.name != 'customers' %}<div class="field">{{ field.label_tag }} {{ field }} {{ field.errors }}</div>{% endif %}{% endfor %}
+  </div>
+  <div class="field"><label for="mail-search">{% translate "搜索登录账号或客户名称" %}</label>
+    <input id="mail-search" type="search" autocomplete="off"></div>
+  <div style="max-height:18rem;overflow:auto;overflow-wrap:anywhere">
+    {{ form.customers.errors }}
+    {% for box in form.customers %}
+    <label style="display:block;padding:.45rem" data-mail-option>{{ box.tag }} <bdi>{{ box.choice_label }}</bdi></label>
+    {% empty %}<p>{% translate "暂无客户账号" %}</p>{% endfor %}
+  </div>
+  <div><button class="button button-primary" type="submit">{% translate "预览对账单" %}</button></div>
+</form>
+{% endif %}
+<section class="panel panel-pad stack">
+  <h2>{% translate "最近发送记录" %}</h2>
+  <div class="table-wrap"><table class="factory-table customer-list" role="table">
+    <thead><tr><th>{% translate "发送时间" %}</th><th>{% translate "客户账号" %}</th><th>{% translate "账单邮箱" %}</th>
+      <th>{% translate "账单日期范围（北京时间）" %}</th><th>{% translate "操作者" %}</th><th>{% translate "状态" %}</th></tr></thead>
+    <tbody>{% for log in recent %}
+      <tr><td>{{ log.created_at|date:"Y-m-d H:i" }}</td><td>{{ log.customer.username }}</td>
+      <td data-label="{% translate '账单邮箱' %}"><bdi>{{ log.recipient }}</bdi></td><td data-label="{% translate '账单日期范围（北京时间）' %}">{{ log.start_date|date:"Y-m-d" }} – {{ log.end_date|date:"Y-m-d" }}</td>
+      <td data-label="{% translate '操作者' %}">{{ log.actor.username }}</td><td>{% if log.status == 'accepted' %}{% translate "发件服务器已接受，实际送达待确认。" %}
+      {% elif log.status == 'failed' %}{% translate "发送失败，请检查发件配置和客户邮箱。" %}
+      {% else %}{% translate "发送结果未知，请先核对发件记录。" %}{% endif %}</td></tr>
+      {% empty %}<tr><td colspan="6">{% translate "暂无发送记录" %}</td></tr>{% endfor %}
+    </tbody>
+  </table></div>
+</section>
+{% endblock %}

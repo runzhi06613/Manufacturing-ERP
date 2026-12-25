@@ -1,0 +1,15 @@
+{% extends "finance/base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "近期流水" %}{% endblock %}
+{% block content %}
+<header class="page-head">
+    <div>
+        <h1>{% translate "近期流水" %}</h1>
+        <p class="muted">{% translate "按北京时间筛选已结账单，金额以美元显示。" %}</p>
+    </div>
+</header>
+{% if period_error %}<p class="form-error" role="alert">{{ period_error }}</p>{% endif %}
+{% include "finance/currency_filters.html" %}
+{% include "finance/ledger_panel.html" %}
+{% endblock %}

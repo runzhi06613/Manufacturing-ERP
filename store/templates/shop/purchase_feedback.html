@@ -1,0 +1,3 @@
+{% load i18n l10n %}
+<p id="shop-purchase-error-{{ error_id|unlocalize }}" class="shop-purchase-error" role="status" data-purchase-error
+   data-over-limit="{% translate '所填数量超过每单限购，请调整数量。' %}"{% if not error %} hidden{% endif %}>{{ error|default:'' }}</p>

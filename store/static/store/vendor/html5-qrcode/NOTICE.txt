@@ -1,0 +1,5 @@
+html5-qrcode 2.3.9
+Source: https://github.com/mebjas/html5-qrcode
+Unmodified browser distribution from https://registry.npmjs.org/html5-qrcode/-/html5-qrcode-2.3.9.tgz
+Authors and contributors: Minhaz Av and the html5-qrcode project.
+This distribution is licensed under Apache License, Version 2.0. See LICENSE.txt.

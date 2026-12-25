@@ -1,0 +1,25 @@
+{% load i18n l10n %}
+<form id="inventory-batch-form" class="panel factory-batch-bar" method="post" action="{% url 'factory:product_group_batch' %}"
+      aria-label="{% translate '商品批量操作' %}"
+      data-viewer="{{ request.user.pk|unlocalize }}" data-query="{{ q }}" data-category="{{ category_filter }}" data-listing="{{ listing }}"
+      {% if request.GET.batch_done == "1" %}data-batch-reset{% endif %}
+      {% if listing == "deleted" or not page.object_list %}hidden{% endif %}>
+    {% csrf_token %}
+    <input type="hidden" name="return_to" value="{{ request.get_full_path }}">
+    <div class="factory-batch-selection" data-batch-selection hidden>
+        <label class="factory-batch-toggle"><input type="checkbox" data-batch-page> {% translate "全选本页" %}</label>
+        <span aria-live="polite">
+            {% translate "已勾选" %} <strong data-batch-count>0</strong>
+            <span class="muted" data-batch-extra hidden>· {% translate "其他页" %} <strong data-batch-extra-count>0</strong></span>
+        </span>
+        <button type="button" class="text-button" data-batch-clear>{% translate "清空选择" %}</button>
+    </div>
+    <div class="action-row">
+        <button class="button button-secondary" type="submit" name="action" value="list">{% translate "批量上架" %}</button>
+        <button class="button button-secondary" type="submit" name="action" value="unlist">{% translate "批量下架" %}</button>
+        <button class="button button-secondary" type="submit" name="action" value="merge" formaction="{% url 'factory:product_series' %}">{% translate "合并同款" %}</button>
+        <button class="button button-secondary" type="submit" name="action" value="split" formaction="{% url 'factory:product_series' %}">{% translate "拆开同款" %}</button>
+        <button class="button button-danger" type="submit" name="action" value="delete">{% translate "批量删除" %}</button>
+    </div>
+    <div data-batch-other-products hidden></div>
+</form>

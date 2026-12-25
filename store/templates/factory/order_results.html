@@ -1,0 +1,20 @@
+{% load i18n %}
+<section class="panel factory-table-panel"{% if not archived %} data-factory-order-results data-order-viewer="{{ request.user.pk|stringformat:'d' }}"{% endif %}>
+    <form id="pick-orders" method="get" action="{% url 'factory:picking' %}" class="factory-panel-head action-row">
+      <span hidden data-picked-summary role="status">{% translate "已勾选订单" %} <strong data-picked-count>0</strong></span>
+      <div class="action-row">
+        <button type="submit" class="button button-primary">{% translate "打印所选订单拣货单" %}</button>
+        <button type="submit" class="button button-secondary" name="document" value="invoice">{% translate "打印账单" %}</button>
+        <button type="submit" class="button button-secondary" name="document" value="both">{% translate "打印拣货单和账单" %}</button>
+        <button type="submit" class="button button-secondary" name="format" value="xlsx">{% translate "导出所选订单拣货单" %}</button>
+      </div>
+    </form>
+    <div class="pick-changes" data-pick-changes hidden>
+      <span role="status">{% translate "订单已变更或不在本页，已取消勾选" %} <strong data-pick-removed></strong></span>
+      <button type="button" class="text-button">{% translate "知道了" %}</button>
+    </div>
+    <div data-pick-list tabindex="-1">
+        {% include "factory/order_table.html" with entries=page selectable=True %}
+        {% include "factory/pagination.html" %}
+    </div>
+</section>

@@ -1,0 +1,69 @@
+{% extends "factory/base.html" %}
+{% load i18n static %}
+
+{% block title %}{% translate "统一增减库存" %}{% endblock %}
+{% block extra_head %}{{ block.super }}<link rel="stylesheet" href="{% static 'store/stock-adjustment.css' %}">{% endblock %}
+
+{% block content %}
+<a class="factory-back" href="{{ back_url }}">{% translate "返回商品与库存" %}</a>
+<header class="page-head factory-page-head">
+    <div><h1>{% translate "统一增减库存" %}</h1><p class="muted">{{ group.name }}{% if group.asin %} · ASIN {{ group.asin }}{% endif %}</p></div>
+</header>
+<form method="post" data-stock-adjustment data-guarded-edit{% if form.is_bound %} data-edit-pending{% endif %}>
+    {% csrf_token %}
+    <input type="hidden" name="return_to" value="">
+    {{ form.token }}
+    <section class="panel factory-edit-form stock-adjustment-fields">
+        {{ form.non_field_errors }}
+        {{ form.token.errors }}
+        <div class="stock-adjustment-values">
+            {% for field in operation_fields %}
+            <div class="field">
+                {{ field.label_tag }} {{ field }}
+                {% if field.help_text %}<span class="muted factory-help" id="{{ field.auto_id }}_helptext">{{ field.help_text }}</span>{% endif %}
+                {{ field.errors }}
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+    <section class="panel factory-table-panel">
+        <div class="factory-panel-head"><h2>{% translate "选择规格" %}</h2></div>
+        {{ form.product_ids.errors }}
+        <div class="table-wrap">
+            <table class="factory-table stock-adjustment-table">
+                <thead>
+                    <tr>
+                        <th scope="col">
+                            <span data-stock-select-label>{% translate "选择" %}</span>
+                            <label data-stock-select-control hidden><input type="checkbox" data-stock-select-all> {% translate "全选" %}</label>
+                        </th>
+                        <th scope="col">{% translate "规格" %}</th>
+                        <th scope="col">SKU</th>
+                        <th scope="col" class="numeric">{% translate "实物库存" %}</th>
+                        <th scope="col" class="numeric">{% translate "可下单" %}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for variant, choice in choices %}
+                    <tr>
+                        <td>{{ choice.tag }}<label class="language-sr-only" for="{{ choice.id_for_label }}">{{ variant.sku }}</label></td>
+                        <th scope="row">{% if variant.variant_label %}{{ variant.variant_label }}{% else %}{% translate "单规格" %}{% endif %}</th>
+                        <td><span class="factory-code">{{ variant.sku }}</span></td>
+                        <td class="numeric">{{ variant.stock }}</td>
+                        <td class="numeric">{{ variant.available_stock }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="5" class="factory-table-empty">{% translate "此商品暂无规格。" %}</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+    <div class="action-row factory-form-actions">
+        <button class="button button-primary" type="submit"{% if not choices %} disabled{% endif %}>{% translate "保存编辑" %}</button>
+        <a class="button button-secondary" href="{{ back_url }}">{% translate "取消" %}</a>
+    </div>
+</form>
+<script defer src="{% static 'store/stock-adjustment.js' %}"></script>
+{% endblock %}
+{% block scripts %}{% include "factory/edit_leave_dialog.html" %}{% endblock %}

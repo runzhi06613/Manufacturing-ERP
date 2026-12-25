@@ -1,0 +1,11 @@
+{% load i18n %}
+{% if images %}
+<ul class="feedback-images">
+  {% for attachment in images %}
+    {% url feedback_image_route attachment.pk as image_url %}
+    <li><a href="{{ image_url }}" target="_blank" rel="noopener">
+      <img src="{{ image_url }}" alt="{% translate '查看原图' %}" loading="lazy" decoding="async">
+    </a></li>
+  {% endfor %}
+</ul>
+{% endif %}

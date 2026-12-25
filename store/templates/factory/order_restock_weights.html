@@ -1,0 +1,18 @@
+{% extends "factory/base.html" %}
+{% load i18n %}
+{% block title %}{% translate "录入实际磅数" %} · {{ order.number }}{% endblock %}
+{% block content %}
+<a class="factory-back" href="{% url 'factory:order_detail' order.pk %}">‹ {{ order.number }}</a>
+<header class="page-head">
+  <div><h1>{% translate "录入实际磅数" %}</h1><p>{{ order.customer.first_name|default:order.customer.username }}</p></div>
+</header>
+<form class="panel panel-pad stack" method="post">
+  {% csrf_token %}
+  <p class="muted">{% translate "按客户已确认的箱数称重。保存后按原下单单价和实际磅数重算货值。" %}</p>
+  {% include "factory/form_fields.html" %}
+  <div class="action-row">
+    <button class="button button-primary" type="submit">{% translate "保存实际磅数" %}</button>
+    <a class="button button-secondary" href="{% url 'factory:order_detail' order.pk %}">{% translate "取消" %}</a>
+  </div>
+</form>
+{% endblock %}

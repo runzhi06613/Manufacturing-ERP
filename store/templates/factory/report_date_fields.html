@@ -1,0 +1,12 @@
+{% load i18n %}
+<div class="report-date-fields">
+    {{ date_form.non_field_errors }}
+    {% for field in date_form %}
+    <div class="field">
+        {{ field.label_tag }}
+        {{ field }}
+        {{ field.errors }}
+    </div>
+    {% endfor %}
+    <p class="report-date-hint muted small">{% translate "单次最多查询 365 天。" %}</p>
+</div>

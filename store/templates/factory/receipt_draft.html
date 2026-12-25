@@ -1,0 +1,67 @@
+{% extends "factory/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "AI 入库草稿" %} #{{ draft.pk }}{% endblock %}
+{% block content %}
+<a class="factory-back" href="{% url 'factory:receipt_drafts' %}">‹ {% translate "草稿与收货记录" %}</a>
+<header class="page-head">
+    <div>
+        <h1>{% translate "收货单" %} #{{ draft.pk }}</h1>
+        {% if draft.receipt_reference %}<p>{% translate "送货单号" %} · {{ draft.receipt_reference }}</p>{% endif %}
+    </div>
+    {% if draft.confirmed_at %}<span class="badge good">{% translate "已入库" %} · {{ draft.confirmed_at|date:"Y-m-d H:i" }}</span>
+    {% else %}<span class="badge warn">{% translate "待核对" %}</span>{% endif %}
+</header>
+<div class="action-row receipt-export">
+    <a class="button button-secondary" href="?export=xlsx">{% translate "导出收货明细 Excel" %}</a>
+    <a class="button button-secondary" href="?export=csv">{% translate "导出收货明细 CSV" %}</a>
+</div>
+{% if not draft.confirmed_at %}<p class="muted small">{% translate "待核对的导出使用已保存的草稿。确认入库后可导出实际入库明细。" %}</p>{% endif %}
+{% if draft.source_photo %}
+<figure class="panel panel-pad receipt-photo" data-saved-receipt-photo>
+    <figcaption>{% translate "送货单照片" %} <a href="?photo=1" target="_blank" rel="noopener">{% translate "查看大图" %}</a></figcaption>
+    <a href="?photo=1" target="_blank" rel="noopener">
+        <img src="?photo=1" alt="{% translate '送货单照片' %}" decoding="async">
+    </a>
+</figure>
+{% endif %}
+{% if can_view_source %}<details class="panel panel-pad receipt-source-text">
+    <summary>{% translate "查看送货单文字" %}</summary>
+    <p>{{ draft.source_text }}</p>
+</details>{% endif %}
+{% if formset %}
+<form class="panel panel-pad stack receipt-review" method="post" data-receipt-rows data-max-rows="{{ max_rows }}">
+    {% csrf_token %}
+    <div>
+        <h2>{% translate "逐行核对收货明细" %}</h2>
+        <p class="muted">{% translate "实际入库数量以 SKU 的库存单位为准。送货单上的箱、包等请先核对换算。" %}</p>
+        <p class="muted">{% translate "已经登记过在途的货物，请到原批次确认入库，避免重复登记。" %} <a href="{% url 'factory:incoming_list' %}">{% translate "入库在途" %}</a></p>
+    </div>
+    {{ formset.management_form }}
+    {{ formset.non_form_errors }}
+    {% if receipt_error %}<p class="form-error" role="alert">{{ receipt_error }}</p>{% endif %}
+    <div class="stack" data-receipt-line-list>
+        {% for row in formset %}{% include "factory/receipt_draft_line.html" with row=row only %}{% endfor %}
+    </div>
+    <datalist id="receipt-skus">
+        {% for product in sku_options %}<option value="{{ product.sku }}">{{ product.name }} · {{ product.asin }}</option>{% endfor %}
+    </datalist>
+    <template data-receipt-empty-line>{% include "factory/receipt_draft_line.html" with row=formset.empty_form only %}</template>
+    <div class="action-row">
+        <button class="button button-secondary" type="button" data-receipt-add hidden>{% translate "添加一行" %}</button>
+        <button class="button button-primary" type="submit">{% translate "确认收货并入库" %}</button>
+    </div>
+</form>
+{% elif draft.confirmed_at %}
+<section class="panel factory-table-panel">
+    <div class="factory-panel-head"><h2>{% translate "已确认的收货明细" %}</h2></div>
+    <div class="table-wrap"><table class="factory-table">
+        <thead><tr><th scope="col">{% translate "商品" %} / SKU</th><th scope="col">{% translate "实际入库数量" %}</th><th scope="col">{% translate "批号" %}</th><th scope="col">{% translate "有效期" %}</th></tr></thead>
+        <tbody>{% for line in receipt_lines %}<tr>
+            <th scope="row"><a href="{% url 'factory:product_detail' line.movement.product_id %}">{{ line.movement.product.name }}</a> · {{ line.sku }}</th>
+            <td>{{ line.movement.quantity_delta }}</td><td>{{ line.lot|default:"—" }}</td><td>{{ line.expires_on|date:"Y-m-d"|default:"—" }}</td>
+        </tr>{% endfor %}</tbody>
+    </table></div>
+</section>
+{% endif %}
+{% endblock %}
+{% block scripts %}{% if formset %}<script src="{% static 'store/receipt-draft.js' %}" defer></script>{% endif %}{% endblock %}

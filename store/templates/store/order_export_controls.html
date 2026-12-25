@@ -1,0 +1,57 @@
+{% load i18n %}
+<details class="panel order-export"{% if export_open %} open{% endif %}>
+    <summary>{% translate "导出订单" %}</summary>
+    <form class="order-export-form" method="get">
+        {% if factory_export %}
+    {% if customer_filter %}<input type="hidden" name="customer" value="{{ customer_filter }}">{% endif %}
+        <input type="hidden" name="q" value="{{ q }}">
+        <input type="hidden" name="status" value="{{ status }}">
+        <input type="hidden" name="period" value="{{ period }}">
+        {% if order_is_custom %}
+        <input type="hidden" name="start_date" value="{{ order_start_date }}">
+        <input type="hidden" name="end_date" value="{{ order_end_date }}">
+        {% endif %}
+        {% if archived %}<input type="hidden" name="archive" value="1">{% endif %}
+        <p class="muted order-export-note">{% translate "导出当前筛选结果，包含其他页的匹配订单。" %}</p>
+        {% else %}
+        {% if q %}
+        <input type="hidden" name="q" value="{{ q }}">
+        <p class="muted order-export-note">{% translate "仅导出符合当前搜索条件的订单，含其他页。" %}</p>
+        {% else %}
+        <p class="muted order-export-note">{% translate "导出当前账号的可见订单，包含其他页。" %}</p>
+        {% endif %}
+        {% if customer_order_export_form %}
+        <fieldset class="order-export-filters">
+            <legend>{% translate "导出筛选" %}</legend>
+            {{ customer_order_export_form.non_field_errors }}
+            <div class="order-export-fields">
+                {% for field in customer_order_export_form %}
+                <div class="field">
+                    {{ field.label_tag }}
+                    {{ field }}
+                    {{ field.errors }}
+                </div>
+                {% endfor %}
+            </div>
+            <p class="muted small">{% translate "下单日期按北京时间计算，单次最多 365 天。" %} {% translate "按商品筛选时，汇总显示整单金额，明细只显示所选商品。" %}</p>
+        </fieldset>
+        {% endif %}
+        {% endif %}
+        <div class="field">
+            <label for="order-export-detail">{% translate "导出内容" %}</label>
+            <select id="order-export-detail" name="detail">
+                <option value="summary"{% if not export_detail %} selected{% endif %}>{% translate "订单汇总" %}</option>
+                <option value="lines"{% if export_detail %} selected{% endif %}>{% translate "订单商品明细" %}</option>
+            </select>
+        </div>
+        <div class="field">
+            <label for="order-export-format">{% translate "导出方式" %}</label>
+            <select id="order-export-format" name="export">
+                <option value="xlsx">{% translate "Excel 工作簿（.xlsx）" %}</option>
+                <option value="csv"{% if export_format == "csv" %} selected{% endif %}>{% translate "CSV 表格（.csv）" %}</option>
+                <option value="print"{% if export_format == "print" %} selected{% endif %}>{% translate "打印或另存为 PDF" %}</option>
+            </select>
+        </div>
+        <button class="button button-primary" type="submit">{% translate "导出" %}</button>
+    </form>
+</details>

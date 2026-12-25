@@ -1,0 +1,33 @@
+{% load i18n %}
+<section class="panel panel-pad assistant-confirmation" id="assistant-confirmation" tabindex="-1" aria-labelledby="assistant-confirmation-title">
+  <div class="assistant-confirmation-heading">
+    <h2 id="assistant-confirmation-title">{% translate "待确认更改" %}</h2>
+    <p class="muted">{% translate "请核对对象与更改内容，确认后才会写入。" %}</p>
+  </div>
+  <div class="assistant-confirmation-target">
+    <h3>{{ preview.title }}</h3>
+    {% if preview.target %}<p>{{ preview.target }}</p>{% endif %}
+  </div>
+  {% if preview.changes %}
+  <dl class="assistant-changes">
+    {% for change in preview.changes %}
+    <div class="assistant-change">
+      <dt>{{ change.label }}</dt>
+      <dd class="assistant-change-values">
+        <div><p class="assistant-message-label">{% translate "变更前" %}</p><p class="assistant-change-value">{{ change.before|default_if_none:"—" }}</p></div>
+        <div><p class="assistant-message-label">{% translate "变更后" %}</p><p class="assistant-change-value">{{ change.after|default_if_none:"—" }}</p></div>
+      </dd>
+    </div>
+    {% endfor %}
+  </dl>
+  {% endif %}
+  <form class="action-row assistant-confirmation-controls" method="post" action="{{ request.path }}#assistant-confirmation">
+    {% csrf_token %}
+    <input type="hidden" name="focus" value="{{ assistant_focus }}">
+    <input type="hidden" name="confirmation_token" value="{{ preview.token }}">
+    <button type="submit" name="action" value="confirm_action" class="button button-primary">
+      {% if preview.confirmation_button %}{{ preview.confirmation_button }}{% else %}{% translate "确认并执行" %}{% endif %}
+    </button>
+    <button type="submit" name="action" value="cancel_action" class="button button-secondary">{% translate "取消更改" %}</button>
+  </form>
+</section>

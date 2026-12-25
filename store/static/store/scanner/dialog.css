@@ -1,0 +1,37 @@
+.erp-qr { display: inline-flex; align-items: center; }
+.erp-qr-trigger[hidden], .erp-qr-result[hidden] { display: none; }
+.erp-qr-dialog {
+    width: min(34rem, calc(100% - 2rem));
+    max-height: calc(100vh - 2rem);
+    max-height: calc(100dvh - 2rem);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 0;
+    background: var(--paper);
+    color: var(--ink);
+    box-shadow: var(--shadow);
+    overflow: auto;
+}
+.erp-qr-dialog::backdrop { background: rgb(18 31 48 / .48); }
+.erp-qr-dialog-content { padding: clamp(1rem, 4vw, 1.6rem); }
+.erp-qr-heading, .erp-qr-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .55rem;
+}
+.erp-qr-heading { justify-content: space-between; }
+.erp-qr-heading h2 { margin: 0; }
+.erp-qr-reader:not([data-scanning]), .erp-qr-status:empty { display: none; }
+.erp-qr-reader { width: 100%; overflow: hidden; border-radius: .6rem; }
+.erp-qr-reader video, .erp-qr-reader canvas { max-width: 100%; }
+.erp-qr-result { display: grid; gap: .7rem; justify-items: start; }
+.erp-qr-result-value {
+    width: 100%;
+    margin: 0;
+    padding: .7rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: .6rem;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}

@@ -1,0 +1,80 @@
+{% load i18n money tz %}
+<section class="panel finance-panel" id="flow" aria-labelledby="finance-flow-title">
+    <header class="finance-panel-head">
+        <div>
+            <h2 id="finance-flow-title">{% translate "近期结单流水" %}</h2>
+            <p class="muted small">{% translate "按结单时间和订单货值统计。" %} {{ flow_start|date:"Y-m-d" }} – {{ flow_end|date:"Y-m-d" }}</p>
+        </div>
+        <dl class="finance-flow-totals">
+            {% if ledger_view %}<div><dt>{% translate "账单笔数" %}</dt><dd>{{ flow_page.paginator.count }}</dd></div>{% endif %}
+            {% for row in flow_totals %}
+            <div><dt>{{ row.currency }}</dt><dd>{{ row.amount|money:row.currency }}</dd></div>
+            {% endfor %}
+        </dl>
+        {% if not ledger_view %}
+        <a class="button button-secondary" href="{% url 'finance:ledger' %}{% querystring due=None due_page=None flow_page=None %}">{% translate "打开流水工作台" %}</a>
+        {% endif %}
+    </header>
+    <div class="finance-filters">
+        <div class="action-row">
+            {% for code, label in periods %}
+            <a class="button {% if code == period and not custom_window %}button-primary{% else %}button-secondary{% endif %}" href="{% querystring period=code start_date=None end_date=None flow_page=None export=None detail=None %}#flow"{% if code == period and not custom_window %} aria-current="true"{% endif %}>{{ label }}</a>
+            {% endfor %}
+        </div>
+        <form class="finance-date-form" method="get" action="#flow">
+            {% if due_only %}<input name="due" value="1" type="hidden">{% endif %}
+            {% if currency %}<input name="currency" value="{{ currency }}" type="hidden">{% endif %}
+            <input name="period" value="{{ period }}" type="hidden">
+            {% include "factory/report_date_fields.html" %}
+            <button class="button button-secondary" type="submit">{% translate "查询" %}</button>
+        </form>
+    </div>
+    {% if ledger_view and not invalid_filters %}
+    <form class="finance-export" method="get" action="{% url 'finance:ledger' %}">
+        <input type="hidden" name="period" value="{{ period }}">
+        {% if currency %}<input type="hidden" name="currency" value="{{ currency }}">{% endif %}
+        {% if custom_window %}
+        <input type="hidden" name="start_date" value="{{ flow_start|date:'Y-m-d' }}">
+        <input type="hidden" name="end_date" value="{{ flow_end|date:'Y-m-d' }}">
+        {% endif %}
+        <div class="field">
+            <label for="ledger-export-content">{% translate "导出内容" %}</label>
+            <select id="ledger-export-content" name="detail">
+                <option value="summary">{% translate "账单汇总" %}</option>
+                <option value="lines">{% translate "订单商品明细" %}</option>
+            </select>
+        </div>
+        <div class="field">
+            <label for="ledger-export-format">{% translate "导出方式" %}</label>
+            <select id="ledger-export-format" name="export">
+                <option value="xlsx">{% translate "Excel 工作簿（.xlsx）" %}</option>
+                <option value="csv">{% translate "CSV 表格（.csv）" %}</option>
+            </select>
+        </div>
+        <button type="submit" class="button button-primary">{% translate "导出流水" %}</button>
+        <p class="muted small">{% translate "导出所有符合筛选条件的账单，包含其他页。" %}</p>
+    </form>
+    {% endif %}
+    <div class="table-wrap" tabindex="0" role="region" aria-labelledby="finance-flow-title">
+        <table class="factory-table finance-table" role="table">
+            <thead role="rowgroup"><tr role="row"><th scope="col">{% translate "订单号" %}</th><th scope="col">{% translate "客户" %}</th><th scope="col">{% translate "结单时间" %}</th><th scope="col" class="numeric">{% translate "订单货值" %}</th></tr></thead>
+            <tbody role="rowgroup">
+                {% for order in flow_page %}
+                <tr role="row">
+                    <th scope="row" role="rowheader"><a class="finance-order-link" href="{% url 'finance:order_detail' order.pk %}{% if ledger_view %}{% querystring origin='ledger' %}{% else %}{% querystring %}{% endif %}">{{ order.number }}</a></th>
+                    <td role="cell" data-label="{% translate '客户' %}">{{ order.customer.username }}</td>
+                    <td role="cell" data-label="{% translate '结单时间' %}"><time datetime="{{ order.closed_at|date:'c' }}">{{ order.closed_at|timezone:"Asia/Shanghai"|date:"Y-m-d H:i:s" }}</time></td>
+                    <td role="cell" data-label="{% translate '订单货值' %}" class="numeric">{{ order.total|money:order.currency }}</td>
+                </tr>
+                {% empty %}<tr role="row"><td role="cell" class="factory-table-empty" colspan="4">{% translate "所选期间暂无已完成订单。" %}</td></tr>{% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% if flow_page.has_other_pages %}
+    <nav class="factory-pagination" aria-label="{% translate '近期结单流水' %}">
+        {% if flow_page.has_previous %}<a class="button button-secondary" href="{% querystring flow_page=flow_page.previous_page_number %}#flow">{% translate "上一页" %}</a>{% endif %}
+        <span class="muted">{{ flow_page.number }} / {{ flow_page.paginator.num_pages }}</span>
+        {% if flow_page.has_next %}<a class="button button-secondary" href="{% querystring flow_page=flow_page.next_page_number %}#flow">{% translate "下一页" %}</a>{% endif %}
+    </nav>
+    {% endif %}
+</section>

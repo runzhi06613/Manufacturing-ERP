@@ -1,0 +1,6 @@
+{% extends feedback_base %}
+{% load static %}
+{% block extra_head %}
+  {{ block.super }}
+  <link rel="stylesheet" href="{% static 'store/feedback.css' %}">
+{% endblock %}

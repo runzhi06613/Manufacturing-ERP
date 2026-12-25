@@ -1,0 +1,6 @@
+{% extends "finance/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "客户对账单" %}{% endblock %}
+{% block extra_head %}{{ block.super }}<link rel="stylesheet" href="{% static 'store/account-statement.css' %}">{% endblock %}
+{% block content %}{% include "store/account_statement_body.html" %}{% endblock %}
+{% block scripts %}{{ block.super }}<script defer src="{% static 'store/order-export-print.js' %}"></script>{% endblock %}

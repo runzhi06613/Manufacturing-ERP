@@ -1,0 +1,36 @@
+{% load i18n money workspace l10n %}
+<div class="table-wrap">
+    <table class="factory-table factory-variant-table" role="table">
+        <thead role="rowgroup"><tr role="row"><th scope="col">{% translate "规格" %}</th><th scope="col">SKU</th><th class="numeric" scope="col">{% translate "单价" %}</th><th class="numeric" scope="col">{% translate "实物库存" %}</th><th class="numeric" scope="col">{% translate "已占用" %}</th><th class="numeric" scope="col">{% translate "可下单" %}</th><th scope="col">{% translate "状态" %}</th><th scope="col">{% translate "操作" %}</th></tr></thead>
+        <tbody role="rowgroup">
+            {% for product in variants %}
+            <tr role="row" data-live-sku="{{ product.pk|unlocalize }}">
+                <th scope="row" role="rowheader">
+                    <a class="factory-product-cell" href="{% url 'factory:product_detail' product.pk %}">
+                        {% if product.image %}<img src="{% portal_url 'product_image' product.pk prefix="factory" %}?thumb=1" width="44" height="44" loading="lazy" decoding="async" alt="">{% endif %}
+                        <span>{% if product.variant_label %}{{ product.variant_label }}{% else %}{% translate "单规格" %}{% endif %}</span>
+                    </a>
+                </th>
+                <td role="cell" data-label="SKU"><span class="factory-code">{{ product.sku }}</span></td>
+                <td role="cell" class="numeric" data-label="{% translate '单价' %}">{% if product.discount_kind %}<del>{{ product.price|money:product.currency }}</del> {% endif %}{{ product.discounted_price|money:product.currency }}{% if product.price_per_pound %} / {% translate "磅" %}{% endif %}</td>
+                <td role="cell" class="numeric" data-label="{% translate '实物库存' %}">{{ product.stock_owner.stock }}{% if product.sold_by_case %} {% translate "箱" %}{% endif %}</td>
+                <td role="cell" class="numeric" data-label="{% translate '已占用' %}">{{ product.stock_owner.reserved }}{% if product.sold_by_case %} {% translate "箱" %}{% endif %}</td>
+                <td role="cell" class="numeric" data-label="{% translate '可下单' %}"><strong>{% if group.deleted_at %}0{% else %}{{ product.available_stock }}{% endif %}</strong>{% if product.sold_by_case %} {% translate "箱" %}{% endif %}</td>
+                <td role="cell" class="nowrap" data-label="{% translate '状态' %}">{% if group.deleted_at %}<span class="badge">{% translate "已删除" %}</span>{% elif product.is_listed %}<span class="badge factory-status-closed">{% translate "已上架" %}</span>{% else %}<span class="badge">{% translate "未上架" %}</span>{% endif %}</td>
+                <td role="cell" class="nowrap factory-variant-stock-action">
+                    {% if group.deleted_at %}—{% else %}
+                    <div class="factory-variant-actions">
+                        <a href="{% url 'factory:shared_stock' product.pk %}">{% translate "共享库存" %}</a>
+                        {% if product.stock_source_id %}<a href="{% url 'factory:product_detail' product.stock_source_id %}">{% translate "来源" %} {{ product.stock_source.sku }}</a>{% else %}<a href="{% url 'factory:product_stock' product.pk %}{% if stock_return_to %}?return_to={{ stock_return_to|urlencode:'' }}{% endif %}">{% translate "记库存" %}</a>{% endif %}
+                        {% if factory_admin %}<a href="{% url 'factory:product_detail' product.pk %}#product-discount">{% translate "单品折扣" %}</a>{% endif %}
+                        <a class="factory-limit-edit" title="{{ product.sku }} · {% translate '设置限购' %}" href="{% url 'factory:product_edit' product.pk %}#id_max_order_quantity">
+                            {% if product.max_order_quantity %}{% translate "限购" %} {{ product.max_order_quantity }} {% if product.sold_by_case %}{% translate "箱" %}{% else %}{% translate "件" %}{% endif %}{% else %}{% translate "设置限购" %}{% endif %}
+                        </a>
+                    </div>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>

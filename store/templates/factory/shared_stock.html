@@ -1,0 +1,40 @@
+{% extends "factory/base.html" %}
+{% load i18n l10n money %}
+{% block title %}{% translate "共享库存" %} · {{ product.sku }}{% endblock %}
+{% block content %}
+<a class="factory-back" href="{% url 'factory:product_detail' product.pk %}">{% translate "返回商品详情" %}</a>
+<header class="page-head"><div><h1>{% translate "共享库存" %}</h1>
+<p>{{ product }} · {{ product.price|money:product.currency }} · {% if product.sold_by_case %}{% translate "按箱" %}{% else %}{% translate "按件" %}{% endif %}</p>
+</div></header>
+<section class="panel factory-detail-panel">
+    <h2>{% translate "库存来源" %}</h2>
+    <p>{% if product.stock_source_id %}<a href="{% url 'factory:product_detail' product.stock_source_id %}">{{ product.stock_source }}</a>{% else %}{% translate "本 SKU 独立库存" %}{% endif %} · {% translate "实物库存" %} {{ product.stock_owner.stock }} · {% translate "已占用" %} {{ product.stock_owner.reserved }}</p>
+    <p class="muted">{% translate "每个销售 SKU 可单独定价、设置可见客户和限购数量。共享后按 1:1 占用同一份库存，出入库、盘点和新流水统一记在来源 SKU，历史流水保留。解除后本 SKU 恢复独立零库存。" %}</p>
+    {% if aliases %}
+        <h3>{% translate "使用本库存的销售 SKU" %}</h3>
+        {% for item in aliases %}<p><a href="{% url 'factory:shared_stock' item.pk %}">{{ item }}</a> · {{ item.price|money:item.currency }}</p>{% endfor %}
+    {% endif %}
+    {{ form.non_field_errors }}{{ form.expected.errors }}{{ form.source.errors }}{{ form.confirm.errors }}
+    {% if blocked %}<p>{{ blocked }}</p>{% else %}
+    <form method="get" class="action-row">
+        <label for="source-q">{% translate "查找来源" %}</label>
+        <input type="search" name="q" value="{{ q }}" maxlength="160" id="source-q" placeholder="{% translate '名称、SKU 或 ASIN' %}">
+        <button class="button button-secondary">{% translate "搜索" %}</button>
+    </form>
+    <form method="post">
+        {% csrf_token %}{{ form.expected }}
+        <div class="field">
+            <label for="stock-source">{% translate "选择库存来源" %}</label>
+            <select name="source" id="stock-source" required>
+                <option value="">{% translate "请选择" %}</option>
+                {% if product.stock_source_id %}<option value="0">{% translate "解除共享，恢复独立零库存" %}</option>{% endif %}
+                {% for item in candidates %}<option value="{{ item.pk|unlocalize }}">{{ item.sku }} · {{ item.name }} · {% translate "可下单" %} {{ item.available_stock }}</option>{% endfor %}
+            </select>
+            <span class="muted">{% translate "仅列出单位、每箱件数与计价方式一致的独立 SKU。最多显示 100 项，可用完整 SKU 搜索。" %}</span>
+        </div>
+        <p><label>{{ form.confirm }} {{ form.confirm.label }}</label></p>
+        <button class="button button-primary" type="submit">{% translate "保存库存来源" %}</button>
+    </form>
+    {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends 'shop/base.html' %}
+{% load i18n static %}
+
+{% block extra_head %}
+  {{ block.super }}
+  <script defer src="{% static 'store/shop-order-updates.js' %}"></script>
+{% endblock %}
+
+{% block header_status %}
+  {{ block.super }}
+  {% translate "订单状态暂时无法更新，系统会自动重试。" as order_update_problem %}
+  <details class="shop-order-update-issue" data-order-update-issue hidden>
+    <summary title="{% translate '订单状态更新异常' %}">
+      <span class="shop-order-update-dot" aria-hidden="true"></span>
+      <span class="shop-sr-only">{% translate "订单状态更新异常" %}</span>
+    </summary>
+    <p class="shop-order-update-message">{{ order_update_problem }}</p>
+  </details>
+  <span class="shop-sr-only" role="status" data-order-update-announcement
+        data-problem="{{ order_update_problem }}" data-updated="{% translate '订单状态已更新。' %}"></span>
+{% endblock %}

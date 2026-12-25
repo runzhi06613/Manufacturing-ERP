@@ -1,0 +1,137 @@
+{% extends 'factory/base.html' %}
+{% load i18n l10n static %}
+
+{% block title %}{% translate "销售税设置" %}{% endblock %}
+{% block extra_head %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static 'store/sales-tax-settings.css' %}">
+{% endblock %}
+{% block content %}
+<a class="factory-back" href="{% url 'factory_settings' %}">{% translate "返回设置" %}</a>
+<header class="page-head factory-page-head">
+    <div><h1>{% translate "销售税设置" %}</h1>{% if group %}<p class="muted">{{ group.name }}</p>{% endif %}</div>
+    {% if group %}<div class="action-row">
+        <a class="button button-secondary" href="{% url 'factory:product_group_edit' group.pk %}">{% translate "管理变体" %}</a>
+        <a class="button button-secondary" href="{% url 'factory:sales_tax_settings' %}">{% translate "查看全部商品" %}</a>
+    </div>{% endif %}
+</header>
+<section class="panel panel-pad stack sales-tax-default" id="sales-tax-default" aria-labelledby="sales-tax-default-title">
+    <h2 id="sales-tax-default-title">{% translate "默认税率" %}</h2>
+    <p>{% translate "标记应税的 SKU 未设置专属税率时，使用此默认税率。" %}</p>
+    <p class="muted">{% translate "新订单按折扣后金额逐行计税，四舍五入到分。未设置税率时不收税，已提交的商品行保留原税率。" %}</p>
+    <form class="sales-tax-rate-form" method="post" action="{% url 'factory:sales_tax_default_update' %}{{ update_query }}">
+        {% csrf_token %}
+        {{ default_rate_form.non_field_errors }}
+        <div class="sales-tax-rate-fields">
+            <div class="field">
+                <label for="{{ default_rate_form.default_rate.id_for_label }}">{% translate "默认税率（百分比）" %}</label>
+                <div class="sales-tax-rate-input">
+                    {{ default_rate_form.default_rate }}<span aria-hidden="true">%</span>
+                </div>
+            </div>
+            <button class="button button-primary" type="submit">{% translate "保存默认税率" %}</button>
+        </div>
+        {{ default_rate_form.default_rate.errors }}
+        <small class="muted">{% translate "输入 0 至 100，最多三位小数。留空并保存可清除默认税率。" %}</small>
+    </form>
+</section>
+<section class="panel panel-pad stack" aria-labelledby="sales-tax-scope">
+    <h2 id="sales-tax-scope">{% translate "按 SKU 设置应税状态和税率" %}</h2>
+    <p>{% translate "每个 SKU 可设置专属税率。留空并保存可改用默认税率，填 0 则明确设为 0%。" %}</p>
+    <p class="muted">{% translate "取消应税标记会保留已保存的专属税率。" %}</p>
+    <form method="get" class="factory-filters">
+        {% if group %}<input type="hidden" name="group" value="{{ group.pk|unlocalize }}">{% endif %}
+        <div class="field"><label for="tax-search">{% translate "搜索商品" %}</label>
+        <input type="search" id="tax-search" name="q" maxlength="120" value="{{ filters.q }}" placeholder="{% translate '商品名称、SKU 或 ASIN' %}"></div>
+        <div class="field"><label for="tax-status">{% translate "应税状态" %}</label>
+        <select id="tax-status" name="status">
+            <option value="">{% translate "全部" %}</option>
+            <option value="taxable"{% if filters.status == 'taxable' %} selected{% endif %}>{% translate "应税" %}</option>
+            <option value="untaxed"{% if filters.status == 'untaxed' %} selected{% endif %}>{% translate "未标记应税" %}</option>
+        </select></div>
+        <div><button class="button button-primary" type="submit">{% translate "搜索" %}</button></div>
+    </form>
+</section>
+{% if rate_error_form %}
+<div class="form-error" role="alert">
+    <p>{% translate "SKU 税率未保存。" %}</p>
+    {{ rate_error_form.sales_tax_rate.errors }}{{ rate_error_form.non_field_errors }}
+</div>
+{% endif %}
+<section class="panel factory-table-panel">
+    <div class="table-wrap">
+        <table class="factory-table factory-variant-table sales-tax-table">
+            <thead>
+                <tr>
+                    <th scope="col">{% translate "商品" %}</th>
+                    <th scope="col">{% translate "规格" %}</th>
+                    <th scope="col">SKU</th>
+                    <th scope="col">{% translate "应税状态" %}</th>
+                    <th scope="col">{% translate "税率设置" %}</th>
+                    <th scope="col">{% translate "操作" %}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for product in page %}
+                <tr id="sales-tax-sku-{{ product.pk|unlocalize }}">
+                    <th scope="row"><a href="{% url 'factory:product_detail' product.pk %}">{{ product.name }}</a></th>
+                    <td data-label="{% translate '规格' %}">{{ product.variant_label|default:"—" }}</td>
+                    <td data-label="SKU" class="factory-code">{{ product.sku }}</td>
+                    <td data-label="{% translate '应税状态' %}">
+                        {% if product.taxable %}<span class="badge factory-status-closed">{% translate "应税" %}</span>
+                        {% else %}<span class="badge">{% translate "未标记应税" %}</span>{% endif %}
+                    </td>
+                    <td class="sales-tax-variant-rate" data-label="{% translate '税率设置' %}">
+                        {% if product.taxable or product.sales_tax_rate is not None %}
+                        <p class="sales-tax-rate-summary" data-sales-tax-rate-summary>
+                            {% if product.taxable %}
+                                {% if product.sales_tax_rate is not None %}
+                                    <strong>{{ product.sales_tax_rate|floatformat:"-3" }}%</strong> <span class="muted">{% translate "SKU 专属税率" %}</span>
+                                {% elif default_rate is not None %}
+                                    <strong>{{ default_rate|floatformat:"-3" }}%</strong> <span class="muted">{% translate "使用默认税率" %}</span>
+                                {% else %}<span class="muted">{% translate "未配置税率" %}</span>{% endif %}
+                            {% else %}
+                                <span class="muted">{% translate "已保存专属税率" %} {{ product.sales_tax_rate|floatformat:"-3" }}%</span>
+                            {% endif %}
+                        </p>
+                        {% endif %}
+                        <form class="sales-tax-rate-form" method="post" action="{% url 'factory:sales_tax_update' product.pk %}{{ update_query }}">
+                            {% csrf_token %}
+                            {% with input_id=product.pk|unlocalize %}
+                            <div class="sales-tax-rate-fields">
+                                <div class="field">
+                                    <label class="language-sr-only" for="sales-tax-rate-{{ input_id }}">{% translate "SKU 专属税率（百分比）" %} · {{ product.sku }}</label>
+                                    <div class="sales-tax-rate-input">
+                                        <input id="sales-tax-rate-{{ input_id }}" type="number" name="sales_tax_rate"
+                                            min="0" max="100" step="0.001" inputmode="decimal" placeholder="{% translate '使用默认税率' %}"
+                                            value="{% if rate_error_product_id == product.pk %}{{ rate_error_form.sales_tax_rate.value|default_if_none:'' }}{% elif product.sales_tax_rate is not None %}{{ product.sales_tax_rate|unlocalize }}{% endif %}"
+                                            {% if rate_error_product_id == product.pk %}aria-invalid="true" aria-describedby="sales-tax-rate-error-{{ input_id }}"{% endif %}>
+                                        <span aria-hidden="true">%</span>
+                                    </div>
+                                </div>
+                                <button class="button button-secondary" type="submit">{% translate "保存 SKU 税率" %}</button>
+                            </div>
+                            {% if rate_error_product_id == product.pk %}
+                            <div id="sales-tax-rate-error-{{ input_id }}">{{ rate_error_form.sales_tax_rate.errors }}{{ rate_error_form.non_field_errors }}</div>
+                            {% endif %}
+                            {% endwith %}
+                        </form>
+                    </td>
+                    <td class="factory-variant-stock-action">
+                        <form method="post" action="{% url 'factory:sales_tax_update' product.pk %}{{ update_query }}">
+                            {% csrf_token %}
+                            {% if product.taxable %}
+                            <button class="button button-secondary" type="submit" name="taxable" value="0">{% translate "取消应税标记" %}</button>
+                            {% else %}
+                            <button class="button button-secondary" type="submit" name="taxable" value="1">{% translate "设为应税" %}</button>
+                            {% endif %}
+                        </form>
+                    </td>
+                </tr>
+                {% empty %}<tr><td class="factory-table-empty" colspan="6">{% translate "未找到符合条件的商品。" %}</td></tr>{% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% include 'factory/pagination.html' %}
+{% endblock %}

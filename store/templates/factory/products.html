@@ -1,0 +1,170 @@
+{% extends "factory/base.html" %}
+{% load i18n l10n money static workspace %}
+
+{% block title %}{% translate "商品与库存" %}{% endblock %}
+{% block extra_head %}
+    {{ block.super }}
+    <script defer src="{% static 'store/product-batch.js' %}"></script>
+{% endblock %}
+{% block content %}
+<header class="page-head factory-page-head">
+    <h1>{% translate "商品与库存" %}</h1>
+    <div class="action-row">
+        <a class="button button-secondary" href="{% url 'factory:inventory_shortages' %}">{% translate "缺货与临近缺货" %}</a>
+        <a class="button button-secondary" href="{% url 'factory:incoming_list' %}">{% translate "入库在途" %}</a>
+        <a class="button button-secondary" href="{% url 'factory:inventory_report' %}">{% translate "库存明细分布" %}</a>
+        {% if factory_admin %}
+            <a class="button button-secondary" href="{% url 'factory:customer_price_review' %}">{% translate "客户价格核查" %}</a>
+            <a class="button button-secondary" href="{% url 'factory:import_products' %}">{% translate "导入商品" %}</a>
+            <a class="button button-secondary" href="{% url 'factory:category_settings' %}">{% translate "分类设置" %}</a>
+        {% endif %}
+        <a class="button button-primary" data-inventory-editor href="{% url 'factory:product_new' %}">{% translate "新增商品" %}</a>
+    </div>
+</header>
+{% if pending_receipt_page.object_list %}
+<section class="panel factory-table-panel receipt-link-queue" id="receipt-link-issues" aria-labelledby="receipt-match-title">
+    <div class="factory-panel-head">
+        <h2 id="receipt-match-title">{% translate "入库待关联" %}<span class="support-badge">{{ pending_receipt_page.paginator.count }}</span></h2>
+    </div>
+    <p class="muted small">{% translate "按送货单核对编号，建档或回到草稿选择已有 SKU，再确认入库。" %}</p>
+    <div class="table-wrap"><table class="factory-table">
+        <thead><tr>
+            <th scope="col">{% translate "识别到的商品" %}</th>
+            <th scope="col">SKU / ASIN</th>
+            <th scope="col">{% translate "送货单" %}</th>
+            <th scope="col">{% translate "操作" %}</th>
+        </tr></thead>
+        <tbody>
+        {% for issue in pending_receipt_page %}
+            <tr data-receipt-link-issue>
+                <th scope="row"><span class="receipt-link-dot" aria-hidden="true"></span>{{ issue.name|default:"—" }}</th>
+                <td>
+                    {% if issue.sku %}<span class="factory-code">SKU {{ issue.sku }}</span>{% endif %}
+                    {% if issue.asin %}<span class="factory-code">ASIN {{ issue.asin }}</span>{% endif %}
+                    {% if not issue.sku and not issue.asin %}{% translate "未识别编号" %}{% endif %}
+                </td>
+                <td>{{ issue.draft.receipt_reference|default:issue.draft.pk }}</td>
+                <td><a href="{% url 'factory:receipt_draft' issue.draft.pk %}#rows-{{ issue.line_number|add:'-1' }}">{% translate "核对草稿" %}</a></td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table></div>
+    {% if pending_receipt_page.has_other_pages %}
+        <div class="action-row panel-pad" aria-label="{% translate '待关联明细' %}">
+            {% if pending_receipt_page.has_previous %}<a href="{% querystring pending_page=pending_receipt_page.previous_page_number %}#receipt-link-issues">{% translate "上一页" %}</a>{% endif %}
+            <span>{{ pending_receipt_page.number }} / {{ pending_receipt_page.paginator.num_pages }}</span>
+            {% if pending_receipt_page.has_next %}<a href="{% querystring pending_page=pending_receipt_page.next_page_number %}#receipt-link-issues">{% translate "下一页" %}</a>{% endif %}
+        </div>
+    {% endif %}
+</section>
+{% endif %}
+<form class="panel factory-filters" method="get">
+    <div class="field"><label for="products-search">{% translate "搜索商品" %}</label><input id="products-search" name="q" type="search" value="{{ q }}" placeholder="{% translate '名称、规格、SKU 或 ASIN' %}" title="{% translate '空格组合多个词，双引号匹配连续短语' %}" maxlength="160"></div>
+    <div class="field">
+        <label for="product-category">{% translate "库存分类" %}</label>
+        <select id="product-category" name="category">
+            <option value="">{% translate "全部分类" %}</option>
+            <option value="uncategorized"{% if category_filter == "uncategorized" %} selected{% endif %}>{% translate "未分类" %}</option>
+            {% for category in categories %}
+            <option value="{{ category.pk }}"{% if category_filter == category.pk|stringformat:"s" %} selected{% endif %}>{{ category.name }}{% if not category.is_active %} · {% translate "已停用" %}{% endif %}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="field">
+        <label for="product-listing">{% translate "上架状态" %}</label>
+        <select id="product-listing" name="listing">
+            <option value="">{% translate "全部状态" %}</option>
+            <option value="on"{% if listing == "on" %} selected{% endif %}>{% translate "已上架" %}</option>
+            <option value="off"{% if listing == "off" %} selected{% endif %}>{% translate "未上架" %}</option>
+            <option value="deleted"{% if listing == "deleted" %} selected{% endif %}>{% translate "已删除" %}</option>
+        </select>
+    </div>
+    <button class="button button-secondary" type="submit">{% translate "筛选" %}</button>
+</form>
+{% include "factory/product_batch_controls.html" %}
+<section class="factory-inventory-list" aria-label="{% translate '商品与库存' %}">
+    {% for group in page %}
+    <div class="factory-inventory-item{% if listing != 'deleted' %} factory-inventory-selectable{% endif %}">
+    {% if listing != "deleted" %}
+        <label class="factory-inventory-select">
+            <input type="checkbox" name="selected" value="{{ group.pk|unlocalize }}" form="inventory-batch-form" data-batch-product>
+            <span class="language-sr-only">{% translate "勾选" %} {{ group.name }}{% if group.asin %} · {{ group.asin }}{% endif %}</span>
+        </label>
+    {% endif %}
+    <details class="panel factory-inventory-group" id="inventory-group-{{ group.pk|unlocalize }}"{% if expanded_group == group.pk|stringformat:"s" %} open{% endif %}>
+        <summary class="factory-inventory-summary">
+            <a class="factory-inventory-heading factory-inventory-link" title="{% translate '查看详情' %}"
+               href="{% url 'factory:product_group_detail' group.pk %}?return_to={{ request.get_full_path|urlencode:'' }}">
+                {% if group.image %}
+                    <img src="{% portal_url 'product_group_image' group.pk prefix="factory" %}?thumb=1" width="48" height="48" loading="lazy" decoding="async" alt="">
+                {% elif group.inventory_representative.image %}
+                    <img src="{% portal_url 'product_image' group.inventory_representative.pk prefix="factory" %}?thumb=1" width="48" height="48" loading="lazy" decoding="async" alt="">
+                {% endif %}
+                <span class="factory-inventory-name">
+                    <strong>{{ group.name }}</strong>
+                    {% if group.english_name %}<span class="muted">{{ group.english_name }}</span>{% endif %}
+                    {% for section in group.extra_categories.all %}
+                        <span class="badge">{{ section.name }}{% if section.is_internal %} · {% translate "仅后台可见" %}{% endif %}</span>
+                    {% endfor %}
+                    {% if group.family_ids %}
+                        <span class="badge">{% if group.family_manual %}{% translate "手动同款" %}{% else %}{% translate "自动同款" %}{% endif %} · {{ group.family_title }} · {{ group.family_axis }} {{ group.family_value }}</span>
+                    {% elif group.separate %}
+                        <span class="muted">{% translate "单独展示" %}</span>
+                    {% endif %}
+                    {% if group.category %}
+                        <span class="badge">{{ group.category.name }}{% if group.category.is_internal %} · {% translate "仅后台可见" %}{% endif %}{% if not group.category.is_active %} · {% translate "已停用" %}{% endif %}</span>
+                    {% else %}
+                        <span class="muted">{% translate "未分类" %}</span>
+                    {% endif %}
+                </span>
+            </a>
+            <span class="factory-inventory-code"><span class="muted">ASIN</span>
+                {% if group.asin %}<span class="factory-code">{{ group.asin }}</span>{% else %}<span class="muted">{% translate "待补商品 ASIN" %}</span>{% endif %}
+            </span>
+            <span class="factory-inventory-disclosure" aria-hidden="true"></span>
+        </summary>
+        <div class="factory-inventory-content">
+            {% if group.family_ids %}
+                <form method="post" class="action-row" action="{% url 'factory:product_series' %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="return_to" value="{{ request.get_full_path }}">
+                    {% for member in group.family_ids %}<input type="hidden" name="selected" value="{{ member|unlocalize }}">{% endfor %}
+                    <strong>{{ group.family_title }} · {% blocktranslate with count=group.family_ids|length %}共 {{ count }} 款{% endblocktranslate %}</strong>
+                    <button type="submit" class="text-button" name="action" value="merge">{% translate "编辑同款" %}</button>
+                    <button type="submit" class="text-button" name="action" value="split">{% translate "拆开整组" %}</button>
+                </form>
+            {% endif %}
+            <div class="factory-inventory-actions action-row">
+                {% if not group.deleted_at %}
+                    <a class="button button-secondary" data-inventory-editor="{{ group.pk|unlocalize }}" href="{% url 'factory:product_group_edit' group.pk %}">{% translate "管理变体" %}</a>
+                    <a class="button button-secondary" href="{% url 'factory:group_stock_adjustment' group.pk %}?return_to={{ stock_return_to|urlencode:'' }}">{% translate "统一增减库存" %}</a>
+                {% endif %}
+                <a class="button button-secondary" href="{% url 'factory:product_group_sales' group.pk %}">{% translate "销售曲线" %}</a>
+                {% with return_to=request.get_full_path %}
+                    {% if group.deleted_at or group.has_unlisted_variants %}
+                        <form method="post" class="inline-form" action="{% if group.deleted_at %}{% url 'factory:product_group_status' group.pk 'restore' %}{% else %}{% url 'factory:product_group_status' group.pk 'list' %}{% endif %}">
+                            {% csrf_token %}
+                            <input type="hidden" name="return_to" value="{{ return_to }}">
+                            <button class="button button-primary" type="submit">{% if group.deleted_at %}{% translate "恢复商品" %}{% else %}{% translate "上架" %}{% endif %}</button>
+                        </form>
+                    {% endif %}
+                    {% if group.has_listed_variants %}
+                        <a class="button button-secondary" href="{% url 'factory:product_group_status' group.pk 'unlist' %}?return_to={{ return_to|urlencode:'' }}">{% translate "下架" %}</a>
+                    {% endif %}
+                    {% if not group.deleted_at %}
+                        <a class="factory-inventory-delete" href="{% url 'factory:product_group_status' group.pk 'delete' %}?return_to={{ return_to|urlencode:'' }}">{% translate "删除" %}</a>
+                    {% endif %}
+                {% endwith %}
+            </div>
+            {% include "factory/inventory_variant_table.html" with variants=group.inventory_variants %}
+        </div>
+    </details>
+    </div>
+    {% empty %}
+    <div class="panel factory-inventory-empty">
+        {% if q or listing or category_filter %}{% translate "没有符合筛选条件的商品" %}{% else %}{% translate "暂无商品" %}{% endif %}
+    </div>
+    {% endfor %}
+</section>
+{% include "factory/pagination.html" %}
+{% endblock %}

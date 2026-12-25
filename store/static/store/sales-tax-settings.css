@@ -1,0 +1,52 @@
+.sales-tax-default {
+    margin-bottom: 1rem;
+}
+
+.sales-tax-rate-form {
+    display: grid;
+    gap: .42rem;
+}
+
+.sales-tax-rate-fields {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: .5rem;
+}
+
+.sales-tax-rate-fields .field {
+    flex: 0 1 10rem;
+    min-width: 0;
+}
+
+.sales-tax-rate-input {
+    display: flex;
+    align-items: center;
+    gap: .35rem;
+}
+
+.sales-tax-rate-input input {
+    min-width: 0;
+    width: 100%;
+}
+
+.sales-tax-variant-rate {
+    min-width: 17rem;
+}
+
+.sales-tax-variant-rate .field {
+    flex-basis: 9rem;
+}
+
+.sales-tax-rate-summary {
+    margin-bottom: .4rem;
+    font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 680px) {
+    .sales-tax-table .sales-tax-variant-rate,
+    .sales-tax-table .factory-table-empty {
+        grid-column: 1 / -1;
+        min-width: 0;
+    }
+}

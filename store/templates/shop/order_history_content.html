@@ -1,0 +1,38 @@
+{% load i18n money %}
+<div data-order-content tabindex="-1">
+{% if page.object_list %}
+  <div class="shop-order-list">
+    {% for order in page %}
+      <a class="panel shop-order-link" href="{% url 'shop:order_detail' order.pk %}">
+        <div>
+          <h2>{{ order.number }}</h2>
+          <time datetime="{{ order.created_at|date:'c' }}">{{ order.created_at|date:'Y-m-d H:i' }}</time>
+          {% with lines=order.lines.all %}{% with first=lines.0 %}
+          {% if first and order.delivery_receipt.outcome != "cancelled" %}<p class="muted small">{{ first.name }}{% if first.variant_label %} · {{ first.variant_label }}{% endif %} × {{ first.quantity }}{% if lines|length > 1 %} · {% blocktranslate with count=lines|length %}共 {{ count }} 款{% endblocktranslate %}{% endif %}</p>{% endif %}
+          {% endwith %}{% endwith %}
+          {% if order.delivery_receipt.outcome == "cancelled" %}
+            <p class="muted small">{% translate "送达取消，无需付款" %}</p>
+          {% elif order.delivery_receipt %}
+            <p class="muted small">{% translate "已确认实收" %}</p>
+          {% endif %}
+          {% if order.awaiting_reshipment %}
+          <p class="shop-shipment-reversal" data-shipment-reversal-alert>
+            <span class="shop-shipment-dot" aria-hidden="true"></span>{% translate '发货已撤回' %}
+          </p>
+          {% endif %}
+        </div>
+        <span class="shop-order-status shop-order-status-{{ order.status }}">{{ order.status_label }}</span>
+        <strong>{% include "store/delivery_order_total.html" with order=order only %}</strong>
+        <span class="shop-order-arrow" aria-hidden="true">›</span>
+      </a>
+    {% endfor %}
+  </div>
+  {% include 'shop/pagination.html' %}
+{% elif shipment_alerts_only %}
+  <div class="panel empty-state shop-empty"><p>{% translate '目前没有待重新发货的订单。' %}</p></div>
+{% elif q %}
+  <div class="panel empty-state shop-empty"><p>{% translate '没有找到匹配的订单。' %}</p><a class="button button-secondary" href="{% url 'shop:orders' %}">{% translate '查看全部订单' %}</a></div>
+{% else %}
+  <div class="panel empty-state shop-empty"><p>{% translate '还没有订单。' %}</p><a class="button button-secondary" href="{% url 'shop:catalog' %}">{% translate '查看商品' %}</a></div>
+{% endif %}
+</div>

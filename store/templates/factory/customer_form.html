@@ -1,0 +1,18 @@
+{% extends "factory/base.html" %}
+{% load i18n %}
+
+{% block title %}{{ page_title }}{% endblock %}
+{% block content %}
+<a class="factory-back" href="{% if back_url %}{{ back_url }}{% elif customer %}{% url 'factory:customer_detail' customer.pk %}{% else %}{% url 'factory:customers' %}{% endif %}">{% translate "返回" %}</a>
+<header class="page-head factory-page-head">
+    <div><h1>{{ page_title }}</h1>{% if customer %}<span class="account-label"><strong>{% translate "登录账号" %} <bdi>{{ customer.username }}</bdi></strong><small class="muted">{% translate "客户名称" %} <bdi>{{ customer.first_name|default:_("未填写") }}</bdi></small></span>{% endif %}</div>
+</header>
+<form class="panel factory-edit-form factory-narrow-form" method="post">
+    {% csrf_token %}
+    {% include "factory/form_fields.html" %}
+    <div class="action-row factory-form-actions">
+        <button class="button button-primary" type="submit">{% if customer %}{% translate "保存密码" %}{% else %}{% translate "开通账号" %}{% endif %}</button>
+        <a class="button button-secondary" href="{% if back_url %}{{ back_url }}{% elif customer %}{% url 'factory:customer_detail' customer.pk %}{% else %}{% url 'factory:customers' %}{% endif %}">{% translate "取消" %}</a>
+    </div>
+</form>
+{% endblock %}

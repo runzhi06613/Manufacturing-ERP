@@ -1,0 +1,149 @@
+{% extends assistant_base %}
+{% load i18n l10n static %}
+
+{% block title %}{% translate "AI 助手" %}{% endblock %}
+{% block extra_head %}
+  {{ block.super }}
+  <link rel="stylesheet" href="{% static 'store/ai-assistant.css' %}">
+  {% if assistant_enabled %}
+  {% include 'store/scanner/assets.html' only %}
+  {% endif %}
+{% endblock %}
+
+{% block content %}
+<header class="page-head assistant-page-head">
+  <div>
+    <h1>{% translate "AI 助手" %}</h1>
+    {% for section in assistant_sections %}
+      {% if section.value == assistant_focus %}
+      <p class="muted assistant-page-description">
+        {% if assistant_sections|length == 1 %}<strong>{{ section.label }}</strong> · {% endif %}{{ section.description }}
+      </p>
+      {% endif %}
+    {% endfor %}
+  </div>
+  <a class="button button-secondary assistant-history-entry" href="{{ request.path }}?history=1{% if assistant_focus %}&amp;focus={{ assistant_focus|urlencode }}{% endif %}#assistant-history">
+    {% translate "历史记录" %}
+  </a>
+</header>
+
+{% if assistant_sections|length > 1 %}
+<nav class="assistant-sections" aria-label="{% translate '助手板块' %}">
+  {% for section in assistant_sections %}
+  <a class="assistant-section" href="{{ request.path }}?focus={{ section.value|urlencode }}"{% if section.value == assistant_focus %} aria-current="page"{% endif %}>{{ section.label }}</a>
+  {% endfor %}
+</nav>
+{% endif %}
+
+<div class="assistant-layout">
+  <div class="stack assistant-main">
+    {% if assistant_turns %}
+    <section class="assistant-conversation" aria-labelledby="assistant-conversation-title">
+      <h2 id="assistant-conversation-title">{% translate "当前对话" %}</h2>
+      <ol class="assistant-thread" role="list">
+        {% for turn in assistant_turns %}
+        {% with turn_number=forloop.counter %}
+        <li class="assistant-turn"{% if forloop.last %} id="assistant-latest" tabindex="-1"{% endif %}>
+          <div class="assistant-question">
+            <p class="assistant-message-label">{% translate "你的问题" %}</p>
+            <p class="assistant-question-text">{{ turn.question }}</p>
+          </div>
+          <section class="panel panel-pad assistant-response" aria-labelledby="assistant-response-title-{{ turn_number }}">
+            <div class="assistant-response-head">
+              <h3 id="assistant-response-title-{{ turn_number }}">{% translate "回答" %}</h3>
+              {% if forloop.last and assistant_enabled %}
+              <a class="text-button assistant-followup" href="#assistant-composer">{% translate "继续追问" %}</a>
+              {% endif %}
+            </div>
+            <div class="assistant-answer">{{ turn.answer }}</div>
+            {% if turn.sources %}
+            <section class="assistant-destinations" aria-labelledby="assistant-destinations-title-{{ turn_number }}">
+              <div class="assistant-destinations-head">
+                <h4 id="assistant-destinations-title-{{ turn_number }}">{% translate "前往相关页面" %}</h4>
+                <p class="muted small" id="assistant-destinations-note-{{ turn_number }}">{% translate "在新标签页打开" %}</p>
+              </div>
+              <ul role="list">
+                {% for source in turn.sources %}
+                <li>
+                  <a class="button {% if forloop.first %}button-primary{% else %}button-secondary{% endif %} assistant-destination"
+                     href="{{ source.url }}" target="_blank" rel="noopener" aria-describedby="assistant-destinations-note-{{ turn_number }}">
+                    <span>{{ source.label }}</span>
+                    <span class="assistant-destination-arrow" aria-hidden="true">↗</span>
+                  </a>
+                </li>
+                {% endfor %}
+              </ul>
+            </section>
+            {% endif %}
+          </section>
+        </li>
+        {% endwith %}
+        {% endfor %}
+      </ol>
+    </section>
+    {% endif %}
+
+    {% if action_preview.token %}
+      {% include "store/ai_action_preview.html" with preview=action_preview %}
+    {% endif %}
+
+    <div class="panel panel-pad assistant-composer" id="assistant-composer" tabindex="-1">
+    {% if assistant_base == 'shop/base.html' %}
+    <div class="shop-assistant-batch">
+      <a class="button button-secondary shop-batch-entry" href="{% url 'shop:cart_batch' %}?source=assistant">{% translate "批量加减购物车" %}</a>
+    </div>
+    {% endif %}
+    {% if assistant_turns %}
+    <form class="assistant-reset" method="post" action="{{ request.path }}#assistant-composer">
+      {% csrf_token %}
+      <input type="hidden" name="action" value="reset">
+      <input type="hidden" name="focus" value="{{ assistant_focus }}">
+      <input type="hidden" name="revision" value="{{ assistant_revision|unlocalize }}">
+      <button type="submit" class="button button-secondary">{% translate "开始新对话" %}</button>
+    </form>
+    {% endif %}
+    {% if assistant_enabled %}
+    <form class="assistant-form" method="post" action="{{ request.path }}#assistant-composer">
+      {% csrf_token %}
+      <input type="hidden" name="focus" value="{{ assistant_focus }}">
+      {{ form.revision }}
+      {% if form.non_field_errors %}<div class="assistant-error" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+      <div class="field">
+        {{ form.question.label_tag }}
+        {{ form.question }}
+        {{ form.question.errors }}
+      </div>
+      <div class="assistant-controls">
+        <p id="{{ form.question.auto_id }}_helptext" class="field-help">{{ form.question.help_text }}</p>
+        {% include "store/scanner/dialog.html" with target_id=form.question.auto_id scanner_id="assistant" scan_type="assistant" only %}
+        <button type="submit" class="button button-primary">{% translate "提交问题" %}</button>
+      </div>
+    </form>
+    {% else %}
+    <section class="assistant-unavailable" aria-labelledby="assistant-unavailable-title">
+      <h2 id="assistant-unavailable-title">{% translate "AI 助手待启用" %}</h2>
+      {% if factory_admin %}
+      <p class="muted">{% translate "请在服务器配置中启用 ERP AI 助手。" %}</p>
+      {% else %}
+      <p class="muted">{% translate "请联系工厂管理员启用。" %}</p>
+      {% endif %}
+    </section>
+    {% endif %}
+    </div>
+  </div>
+
+  {% if assistant_examples %}
+  <aside class="panel panel-pad assistant-examples" aria-labelledby="assistant-examples-title">
+    <h2 id="assistant-examples-title">{% translate "示例问题" %}</h2>
+    <ul>
+      {% for example in assistant_examples %}
+      <li>{% if assistant_enabled %}<a href="?{% if assistant_focus %}focus={{ assistant_focus|urlencode }}&amp;{% endif %}example={{ example|urlencode }}#assistant-composer">{{ example }}</a>{% else %}<span>{{ example }}</span>{% endif %}</li>
+      {% endfor %}
+    </ul>
+  </aside>
+  {% endif %}
+</div>
+{% if assistant_history_open %}
+  {% include "store/ai_history.html" %}
+{% endif %}
+{% endblock %}

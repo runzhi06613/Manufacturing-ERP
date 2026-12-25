@@ -1,0 +1,33 @@
+.series-page {width:min(100%,900px); margin-inline:auto; overflow-wrap:anywhere}
+.series-page .page-head {margin:1rem 0}
+.series-page .page-head p {color:var(--muted); margin:6px 0 0; line-height:1.6}
+.series-form {display:grid; grid-template-columns:minmax(0,1fr); gap:1.35rem}
+.series-form fieldset {min-width:0; padding:0; margin:0; border:0}
+.series-form legend {font-weight:650; padding:0; margin-bottom:.35rem}
+.series-form .errorlist {color:var(--danger); margin:0; list-style:none; padding:0}
+.series-info {padding:.8rem 1rem; margin:0; border-left:3px solid var(--brand); background:var(--blue-surface)}
+.series-switch {display:flex; gap:8px}
+.series-switch label {cursor:pointer; display:flex; align-items:center; justify-content:center; gap:.55rem; flex:1;
+  border:1px solid var(--line); min-height:45px; border-radius:9px; font-weight:600}
+.series-switch label:has(:checked) {border-color:var(--brand); background:var(--blue-surface); color:var(--brand)}
+.series-switch input {margin:0; width:16px; height:16px; accent-color:var(--brand)}
+.series-config,.series-row {display:grid; grid-template-columns:minmax(0,1fr) minmax(14rem,34%); align-items:start; gap:1.25rem}
+.series-row {align-items:center; padding-block:1rem; border-bottom:1px solid var(--line)}
+.series-heading {padding-block:.6rem; font-size:.93rem; color:var(--muted)}
+.series-heading h2 {font-size:1rem; margin:0; color:var(--ink)}
+.series-source {display:flex; gap:.8rem; align-items:center; min-width:0}
+.series-source img,.series-num {flex:none; width:48px; height:48px; border-radius:9px; object-fit:cover}
+.series-num {display:grid; place-items:center; font-weight:700; color:var(--brand); background:var(--blue-surface)}
+.series-codes {display:flex; flex-wrap:wrap; gap:2px 1rem; font: .8rem/1.5 ui-monospace,monospace; color:var(--muted); margin-top:.24rem}
+.series-preview:not([hidden]) {display:grid; gap:8px; background:#f5f9ff; border:1px solid var(--blue-border); border-radius:12px; padding:16px 18px}
+.series-preview small {color:var(--brand); font-weight:650}
+.series-preview strong {font-size:1.14rem}
+.series-preview>div,.series-preview [data-preview-values] {display:flex; gap:8px; flex-wrap:wrap; align-items:center; font-size:.9rem}
+.series-preview [data-preview-values] span {padding:5px 12px; background:white; color:var(--ink); border:1px solid var(--line); border-radius:7px}
+.series-form footer {justify-content:end}
+@media(max-width:620px){
+  .series-config,.series-row {grid-template-columns:minmax(0,1fr); gap:.65rem}
+  .series-heading strong {display:none}
+  .series-form .field input {font-size:1rem}
+  .series-form footer .button {flex:1}
+}

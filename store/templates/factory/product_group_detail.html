@@ -1,0 +1,52 @@
+{% extends "factory/base.html" %}
+{% load i18n static workspace %}
+
+{% block title %}{{ group.name }}{% endblock %}
+{% block extra_head %}
+    {{ block.super }}
+    {% if price_preview %}<link rel="stylesheet" href="{% static 'store/customer-price-review.css' %}">{% endif %}
+{% endblock %}
+{% block content %}
+<a class="factory-back" href="{{ return_to }}">{% translate "返回商品与库存" %}</a>
+<header class="page-head factory-page-head">
+    <div>
+        <h1>{{ group.name }}</h1>
+        <p class="muted">{% if group.asin %}ASIN {{ group.asin }}{% else %}{% translate "待补商品 ASIN" %}{% endif %}</p>
+    </div>
+    <div class="action-row">
+        <a class="button button-secondary" href="{% url 'factory:product_group_sales' group.pk %}">{% translate "销售曲线" %}</a>
+        {% if not group.deleted_at %}
+        <a class="button button-primary" href="{% url 'factory:product_group_edit' group.pk %}">{% translate "管理变体" %}</a>
+        <a class="button button-secondary" href="{% url 'factory:group_stock_adjustment' group.pk %}">{% translate "统一增减库存" %}</a>
+        {% if price_preview %}<a class="button button-secondary" href="#customer-price-preview">{% translate "各客户价格与折扣" %}</a>{% endif %}
+        {% endif %}
+    </div>
+</header>
+<div class="factory-product-summary">
+    {% if group.image or image_variant %}
+    <div class="panel factory-photo">
+        {% if group.image %}
+        <img src="{% portal_url 'product_group_image' group.pk prefix="factory" %}" width="160" height="160" alt="{{ group.name }}">
+        {% else %}
+        <img src="{% portal_url 'product_image' image_variant.pk prefix="factory" %}" width="160" height="160" alt="{{ group.name }}">
+        {% endif %}
+    </div>
+    {% endif %}
+    <section class="panel factory-detail-panel">
+        <dl class="factory-detail-grid">
+            <div><dt>{% translate "库存分类" %}</dt><dd>{% if group.category %}{{ group.category.name }}{% if not group.category.is_active %} · {% translate "已停用" %}{% endif %}{% else %}{% translate "未分类" %}{% endif %}</dd></div>
+            <div><dt>{% translate "变体数量" %}</dt><dd>{{ variants|length }}</dd></div>
+            {% if group.deleted_at %}<div><dt>{% translate "状态" %}</dt><dd>{% translate "已删除" %}</dd></div>{% endif %}
+        </dl>
+    </section>
+</div>
+<section class="panel factory-table-panel" aria-labelledby="product-variants-title">
+    <div class="factory-panel-head"><h2 id="product-variants-title">{% translate "变体明细" %}</h2></div>
+    {% if variants %}
+        {% include "factory/inventory_variant_table.html" %}
+    {% else %}
+        <p class="muted">{% translate "暂无商品" %}</p>
+    {% endif %}
+</section>
+{% if price_preview %}{% include "factory/customer_price_preview.html" %}{% endif %}
+{% endblock %}

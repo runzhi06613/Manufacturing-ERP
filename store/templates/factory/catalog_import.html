@@ -1,0 +1,70 @@
+{% extends "factory/base.html" %}
+{% load i18n l10n %}
+{% block title %}{% translate "导入商品" %}{% endblock %}
+{% block content %}
+<header class="page-head factory-page-head">
+    <h1>{% translate "导入商品" %}</h1>
+    <div class="action-row">
+        <a href="{% url 'factory:products' %}">{% translate "返回商品与库存" %}</a>
+        <a class="button button-secondary" href="{% url 'factory:import_template' %}" download>{% translate "下载商品模板" %}</a>
+    </div>
+</header>
+<section class="panel factory-edit-form stack">
+    <p>{% translate "只新增美元商品，初始库存为零且不上架。已有商品、币种、库存、订单和客户权限均不改变。" %}</p>
+    <p class="muted">{% translate "按模板前八列填写。SKU 和 ASIN 可选，留空时生成内部编号。税和按磅计价填 Y 或 N，浮动重量填 VAR。" %}</p>
+    <p class="muted">{% translate "多个分类用 | 分隔，第一个为库存分类。分类名后加（隐藏）可仅供后台使用。同名分类沿用原设置，只补空缺的英文名。" %}</p>
+    {% if error %}<p role="alert" class="errorlist">{{ error }}</p>{% endif %}
+    {% if not preview %}
+    <form method="post" enctype="multipart/form-data" class="stack">
+        {% csrf_token %}
+        <label class="field">{% translate "商品表（.xlsx，最多 500 行、5 MB）" %}
+            <input type="file" name="sheet" accept=".xlsx" required>
+        </label>
+        <div><button class="button button-primary" type="submit">{% translate "预览导入" %}</button></div>
+    </form>
+    {% endif %}
+</section>
+{% if preview %}
+<form method="post" class="stack">
+    {% csrf_token %}
+    <input type="hidden" name="preview" value="{{ preview }}">
+    <section class="panel factory-edit-form stack">
+        <h2>{% translate "商品分类" %} · {{ plan.categories|length }}</h2>
+        <div class="action-row">{% for section in plan.categories.values %}
+            <span class="badge">{{ section.name }} {{ section.english_name }}
+                {% if section.is_internal %} · {% translate "仅后台可见" %}{% endif %}
+                {% if not section.existing %} · {% translate "新增" %}{% endif %}
+            </span>
+        {% endfor %}</div>
+        {% for row, name in plan.skipped %}
+            <p role="status">#{{ row }} · {{ name }} · {% translate "未填价格等资料，只导入分类，不创建商品。" %}</p>
+        {% endfor %}
+    </section>
+    {% if plan.products %}
+    <section class="panel factory-table-panel">
+        <div class="factory-panel-head"><h2>{% translate "新增商品" %} · {{ plan.products|length }}</h2></div>
+        <p class="muted">{% translate "VAR 商品请补每箱预估磅数，库存按箱计算，出货按实际磅数结算。" %}</p>
+        <div class="table-wrap"><table class="factory-table">
+            <thead><tr><th>#</th><th>{% translate "商品" %}</th><th>SKU / ASIN</th><th>{% translate "商品分类" %}</th>
+                <th>USD</th><th>{% translate "应计销售税" %}</th><th>{% translate "按实际磅数计价" %}</th><th>{% translate "标称重量（磅）" %}</th>
+            </tr></thead>
+            <tbody>{% for item in plan.products %}
+                <tr>
+                    <td>{{ item.row }}</td><th scope="row">{{ item.name }}<br>{{ item.english_name }}</th>
+                    <td>{{ item.sku }}<br>{{ item.asin }}</td><td>{{ item.labels|join:" · " }}</td>
+                    <td>{{ item.price }}</td><td>{{ item.taxable|yesno:"Y,N" }}</td><td>{{ item.price_per_pound|yesno:"Y,N" }}</td>
+                    <td>{% if item.weight_lb %}{{ item.weight_lb }}{% else %}
+                        <label>VAR <input type="number" name="weight_{{ item.row|unlocalize }}" min="0.001" max="9999999.999" step="0.001" inputmode="decimal" value="{{ item.estimate }}" aria-label="{{ item.name }} · {% translate '每箱标称重量（磅）' %}" required></label>
+                    {% endif %}</td>
+                </tr>
+            {% endfor %}</tbody>
+        </table></div>
+    </section>
+    {% endif %}
+    <div class="action-row">
+        <button type="submit" class="button button-primary">{% translate "确认导入" %}</button>
+        <a href="{% url 'factory:import_products' %}">{% translate "重新上传" %}</a>
+    </div>
+</form>
+{% endif %}
+{% endblock %}

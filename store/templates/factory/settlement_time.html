@@ -1,0 +1,19 @@
+{% load i18n l10n tz %}
+{% if settlement.deadline %}
+<div class="settlement-time" data-settlement-time data-settlement-id="{{ order.pk|unlocalize }}" data-day-pattern="{% translate '%(days)s 天 %(clock)s' %}" data-due-text="{% translate '已到期，待结单收款' %}">
+    <span class="muted small">
+        {% if settlement_pacific %}
+        {% translate "提醒时间（美国太平洋时间）" %}
+        <time datetime="{{ settlement.deadline|date:'c' }}">{{ settlement.deadline|timezone:"America/Los_Angeles"|date:"Y-m-d H:i:s T" }}</time>
+        {% else %}
+        {% translate "提醒时间（北京时间）" %}
+        <time datetime="{{ settlement.deadline|date:'c' }}">{{ settlement.deadline|timezone:"Asia/Shanghai"|date:"Y-m-d H:i:s" }}</time>
+        {% endif %}
+    </span>
+    <strong class="settlement-countdown{% if settlement.state == 'due' %} is-due{% endif %}" data-settlement-countdown>
+        {% if settlement.state == "due" %}{% translate "已到期，待结单收款" %}{% else %}{{ settlement.remaining }}{% endif %}
+    </strong>
+</div>
+{% else %}
+<span class="badge warn">{% translate "缺少发货时间，待核对" %}</span>
+{% endif %}

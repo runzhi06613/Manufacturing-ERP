@@ -1,0 +1,72 @@
+{% extends "factory/warehouse_base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "批量盘点" %}{% endblock %}
+{% block content %}
+<a class="factory-back" href="{% url 'factory:warehouse_workbench' %}">{% translate "返回仓储工作台" %}</a>
+<header class="page-head factory-page-head">
+    <div>
+        <h1>{% translate "批量盘点" %}</h1>
+        <p class="muted">{% translate "填写本页要盘点的 SKU。留空则跳过，填 0 表示实盘为零。" %}</p>
+    </div>
+</header>
+<form class="panel factory-filters" method="get">
+    <div class="field">
+        <label for="stocktake-q">{% translate "搜索商品" %}</label>
+        <input type="search" name="q" id="stocktake-q" value="{{ q }}" maxlength="160" placeholder="{% translate '名称、SKU 或 ASIN' %}">
+    </div>
+    <div class="field">
+        <label for="stocktake-category">{% translate "库存分类" %}</label>
+        <select name="category" id="stocktake-category">
+            <option value="">{% translate "全部分类" %}</option>
+            <option value="uncategorized"{% if category == "uncategorized" %} selected{% endif %}>{% translate "未分类" %}</option>
+            {% for item in categories %}
+            <option value="{{ item.pk }}"{% if category == item.pk|stringformat:"s" %} selected{% endif %}>{{ item.name }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <button class="button button-secondary" type="submit">{% translate "筛选" %}</button>
+</form>
+
+{% if fields %}
+<form method="post" class="panel factory-table-panel warehouse-count-sheet">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    <div class="table-wrap">
+        <table class="factory-table factory-variant-table" role="table">
+            <thead role="rowgroup"><tr role="row">
+                <th scope="col">{% translate "商品" %}</th>
+                <th scope="col">SKU</th>
+                <th scope="col" class="numeric">{% translate "账面库存" %}</th>
+                <th scope="col" class="numeric">{% translate "已占用" %}</th>
+                <th scope="col">{% translate "实盘数量" %}</th>
+            </tr></thead>
+            <tbody role="rowgroup">
+            {% for item, field in fields %}
+                <tr role="row">
+                    <th scope="row" role="rowheader">
+                        <a href="{% url 'factory:product_detail' item.pk %}">{{ item.group.name }}</a>
+                        {% if item.variant_label %}<p class="muted small">{{ item.variant_label }}</p>{% endif %}
+                    </th>
+                    <td role="cell" data-label="SKU"><span class="factory-code">{{ item.sku }}</span></td>
+                    <td role="cell" class="numeric" data-label="{% translate '账面库存' %}">{{ item.stock }}</td>
+                    <td role="cell" class="numeric" data-label="{% translate '已占用' %}">{{ item.reserved }}</td>
+                    <td role="cell" class="factory-variant-stock-action warehouse-count-value" data-label="{% translate '实盘数量' %}">
+                        <label class="language-sr-only" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                        {{ field }}{{ field.errors }}
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <div class="warehouse-count-actions">
+        <div class="field"><label for="{{ form.note.id_for_label }}">{{ form.note.label }}</label>{{ form.note }}{{ form.note.errors }}</div>
+        <button class="button button-primary" type="submit">{% translate "核对盘点差异" %}</button>
+    </div>
+</form>
+{% include "factory/pagination.html" %}
+{% else %}
+<p class="panel panel-pad muted">{% translate "没有符合条件的 SKU。" %}</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,13 @@
+{% load i18n l10n tz %}
+{% with expected=item.expected_at|timezone:'Asia/Shanghai' %}
+<span class="incoming-eta"{% if not item.received_at %} data-incoming-eta-record data-incoming-id="{{ item.pk|unlocalize }}"{% if arrival_now and item.expected_at <= arrival_now %} data-countdown-state="due"{% endif %}{% endif %}>
+    <span class="incoming-eta-primary">
+        <span class="incoming-timezone-label">{% translate "北京时间" %}</span>
+        <time datetime="{{ expected|date:'c' }}"{% if not item.received_at %} data-incoming-eta-time{% endif %}>{{ expected|date:"Y-m-d H:i" }}</time>
+    </span>
+    {% if not item.received_at %}
+    <span class="incoming-countdown" data-incoming-countdown-text{% if not arrival_now or item.expected_at > arrival_now %} hidden{% endif %}>{% if arrival_now and item.expected_at <= arrival_now %}{% translate "已到预计时间，待确认入库" %}{% endif %}</span>
+    {% endif %}
+    {% include "factory/incoming_us_times.html" with value=expected track_expected=True received=item.received_at only %}
+</span>
+{% endwith %}

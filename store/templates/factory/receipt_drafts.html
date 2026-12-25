@@ -1,0 +1,31 @@
+{% extends "factory/base.html" %}
+{% load i18n %}
+{% block title %}{% translate "AI 入库草稿" %}{% endblock %}
+{% block content %}
+<a class="factory-back" href="{% url 'factory:dashboard' %}">‹ {% translate "返回工作台" %}</a>
+<header class="page-head">
+    <h1>{% translate "AI 入库草稿" %}</h1>
+    <a href="{% url 'factory:incoming_list' %}">{% translate "入库在途" %}</a>
+</header>
+{% include "factory/receipt_draft_source.html" %}
+<section class="panel factory-table-panel" aria-labelledby="receipt-records-title">
+    <div class="factory-panel-head"><h2 id="receipt-records-title">{% translate "草稿与收货记录" %}</h2></div>
+    {% if page.object_list %}
+    <div class="table-wrap">
+        <table class="factory-table">
+            <thead><tr><th scope="col">{% translate "收货单" %}</th><th scope="col">{% translate "状态" %}</th><th scope="col">{% translate "经办人" %}</th><th scope="col">{% translate "创建时间" %}</th></tr></thead>
+            <tbody>
+                {% for draft in page %}
+                <tr>
+                    <th scope="row"><a href="{% url 'factory:receipt_draft' draft.pk %}">#{{ draft.pk }}</a></th>
+                    <td>{% if draft.confirmed_at %}<span class="badge good">{% translate "已入库" %}</span>{% else %}<span class="badge warn">{% translate "待核对" %}</span>{% endif %}</td>
+                    <td>{{ draft.actor.username }}</td><td>{{ draft.created_at|date:"Y-m-d H:i" }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% include "factory/pagination.html" %}
+    {% else %}<p class="empty-state">{% translate "暂无草稿或收货记录。" %}</p>{% endif %}
+</section>
+{% endblock %}

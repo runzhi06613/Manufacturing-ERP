@@ -1,0 +1,24 @@
+{% load i18n money tz %}
+<section class="panel panel-pad stack" aria-labelledby="delivery-receipt-title">
+  {% if receipt.outcome == "cancelled" %}
+    <h2 id="delivery-receipt-title">{% translate "送达取消，无需付款" %}</h2>
+  {% else %}
+    <h2 id="delivery-receipt-title">{% translate "已确认实收" %}</h2>
+  {% endif %}
+  <p class="muted">{% translate "记录时间（美国太平洋时间）" %} <time datetime="{{ receipt.created_at|date:'c' }}">{{ receipt.created_at|timezone:"America/Los_Angeles"|date:"Y-m-d H:i T" }}</time></p>
+  {% if receipt.reason %}<p>{{ receipt.reason|linebreaksbr }}</p>{% endif %}
+  <ul class="stack">
+    {% for item in receipt.lines %}
+    <li>
+      <strong>{{ item.name }}</strong>{% if item.variant_label %} · {{ item.variant_label }}{% endif %}{% if show_product_codes %} <span class="muted">· {{ item.sku }}</span>{% endif %}
+      <div>
+        {% translate "出货数量" %} {{ item.shipped_quantity }} {% if item.sold_by_case %}{% translate "箱" %}{% else %}{% translate "件" %}{% endif %}
+        · {% translate "实收数量" %} {{ item.received_quantity }} {% if item.sold_by_case %}{% translate "箱" %}{% else %}{% translate "件" %}{% endif %}
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+  <p><strong>{% if order.status == "closed" and order.settlement_rate != None %}{% translate "应付款" %} {{ order.settlement_payable|money:order.currency }} · {{ order.settlement_rate|stringformat:"g" }}{% translate "折" %} · {% translate "实际收款" %} {{ order.total|money:order.currency }}{% else %}{% translate "核对后应收金额" %} {{ receipt.final_total|money:order.currency }}{% endif %}</strong>
+    {% if receipt.original_total != receipt.final_total %}<span class="muted">· {% translate "原出货货值" %} {{ receipt.original_total|money:order.currency }}</span>{% endif %}
+  </p>
+</section>

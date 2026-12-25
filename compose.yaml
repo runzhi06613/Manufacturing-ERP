@@ -1,0 +1,104 @@
+name: factory-commerce
+
+x-application-database: &application-database
+  POSTGRES_DB: ${POSTGRES_DB:-factory_commerce}
+  POSTGRES_USER: ${POSTGRES_USER:-factory_commerce}
+  POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run scripts/init-env.sh or set POSTGRES_PASSWORD in .env}
+  POSTGRES_HOST: db
+  POSTGRES_PORT: "5432"
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-factory_commerce}
+      POSTGRES_USER: factory_commerce_dbadmin
+      POSTGRES_PASSWORD: ${ERP_DB_ADMIN_PASSWORD:?Run scripts/init-env.sh or set ERP_DB_ADMIN_PASSWORD in .env}
+      POSTGRES_INITDB_ARGS: --auth-host=scram-sha-256
+      ERP_APP_DB_USER: ${POSTGRES_USER:-factory_commerce}
+      ERP_APP_DB_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./deploy/initialize-postgres.sh:/docker-entrypoint-initdb.d/10-application-role.sh:ro
+    networks: [database]
+    healthcheck:
+      test: [CMD-SHELL, 'PGPASSWORD="$$POSTGRES_PASSWORD" psql -h 127.0.0.1 -U "$$POSTGRES_USER" -d "$$POSTGRES_DB" -Atqc "SELECT 1"']
+      interval: 5s
+      timeout: 4s
+      start_period: 20s
+      retries: 12
+    restart: unless-stopped
+
+  web:
+    build: .
+    environment:
+      <<: *application-database
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?Run scripts/init-env.sh or set DJANGO_SECRET_KEY in .env}
+      DJANGO_DEBUG: "0"
+      DJANGO_ALLOWED_HOSTS: ${ERP_ALLOWED_HOSTS:-localhost,127.0.0.1,[::1]}
+      DJANGO_CSRF_TRUSTED_ORIGINS: ${ERP_CSRF_TRUSTED_ORIGINS:-}
+      DJANGO_SECURE_HTTPS: "${ERP_SECURE_HTTPS:-0}"
+      DJANGO_TIME_ZONE: Asia/Shanghai
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
+      ERP_AI_ENABLED: ${ERP_AI_ENABLED:-1}
+      ERP_AI_PER_HOUR: ${ERP_AI_PER_HOUR:-60}
+      ERP_AI_PER_DAY: ${ERP_AI_PER_DAY:-100}
+      ERP_AI_DAILY_TOKEN_ALERT: ${ERP_AI_DAILY_TOKEN_ALERT:-100000}
+      ERP_RECEIPT_CLOUD_AI: ${ERP_RECEIPT_CLOUD_AI:-0}
+    ports:
+      - 127.0.0.1:${ERP_LOCAL_PORT:-8767}:8000
+    volumes:
+      - product-media:/app/media
+    networks: [frontend, database]
+    depends_on:
+      db: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, python, -c, 'import urllib.request; urllib.request.urlopen("http://127.0.0.1:8000/health/", timeout=3).close()']
+      interval: 15s
+      timeout: 5s
+      start_period: 25s
+      retries: 6
+    restart: unless-stopped
+
+  backup:
+    image: postgres:17-alpine
+    entrypoint: [sh, /backup-scripts/backup.sh]
+    command: [daily]
+    environment:
+      <<: *application-database
+      TZ: Asia/Shanghai
+    volumes:
+      - ./deploy/backup.sh:/backup-scripts/backup.sh:ro
+      - ./deploy/restore-check.sh:/backup-scripts/restore-check.sh:ro
+      - ./deploy/restore-check.sql:/backup-scripts/restore-check.sql:ro
+      - ${ERP_BACKUP_DIR:-./backup-data}:/backups
+      - product-media:/media:ro
+    networks: [database]
+    depends_on:
+      web: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, sh, /backup-scripts/backup.sh, health]
+      interval: 1m
+      timeout: 5s
+      start_period: 2m
+      retries: 2
+    restart: unless-stopped
+
+  restore-check:
+    image: postgres:17-alpine
+    profiles: [backup-tools]
+    entrypoint: [sh, /backup-scripts/restore-check.sh]
+    network_mode: none
+    volumes:
+      - ./deploy/restore-check.sh:/backup-scripts/restore-check.sh:ro
+      - ./deploy/restore-check.sql:/backup-scripts/restore-check.sql:ro
+      - ${ERP_BACKUP_DIR:-./backup-data}:/backups:ro
+
+networks:
+  frontend:
+  database:
+    internal: true
+
+volumes:
+  postgres-data:
+  product-media:

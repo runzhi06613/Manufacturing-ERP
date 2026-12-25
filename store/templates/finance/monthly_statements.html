@@ -1,0 +1,35 @@
+{% extends "finance/base.html" %}
+{% load i18n money %}
+{% block title %}{% translate "月结单" %}{% endblock %}
+{% block content %}
+<header class="page-head">
+  <div><h1>{% translate "月结单" %}</h1>
+    <p class="muted">{% translate "按客户和确认收款日期（北京时间）统计，美元结单总额已含实收税金。" %}</p>
+  </div>
+</header>
+<section class="panel panel-pad stack">
+  <form method="get" class="stack">
+    <div class="factory-form-grid">{% include "factory/form_fields.html" %}</div>
+    <div class="action-row">
+      <button type="submit" class="button button-primary">{% translate "查看月结单" %}</button>
+      <button type="submit" class="button button-secondary" name="export" value="xlsx">{% translate "导出 Excel" %}</button>
+    </div>
+  </form>
+  <div class="table-wrap">
+    <table class="factory-table">
+      <thead><tr><th scope="col">{% translate "客户" %}</th>
+        <th scope="col">{% translate "结单数" %}</th><th scope="col">{% translate "商品小计" %}</th>
+        <th scope="col">{% translate "订单折扣金额" %}</th><th scope="col">{% translate "结单总额" %}</th><th scope="col">{% translate "实收税金" %}</th>
+      </tr></thead>
+      <tbody>
+        {% for row in summaries %}
+        <tr><th scope="row">{{ row.customer__first_name|default:row.customer__username }}</th>
+          <td>{{ row.orders }}</td><td>{{ row.merchandise|money:row.currency }}</td>
+          <td>{{ row.discount|money:row.currency }}</td>
+          <td>{{ row.total|money:row.currency }}</td><td>{{ row.tax|money:row.currency }}</td></tr>
+        {% empty %}<tr><td colspan="6">{% translate "未找到符合条件的结单记录。" %}</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

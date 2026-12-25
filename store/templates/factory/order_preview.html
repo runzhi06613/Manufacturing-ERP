@@ -1,0 +1,21 @@
+{% load i18n l10n money %}
+<section class="panel panel-pad stack" data-order-preview hidden aria-live="polite"
+    data-order="{{ order.pk|unlocalize }}" data-symbol="{{ order.currency|currency_symbol }}"
+    data-preserve="{% if rows %}{{ rows|length }}{% elif change %}{{ lines.initial_form_count }}{% endif %}"
+    data-original-tax="{{ order.tax_amount|unlocalize }}" data-original-discount="{{ order.discount_amount|unlocalize }}"
+    data-rate="{{ order.proposed_rate|default_if_none:''|unlocalize }}"
+    data-discount="{% if receipt %}{{ receipt.original_discount|unlocalize }}{% else %}{{ order.discount_amount|unlocalize }}{% endif %}"
+    data-legacy="{% for row in historical %}{{ row.shipped_subtotal }} {% endfor %}"
+    data-pending="{% translate '待核对' %}">
+  <div class="action-row">
+    <span>{% translate "计费数量" %} <strong data-total-count></strong></span>
+    <span>{% translate "商品小计" %} <strong data-merchandise></strong></span>
+    <span data-adjustment hidden>{% translate "订单折扣金额" %} <strong></strong></span>
+    <span>{% translate "预估销售税" %} <strong data-tax></strong></span>
+    <span>{% translate "预估应付" %} <strong data-due></strong></span>
+    {% if order.proposed_rate != None %}
+      <span>{{ order.proposed_rate|stringformat:"g" }}{% translate "折" %} · {% translate "预估实收" %} <strong data-paid-preview></strong></span>
+    {% endif %}
+  </div>
+  <p class="muted">{% translate "金额仅供预览，保存时重新核算。未录入实重时按标称磅数预估。" %}</p>
+</section>

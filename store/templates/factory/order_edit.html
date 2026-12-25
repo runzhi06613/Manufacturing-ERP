@@ -1,0 +1,53 @@
+{% extends "factory/base.html" %}
+{% load i18n static money %}
+{% block title %}{% if change %}{% translate "修改已发货订单" %}{% else %}{% translate "修改待出库订单" %}{% endif %} · {{ order.number }}{% endblock %}
+{% block content %}
+<a href="{% url 'factory:order_detail' order.pk %}">‹ {{ order.number }}</a>
+<header class="page-head">
+  <h1>{% if change %}{% translate "修改已发货订单" %}{% else %}{% translate "修改待出库订单" %}{% endif %}</h1>
+  {% if can_transfer %}<a href="{% url 'factory:order_transfer' order.pk %}">{% translate "更换客户" %}</a>{% endif %}
+  <p>{{ order.customer.first_name|default:order.customer.username }} · {{ order.currency }}</p>
+</header>
+{% if change %}
+<section class="panel panel-pad stack">
+  <h2>{{ order.number }} · {% translate "原订单货值" %} {{ order.total|money:order.currency }}</h2>
+  <p>{% translate "修改收货资料、备注或单价后，订单仍为已发货，库存和关单时间不变。" %}</p>
+  {% if linked_parcel %}
+    <p>{% translate "分批发货子单和补货订单可修改收货资料、备注和单价，不能改动发货明细。" %}</p>
+  {% else %}
+    <p>{% translate "增删商品、调整数量或每箱实重，须先确认商品全部在仓。保存后订单退回待出库，需重新发货。" %}</p>
+  {% endif %}
+</section>
+{% endif %}
+<form method="post" class="panel panel-pad stack" data-order-edit data-sku-url="{% url 'factory:order_sku_label' %}" data-max-lines="{{ lines.max_num }}">
+  {% csrf_token %}
+  {{ form.revision.errors }}
+  <div class="factory-form-grid">{% include "factory/form_fields.html" %}</div>
+  <section class="stack">
+    <h2>{% translate "订单商品" %}</h2>
+    {% if not linked_parcel %}<p class="muted">{% translate "新增商品时填写 SKU。单价留空会使用客户对应的售价，现有商品保留原下单单价。" %}</p>{% endif %}
+    {{ lines.management_form }}
+    {{ lines.non_form_errors }}
+    <div class="stack" data-order-lines>
+      {% for line_form in lines %}{% include "factory/edit_order_line.html" with form=line_form %}{% endfor %}
+    </div>
+    {% if not linked_parcel %}
+    <template data-order-empty-line>{% include "factory/edit_order_line.html" with form=lines.empty_form %}</template>
+    <div><button class="button button-secondary" type="button" data-add-line hidden>{% translate "添加商品" %}</button></div>
+    {% endif %}
+  </section>
+  {% include "factory/order_preview.html" %}
+  {% if change %}
+  <fieldset class="panel panel-pad stack">
+    <legend>{% translate "确认发货后修改" %}</legend>
+    {{ change.shipment_id.errors }}
+    {% include "factory/form_fields.html" with form=change only %}
+  </fieldset>
+  {% endif %}
+  <div class="action-row">
+    <button type="submit" class="button button-primary">{% if change %}{% translate "确认保存修改" %}{% else %}{% translate "保存订单" %}{% endif %}</button>
+    <a class="button button-secondary" href="{% url 'factory:order_detail' order.pk %}">{% translate "取消" %}</a>
+  </div>
+</form>
+{% endblock %}
+{% block scripts %}<script defer src="{% static 'store/order-edit.js' %}"></script><script defer src="{% static 'store/order-preview.js' %}"></script>{% endblock %}

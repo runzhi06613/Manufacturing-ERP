@@ -1,0 +1,60 @@
+{% extends "finance/base.html" %}
+{% load i18n money tz %}
+
+{% block title %}{{ order.number }} · {% translate "订单详情" %}{% endblock %}
+{% block content %}
+<a class="factory-back" href="{{ back_url }}">{% if back_to_ledger %}{% translate "返回流水工作台" %}{% else %}{% translate "返回财务工作台" %}{% endif %}</a>
+<header class="page-head">
+    <div>
+        <h1>{{ order.number }}</h1>
+        <p class="muted">{% translate "客户" %} {{ order.customer.username }} · {% translate "美国太平洋时间" %}</p>
+    </div>
+    {% if order.shipped_at and order.status != "cancelled" %}<a class="button button-secondary" href="{% url 'finance:invoice' order.pk %}">{% translate "Invoice 单张账单" %}</a>{% endif %}
+    <span class="badge {% if order.closed_at %}good{% elif settlement.state == 'due' %}warn{% endif %}">{{ order.status_label }}</span>
+</header>
+
+{% if delivery_receipt %}
+    {% include "store/delivery_receipt_summary.html" with receipt=delivery_receipt order=order show_product_codes=True only %}
+{% endif %}
+
+<section class="panel panel-pad finance-detail-summary" aria-label="{% translate '订单详情' %}">
+    <dl class="finance-detail-fields">
+        <div><dt>{% translate "销售税" %}</dt><dd>{% if delivery_receipt.outcome == "cancelled" %}{{ 0|money:order.currency }}{% else %}{{ order.tax_amount|money:order.currency }}{% endif %}</dd></div>
+        <div><dt>{% if delivery_receipt.outcome == "cancelled" %}{% translate "取消前货值" %}{% elif delivery_receipt %}{% translate "实收商品货值" %}{% else %}{% translate "订单货值" %}{% endif %}</dt><dd>{{ order.total|money:order.currency }}</dd></div>
+        <div><dt>{% translate "实际发货时间" %}</dt><dd>{% if order.shipped_at %}{{ order.shipped_at|timezone:"America/Los_Angeles"|date:"Y-m-d H:i:s T" }}{% else %}—{% endif %}</dd></div>
+        {% if settlement %}<div><dt>{% translate "收款截止时间" %}</dt><dd>{% if settlement.deadline %}{{ settlement.deadline|timezone:"America/Los_Angeles"|date:"Y-m-d H:i:s T" }}{% else %}—{% endif %}</dd></div>{% endif %}
+        {% if order.closed_at %}<div><dt>{% translate "结单时间" %}</dt><dd>{{ order.closed_at|timezone:"America/Los_Angeles"|date:"Y-m-d H:i:s T" }}</dd></div>{% endif %}
+    </dl>
+</section>
+
+<section class="panel panel-pad finance-detail-summary finance-followup-note" aria-labelledby="finance-followup-note">
+    <h2 id="finance-followup-note">{% translate "财务跟进备注" %}</h2>
+    {% if order.finance_note %}<p>{{ order.finance_note|linebreaksbr }}</p>{% else %}<p class="muted">{% translate "暂无财务跟进备注。" %}</p>{% endif %}
+</section>
+
+<section class="panel finance-panel" aria-labelledby="finance-order-lines">
+    <header class="finance-panel-head">
+        <div>
+            <h2 id="finance-order-lines">{% if delivery_receipt.outcome == "cancelled" %}{% translate "取消前商品明细" %}{% elif delivery_receipt %}{% translate "实收商品明细" %}{% else %}{% translate "订单商品明细" %}{% endif %}</h2>
+            <p class="muted small">{% translate "库存分类按商品当前分类显示。" %}</p>
+        </div>
+    </header>
+    <div class="table-wrap" tabindex="0" role="region" aria-labelledby="finance-order-lines">
+        <table class="factory-table finance-table" role="table">
+            <thead role="rowgroup"><tr role="row"><th scope="col">{% translate "商品" %}</th><th scope="col">{% translate "库存分类" %}</th><th scope="col">SKU / ASIN</th><th scope="col" class="numeric">{% translate "数量" %}</th><th scope="col" class="numeric">{% translate "下单单价" %}</th><th scope="col" class="numeric">{% translate "小计" %}</th></tr></thead>
+            <tbody role="rowgroup">
+                {% for line in order.lines.all %}
+                <tr role="row">
+                    <th scope="row" role="rowheader">{{ line.name }}{% if line.variant_label %}<span class="factory-code muted">{{ line.variant_label }}</span>{% endif %}</th>
+                    <td role="cell" data-label="{% translate '库存分类' %}">{% if line.product.group.category %}{{ line.product.group.category.name }}{% else %}{% translate "未分类" %}{% endif %}</td>
+                    <td role="cell" data-label="SKU / ASIN"><span class="finance-line-codes"><span class="factory-code">{{ line.sku }}</span><span class="factory-code muted">{{ line.asin }}</span></span></td>
+                    <td role="cell" data-label="{% translate '数量' %}" class="numeric">{{ line.quantity }}</td>
+                    <td role="cell" data-label="{% translate '下单单价' %}" class="numeric">{{ line.unit_price|money:order.currency }}</td>
+                    <td role="cell" data-label="{% translate '小计' %}" class="numeric">{{ line.subtotal|money:order.currency }}</td>
+                </tr>
+                {% empty %}<tr role="row"><td role="cell" class="factory-table-empty" colspan="6">{% translate "暂无商品明细。" %}</td></tr>{% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

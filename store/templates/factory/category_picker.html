@@ -1,0 +1,17 @@
+{% load i18n %}
+<div data-picker class="category-picker">
+  <div hidden data-picker-tools>
+    <input type="search" aria-label="{% translate '搜索分类' %}" placeholder="{% translate '搜索分类' %}">
+    <div class="action-row">
+      <label><input type="checkbox" data-all> {% translate '全选筛选结果' %}</label>
+      <button class="text-button" type="button" data-reset>{% translate '清空勾选' %}</button>
+      <span class="muted">{% translate "已选" %} <output>0</output> / {{ choices|length }}</span>
+    </div>
+  </div>
+  <div class="category-choices">
+  {% for entry in choices %}
+    <label><input type="checkbox" name="category" value="{{ entry.key }}"> <span>{{ entry.name }}{% if not entry.is_active %} · {% translate "已停用" %}{% endif %}</span></label>
+  {% endfor %}
+  </div>
+  <p hidden class="muted">{% translate "没有匹配的分类" %}</p>
+</div>

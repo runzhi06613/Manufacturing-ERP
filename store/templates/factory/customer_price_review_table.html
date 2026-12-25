@@ -1,0 +1,81 @@
+{% load i18n money %}
+{% if rows %}
+    <div class="table-wrap customer-price-table-wrap">
+        <table class="factory-table customer-price-table" role="table">
+            <thead role="rowgroup">
+                <tr role="row">
+                    {% if show_product %}<th scope="col" role="columnheader">{% translate "商品与规格" %}</th>{% endif %}
+                    <th scope="col" role="columnheader">{% translate "客户账号" %}</th>
+                    <th scope="col" role="columnheader">{% translate "统一售价" %}</th>
+                    <th scope="col" role="columnheader">{% translate "加减价与折扣" %}</th>
+                    <th scope="col" role="columnheader">{% translate "客户价" %}</th>
+                    <th scope="col" role="columnheader">{% translate "成本与核价" %}</th>
+                    <th scope="col" role="columnheader">{% translate "可见性" %}</th>
+                </tr>
+            </thead>
+            <tbody role="rowgroup">
+                {% for row in rows %}
+                    {% with product=row.product customer=row.customer %}
+                    <tr role="row">
+                        {% if show_product %}
+                            <th scope="row" role="rowheader" class="price-review-item">
+                                <a href="{% url 'factory:product_detail' product.pk %}#customer-price-preview">{{ product.name }}</a>
+                                {% if product.variant_label %}<span class="muted">{{ product.variant_label }}</span>{% endif %}
+                                <span class="factory-code muted">{{ product.sku }}{% if product.asin %} · {{ product.asin }}{% endif %}</span>
+                            </th>
+                            <td role="cell" class="price-review-account" data-label="{% translate '客户账号' %}">
+                        {% else %}
+                            <th scope="row" role="rowheader" class="price-review-account">
+                        {% endif %}
+                            {% url 'factory:customer_terms' customer.pk as terms_url %}
+                            <a href="{{ terms_url }}?q={{ product.sku|urlencode }}"><span class="account-label"><strong>{% translate "登录账号" %} <bdi>{{ customer.username }}</bdi></strong><small class="muted">{% translate "客户名称" %} <bdi>{{ customer.first_name|default:_("未填写") }}</bdi></small></span></a>
+                            {% if not customer.is_active %}<span class="muted">{% translate "已停用" %}</span>{% endif %}
+                        {% if show_product %}</td>{% else %}</th>{% endif %}
+                        <td role="cell" data-label="{% translate '统一售价' %}">
+                            {{ product.price|money:product.currency }}
+                            <span class="muted">{{ row.unit }}</span>
+                        </td>
+                        <td role="cell" data-label="{% translate '加减价与折扣' %}">
+                            {% if row.calculation_base is not None %}
+                                {% if row.price_adjustment > 0 %}+{% endif %}{{ row.price_adjustment|money:product.currency }}
+                                {% if row.discount_kind == "percent" %}
+                                    <span class="muted">{{ row.discount_value|floatformat:"-3" }} {% translate "折" %}</span>
+                                {% elif row.discount_kind == "amount" %}
+                                    <span class="muted">{% translate "减免" %} {{ row.discount_value|money:product.currency }}</span>
+                                {% else %}
+                                    <span class="muted">{% translate "无折扣" %}</span>
+                                {% endif %}
+                                <span class="muted">{% translate "计算时统一售价" %} {{ row.calculation_base|money:product.currency }}</span>
+                                {% if row.base_changed %}<span class="badge warning">{% translate "统一售价已变" %}</span>{% endif %}
+                            {% else %}
+                                <span class="muted">{{ row.pricing_method }}</span>
+                                {% if row.discount_kind == "percent" %}{{ row.discount_value|floatformat:"-3" }} {% translate "折" %}
+                                {% elif row.discount_kind == "amount" %}−{{ row.discount_value|money:product.currency }}{% endif %}
+                                {% if row.fixed_price %}
+                                    <span class="muted">{% translate "与统一售价差额" %} {% if row.price_difference > 0 %}+{% endif %}{{ row.price_difference|money:product.currency }}</span>
+                                {% endif %}
+                            {% endif %}
+                        </td>
+                        <td role="cell" data-label="{% translate '客户价' %}"><strong>{{ row.customer_price|money:product.currency }}</strong></td>
+                        <td role="cell" data-label="{% translate '成本与核价' %}">
+                            {% if row.cost is not None %}
+                                {{ row.cost|money:product.currency }}
+                                <span class="muted">{% translate "单价减成本" %} {{ row.cost_difference|money:product.currency }}</span>
+                                {% if row.below_cost %}<span class="badge danger">{% translate "低于成本" %}</span>{% endif %}
+                            {% else %}
+                                <span class="badge warning">{% translate "缺少成本价" %}</span>
+                            {% endif %}
+                        </td>
+                        <td role="cell" data-label="{% translate '可见性' %}">
+                            {% if row.visible %}{% translate "可见" %}{% else %}{% translate "不可见" %}{% endif %}
+                            {% if row.category_hidden %}<span class="muted">{% translate "整类已隐藏" %}</span>{% endif %}
+                        </td>
+                    </tr>
+                    {% endwith %}
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% else %}
+    <p class="muted customer-price-empty">{% translate "没有符合条件的客户价格记录。" %}</p>
+{% endif %}

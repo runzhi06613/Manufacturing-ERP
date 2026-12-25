@@ -1,0 +1,13 @@
+{% load i18n l10n %}
+<div class="action-row" data-line-preview hidden data-sku="{{ line.sku }}" data-product="{{ line.product_id|unlocalize }}"
+     data-price="{{ line.unit_price|unlocalize }}" data-weighted="{{ line.price_per_pound|yesno:'1,0' }}"
+     data-weight="{{ line.weight_lb|default_if_none:''|unlocalize }}" data-taxable="{{ line.taxable|yesno:'1,0,' }}"
+     data-start-units="{% if original %}{{ original.shipped|unlocalize }}{% else %}{{ line.quantity|unlocalize }}{% endif %}"
+     data-start-received="{{ original.received|unlocalize }}" data-start-boxes="{{ original.boxes }}"
+     data-start-weights="{% if original %}{{ original.weights }}{% else %}{{ line.case_weights }}{% endif %}"
+     data-tax-rate="{{ line.tax_rate|default_if_none:''|unlocalize }}">
+  <span>{% translate "计费数量" %} <strong data-count></strong></span>
+  <span data-pounds hidden><strong></strong> {% translate "磅" %}</span>
+  <span>{% translate "计费单价" %} <strong data-price-output></strong></span>
+  <span>{% translate "预估小计" %} <strong data-line-total></strong></span>
+</div>

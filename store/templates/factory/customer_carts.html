@@ -1,0 +1,69 @@
+{% extends "factory/base.html" %}
+{% load i18n tz money %}
+{% block title %}{% translate "客户购物车" %}{% endblock %}
+{% block content %}
+{% if owner %}
+<a class="factory-back" href="{% url 'factory:customer_carts' %}">{% translate "全部客户购物车" %}</a>
+{% else %}
+<a class="factory-back" href="{% url 'factory:orders' %}">{% translate "返回订单与日志" %}</a>
+{% endif %}
+<header class="page-head factory-page-head">
+  <div>
+    <h1>{% translate "客户购物车" %}</h1>
+    <p class="muted">{% translate "仅供查看。加购不占库存。预估金额按客户当前可购商品计算，不含税。到期后保留商品，客户需重新核对。" %}</p>
+    <p class="muted">{% translate "查看时间（北京时间）" %} <span data-cart-asof>{{ as_of|timezone:"Asia/Shanghai"|date:"Y-m-d H:i:s" }}</span></p>
+  </div>
+  <a class="button button-secondary" href="{{ request.get_full_path }}">{% translate "更新购物车信息" %}</a>
+</header>
+{% if not owner %}
+<form class="panel factory-filters" method="get">
+  <div class="field"><label for="cart-search">{% translate "搜索登录账号或客户名称" %}</label>
+    <input id="cart-search" type="search" name="q" maxlength="150" value="{{ q }}"></div>
+  <button class="button button-secondary" type="submit">{% translate "搜索" %}</button>
+  {% if q %}<a href="{% url 'factory:customer_carts' %}">{% translate "全部客户购物车" %}</a>{% endif %}
+</form>
+{% endif %}
+<div class="stack" data-live-carts>
+{% if next_expiry_ms %}<span hidden data-cart-expiry="{{ next_expiry_ms }}"></span>{% endif %}
+{% for cart in carts %}
+<section class="panel factory-table-panel" data-cart-owner="{{ cart.customer.pk }}">
+  <div class="factory-panel-head action-row">
+    <div style="overflow-wrap:anywhere">
+      <h2><bdi>{{ cart.customer.username }}</bdi> · <bdi>{{ cart.customer.first_name|default:_("未填写") }}</bdi></h2>
+      <span class="muted">{% translate "最早到期（北京时间）" %} {{ cart.deadline|timezone:"Asia/Shanghai"|date:"Y-m-d H:i" }}</span>
+      {% if cart.expired %}<span class="badge factory-shortage">{% translate "已到期" %}</span>{% endif %}
+    </div>
+    <div class="action-row">
+      <strong>{% translate "预估合计" %}</strong>
+      {% for currency, amount in cart.totals %}
+        <strong>{{ amount|money:currency }}</strong>
+      {% empty %}—{% endfor %}
+    </div>
+  </div>
+  <div class="table-wrap"><table class="factory-table customer-list" role="table">
+    <thead><tr>
+      <th scope="col">{% translate "商品" %} / SKU</th>
+      <th scope="col" class="numeric">{% translate "数量" %}</th>
+      <th scope="col" class="numeric">{% translate "预估金额" %}</th>
+      <th scope="col">{% translate "到期时间（北京时间）" %}</th>
+    </tr></thead>
+    <tbody>{% for row in cart.rows %}
+      <tr><th scope="row" style="overflow-wrap:anywhere">
+        <bdi>{{ row.product.name }}</bdi>
+        {% if row.variant %}<br><span class="muted">{{ row.variant }}</span>{% endif %}
+        <br><bdi class="muted">{{ row.product.sku }}</bdi>
+        {% if row.reason %}<br><span class="badge factory-shortage">{{ row.reason }}</span>{% endif %}
+      </th>
+      <td class="numeric">{{ row.quantity }} {% if row.product.sold_by_case %}{% translate "箱" %}{% else %}{% translate "件" %}{% endif %}</td>
+      <td class="numeric" data-label="{% translate '预估金额' %}">{% if row.amount != None %}{{ row.amount|money:row.product.currency }}{% else %}—{% endif %}</td>
+      <td class="nowrap" data-label="{% translate '到期时间（北京时间）' %}">{{ row.deadline|timezone:"Asia/Shanghai"|date:"Y-m-d H:i" }}
+        {% if row.expired %}<span class="badge factory-shortage">{% translate "已到期" %}</span>{% endif %}</td></tr>
+    {% endfor %}</tbody>
+  </table></div>
+</section>
+{% empty %}
+<p class="panel panel-pad">{% if owner %}{{ owner.username }} · {{ owner.first_name }} · {% endif %}{% translate "暂无购物车商品" %}</p>
+{% endfor %}
+{% include "factory/pagination.html" %}
+</div>
+{% endblock %}

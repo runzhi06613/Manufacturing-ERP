@@ -1,0 +1,14 @@
+{% load i18n %}
+<section id="customer-price-preview" class="panel factory-table-panel customer-price-review" aria-labelledby="customer-price-preview-title">
+    <header class="factory-panel-head">
+        <h2 id="customer-price-preview-title">{% translate "各客户价格与折扣" %}</h2>
+        <div class="action-row">
+            <a class="button button-secondary" href="{{ price_preview.review_url }}">{% translate "查看全部客户价格" %}</a>
+            <a class="button button-secondary" href="{{ price_preview.export_url }}">{% translate "导出当前商品 Excel" %}</a>
+        </div>
+    </header>
+    {% include "factory/customer_price_review_table.html" with rows=price_preview.rows show_product=price_preview.show_product only %}
+    {% if price_preview.has_more %}
+        <p class="muted customer-price-empty">{% translate "此处仅预览前 8 条。完整记录可查看或导出。" %}</p>
+    {% endif %}
+</section>

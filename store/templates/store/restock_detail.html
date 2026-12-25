@@ -1,0 +1,116 @@
+{% extends workspace_base %}
+{% load i18n l10n money tz %}
+{% block title %}{{ demand.product.name }} · {% translate "补货与分批配送" %}{% endblock %}
+{% block content %}
+<p><a class="back-link" href="{% if factory %}{% url 'factory:restock_board' %}{% else %}{% url 'shop:restock_board' %}{% endif %}">‹ {% if factory %}{% translate "返回客服处" %}{% else %}{% translate "返回申请列表" %}{% endif %}</a></p>
+<header class="page-head">
+  <div><h1>{{ demand.product.name }}</h1>{% if factory or demand.variant_label %}<p class="muted">{% if factory %}SKU {{ demand.sku }}{% if demand.asin %} · ASIN {{ demand.asin }}{% endif %}{% if demand.variant_label %} · {% endif %}{% endif %}{{ demand.variant_label }}</p>{% endif %}</div>
+  <span class="badge">{{ status_label }}</span>
+</header>
+<div class="stack">
+  <section class="panel panel-pad stack">
+    <h2>{% translate "需求详情" %}</h2>
+    <dl class="restock-metrics">
+      {% if factory %}<div><dt class="muted">{% translate "客户" %}</dt><dd>{{ demand.customer.username }}</dd></div>{% endif %}
+      <div><dt class="muted">{% translate "需求数量" %}</dt><dd>{{ demand.quantity }} {% if demand.product.sold_by_case %}{% translate "箱" %}{% else %}{% translate "件" %}{% endif %}</dd></div>
+      <div><dt class="muted">{% translate "已转订单数量" %}</dt><dd>{{ demand.committed }}</dd></div>
+      <div><dt class="muted">{% translate "剩余需求" %}</dt><dd>{{ remaining }}</dd></div>
+      {% if factory %}
+        <div><dt class="muted">{% translate "可用库存" %}</dt><dd>{{ demand.product.available_stock }}</dd></div>
+      {% endif %}
+      <div><dt class="muted">{% translate "期望收货日" %}</dt><dd>{{ demand.desired_date|date:"Y-m-d"|default:"—" }}</dd></div>
+      <div><dt class="muted">{% translate "发货方式" %}</dt><dd>{% if demand.allow_split %}{% translate "申请分批配送" %}{% else %}{% translate "一次发齐" %}{% endif %}</dd></div>
+    </dl>
+    <p class="muted small">{% translate "日期使用美国太平洋时间。" %}</p>
+    {% if overdue %}<p class="form-error">{% translate "期望收货日已过" %}</p>{% endif %}
+    {% if demand.resolved_at %}
+      <p><span class="badge">{{ status_label }}</span> {{ demand.resolved_at|timezone:"America/Los_Angeles"|date:"Y-m-d H:i T" }}</p>
+      {% if demand.resolution_note %}<p>{{ demand.resolution_note|linebreaksbr }}</p>{% endif %}
+    {% endif %}
+    {% if demand.note %}<div>{{ demand.note|linebreaksbr }}</div>{% endif %}
+    {% if not valid_product %}<p class="form-error">{% translate "商品规格或可购状态已变更，请重新核对需求。" %}</p>{% endif %}
+    {% if factory %}
+      <div class="action-row">
+        <a href="{% url 'factory:product_detail' demand.product_id %}">{% translate "查看商品库存" %}</a>
+        <a href="{% url 'factory:incoming_list' %}">{% translate "入库在途" %}</a>
+      </div>
+    {% endif %}
+  </section>
+  {% if form %}
+    <form class="panel panel-pad stack restock-form" method="post">
+      <h2>{% translate "审核申请并回复" %}</h2>
+      <p class="muted">{% translate "可填写本批可安排的数量与预计发货日。有剩余时，可填写余量的预计发货日。" %}</p>
+      <p class="muted">{% translate "客户确认时会核对当前客户价格、可见范围和可用库存。" %}</p>
+      {% csrf_token %}
+      {{ form.revision.errors }}
+      {% include "factory/form_fields.html" %}
+      <div class="action-row"><button class="button button-primary" type="submit">{% translate "提交审核回复" %}</button></div>
+    </form>
+  {% endif %}
+  {% if can_resolve %}
+    {% if factory %}
+      <details class="panel panel-pad">
+        <summary>{% translate "无法安排，关闭申请" %}</summary>
+        <form class="stack" method="post" action="{% url 'factory:restock_close' demand.pk %}">
+          {% csrf_token %}
+          <label for="restock-resolution">{% translate "关闭原因（客户可见）" %}</label>
+          <textarea name="note" id="restock-resolution" rows="2" maxlength="500" required></textarea>
+          <div class="action-row"><button class="button button-danger" type="submit">{% translate "确认关闭" %}</button></div>
+        </form>
+      </details>
+    {% else %}
+      <details class="panel panel-pad">
+        <summary>{% translate "撤回申请" %}</summary>
+        <form method="post" action="{% url 'shop:restock_withdraw' demand.pk %}">
+          {% csrf_token %}
+          <button class="button button-danger" type="submit">{% translate "确认撤回" %}</button>
+        </form>
+      </details>
+    {% endif %}
+  {% endif %}
+  <section class="panel panel-pad stack" aria-labelledby="restock-replies">
+    <h2 id="restock-replies">{% translate "工厂审核回复" %}</h2>
+    {% for offer in offers %}
+      <article class="stack restock-reply">
+        <p class="muted small">{% if factory %}{{ offer.author.username }} · {% endif %}{{ offer.created_at|timezone:"America/Los_Angeles"|date:"Y-m-d H:i T" }}
+          {% if offer.order_id %}
+            <span class="badge{% if offer.order.status == 'cancelled' %} neutral{% else %} good{% endif %}">{{ offer.order.get_status_display }}</span>
+          {% elif offer.pk != active_offer.pk %}
+            <span class="badge neutral">{% translate "已更新" %}</span>
+          {% endif %}
+        </p>
+        {% if offer.quantity %}<dl class="restock-metrics">
+          <div><dt class="muted">{% translate "本批可安排数量" %}</dt><dd>{{ offer.quantity }}</dd></div>
+          <div><dt class="muted">{% translate "单价" %}</dt><dd>{{ offer.unit_price|money:offer.currency }}{% if offer.priced_by_weight %} / {% translate "磅" %}{% endif %}</dd></div>
+          {% if offer.display_total is not None %}
+            <div><dt class="muted">{% if offer.order_id %}{% translate "订单货值" %}{% else %}{% translate "预计本批金额" %}{% endif %}</dt><dd>{{ offer.display_total|money:offer.currency }}</dd></div>
+          {% endif %}
+          {% if offer.pk == active_offer.pk and remaining_after_offer %}
+            <div><dt class="muted">{% translate "本批以外的剩余数量" %}</dt><dd>{{ remaining_after_offer }}</dd></div>
+          {% endif %}
+          {% if offer.dispatch_date %}<div><dt class="muted">{% translate "本批预计发货日" %}</dt><dd>{{ offer.dispatch_date|date:"Y-m-d" }}</dd></div>{% endif %}
+          {% if offer.balance_dispatch_date %}<div><dt class="muted">{% translate "余量预计发货日" %}</dt><dd>{{ offer.balance_dispatch_date|date:"Y-m-d" }}</dd></div>{% endif %}
+        </dl>{% endif %}
+        {% if offer.note %}<div>{{ offer.note|linebreaksbr }}</div>{% endif %}
+        {% if offer.order_id %}
+          <p><a href="{% if factory %}{% url 'factory:order_detail' offer.order_id %}{% else %}{% url 'shop:order_detail' offer.order_id %}{% endif %}">{{ offer.order.number }}</a></p>
+        {% elif not factory and offer.quantity and offer.pk == active_offer.pk %}
+          {% if can_confirm %}
+            <form method="post" action="{% url 'shop:restock_confirm' demand.pk offer.pk %}">
+              {% csrf_token %}
+              <input type="hidden" name="quote" value="{{ offer_quote }}">
+              <button type="submit" class="button button-primary">{% translate "确认本批并下单" %}</button>
+            </form>
+          {% elif offer.quantity > demand.product.available_stock and valid_product %}
+            <p class="muted">{% translate "等本批库存备齐后可确认下单。" %}</p>
+          {% else %}
+            <p class="muted">{% translate "请等待客服更新发货安排。" %}</p>
+          {% endif %}
+        {% endif %}
+      </article>
+    {% empty %}
+      <p class="muted">{% translate "等待工厂审核。" %}</p>
+    {% endfor %}
+  </section>
+</div>
+{% endblock %}

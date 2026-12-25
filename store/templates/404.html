@@ -1,0 +1,10 @@
+{% extends "store/base.html" %}
+{% load i18n %}
+{% block title %}{% translate "未找到页面" %}{% endblock %}
+{% block content %}
+<section class="panel error-panel">
+  <h1>{% translate "未找到页面" %}</h1>
+  <p class="muted">{% translate "这个页面可能已经移除或不可访问。" %}</p>
+  <a class="button button-primary" href="{% url 'home' %}">{% translate "返回首页" %}</a>
+</section>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "store/base.html" %}
+{% load i18n static %}
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'store/factory.css' %}">
+<link rel="stylesheet" href="{% static 'store/finance.css' %}">
+{% endblock %}
+{% block navigation %}
+<nav class="workspace-nav shell" aria-label="{% translate '财务端' %}">
+    <a href="{% url 'finance:dashboard' %}"{% if request.resolver_match.url_name == "dashboard" %} aria-current="page"{% endif %}>{% translate "财务工作台" %}</a>
+    <a href="{% url 'finance:ledger' %}"{% if request.resolver_match.url_name == "ledger" or request.GET.origin == "ledger" %} aria-current="page"{% endif %}>{% translate "近期流水" %}</a>
+    <a href="{% url 'finance:monthly_statements' %}"{% if request.resolver_match.url_name == "monthly_statements" %} aria-current="page"{% endif %}>{% translate "月结单" %}</a>
+    <a href="{% url 'finance:sales_report' %}"{% if request.resolver_match.url_name == "sales_report" %} aria-current="page"{% endif %}>{% translate "销售报表" %}</a>
+    <a href="{% url 'finance:statement' %}"{% if request.resolver_match.url_name == "statement" %} aria-current="page"{% endif %}>{% translate "客户对账单" %}</a>
+    <a href="{% url 'finance:assistant' %}"{% if request.resolver_match.url_name == "assistant" %} aria-current="page"{% endif %}>{% translate "AI 助手" %}</a>
+</nav>
+{% endblock %}

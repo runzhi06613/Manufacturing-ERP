@@ -1,0 +1,14 @@
+{% load i18n %}
+<details class="product-trend-data">
+    <summary>{% translate "每日销量明细" %}</summary>
+    <div class="table-wrap">
+        <table class="product-trend-table">
+            <thead><tr><th scope="col">{% translate "日期" %}</th><th class="numeric" scope="col">{% translate "每日销量" %}</th></tr></thead>
+            <tbody>
+                {% for row in sales.rows %}
+                <tr><th scope="row"><time datetime="{{ row.date }}">{{ row.date }}</time></th><td class="numeric">{{ row.units }}</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</details>

@@ -1,0 +1,43 @@
+{% extends "factory/base.html" %}
+{% load i18n static %}
+
+{% block title %}{% translate "导出记录" %}{% endblock %}
+{% block extra_head %}
+    {{ block.super }}
+    <link rel="stylesheet" href="{% static 'store/inventory-report.css' %}">
+{% endblock %}
+{% block content %}
+<a class="factory-back" href="{% url 'factory:inventory_report' %}">{% translate "返回库存明细分布" %}</a>
+<header class="page-head factory-page-head">
+    <h1>{% translate "导出记录" %}</h1>
+</header>
+<section class="panel factory-table-panel">
+    <div class="table-wrap">
+        <table class="factory-table inventory-export-table">
+            <thead>
+                <tr>
+                    <th scope="col">{% translate "导出时间" %}</th>
+                    <th scope="col">{% translate "导出人" %}</th>
+                    <th scope="col">{% translate "筛选范围" %}</th>
+                    <th scope="col" class="numeric">{% translate "明细条数" %}</th>
+                    <th scope="col">{% translate "文件" %}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for record, scope in rows %}
+                <tr>
+                    <th scope="row" class="nowrap"><time datetime="{{ record.created_at|date:'c' }}">{{ record.created_at|date:"Y-m-d H:i:s" }}</time></th>
+                    <td>{{ record.created_by.get_username }}</td>
+                    <td>{{ scope }}</td>
+                    <td class="numeric">{{ record.row_count }}</td>
+                    <td class="nowrap"><a href="{% url 'factory:inventory_export_download' record.pk %}" aria-label="{{ record.file_name }}">{% translate "下载 CSV" %}</a></td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="5" class="factory-table-empty">{% translate "暂无导出记录" %}</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% include "factory/pagination.html" %}
+</section>
+{% endblock %}

@@ -1,0 +1,24 @@
+{
+	admin off
+	auto_https off
+}
+
+:8080 {
+	@wrong_host not host {$ERP_WECHAT_HOST}
+	@plain_http expression `{http.request.header.X-Forwarded-Proto} != "https"`
+	@internal path /health /health/
+	@dynamic not path /static/*
+
+	route {
+		respond @wrong_host 404
+		respond @internal 404
+		redir @plain_http https://{$ERP_WECHAT_HOST}{uri} 308
+		header @dynamic Cache-Control "private, no-store"
+		reverse_proxy wechat-web:8000 {
+			header_up -Forwarded
+			header_up -X-Real-IP
+			header_up X-Forwarded-Host {$ERP_WECHAT_HOST}
+			header_up X-Forwarded-Proto https
+		}
+	}
+}

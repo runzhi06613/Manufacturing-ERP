@@ -1,0 +1,128 @@
+{% extends "factory/base.html" %}
+{% load i18n l10n static %}
+
+{% block title %}{% translate "库存明细分布" %}{% endblock %}
+{% block extra_head %}
+    {{ block.super }}
+    <link rel="stylesheet" href="{% static 'store/inventory-report.css' %}">
+    {% if print_mode %}<script src="{% static 'store/inventory-report.js' %}" defer></script>{% endif %}
+{% endblock %}
+{% block content %}
+<a class="factory-back inventory-no-print" href="{% url 'factory:products' %}">{% translate "返回商品与库存" %}</a>
+<header class="page-head factory-page-head">
+    <div>
+        <h1>{% translate "库存明细分布" %}</h1>
+        <p class="muted inventory-report-scope">{{ scope }} · {% blocktranslate count total=count %}{{ total }} 条明细{% plural %}{{ total }} 条明细{% endblocktranslate %}</p>
+        <p class="muted inventory-report-scope" id="inventory-quantity-note">{% translate "出库为已出库且尚未完成的订单件数（含在途），完成为累计已完成订单件数。" %}</p>
+    </div>
+    {% if factory_admin and not print_mode %}
+        <a class="button button-secondary inventory-no-print" href="{% url 'factory:category_settings' %}">{% translate "分类设置" %}</a>
+    {% endif %}
+    {% if print_mode %}
+        <button type="button" class="button button-primary inventory-no-print" data-print-inventory>{% translate "打印" %}</button>
+    {% endif %}
+</header>
+{% if not print_mode %}
+<section class="panel inventory-no-print inventory-controls">
+    <form class="factory-filters inventory-filters" id="inventory-filter" method="get">
+        <div class="field">
+            <label for="inventory-search">{% translate "搜索商品" %}</label>
+            <input id="inventory-search" name="q" type="search" value="{{ filters.q }}" placeholder="{% translate '名称、规格、SKU 或 ASIN' %}" title="{% translate '空格组合多个词，双引号匹配连续短语' %}" maxlength="160">
+        </div>
+        <div class="field">
+            <label for="inventory-category">{% translate "库存分类" %}</label>
+            <select id="inventory-category" name="category">
+                <option value="">{% translate "全部分类" %}</option>
+                <option value="uncategorized"{% if filters.category == "uncategorized" %} selected{% endif %}>{% translate "未分类" %}</option>
+                {% for category in categories %}
+                <option value="{{ category.pk }}"{% if filters.category == category.pk|stringformat:"s" %} selected{% endif %}>{{ category.name }}{% if not category.is_active %} · {% translate "已停用" %}{% endif %}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="field">
+            <label for="inventory-listing">{% translate "上架状态" %}</label>
+            <select id="inventory-listing" name="listing">
+                <option value="">{% translate "全部状态" %}</option>
+                <option value="on"{% if filters.listing == "on" %} selected{% endif %}>{% translate "已上架" %}</option>
+                <option value="off"{% if filters.listing == "off" %} selected{% endif %}>{% translate "未上架" %}</option>
+            </select>
+        </div>
+        <div class="field">
+            <label for="inventory-sort">{% translate "排序" %}</label>
+            <select id="inventory-sort" name="sort">
+                <option value="">{% translate "商品名称" %}</option>
+                <optgroup label="{% translate '可下单' %}">
+                    <option value="available_asc"{% if filters.sort == "available_asc" %} selected{% endif %}>{% translate "从低到高" %}</option>
+                    <option value="available_desc"{% if filters.sort == "available_desc" %} selected{% endif %}>{% translate "从高到低" %}</option>
+                </optgroup>
+            </select>
+        </div>
+        <div class="field">
+            <label for="inventory-max-available">{% translate "最多可下单" %}</label>
+            <input id="inventory-max-available" name="max_available" type="number" min="0" max="{{ max_quantity|unlocalize }}" value="{{ filters.max_available|default_if_none:''|unlocalize }}">
+        </div>
+    </form>
+    <div class="action-row inventory-toolbar">
+        <button class="button button-primary" type="submit" form="inventory-filter">{% translate "筛选" %}</button>
+        <a class="button button-secondary" href="{% querystring q=filters.q category=filters.category listing=filters.listing sort=filters.sort max_available=filters.max_available page=None print=1 %}" target="_blank" rel="noopener">{% translate "打印" %}</a>
+        <form method="post" action="{% url 'factory:inventory_export' %}">
+            {% csrf_token %}
+            <input type="hidden" name="q" value="{{ filters.q }}">
+            <input type="hidden" name="category" value="{{ filters.category }}">
+            <input type="hidden" name="listing" value="{{ filters.listing }}">
+            <input type="hidden" name="sort" value="{{ filters.sort }}">
+            <input type="hidden" name="max_available" value="{{ filters.max_available|default_if_none:''|unlocalize }}">
+            <button class="button button-secondary" type="submit">{% translate "导出" %}</button>
+        </form>
+        <a class="button button-secondary" href="{% url 'factory:inventory_exports' %}">{% translate "导出记录" %}</a>
+        <details class="inventory-more">
+            <summary class="button button-secondary">{% translate "更多" %}</summary>
+            <div class="panel inventory-more-links">
+                <a href="{% url 'factory:inventory_report' %}">{% translate "清除筛选" %}</a>
+                <a href="{% url 'factory:products' %}">{% translate "商品与库存" %}</a>
+            </div>
+        </details>
+    </div>
+</section>
+{% endif %}
+<section class="panel factory-table-panel inventory-report-panel">
+    <div class="table-wrap">
+        <table class="factory-table inventory-report-table" aria-describedby="inventory-quantity-note">
+            <thead>
+                <tr>
+                    <th scope="col">{% translate "商品" %}</th>
+                    <th scope="col">{% translate "规格" %}</th>
+                    <th scope="col">SKU</th>
+                    <th scope="col">ASIN</th>
+                    <th scope="col" class="numeric">{% translate "在库" %}</th>
+                    <th scope="col" class="numeric">{% translate "出库" context "inventory report column" %}</th>
+                    <th scope="col" class="numeric">{% translate "完成" %}</th>
+                    <th scope="col" class="numeric">{% translate "已占用" %}</th>
+                    <th scope="col" class="numeric">{% translate "可下单" %}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for product in rows %}
+                <tr>
+                    <th scope="row">
+                        {% if print_mode %}{{ product.group.name }}
+                        {% else %}<a href="{% url 'factory:product_detail' product.pk %}">{{ product.group.name }}</a>{% endif %}
+                    </th>
+                    <td>{% if product.variant_label %}{{ product.variant_label }}{% else %}{% translate "单规格" %}{% endif %}</td>
+                    <td class="inventory-code-cell"><span class="factory-code">{{ product.sku }}</span></td>
+                    <td class="inventory-code-cell"><span class="factory-code">{{ product.asin }}</span></td>
+                    <td class="numeric">{{ product.stock }}</td>
+                    <td class="numeric">{{ product.dispatched_quantity }}</td>
+                    <td class="numeric">{{ product.completed_quantity }}</td>
+                    <td class="numeric">{{ product.reserved }}</td>
+                    <td class="numeric"><strong>{{ product.available_stock }}</strong></td>
+                </tr>
+                {% empty %}
+                <tr><td class="factory-table-empty" colspan="9">{% translate "没有符合筛选条件的商品" %}</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% if not print_mode %}<div class="inventory-no-print">{% include "factory/pagination.html" %}</div>{% endif %}
+</section>
+{% endblock %}

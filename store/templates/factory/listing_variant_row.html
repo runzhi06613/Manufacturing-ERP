@@ -1,0 +1,81 @@
+{% load i18n workspace %}
+<article class="factory-variant-row listing-variant-row" data-variant-row{% if row.product %} data-existing-variant{% endif %}{% if row.product.price_per_pound %} data-legacy-weighed{% endif %}>
+    <div class="factory-variant-row-head">
+        <h4 data-variant-row-title>{% translate "变体" %} {{ number }}</h4>
+        {% if row.product %}
+        <div class="factory-variant-stock">
+            <span>{% translate "实物库存" %} <strong>{{ row.product.stock_owner.stock }}</strong>{% if row.product.sold_by_case %} {% translate "箱" %}{% endif %}</span>
+            <span>{% translate "已占用" %} <strong>{{ row.product.stock_owner.reserved }}</strong>{% if row.product.sold_by_case %} {% translate "箱" %}{% endif %}</span>
+            <a href="{% url 'factory:shared_stock' row.product.pk %}">{% translate "共享库存" %}</a>
+            {% if row.product.stock_source_id %}<a href="{% url 'factory:product_detail' row.product.stock_source_id %}">{% translate "来源" %} {{ row.product.stock_source.sku }}</a>{% else %}<a href="{% url 'factory:product_stock' row.product.pk %}">{% translate "登记库存" %}</a>{% endif %}
+        </div>
+        {% else %}
+        <button type="button" class="button button-secondary factory-remove-variant" data-remove-variant>{% translate "移除变体" %}</button>
+        {% endif %}
+    </div>
+    {{ row.variant_id }}{{ row.variant_id.errors }}{{ row.non_field_errors }}
+    <div class="listing-variant-main">
+        <div class="listing-variant-options" data-listing-row-options>
+            {% for field in row.option_fields %}
+            <div class="field" data-variant-option>
+                <label for="{{ field.id_for_label }}" data-option-value-label>{{ field.label }}</label>
+                {{ field }}{{ field.errors }}
+            </div>
+            {% endfor %}
+        </div>
+        <div class="listing-offer-fields">
+            {% for field in row.listing_fields %}
+                {% if field.name == "is_listed" %}
+                <div class="field factory-check">{{ field }}{{ field.label_tag }}{{ field.errors }}</div>
+                {% else %}
+                <div class="field">
+                    {% if field.name == "price" or field.name == "cost_price" or field.name == "initial_stock" %}
+                    <label for="{{ field.id_for_label }}">
+                        <span data-standard-label{% if is_meat_category or row.product.price_per_pound %} hidden{% endif %}>{{ field.label }}</span>
+                        <span data-weighed-label{% if not is_meat_category and not row.product.price_per_pound %} hidden{% endif %}>
+                            {% if field.name == "price" %}{% translate "每磅售价" %}
+                            {% elif field.name == "cost_price" %}{% translate "每磅成本价" %}
+                            {% else %}{% translate "期初库存（箱）" %}{% endif %}
+                        </span>
+                    </label>
+                    {% elif field.name == "max_order_quantity" %}
+                    <label for="{{ field.id_for_label }}">{{ field.label }} ·
+                        {% if row.product.sold_by_case %}{% translate "箱" %}{% else %}
+                        <span data-standard-label{% if is_meat_category %} hidden{% endif %}>{% translate "件" %}</span>
+                        <span data-weighed-label{% if not is_meat_category %} hidden{% endif %}>{% translate "箱" %}</span>
+                        {% endif %}
+                    </label>
+                    {% else %}{{ field.label_tag }}{% endif %}
+                    {{ field }}{{ field.errors }}
+                    {% if field.help_text %}<span class="muted factory-help" id="{{ field.auto_id }}_helptext">{% if field.name == "max_order_quantity" %}{% translate "留空不限购" %}{% else %}{{ field.help_text }}{% endif %}</span>{% endif %}
+                </div>
+                {% endif %}
+            {% endfor %}
+        </div>
+    </div>
+    {% if row.weight_lb %}
+    <details class="listing-variant-extra" data-variant-weight{% if is_meat_category or row.product.price_per_pound or row.weight_lb.errors %} open{% else %} hidden{% endif %}>
+        <summary>{% translate "填写磅数" %}</summary>
+        <div class="factory-variant-fields">
+            <div class="field">
+                {{ row.weight_lb.label_tag }}{{ row.weight_lb }}{{ row.weight_lb.errors }}
+            </div>
+        </div>
+        <p class="muted factory-help">{% translate "下单时按标称重量估算，拣货时逐箱称重后结算，库存按箱增减。" %}</p>
+    </details>
+    {% endif %}
+    <details class="listing-variant-extra"{% if row.image.errors or row.units_per_case.errors %} open{% endif %}>
+        <summary>{% translate "变体图片与包装" %}</summary>
+        {% if row.product.image %}
+        <img class="factory-current-image" src="{% portal_url 'product_image' row.product.pk prefix='factory' %}" width="80" height="80" alt="{{ row.product.variant_label }}">
+        {% endif %}
+        <div class="factory-variant-fields">
+            {% for field in row.listing_extra_fields %}
+            <div class="field{% if field.name == 'remove_image' %} factory-check{% endif %}">
+                {% if field.name == 'remove_image' %}{{ field }}{{ field.label_tag }}{% else %}{{ field.label_tag }}{{ field }}{% endif %}
+                {{ field.errors }}
+            </div>
+            {% endfor %}
+        </div>
+    </details>
+</article>

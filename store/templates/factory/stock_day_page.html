@@ -1,0 +1,20 @@
+{% extends "factory/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "当天出入库明细" %}{% endblock %}
+{% block extra_head %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static 'store/order-log.css' %}">
+<link rel="stylesheet" href="{% static 'store/stock-daily.css' %}">
+{% endblock %}
+{% block content %}
+<header class="page-head factory-page-head">
+    {% with date=day|date:"Y-m-d" %}
+    <h1 id="stock-day-detail-{{ date }}">{% translate "当天出入库明细" %} · <time datetime="{{ date }}">{{ date }}</time></h1>
+    <a class="button button-secondary" href="{% url 'factory:order_stock_report' %}{% querystring date=None fragment=None page=None q=q start_date=date end_date=date %}#stock-daily-board">{% translate "返回出入库统计" %}</a>
+    {% endwith %}
+</header>
+{% include "factory/order_log_nav.html" with current="stock_report" %}
+<section class="panel stock-daily-standalone">
+    {% include "factory/stock_day_detail.html" with standalone=True %}
+</section>
+{% endblock %}

@@ -1,0 +1,41 @@
+.feedback-email { overflow-wrap: anywhere; }
+.feedback-board-heading {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+  gap: .65rem 1rem; padding: 1.05rem clamp(1rem, 3vw, 1.4rem);
+}
+.feedback-thread-list { list-style: none; margin: 0; padding: 0; }
+.feedback-thread-list > li { border-top: 1px solid var(--line); }
+.feedback-thread-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .45rem 1rem;
+  padding: 1rem clamp(1rem, 3vw, 1.4rem);
+  color: var(--ink);
+  text-decoration: none;
+}
+.feedback-thread-link > div:first-child { min-width: 0; overflow-wrap: anywhere; }
+.feedback-thread-link:hover { background: var(--blue-surface); }
+.feedback-thread-list > li:last-child > a { border-radius: 0 0 var(--radius) var(--radius); }
+.feedback-thread-meta, .feedback-message-meta { display: flex; gap: .35rem .75rem; align-items: center; flex-wrap: wrap; }
+.feedback-thread-meta { flex: 0 0 auto; }
+.feedback-thread-meta time, .feedback-message-meta time { font-variant-numeric: tabular-nums; }
+.feedback-form, .feedback-conversation { max-width: 780px; }
+.feedback-form textarea { min-height: 7rem; }
+.feedback-detail-head h1 { overflow-wrap: anywhere; }
+.feedback-conversation + .feedback-form { margin-top: 1rem; }
+.feedback-message + .feedback-message { margin-top: 1.12rem; padding-top: 1.12rem; border-top: 1px solid var(--line); }
+.feedback-message-body { margin-top: .48rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.feedback-message-meta strong { overflow-wrap: anywhere; }
+.feedback-images {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 120px), 1fr));
+  gap: .6rem; margin: .65rem 0 0; padding: 0; list-style: none;
+}
+.feedback-images a {
+  display: grid; place-items: center; aspect-ratio: 1; background: var(--blue-surface);
+  border: 1px solid var(--line); border-radius: 10px; overflow: hidden;
+}
+.feedback-images img { display: block; width: 100%; height: 100%; object-fit: contain; }
+@media (max-width: 580px) {
+  .feedback-thread-link { flex-direction: column; align-items: flex-start; }
+}

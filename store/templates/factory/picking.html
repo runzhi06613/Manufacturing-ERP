@@ -1,0 +1,40 @@
+{% extends "factory/base.html" %}
+{% load i18n static %}
+{% block title %}{{ title }}{% if sheets|length == 1 %} · {{ sheets.0.order.number }}{% endif %}{% endblock %}
+{% block extra_head %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static 'store/picking.css' %}">
+<script defer src="{% static 'store/order-export-print.js' %}"></script>
+{% endblock %}
+{% block content %}
+<section class="print-batch">
+  <header class="print-toolbar">
+    {% if request.resolver_match.url_name == 'order_picking' %}
+      <a class="factory-back" href="{% url 'factory:order_detail' sheets.0.order.pk %}">{% translate "返回订单" %}</a>
+    {% else %}
+      <a class="factory-back" href="{% url 'factory:orders' %}">{% translate "返回订单与日志" %}</a>
+    {% endif %}
+    <div class="action-row">
+      <h1>{{ title }}</h1>
+      <span class="muted">{% translate "订单数" %} {{ sheets|length }} · {% translate "A4 竖向" %}</span>
+    </div>
+    <div class="action-row">
+      <nav class="print-modes" aria-label="{% translate '打印内容' %}">
+        <a href="{% querystring document='pick' %}"{% if document == "pick" %} aria-current="page"{% endif %}>{% translate "拣货单" %}</a>
+        <a href="{% querystring document='invoice' %}"{% if document == "invoice" %} aria-current="page"{% endif %}>{% translate "账单" %}</a>
+        <a href="{% querystring document='both' %}"{% if document == "both" %} aria-current="page"{% endif %}>{% translate "合并打印" %}</a>
+      </nav>
+      <button class="button button-primary" type="button" data-print-orders>{% translate "打印或另存 PDF" %}</button>
+      {% if document == 'pick' %}<a class="button button-secondary" href="{% querystring format='xlsx' %}">{% translate "导出 Excel" %}</a>{% endif %}
+    </div>
+  </header>
+  {% for sheet in sheets %}
+    {% if document != 'invoice' %}
+      {% include "factory/order_document.html" with order=sheet.order invoice=False %}
+    {% endif %}
+    {% if document != 'pick' %}
+      {% include "factory/order_document.html" with order=sheet.order invoice=True %}
+    {% endif %}
+  {% endfor %}
+</section>
+{% endblock %}

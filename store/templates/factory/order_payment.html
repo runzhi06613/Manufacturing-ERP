@@ -1,0 +1,30 @@
+{% extends "factory/base.html" %}
+{% load i18n static money l10n %}
+{% block title %}{{ order.number }} · {% translate "打折" %}{% endblock %}
+{% block content %}
+<a class="factory-back" href="{% url 'factory:order_detail' order.pk %}">‹ {{ order.number }}</a>
+<header class="page-head"><h1>{% translate "打折与收款" %}</h1>
+<p>{{ order.customer.username }} · {{ order.customer.first_name }} · {{ order.number }}</p></header>
+<form method="post" class="panel panel-pad stack" data-payment-review data-symbol="{{ order.currency|currency_symbol }}">
+  {% csrf_token %}
+  <h2>{% translate "应付款" %} · {{ order.total|money:order.currency }}</h2>
+  {{ form.due.errors }}{{ form.revision.errors }}{{ form.state.errors }}
+  {{ form.non_field_errors }}{{ form.due }}{{ form.state }}{{ form.revision }}
+  <div class="field">{{ form.rate.label_tag }}{{ form.rate }}{{ form.rate.errors }}<span class="muted">{{ form.rate.help_text }}</span></div>
+  {{ payment_parts|json_script:"payment-parts" }}
+  <div class="action-row">
+    <span>{% translate "折后未税金额" %} <strong data-paid-base>—</strong></span>
+    <span>{% translate "预估折后销售税" %} <strong data-paid-tax>—</strong></span>
+  </div>
+  <h2>{% translate "实际收款" %} · <output data-paid aria-live="polite">—</output></h2>
+  <div class="field factory-check">{{ form.acknowledge }}<label for="{{ form.acknowledge.id_for_label }}">{{ form.acknowledge.label }}</label>{{ form.acknowledge.errors }}</div>
+  <p class="muted">{% translate "按最新金额重算，确认结单后入账。" %} {% translate "保存后仍可修改。改价、改量或换客户后，请重新核对实收金额。" %}</p>
+  <div class="action-row">
+    <button class="button button-secondary" name="action" value="save">{% translate "保存打折" %}</button>
+    {% if order.status == "transit" %}
+    <button class="button button-primary" name="action" value="close">{% translate "按实收结清并关单" %}</button>
+    {% endif %}
+  </div>
+</form>
+{% endblock %}
+{% block scripts %}<script defer src="{% static 'store/order-payment.js' %}"></script>{% endblock %}

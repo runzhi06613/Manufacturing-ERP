@@ -1,0 +1,10 @@
+{% extends "store/base.html" %}
+{% load i18n %}
+{% block title %}{% translate "访问受限" %}{% endblock %}
+{% block content %}
+<section class="panel error-panel">
+  <h1>{% translate "访问受限" %}</h1>
+  <p class="muted">{% translate "当前账号无权打开这个页面。" %}</p>
+  <a class="button button-primary" href="{% url 'home' %}">{% translate "返回首页" %}</a>
+</section>
+{% endblock %}
